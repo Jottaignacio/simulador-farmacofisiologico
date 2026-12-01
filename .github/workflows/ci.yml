@@ -1,0 +1,76 @@
+name: Validación e instaladores
+
+# Cada cambio corre las baterías. Una etiqueta v* construye los instaladores de Windows, macOS y Linux
+# y los deja en un borrador de versión (GitHub Releases) para revisarlos antes de publicar.
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Dependencias
+        run: |
+          pip install pandas statsmodels
+          cd desktop && npm ci && npm i --no-save playwright@1
+          sudo apt-get update && sudo apt-get install -y xvfb
+      - name: Baterías
+        env: { PLAYWRIGHT: '${{ github.workspace }}/desktop/node_modules/playwright' }
+        run: bash val/test_todo.sh
+
+  instaladores:
+    needs: validar
+    if: startsWith(github.ref, 'refs/tags/v')
+    strategy:
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Construir
+        shell: bash
+        working-directory: desktop
+        env:
+          # Sin certificados la app sale sin firmar: Windows muestra SmartScreen y macOS pide abrirla con clic derecho.
+          # Para firmar, definir en los secretos del repositorio CSC_LINK / CSC_KEY_PASSWORD (Windows y macOS) y
+          # APPLE_ID / APPLE_APP_SPECIFIC_PASSWORD / APPLE_TEAM_ID (notarización de macOS). Ver docs/FIRMA.md.
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: |
+          npm ci
+          npm run dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: instalador-${{ matrix.os }}
+          path: |
+            dist/desktop/*.exe
+            dist/desktop/*.dmg
+            dist/desktop/*.AppImage
+          if-no-files-found: error
+
+  borrador:
+    needs: instaladores
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: instaladores, merge-multiple: true }
+      - name: Web autocontenida
+        run: python3 -I val/build.py && (cd dist && zip -qr ../instaladores/Simulador-Farmacofisiologico-${GITHUB_REF_NAME#v}-web.zip web)
+      - name: Borrador de versión
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: gh release create "$GITHUB_REF_NAME" instaladores/* --draft --title "Simulador Farmacofisiológico $GITHUB_REF_NAME" --notes-file CHANGELOG.md

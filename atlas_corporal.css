@@ -1,0 +1,33 @@
+/* v67. Atlas corporal (adaptado de SFH v4, atlas.css): solo las reglas del visor sobre canvas; la paleta
+   del esquema por capas no se toca. Los fondos usan las variables del tema para que funcione en modo oscuro. */
+.atlas-mode{display:flex;gap:.4rem;margin:.6rem 0 .9rem;flex-wrap:wrap}
+.atlas-mode button{border:1px solid var(--line);border-radius:2rem;padding:.45rem .85rem;background:transparent;color:var(--ink);cursor:pointer;font:inherit;font-size:13px}
+.atlas-mode [aria-pressed=true]{background:#285950;border-color:#285950;color:#fff}
+.atlas-mode button:disabled{opacity:.45;cursor:not-allowed}
+.human-atlas{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(155px,.8fr);gap:1rem;margin-bottom:.75rem}
+.human-atlas[hidden]{display:none!important}
+.atlas-active>.layers,.atlas-active>.distbar,.atlas-active>.anatbar,.atlas-active .bodywrap>div:first-child{display:none!important}
+.atlas-active .bodywrap{grid-template-columns:1fr}
+.atlas-view{position:relative;background:radial-gradient(ellipse at 45% 42%,#fcfbf6,#ecece3 87%);display:flex;align-items:center;justify-content:center;padding:2.3rem .3rem 2.2rem;border-radius:12px;min-width:0;min-height:410px}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .atlas-view{background:radial-gradient(ellipse at 45% 42%,#2a3335,#151c1e 87%)}:root:not([data-theme="light"]) .atlas-orientation,:root:not([data-theme="light"]) .atlas-readout{color:var(--muted)}}
+[data-theme="dark"] .atlas-view{background:radial-gradient(ellipse at 45% 42%,#2a3335,#151c1e 87%)}
+[data-theme="dark"] .atlas-orientation,[data-theme="dark"] .atlas-readout{color:var(--muted)}
+.atlas-view canvas{display:block;max-width:100%;height:auto;cursor:crosshair;width:min(100%,calc(590px * var(--atlas-aspect,.414)))}
+.atlas-orientation,.atlas-readout{position:absolute;left:5%;right:5%;font:500 .77rem/1.4 system-ui;color:#46534f}
+.atlas-orientation{top:.8rem;white-space:pre;text-align:center}.atlas-readout{bottom:.65rem;text-align:center}
+.atlas-tools{display:flex;flex-direction:column;gap:.75rem;min-width:0}
+.atlas-tools>label,.atlas-tools legend{font-weight:600;color:var(--ink);font-size:.86rem}
+.atlas-tools select{display:block;width:100%;margin-top:.25rem}
+.atlas-tools fieldset{margin:0;padding:.35rem .55rem;border:1px solid var(--line);border-radius:8px}
+.atlas-tools fieldset label{display:flex;align-items:center;gap:.4rem;font-size:.85rem;margin:.25rem 0}
+.atlas-tools input{width:1rem;height:1rem}
+.atlas-selection,.atlas-tools details{font-size:.82rem}.atlas-tools summary{cursor:pointer}
+.atlas-selection{border-left:2px solid #81a79a;padding-left:.55rem}
+.effect-controls[hidden],.effect-controls [hidden]{display:none!important}
+.effect-controls{border-top:1px solid var(--line);padding-top:.65rem;font-size:.85rem}
+.effect-controls .distbar{display:block;padding:0}
+.signal-values{display:flex;flex-wrap:wrap;gap:.25rem;max-height:12rem;overflow:auto}
+.signal-values button{background:transparent;border:1px solid var(--line);border-radius:.4rem;color:var(--ink);cursor:pointer;font-size:12px}
+.signal-time{display:block;margin:.5rem 0;font-weight:600}
+@media(max-width:560px){.human-atlas{grid-template-columns:1fr}.atlas-tools{display:grid;grid-template-columns:1fr 1fr}.atlas-tools fieldset,.atlas-tools details{grid-column:1/-1}.atlas-tools fieldset label{display:inline-flex;margin-right:.75rem}.atlas-view canvas{width:min(100%,calc(470px * var(--atlas-aspect,.414)))}}
+@media (prefers-reduced-motion: reduce){.atlas-mode button{transition:none}}

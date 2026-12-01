@@ -1,0 +1,38 @@
+# Simulador Farmacofisiológico
+
+Simulador docente de farmacocinética fisiológica (PBPK) y farmacodinamia por sistemas. Cada fármaco recorre dosis → concentración plasmática → tejidos → ocupación de dianas → respuesta de órganos, sobre un paciente configurable (edad, peso, composición corporal, genotipo CYP y 53 condiciones clínicas).
+
+> **Uso docente, cualitativo/semicuantitativo.** No está destinado a diagnosticar, tratar ni ajustar dosis de pacientes reales.
+
+## Descargar
+
+Los instaladores están en [Releases](../../releases): Windows (`.exe`), macOS (`.dmg`), Linux (`.AppImage`) y una versión web autocontenida (`-web.zip`, se abre `web/index.html` desde un servidor local). Mientras no estén firmados, el sistema advierte al abrirlos; ver [docs/FIRMA.md](docs/FIRMA.md).
+
+## Estructura
+
+| Ruta | Qué es |
+|---|---|
+| `engine.js` | Motor: PBPK, farmacodinamia, condiciones, índice de riesgo, ECG/EEG, TDM |
+| `ui.js`, `anat.js`, `atlas*.js`, `val/template.html` | Interfaz; `val/build.py` arma `simulador.html` y `dist/web/` |
+| `desktop/` | App de escritorio (Electron) |
+| `val/` | Baterías de validación; `bash val/test_todo.sh` las corre todas |
+| `calibracion/` | Conducto de calibración del índice de riesgo con MIMIC-IV |
+| `docs/` | Firma de instaladores, validación externa |
+
+## Desarrollo
+
+```
+python3 -I val/build.py              # arma simulador.html y dist/web/
+cd desktop && npm ci && npm start    # abre la app de escritorio
+bash val/test_todo.sh                # todas las baterías
+```
+
+Una etiqueta `v*` en GitHub corre las baterías, construye los tres instaladores y deja un borrador de versión.
+
+## Citar
+
+Ver [CITATION.cff](CITATION.cff). Cada versión publicada tiene su DOI en Zenodo.
+
+## Licencia
+
+Código: Apache License 2.0 ([LICENSE](LICENSE)). Componentes de terceros y sus licencias: [NOTICE.md](NOTICE.md).

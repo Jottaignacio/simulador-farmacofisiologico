@@ -1,0 +1,231 @@
+{
+ "meta": {
+  "fuente": "MIMIC-IV Demo 2.2",
+  "pacientes": 98,
+  "desenlace": "muerte hospitalaria",
+  "fecha": "2026-12-01",
+  "min_eventos": 20,
+  "version_conducto": "v4 (2026-12-01)",
+  "demo": true,
+  "licencia": "Open Data Commons Open Database License v1.0",
+  "no_reconstruidos": [
+   "h_shock_co3",
+   "h_arr_qtc",
+   "h_arr_k_a",
+   "h_arr_k_b",
+   "h_met_bili",
+   "h_met_glu_mod",
+   "h_met_glu_sev"
+  ],
+  "cobertura": {
+   "hr_min": 1.0,
+   "hr_max": 1.0,
+   "map_min": 1.0,
+   "map_max": 1.0,
+   "rr_min": 1.0,
+   "spo2_min": 1.0,
+   "temp_min": 0.96,
+   "temp_max": 0.96,
+   "gcs_min": 1.0,
+   "lact_max": 0.66,
+   "k_min": 1.0,
+   "mg_min": 0.96,
+   "inr_max": 0.88,
+   "paco2_max": 0.64,
+   "na_min": 1.0,
+   "na_max": 1.0,
+   "alt_max": 0.4,
+   "ca_min": 0.92,
+   "ca_max": 0.92,
+   "glu_min": 1.0,
+   "glu_max": 1.0
+  }
+ },
+ "global": {
+  "alpha": -2.93689,
+  "gamma": 0.19412,
+  "gamma_ic95": [
+   0.02788,
+   0.36036
+  ],
+  "pacientes_con_evento": 10,
+  "auc_aparente": 0.608,
+  "coef": {
+   "h_shock_map65": {
+    "beta_fit": null,
+    "beta_lit": 0.10796,
+    "usar": false,
+    "eventos": 8,
+    "motivo": "menos de 20 pacientes con evento y término activo"
+   },
+   "h_shock_lac2": {
+    "beta_fit": null,
+    "beta_lit": 0.55,
+    "usar": false,
+    "eventos": 6,
+    "motivo": "menos de 20 pacientes con evento y término activo"
+   },
+   "h_shock_hr40": {
+    "beta_fit": null,
+    "beta_lit": 0.8,
+    "usar": false,
+    "eventos": 0,
+    "motivo": "menos de 20 pacientes con evento y término activo"
+   },
+   "h_shock_hr150": {
+    "beta_fit": null,
+    "beta_lit": 0.4,
+    "usar": false,
+    "eventos": 1,
+    "motivo": "menos de 20 pacientes con evento y término activo"
+   },
+   "h_arr_k33": {
+    "beta_fit": null,
+    "beta_lit": 0.5,
+    "usar": false,
+    "eventos": 0,
+    "motivo": "menos de 20 pacientes con evento y término activo"
+   },
+   "h_arr_mg15": {
+    "beta_fit": null,
+    "beta_lit": 0.3,
+    "usar": false,
+    "eventos": 0,
+    "motivo": "menos de 20 pacientes con evento y término activo"
+   },
+   "h_hem_inr3": {
+    "beta_fit": null,
+    "beta_lit": 0.4,
+    "usar": false,
+    "eventos": 1,
+    "motivo": "menos de 20 pacientes con evento y término activo"
+   },
+   "h_resp_paco2": {
+    "beta_fit": null,
+    "beta_lit": 0.6,
+    "usar": false,
+    "eventos": 1,
+    "motivo": "menos de 20 pacientes con evento y término activo"
+   },
+   "h_resp_rr10": {
+    "beta_fit": null,
+    "beta_lit": 0.5,
+    "usar": false,
+    "eventos": 2,
+    "motivo": "menos de 20 pacientes con evento y término activo"
+   },
+   "h_resp_spo292": {
+    "beta_fit": null,
+    "beta_lit": 0.55,
+    "usar": false,
+    "eventos": 4,
+    "motivo": "menos de 20 pacientes con evento y término activo"
+   },
+   "h_hipox_spo288": {
+    "beta_fit": null,
+    "beta_lit": 0.7,
+    "usar": false,
+    "eventos": 1,
+    "motivo": "menos de 20 pacientes con evento y término activo"
+   },
+   "h_hipox_map60": {
+    "beta_fit": null,
+    "beta_lit": 0.7,
+    "usar": false,
+    "eventos": 6,
+    "motivo": "menos de 20 pacientes con evento y término activo"
+   },
+   "h_hipox_glu40": {
+    "beta_fit": null,
+    "beta_lit": 0.5,
+    "usar": false,
+    "eventos": 0,
+    "motivo": "menos de 20 pacientes con evento y término activo"
+   },
+   "h_neuro_coma": {
+    "beta_fit": null,
+    "beta_lit": 0.6,
+    "usar": false,
+    "eventos": 0,
+    "motivo": "menos de 20 pacientes con evento y término activo"
+   },
+   "h_neuro_coma_sed": {
+    "beta_fit": null,
+    "beta_lit": 0.10436,
+    "usar": false,
+    "eventos": 7,
+    "motivo": "menos de 20 pacientes con evento y término activo"
+   },
+   "h_neuro_temp405": {
+    "beta_fit": null,
+    "beta_lit": 0.7,
+    "usar": false,
+    "eventos": 0,
+    "motivo": "menos de 20 pacientes con evento y término activo"
+   },
+   "h_neuro_temp35": {
+    "beta_fit": null,
+    "beta_lit": 0.5,
+    "usar": false,
+    "eventos": 2,
+    "motivo": "menos de 20 pacientes con evento y término activo"
+   },
+   "h_neuro_na135": {
+    "beta_fit": null,
+    "beta_lit": 0.18165,
+    "usar": false,
+    "eventos": 4,
+    "motivo": "menos de 20 pacientes con evento y término activo"
+   },
+   "h_neuro_na150": {
+    "beta_fit": null,
+    "beta_lit": 0.5,
+    "usar": false,
+    "eventos": 0,
+    "motivo": "menos de 20 pacientes con evento y término activo"
+   },
+   "h_neuro_map130": {
+    "beta_fit": null,
+    "beta_lit": 0.6,
+    "usar": false,
+    "eventos": 0,
+    "motivo": "menos de 20 pacientes con evento y término activo"
+   },
+   "h_met_glu350": {
+    "beta_fit": null,
+    "beta_lit": 0.5,
+    "usar": false,
+    "eventos": 0,
+    "motivo": "menos de 20 pacientes con evento y término activo"
+   },
+   "h_met_lac4": {
+    "beta_fit": null,
+    "beta_lit": 0.2,
+    "usar": false,
+    "eventos": 3,
+    "motivo": "menos de 20 pacientes con evento y término activo"
+   },
+   "h_met_alt": {
+    "beta_fit": null,
+    "beta_lit": 0.4,
+    "usar": false,
+    "eventos": 0,
+    "motivo": "menos de 20 pacientes con evento y término activo"
+   },
+   "h_met_ca75": {
+    "beta_fit": null,
+    "beta_lit": 0.5,
+    "usar": false,
+    "eventos": 2,
+    "motivo": "menos de 20 pacientes con evento y término activo"
+   },
+   "h_met_ca12": {
+    "beta_fit": null,
+    "beta_lit": 0.5,
+    "usar": false,
+    "eventos": 0,
+    "motivo": "menos de 20 pacientes con evento y término activo"
+   }
+  }
+ }
+}

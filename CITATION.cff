@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Si usas este software en docencia o investigación, cítalo así."
+title: "Simulador Farmacofisiológico"
+abstract: "Simulador docente de farmacocinética fisiológica (PBPK) y farmacodinamia por sistemas, con 89 fármacos, 53 condiciones clínicas configurables, escenarios docentes y modo evaluación. Uso docente, cualitativo/semicuantitativo; no destinado a decisiones clínicas."
+type: software
+authors:
+  - family-names: "Farías Meza"
+    given-names: "José Ignacio"
+version: "1.0.0-rc.1"
+date-released: "2026-12-01"
+license: Apache-2.0
+keywords:
+  - farmacocinética
+  - farmacodinamia
+  - PBPK
+  - simulación
+  - docencia
+  - farmacia clínica

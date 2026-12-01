@@ -1,0 +1,701 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta charset="utf-8">
+<title>Simulador Farmacofisiológico</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+/* Layout: estación clínica de tres columnas — biblioteca | anatomía + tiempo + alertas | monitor — con franja inferior de curvas PK y receptores */
+:root {
+  --bg: #EDF1F0; --surface: #FAFCFB; --sunk: #E3E9E7; --ink: #13201E; --muted: #586765; --faint: #5F6F6D; --line: #CBD6D3;
+  --accent: #0D6266; --accent-ink: #FFFFFF; --accent-soft: #D2E5E4;
+  --art: #C23345; --ven: #2E5CA5; --heat: #E2552B;
+  --ok: #246647; --warn: #8C5B0B; --crit: #B4233A; --eff: #6A4BB0;
+  --skin: #E3EAE8; --skin-line: #B6C4C1; --bone: #CFC8BC;
+  --o-snc: #D8B5C3; --o-heart: #D98A8C; --o-lung: #E7B9B3; --o-liver: #B87660; --o-gi: #E4BB94; --o-int: #E8CBA6; --o-panc: #E7CF8C;
+  --o-kid: #B9675E; --o-thy: #CB92A3; --o-lymph: #93C2A0; --o-musc: #D4A092; --o-uter: #E2A8B6; --o-blad: #E6DCA6; --o-acc: #C9D7E8; --o-line: rgba(19,32,30,.28);
+  --f-disp: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --f-body: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-cond: 'IBM Plex Sans Condensed', 'IBM Plex Sans', system-ui, sans-serif;
+  --f-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0D1315; --surface: #141C1F; --sunk: #1B2528; --ink: #E2EBE9; --muted: #96A6A3; --faint: #8E9E9B; --line: #27353A;
+  --accent: #4CB2AE; --accent-ink: #0B1A1B; --accent-soft: #173335;
+  --art: #F06674; --ven: #6E9BEA; --heat: #FF7A45;
+  --ok: #4CC08A; --warn: #E3A83E; --crit: #FF5E73; --eff: #A98BF2;
+  --skin: #1E2A2D; --skin-line: #3A4B50; --bone: #4A4740;
+  --o-snc: #7E5A6A; --o-heart: #8E4A4E; --o-lung: #8A5E5A; --o-liver: #74432F; --o-gi: #8A6646; --o-int: #8E7253; --o-panc: #8C7A3E;
+  --o-kid: #7A3A34; --o-thy: #7D5060; --o-lymph: #3F6E4E; --o-musc: #7E5248; --o-uter: #84505F; --o-blad: #7E7652; --o-acc: #3A4E66; --o-line: rgba(226,235,233,.25);
+  color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #0D1315; --surface: #141C1F; --sunk: #1B2528; --ink: #E2EBE9; --muted: #96A6A3; --faint: #8E9E9B; --line: #27353A;
+  --accent: #4CB2AE; --accent-ink: #0B1A1B; --accent-soft: #173335;
+  --art: #F06674; --ven: #6E9BEA; --heat: #FF7A45;
+  --ok: #4CC08A; --warn: #E3A83E; --crit: #FF5E73; --eff: #A98BF2;
+  --skin: #1E2A2D; --skin-line: #3A4B50; --bone: #4A4740;
+  --o-snc: #7E5A6A; --o-heart: #8E4A4E; --o-lung: #8A5E5A; --o-liver: #74432F; --o-gi: #8A6646; --o-int: #8E7253; --o-panc: #8C7A3E;
+  --o-kid: #7A3A34; --o-thy: #7D5060; --o-lymph: #3F6E4E; --o-musc: #7E5248; --o-uter: #84505F; --o-blad: #7E7652; --o-acc: #3A4E66; --o-line: rgba(226,235,233,.25);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 14px; line-height: 1.45;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 32px; }
+button, input, select { font: inherit; color: inherit; }
+.mono { font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
+.lbl { font-family: var(--f-cond); font-weight: 600; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+
+/* cabecera */
+.top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; padding-block: 22px 18px; max-width: 1720px; margin: 0 auto; }
+.brand h1 { font-family: var(--f-disp); font-weight: 400; font-size: clamp(28px, 4vw, 44px); line-height: 1; margin: 0; letter-spacing: -.01em; text-wrap: balance; }
+.brand h1 em { color: var(--accent); }
+.brand p { margin: 6px 0 0; color: var(--muted); max-width: 70ch; }
+.scen { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.scen select { min-width: min(340px, 100%); max-width: 100%; }
+
+select, input[type=number], input[type=search] { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; min-height: 34px; }
+/* summary y los enlaces se apoyaban en el anillo por defecto del navegador: se nombran aquí para
+   que el indicador de foco no dependa de él */
+select:focus-visible, input:focus-visible, button:focus-visible, summary:focus-visible, a:focus-visible, textarea:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.btn { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 6px 12px; min-height: 34px; cursor: pointer; }
+.btn:hover { border-color: var(--accent); }
+.btn.pri { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+
+/* rejilla */
+.grid { display: grid; grid-template-columns: 290px minmax(0, 1fr) 410px; gap: 16px; max-width: 1720px; margin: 0 auto; align-items: start; }
+.col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.wide { grid-column: 1 / 3; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px; min-width: 0;
+  /* Con el vademécum cargado la página pasa de 20 000 px y el navegador recomponía TODO en cada
+     cuadro del cursor de tiempo: 213 ms por repintado, unos 5 por segundo. content-visibility deja
+     fuera del cálculo lo que no está en pantalla y baja el cuadro a 36 ms. contain-intrinsic-size
+     con «auto» hace que el navegador recuerde el alto real de cada panel y la barra no dé saltos. */
+  /* 900px es la estimación: con 400 el alto de la página variaba 6088 px al desplazarse y la barra
+     daba saltos; con 900 no varía nada y el cuadro queda igual de rápido. «auto» hace que el
+     navegador use el alto real de cada panel una vez medido. */
+  content-visibility: auto; contain-intrinsic-size: auto 900px; }
+/* al imprimir hay que componer la página entera, también lo que no está a la vista */
+@media print { .panel { content-visibility: visible; } }
+/* pasada de medición: un cuadro con todo compuesto para que el navegador aprenda el alto real de
+   cada panel; sin ella estima y la barra de desplazamiento da saltos de miles de píxeles */
+body.midiendo .panel { content-visibility: visible; }
+.ph { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.ph h2 { font-family: var(--f-cond); font-weight: 600; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; margin: 0; }
+.ph .hint { color: var(--faint); font-size: 12px; }
+@media (max-width: 1280px) { .grid { grid-template-columns: 280px minmax(0, 1fr); } .col-r { grid-column: 1 / -1; } .wide { grid-column: 1 / -1; } .rec-col { grid-column: 1 / -1; } }
+@media (max-width: 820px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* paciente */
+.pt { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 10px; }
+.pt label { display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: var(--muted); min-width: 0; }
+.pt input, .pt select { width: 100%; }
+
+/* biblioteca */
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.chip { border: 1px solid var(--line); background: transparent; border-radius: 999px; padding: 3px 10px; font-size: 12px; cursor: pointer; color: var(--muted); }
+.chip[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--ink); }
+.lib { max-height: 460px; overflow-y: auto; margin: 0 -6px; padding: 0 6px; }
+.lib h3 { font-family: var(--f-cond); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); margin: 12px 0 4px; font-weight: 600; }
+.drug { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; text-align: left; background: transparent; border: 0; border-radius: 6px; padding: 6px 8px; cursor: pointer; }
+.drug:hover { background: var(--sunk); }
+.drug .r { font-size: 11px; color: var(--faint); font-family: var(--f-mono); }
+.drug[aria-disabled="true"] { opacity: .5; }
+.drug .on { color: var(--accent); font-weight: 600; }
+
+/* régimen */
+.regs { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+.rc { border: 1px solid var(--line); border-radius: 8px; padding: 10px 10px 10px 14px; position: relative; background: var(--bg); min-width: 0; }
+.rc::before { content: ""; position: absolute; left: 0; top: 10px; bottom: 10px; width: 4px; border-radius: 0 3px 3px 0; background: var(--dc); }
+.rc header { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; }
+.rc header b { font-weight: 600; }
+.rc header .rt { font-size: 11px; color: var(--muted); font-family: var(--f-mono); }
+.rc .x { border: 0; background: transparent; cursor: pointer; color: var(--faint); font-size: 18px; line-height: 1; padding: 2px 6px; border-radius: 4px; }
+.rc .x:hover { color: var(--crit); background: var(--sunk); }
+.rc .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px; }
+.rc .row input[type=number] { width: 92px; }
+.rc .row select { flex: 1 1 120px; min-width: 0; }
+.rc input[type=range] { width: 100%; accent-color: var(--dc); margin: 6px 0 0; }
+.rc .u { font-size: 12px; color: var(--muted); }
+.rc .meta { margin-top: 6px; font-size: 12px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.rc details { margin-top: 6px; font-size: 12.5px; color: var(--muted); }
+.rc details summary { cursor: pointer; color: var(--accent); font-size: 12px; }
+.rc .bol { display: flex; gap: 6px; align-items: center; font-size: 12px; color: var(--muted); }
+.empty { color: var(--muted); padding: 18px; border: 1px dashed var(--line); border-radius: 8px; text-align: center; }
+
+/* cuerpo */
+.bodywrap { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 640px) { .bodywrap { grid-template-columns: minmax(0, 1fr); } }
+.layers { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+#body { width: 100%; max-width: 300px; height: auto; display: block; margin: 0 auto; }
+#body .org { stroke: var(--o-line); stroke-width: 1; cursor: pointer; transition: fill .25s; }
+#body .sh { pointer-events: none; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #body .sh { opacity: .6 } }
+[data-theme="dark"] #body .sh { opacity: .6 }
+#body .dt { fill: none; stroke: var(--o-line); stroke-width: 1.1; stroke-linecap: round; pointer-events: none; }
+#body .org:hover { stroke: var(--ink); stroke-width: 1.4; }
+#body .org.sel { stroke: var(--accent); stroke-width: 2.4; }
+#body .org.crit { stroke: var(--crit); stroke-width: 2; animation: pulse 1.6s ease-in-out infinite; }
+#body .vs.org { fill: none; }
+#body .org.vs.art { stroke: var(--art); } #body .org.vs.ven { stroke: var(--ven); }
+#body .org.vs.sel { stroke: var(--accent); } #body .org.vs.crit { stroke: var(--crit); }
+@keyframes pulse { 50% { stroke-opacity: .25; } }
+.anatbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0 0 8px; }
+.anatbar .lbl { margin: 0; }
+.anatbar select { max-width: 230px; }
+.anatbar .chips { display: inline-flex; gap: 4px; }
+#g-heart { transform-box: fill-box; transform-origin: center; animation: beat var(--beat, .83s) ease-in-out infinite; }
+#g-lungs { transform-box: fill-box; transform-origin: 50% 20%; animation: breathe var(--breath, 4.3s) ease-in-out infinite; }
+@keyframes beat { 0%, 60%, 100% { transform: scale(1); } 15% { transform: scale(1.07); } 30% { transform: scale(.98); } }
+@keyframes breathe { 0%, 100% { transform: scale(1); } 45% { transform: scale(1.045, 1.06); } }
+@media (prefers-reduced-motion: reduce) { #g-heart, #g-lungs, #body .org.crit { animation: none; } }
+.legend { display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--muted); margin-top: 6px; justify-content: center; }
+.legend .ramp { width: 90px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--sunk), var(--heat)); }
+.insp h3 { font-family: var(--f-disp); font-weight: 400; font-size: 26px; margin: 0 0 2px; }
+.insp .sub { color: var(--muted); font-size: 12.5px; margin-bottom: 10px; }
+.insp table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.insp td { padding: 4px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.insp td:last-child { text-align: right; }
+.insp .tgs { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 10px; }
+.tag { font-size: 11.5px; border-radius: 4px; padding: 2px 6px; background: var(--sunk); white-space: nowrap; }
+.tag.up { color: var(--art); } .tag.dn { color: var(--ven); }
+.toplist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.toplist button { width: 100%; text-align: left; display: flex; align-items: center; gap: 8px; border: 1px solid var(--line); background: transparent; border-radius: 6px; padding: 6px 8px; cursor: pointer; }
+.toplist .bar { flex: 0 0 60px; height: 6px; border-radius: 3px; background: var(--sunk); overflow: hidden; }
+.toplist .bar i { display: block; height: 100%; background: var(--heat); }
+
+/* tiempo */
+.time { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px 14px; align-items: center; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+.time input[type=range] { width: 100%; accent-color: var(--accent); }
+.time .tv { font-family: var(--f-mono); font-size: 20px; font-variant-numeric: tabular-nums; min-width: 6ch; }
+.time .tv small { display: block; font-family: var(--f-body); font-size: 11px; color: var(--muted); }
+.time .ctrl { display: flex; gap: 6px; flex-wrap: wrap; }
+@media (max-width: 640px) { .time { grid-template-columns: minmax(0, 1fr); } }
+
+/* monitor */
+.sys { border-top: 1px solid var(--line); padding: 10px 0 6px; }
+.sys:first-of-type { border-top: 0; padding-top: 0; }
+.sys.hl { background: linear-gradient(90deg, var(--accent-soft), transparent 70%); margin: 0 -14px; padding-inline: 14px; }
+.sys > header { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; }
+.sys > header h3 { margin: 0; font-size: 13px; font-weight: 600; }
+.pill { font-size: 10.5px; font-family: var(--f-cond); letter-spacing: .06em; text-transform: uppercase; font-weight: 600; padding: 2px 7px; border-radius: 999px; background: var(--sunk); color: var(--muted); white-space: nowrap; }
+.pill.warn { background: color-mix(in oklab, var(--warn) 18%, transparent); color: var(--warn); }
+.pill.crit { background: color-mix(in oklab, var(--crit) 18%, transparent); color: var(--crit); }
+.pr { display: grid; grid-template-columns: minmax(0, 1fr) 56px 56px 44px 46px; gap: 6px; align-items: center; padding: 3px 0; font-size: 12.5px; }
+.pr .pn { color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pr .pv { text-align: right; font-family: var(--f-mono); font-variant-numeric: tabular-nums; font-weight: 500; font-size: 13px; }
+.pr .pu { color: var(--faint); font-size: 11px; }
+.pr .pd { text-align: right; font-family: var(--f-mono); font-size: 11px; color: var(--faint); font-variant-numeric: tabular-nums; }
+.pr.st-warn .pv { color: var(--warn); } .pr.st-crit .pv { color: var(--crit); } .pr.st-eff .pv { color: var(--eff); }
+.pr.st-crit .pn { color: var(--crit); }
+.spark { width: 64px; height: 18px; display: block; }
+
+/* alertas */
+.find { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.find span { font-size: 12px; padding: 3px 8px; border-radius: 4px; font-family: var(--f-mono); }
+.find .crit { background: color-mix(in oklab, var(--crit) 15%, transparent); color: var(--crit); }
+.find .warn { background: color-mix(in oklab, var(--warn) 15%, transparent); color: var(--warn); }
+.alerts { display: flex; flex-direction: column; gap: 8px; }
+.al { border: 1px solid var(--line); border-left: 4px solid var(--sevc); border-radius: 6px; padding: 9px 12px; background: var(--bg); }
+.al.later { opacity: .72; }
+/* grupo plegado de las alertas que aparecen en otro momento del horizonte */
+.allater > summary { cursor: pointer; color: var(--accent); font-size: 12.5px; padding: 4px 2px; }
+.allater[open] > summary { margin-bottom: 8px; }
+.allater > .al { margin-bottom: 8px; }
+.allater > .al:last-child { margin-bottom: 0; }
+.al .h { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.al .h b { font-weight: 600; flex: 1 1 260px; min-width: 0; }
+.al .sv { font-family: var(--f-cond); font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; font-weight: 600; color: var(--sevc); }
+.al .ty { font-size: 10.5px; font-family: var(--f-mono); color: var(--muted); border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; }
+.al p { margin: 6px 0 0; color: var(--muted); font-size: 13px; max-width: 95ch; }
+.al .ds { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.al .ds span { font-size: 11.5px; padding: 1px 6px; border-radius: 3px; border: 1px solid var(--line); }
+.al .ds span::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 2px; background: var(--dc); margin-right: 5px; }
+.al .when { font-size: 11.5px; color: var(--faint); margin-top: 4px; }
+.sev-grave { --sevc: var(--crit); } .sev-moderada { --sevc: var(--warn); } .sev-leve { --sevc: var(--accent); } .sev-info { --sevc: var(--faint); }
+
+/* PK */
+.pkrow { border-top: 1px solid var(--line); padding: 8px 0 4px; }
+.pkrow:first-child { border-top: 0; padding-top: 0; }
+.pkh { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; font-size: 12.5px; }
+.pkh b { font-weight: 600; }
+.pkh b::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 2px; background: var(--dc); margin-right: 6px; }
+.pklin { display: inline-flex; gap: 10px; flex-wrap: wrap; }
+.eeggrid { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 18px; align-items: start; }
+@media (max-width: 760px) { .eeggrid { grid-template-columns: minmax(0, 1fr); } }
+.eegmon { background: #0B1113; color: #DCE7E4; border-radius: 10px; padding: 12px 14px; font-variant-numeric: tabular-nums; }
+.eegmon .big { font-size: 54px; font-weight: 700; line-height: 1; letter-spacing: -1px; }
+.eegmon .zona { font-size: 12.5px; margin-top: 4px; min-height: 2.6em; }
+.eegmon .lab { font-size: 10.5px; text-transform: uppercase; letter-spacing: .06em; color: #8FA19D; }
+.eegmon .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(68px, 1fr)); gap: 8px; margin-top: 10px; }
+.eegmon .row b { display: block; font-size: 17px; font-weight: 600; }
+.eegmon canvas { width: 100%; height: 64px; display: block; margin-top: 10px; border-radius: 6px; background: #05090A; }
+.eegbar { position: relative; height: 12px; border-radius: 6px; margin-top: 10px; background: linear-gradient(90deg, #5B3FA8 0 20%, #2F6FB3 20% 40%, #2E9E68 40% 60%, #C9A227 60% 80%, #D9D9D9 80% 100%); }
+.eegbar i { position: absolute; top: -4px; width: 3px; height: 20px; background: #fff; border-radius: 2px; box-shadow: 0 0 0 1.5px #0B1113; transform: translateX(-1.5px); }
+.eegticks { display: flex; justify-content: space-between; font-size: 10px; color: #8FA19D; margin-top: 3px; }
+.eegmon .bandas { display: flex; height: 8px; border-radius: 4px; overflow: hidden; margin-top: 6px; }
+.eegmon .bandas i { display: block; height: 100%; }
+.eegmon .pat { font-size: 12px; margin-top: 8px; color: #C5D2CF; line-height: 1.4; }
+.eegcap { font-size: 12.5px; margin-bottom: 4px; }
+.eegwrap { position: relative; }
+.eegwrap canvas { width: 100%; display: block; border-radius: 6px; background: #05090A; }
+#eegdsa { height: 200px; } #eegtr { height: 76px; }
+.eegy { position: absolute; left: 6px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 3px 0; font-size: 10px; color: #E8F0EE; text-shadow: 0 0 3px #000; pointer-events: none; }
+.eegx { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--muted); margin-top: 3px; }
+.eegnote { font-size: 12px; color: var(--muted); margin: 10px 0 0; line-height: 1.45; }
+.gstrip { margin: 2px 0 6px; }
+.gsvg { width: 100%; height: 22px; display: block; }
+.gwin.fut rect { opacity: .12 !important; }
+.gwin.fut text { opacity: .35; }
+.gwin.now rect { stroke: var(--ink); stroke-width: 1.2; }
+.gtxt { font-size: 11.5px; color: var(--muted); line-height: 1.45; }
+.gtxt b.g-ok { color: var(--ok); } .gtxt b.g-bajo { color: var(--warn); } .gtxt b.g-alto { color: var(--crit); }
+.pkh .k { color: var(--muted); }
+.pkh .v { font-family: var(--f-mono); font-variant-numeric: tabular-nums; color: var(--ink); }
+.pkh .ix { font-size: 11px; font-family: var(--f-mono); padding: 1px 6px; border-radius: 3px; background: color-mix(in oklab, var(--warn) 16%, transparent); color: var(--warn); }
+.pkchart { width: 100%; height: 104px; display: block; overflow: visible; }
+.pkleg { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 11.5px; color: var(--muted); margin-bottom: 8px; }
+.pkleg i { display: inline-block; width: 20px; height: 0; border-top: 2px solid var(--ink); vertical-align: middle; margin-right: 6px; }
+.pkleg i.dash { border-top-style: dashed; } .pkleg i.dot { border-top-style: dotted; border-top-width: 3px; }
+.pkleg i.hdband { height: 10px; border: 0; background: color-mix(in oklab, var(--accent) 22%, transparent); }
+.pkleg i.band { height: 10px; border: 0; background: color-mix(in oklab, var(--ok) 20%, transparent); }
+
+.btn.sm { min-height: 28px; padding: 3px 10px; font-size: 12px; }
+.btn[aria-pressed=true] { background: var(--accent-soft); border-color: var(--accent); color: var(--ink); }
+.pkleg i.iiv { height: 10px; border: 0; background: color-mix(in oklab, var(--ink) 15%, transparent); }
+.pkleg i.map { border-top: 2px dashed var(--eff); }
+.pkleg i.obs { width: 9px; height: 9px; border: 1.6px solid var(--ink); border-radius: 50%; background: var(--surface); }
+.iivnote { margin: 0 0 8px; font-size: 11.5px; color: var(--faint); line-height: 1.45; }
+.pkh .iv { font-size: 11px; font-family: var(--f-mono); padding: 1px 6px; border-radius: 3px; background: var(--sunk); color: var(--muted); }
+.pkh .iv b::before { display: none; }
+.tdmgrid { display: grid; grid-template-columns: minmax(270px, 1fr) minmax(0, 2fr); gap: 18px; }
+@media (max-width: 860px) { .tdmgrid { grid-template-columns: minmax(0, 1fr); } }
+.tdmgrid h3 { font: 600 11px/1.4 var(--f-cond); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+.tdmrow { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 8px; }
+.tdmrow select, .tdmrow input { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 4px 6px; min-height: 30px; }
+.tdmlv { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-bottom: 8px; }
+.tdmlv th { font: 600 10px/1.5 var(--f-cond); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); text-align: left; padding: 3px 4px; border-bottom: 1px solid var(--line); }
+.tdmlv td { padding: 3px 4px; border-bottom: 1px solid var(--line); }
+.tdmlv input { width: 84px; font-family: var(--f-mono); background: var(--surface); border: 1px solid var(--line); border-radius: 5px; padding: 3px 5px; }
+.tdmlv .x { border: 0; background: transparent; cursor: pointer; color: var(--faint); font-size: 16px; }
+.tdmres table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-bottom: 10px; }
+.tdmres th, .tdmres td { padding: 4px 6px; border-bottom: 1px solid var(--line); text-align: right; }
+.tdmres th:first-child, .tdmres td:first-child { text-align: left; }
+.tdmres thead th { font: 600 10px/1.5 var(--f-cond); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.tdmres td { font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
+.tdmres .ind { color: var(--eff); font-weight: 600; }
+.tdmres .truth { color: var(--accent); }
+.tdmbar { position: relative; height: 8px; background: var(--sunk); border-radius: 4px; margin: 3px 0 2px; }
+.tdmbar i { position: absolute; top: 0; bottom: 0; border-radius: 4px; }
+.tdmrec { border: 1px solid var(--line); border-left: 3px solid var(--eff); border-radius: 6px; padding: 8px 10px; margin: 8px 0; font-size: 13px; }
+.tdmrec .ok { color: var(--ok); } .tdmrec .no { color: var(--crit); }
+.tdmnote { font-size: 11.5px; color: var(--faint); line-height: 1.45; margin: 6px 0 0; }
+.chip-eta { font-size: 11.5px; border-radius: 4px; padding: 2px 6px; background: color-mix(in oklab, var(--eff) 16%, transparent); color: var(--eff); white-space: nowrap; }
+.chip-eta button { border: 0; background: transparent; color: inherit; cursor: pointer; padding: 0 0 0 4px; }
+
+.ptachart { width: 100%; height: 230px; display: block; }
+.pkpdgrid { display: grid; grid-template-columns: minmax(260px, 1fr) minmax(0, 2fr); gap: 18px; }
+@media (max-width: 860px) { .pkpdgrid { grid-template-columns: minmax(0, 1fr); } }
+.pkpdnow { font-size: 13px; border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; margin: 8px 0; }
+.pkpdnow b.ok { color: var(--ok); } .pkpdnow b.no { color: var(--crit); }
+.ptaleg { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 11.5px; color: var(--muted); margin: 4px 0; }
+.ptaleg i { display: inline-block; width: 18px; height: 0; border-top: 2.5px solid; vertical-align: middle; margin-right: 5px; }
+.bpbtn { font-size: 12px; }
+.ecmow { display: inline-flex; align-items: center; gap: 8px; font: inherit; }
+.ecmow input { width: auto; }
+.eccbadge { font-size: 11px; border-radius: 4px; padding: 1px 6px; background: color-mix(in oklab, var(--accent) 18%, transparent); color: var(--accent); white-space: nowrap; }
+.evgrid { display: grid; grid-template-columns: minmax(280px, 1fr) minmax(0, 1.4fr); gap: 18px; }
+/* minmax(0,1fr) y no 1fr: un track 1fr conserva min-width:auto, así que un contenido con mínimo
+   ancho mayor que la columna la desbordaba y dejaba la página con barra horizontal en el teléfono */
+@media (max-width: 860px) { .evgrid { grid-template-columns: minmax(0, 1fr); } }
+.evgrid > * { min-width: 0; }
+.evcase { border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 6px; padding: 10px 12px; font-size: 13px; line-height: 1.5; min-width: 0; overflow-wrap: anywhere; }
+/* un texto largo sin espacios (un régimen, un nombre de caso) empujaba la tarjeta más allá del
+   ancho de la pantalla y dejaba la página con barra horizontal en el teléfono */
+.evcase * { min-width: 0; overflow-wrap: anywhere; }
+.tdmrow { min-width: 0; }
+.tdmrow > * { min-width: 0; max-width: 100%; }
+.evcase b { font-weight: 600; }
+.evcase .pt { display: block; font-family: var(--f-mono); font-size: 12px; color: var(--muted); margin-top: 6px; }
+.evsc { display: flex; align-items: baseline; gap: 10px; margin-bottom: 8px; }
+.evsc b { font-size: 30px; font-variant-numeric: tabular-nums; line-height: 1; }
+.evsc .lv { font-size: 13px; font-weight: 600; }
+.ev-ok { color: var(--ok); } .ev-md { color: var(--warn); } .ev-no { color: var(--crit); }
+.evrub { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.evrub th { font: 600 10px/1.5 var(--f-cond); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); text-align: left; padding: 4px 6px; border-bottom: 1px solid var(--line); }
+.evrub td { padding: 5px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.evrub td.p { font-family: var(--f-mono); text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.evrub td.d { color: var(--muted); font-size: 12px; }
+.evbar { height: 6px; background: var(--sunk); border-radius: 3px; overflow: hidden; margin-top: 3px; }
+.evbar i { display: block; height: 100%; background: var(--accent); }
+/* las tablas anchas van en un contenedor con barra propia, como la de mortalidad: si no, en el
+   teléfono empujan la página entera y dejan barra horizontal en todo el documento */
+.tabwrap { overflow-x: auto; }
+.evlog { width: 100%; border-collapse: collapse; font-size: 12px; }
+/* aviso de niveles poco creíbles en el panel de TDM: va antes de los parámetros y de la dosis */
+.tdmaviso { border: 1px solid var(--line); border-left: 3px solid var(--warn); border-radius: 6px; padding: 8px 10px; margin: 0 0 10px; font-size: 12.5px; line-height: 1.45; }
+.tdmaviso.sev-grave { border-left-color: var(--crit); background: color-mix(in oklab, var(--crit) 8%, transparent); }
+.evlog th { font: 600 10px/1.5 var(--f-cond); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); text-align: left; padding: 3px 5px; border-bottom: 1px solid var(--line); }
+.evlog td { padding: 3px 5px; border-bottom: 1px solid var(--line); }
+.evlog td.p { text-align: right; font-family: var(--f-mono); font-weight: 600; font-variant-numeric: tabular-nums; }
+.evcurso { margin-top: 10px; border-top: 1px solid var(--bd); padding-top: 8px; }
+.evcurso summary { cursor: pointer; font-weight: 600; font-size: .92rem; }
+.evcurso summary::marker { color: var(--mut); }
+.evcurso .csvta { min-height: 64px; }
+.csvta { width: 100%; min-height: 110px; font-family: var(--f-mono); font-size: 11px; background: var(--sunk); border: 1px solid var(--line); border-radius: 6px; padding: 6px; color: inherit; }
+#ev-who { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; min-height: 30px; color: inherit; }
+.pkchart { cursor: ew-resize; touch-action: none; }
+.pkchart .curv { font-family: var(--f-mono); font-size: 11px; font-weight: 600; paint-order: stroke fill; stroke: var(--surface); stroke-width: 3.5px; stroke-linejoin: round; }
+body.scrubbing .pkchart { cursor: grabbing; }
+body.scrubbing { user-select: none; }
+/* receptores */
+#rec { width: 100%; display: block; }
+.recleg { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 11.5px; color: var(--muted); margin-bottom: 6px; }
+.recleg span::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 2px; background: var(--dc); margin-right: 5px; vertical-align: -1px; }
+
+
+.pt .full { grid-column: 1 / -1; }
+#conds details { border-top: 1px solid var(--line); }
+#conds summary { cursor: pointer; padding: 7px 0; font-size: 13px; font-weight: 500; list-style-position: inside; }
+#conds summary .cnt { font-family: var(--f-mono); font-size: 11px; background: var(--eff); color: var(--surface); border-radius: 999px; padding: 0 6px; margin-left: 4px; }
+.cond { padding: 3px 0 5px; }
+.ctog { width: 100%; text-align: left; background: transparent; border: 1px solid transparent; border-radius: 6px; padding: 5px 8px; cursor: pointer; font-size: 13px; color: var(--muted); }
+.ctog::before { content: ""; display: inline-block; width: 12px; height: 12px; border: 1.5px solid var(--faint); border-radius: 3px; margin-right: 8px; vertical-align: -2px; }
+.ctog[aria-pressed="true"] { color: var(--ink); background: color-mix(in oklab, var(--eff) 10%, transparent); border-color: color-mix(in oklab, var(--eff) 35%, transparent); }
+.ctog[aria-pressed="true"]::before { background: var(--eff); border-color: var(--eff); }
+.cctl { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 2px 28px; }
+.cctl select { flex: 1 1 140px; min-width: 0; font-size: 12.5px; min-height: 30px; padding: 4px 6px; }
+.cctl .eva { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); flex: 1 1 100%; }
+.cctl .eva input { flex: 1; accent-color: var(--crit); }
+.chip.on { border-color: var(--eff); color: var(--ink); background: color-mix(in oklab, var(--eff) 12%, transparent); }
+.tag.dzt { color: var(--eff); background: color-mix(in oklab, var(--eff) 12%, transparent); white-space: normal; }
+.ptsum { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; font-size: 12px; margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.ptsum .mono { color: var(--muted); margin-right: 4px; }
+.dzl { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; }
+#body .org.dz { stroke: var(--eff); stroke-width: 2; stroke-dasharray: 4 2.5; }
+#body .org.dz.crit { stroke: var(--crit); }
+#body .org.sel { stroke: var(--accent); stroke-width: 2.4; stroke-dasharray: none; }
+#body .pain .ring { transform-box: fill-box; transform-origin: center; animation: ache 1.8s ease-out infinite; }
+@keyframes ache { 0% { transform: scale(.6); opacity: .9; } 100% { transform: scale(1.35); opacity: 0; } }
+#flow { animation: flow 1.1s linear infinite; pointer-events: none; }
+@keyframes flow { to { stroke-dashoffset: -18; } }
+@media (prefers-reduced-motion: reduce) { #body .pain .ring, #flow { animation: none; } }
+.distbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-bottom: 8px; }
+.distbar select { min-height: 30px; font-size: 12.5px; }
+.tl { display: flex; align-items: center; gap: 8px; font-size: 12.5px; }
+.tl .bar { flex: 0 0 70px; height: 6px; border-radius: 3px; background: var(--sunk); overflow: hidden; }
+.tl .bar i { display: block; height: 100%; }
+.tl .mono { margin-left: auto; }
+.pkh .ix.hx { background: color-mix(in oklab, var(--eff) 16%, transparent); color: var(--eff); }
+.pkleg i.tis { border-top: 2px dashed var(--ink); width: 26px; }
+#L-dist, #flow { pointer-events: none; }
+.pkleg i.hl { border-top: 2px dotted var(--faint); }
+.insp .pu { font-size: 11px; color: var(--faint); }
+.kpnote { color: var(--muted); font-size: 12.5px; margin: 0 0 10px; max-width: 120ch; }
+.kpwrap { overflow-x: auto; }
+.kpt { border-collapse: collapse; font-size: 12px; width: 100%; min-width: 980px; }
+.kpt th, .kpt td { padding: 5px 6px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.kpt thead th { font-family: var(--f-cond); font-weight: 600; font-size: 10.5px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+.kpt th[scope=row], .kpt thead th:first-child { text-align: left; font-family: var(--f-body); font-size: 12.5px; font-weight: 500; text-transform: none; letter-spacing: 0; color: var(--ink); }
+.kpt .pp { text-align: left; color: var(--muted); font-size: 11.5px; }
+.kpt .vs { font-family: var(--f-cond); font-size: 10px; letter-spacing: .05em; text-transform: uppercase; font-weight: 600; padding: 1px 6px; border-radius: 999px; margin-left: 4px; }
+.kpt .vok { color: var(--ok); background: color-mix(in oklab, var(--ok) 14%, transparent); }
+.kpt .vpend { color: var(--warn); background: color-mix(in oklab, var(--warn) 16%, transparent); }
+.kpt .vparc { color: var(--accent); background: var(--accent-soft); }
+.kpt .vm { color: var(--muted); background: var(--sunk); }
+.kpt .sw { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 6px; }
+.kpt .kc { font-family: var(--f-mono); background: color-mix(in oklab, var(--accent) var(--x), transparent); }
+.kpt .kc span { background: var(--surface); padding: 0 3px; border-radius: 3px; }
+
+.ivp { margin-top: 8px; border-top: 1px dashed var(--line); padding-top: 6px; }
+.ivp summary { color: var(--accent); font-size: 12px; font-weight: 600; cursor: pointer; }
+.ivp .row label.u { min-width: 0; }
+.ivp select { min-height: 30px; font-size: 12.5px; padding: 4px 6px; flex: 1 1 140px; min-width: 0; }
+.ivp input[type=number] { min-height: 30px; padding: 4px 6px; }
+.ivm { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 11.5px; margin: 6px 0 2px; color: var(--ink); }
+.ivm .vz { font-family: var(--f-cond); text-transform: uppercase; letter-spacing: .05em; font-size: 10px; font-weight: 600; color: var(--crit); }
+.ivm .vz.irr { color: var(--warn); }
+.ivi { display: flex; flex-wrap: wrap; gap: 4px; margin: 6px 0; }
+.ii { font-size: 11.5px; border-radius: 4px; padding: 2px 6px; }
+.ii.crit { color: var(--crit); background: color-mix(in oklab, var(--crit) 13%, transparent); }
+.ii.warn { color: var(--warn); background: color-mix(in oklab, var(--warn) 15%, transparent); }
+.ii.ok { color: var(--ok); background: color-mix(in oklab, var(--ok) 13%, transparent); }
+.ivp p.pu { margin: 4px 0 0; font-size: 11.5px; color: var(--muted); }
+#body .cat .halo { stroke: var(--o-line); }
+.mt { border-collapse: collapse; width: 100%; min-width: 600px; font-size: 12.5px; }
+.mt th, .mt td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
+.mt thead th { font-family: var(--f-cond); font-weight: 600; font-size: 10.5px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+.mt th[scope=row] { font-weight: 500; }
+.mt tr.tot th, .mt tr.tot td { font-weight: 600; border-bottom: 2px solid var(--line); background: var(--sunk); }
+.mt td.mono { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.mt td.crit { color: var(--crit); font-weight: 600; } .mt td.warn { color: var(--warn); font-weight: 600; } .mt td.mild { color: var(--eff); }
+.rrb { position: relative; height: 10px; background: var(--sunk); border-radius: 5px; min-width: 140px; }
+.rrb i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 5px; background: var(--ok); }
+.rrb i.mild { background: var(--eff); } .rrb i.warn { background: var(--warn); } .rrb i.crit { background: var(--crit); }
+.rrb .bm { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--ink); }
+.mt .drv { color: var(--muted); font-size: 11.5px; font-weight: 400; margin-top: 2px; }
+.mt .src, .mt .sup { font-family: var(--f-cond); font-size: 9.5px; letter-spacing: .04em; text-transform: uppercase; font-weight: 600; padding: 0 4px; border-radius: 3px; text-decoration: none; }
+.mt .src { color: var(--ok); background: color-mix(in oklab, var(--ok) 14%, transparent); }
+.mt .sup { color: var(--muted); background: var(--sunk); }
+.mt .mim { font-family: var(--f-cond); font-size: 9.5px; letter-spacing: .04em; text-transform: uppercase; font-weight: 600; padding: 0 4px; border-radius: 3px; color: var(--accent); background: color-mix(in oklab, var(--accent) 14%, transparent); }
+.calnote { margin: 0 0 10px; padding: 8px 10px; border-radius: 8px; font-size: 12.5px; line-height: 1.45; background: color-mix(in oklab, var(--warn, #b7791f) 12%, transparent); border: 1px solid color-mix(in oklab, var(--warn, #b7791f) 40%, transparent); }
+.calnote b { font-weight: 600; }
+.lf { position: relative; height: 4px; background: var(--sunk); border-radius: 2px; margin-top: 5px; }
+.lf i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--ok); border-radius: 2px; }
+.lf span { position: absolute; top: 5px; left: 0; font-size: 10px; color: var(--muted); white-space: nowrap; }
+.mt td:nth-child(3) { padding-bottom: 16px; }
+.msrc { margin-top: 10px; font-size: 12.5px; color: var(--muted); }
+.msrc summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+.msrc ul { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 6px; }
+.msrc b { color: var(--ink); font-weight: 600; }
+.pt label[hidden] { display: none; }
+/* v63. Las notas metodológicas del pie quedan plegadas, como las fuentes del riesgo de muerte: el título se ve
+   siempre y el texto se despliega al pedirlo, para que el pie no compita con el simulador. */
+footer { max-width: 1720px; margin: 20px auto 0; color: var(--muted); font-size: 12.5px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 10px 16px; align-content: start; }
+footer h4 { font-family: var(--f-cond); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 4px; color: var(--ink); }
+footer p { margin: 6px 0 0; max-width: 70ch; }
+.fsec { border-top: 1px solid var(--line); padding-top: 8px; }
+.fsec > summary { cursor: pointer; font-family: var(--f-cond); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-weight: 600; list-style: none; display: flex; align-items: center; gap: 6px; }
+.fsec > summary::-webkit-details-marker { display: none; }
+.fsec > summary::before { content: '▸'; font-size: 10px; transition: transform .15s ease; }
+.fsec[open] > summary::before { transform: rotate(90deg); }
+/* abierta, la nota ocupa el ancho del pie: la de «Límites» es muy larga y en una columna estrecha se vuelve ilegible */
+.fsec[open] { grid-column: 1 / -1; }
+.fsec > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+.bodyc{margin:0;font-size:12px;color:var(--faint);line-height:1.45}.bodyc b{color:var(--ink);font-weight:600}
+.csrc{margin:.25rem 0 0 .1rem;font-size:.72rem}
+.csrc summary{cursor:pointer;list-style:none;opacity:.75}
+.csrc summary::-webkit-details-marker{display:none}
+.csrc p{margin:.3rem 0 .45rem;padding:.35rem .5rem;border-left:2px solid var(--bd);opacity:.85;line-height:1.45}
+.sp{display:inline-block;padding:0 .3rem;border-radius:.25rem;border:1px solid var(--bd);font-size:.68rem;letter-spacing:.01em}
+.sp-pub{color:#1b6b3a;border-color:#1b6b3a}
+.sp-clas{color:#1b4f7a;border-color:#1b4f7a}
+.sp-cal{color:#7a5a1b;border-color:#7a5a1b}
+.evid{font:600 10px/1 var(--f-cond);letter-spacing:.04em;padding:2px 5px;border-radius:4px;border:1px solid var(--line);cursor:help}.ev-A{color:var(--accent);border-color:var(--accent)}.ev-B{color:var(--muted)}.ev-C{color:var(--faint);border-style:dashed}
+.adj-audit summary{cursor:pointer;color:var(--accent);font-weight:600}.adj-audit .adj-h{margin:6px 0 2px;font:600 10.5px/1.3 var(--f-cond);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}.adj-audit .adj-row{display:flex;justify-content:space-between;gap:10px;padding:2px 0;border-bottom:1px solid var(--line)}.adj-audit .adj-row .mono{white-space:nowrap}.adj-audit .adj-note{margin-top:5px;font-size:11px;color:var(--faint)}
+.ph2h{margin:6px 0 0;font:600 11px/1.3 var(--f-cond);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.bodyc .lo{color:var(--warn);font-weight:600}.bodyc .hi{color:var(--accent);font-weight:600}
+.sct td,.sct th{vertical-align:top}.sct tr.rec th{color:var(--accent)}.recb{display:inline-block;font:600 10px/1.6 var(--f-cond);text-transform:uppercase;letter-spacing:.05em;padding:0 6px;border-radius:9px;background:var(--accent-soft);color:var(--accent)}.sct .ok{color:var(--ok)}.sct .warn{color:var(--warn)}.sct .crit{color:var(--crit)}
+#kitab{margin-top:10px}#kitab table{width:100%;border-collapse:collapse;font-size:11.5px}#kitab th,#kitab td{padding:3px 6px;text-align:right;border-bottom:1px solid var(--line)}#kitab th:first-child,#kitab td:first-child{text-align:left}#kitab thead th{font:600 10px/1.5 var(--f-cond);text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}#kitab td{font-family:var(--f-mono)}#kitab .kin{font-family:var(--f-body)}#kitab p{margin:6px 0 0;font-size:11px;color:var(--faint);line-height:1.45}
+.csc{margin-top:3px;font-size:11px;color:var(--muted)}.csc.nd{color:var(--faint);font-style:italic}.csc .l2,.csc .l1{color:var(--warn)}.csc .l3{color:var(--crit);font-weight:600}
+.usoline{margin:.35rem 0 0;font-size:12.5px;color:var(--muted)}.usoline b{color:var(--ink);font-weight:600}
+.linkbtn{background:none;border:0;padding:0;color:var(--accent);text-decoration:underline;cursor:pointer;font:inherit}
+.usoline .ver{font-family:'IBM Plex Mono',monospace;font-size:11.5px;margin-left:.4rem}
+dialog#uso{max-width:640px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);padding:1.2rem 1.4rem;line-height:1.5}
+dialog#uso::backdrop{background:rgba(10,20,20,.45)}dialog#uso h2{margin:0 0 .5rem;font-size:1.25rem}dialog#uso h3{margin:1rem 0 .3rem;font-size:1rem}
+dialog#uso ul{padding-left:1.1rem;margin:.2rem 0}dialog#uso form{margin-top:1rem;text-align:right}
+</style>
+
+<header class="top">
+  <div class="brand">
+    <h1>Simulador <em>farmacofisiológico</em></h1>
+    <p>Modelo docente PK/PD por sistemas. Cada fármaco recorre dosis → concentración plasmática → biofase → ocupación de dianas → respuesta de órganos, con barorreflejo, quimiorreflejo e interacciones. Resultados semicuantitativos.</p>
+  </div>
+  <p class="usoline" role="note"><b>Uso docente, cualitativo/semicuantitativo.</b> No está destinado a diagnosticar, tratar ni ajustar dosis de pacientes reales. <button class="linkbtn" id="usobtn" type="button">Uso previsto y créditos</button> <span class="ver" id="appver"></span></p>
+  <div class="scen">
+    <label class="lbl" for="preset">Escenario docente</label>
+    <select id="preset"></select>
+    <button class="btn sm" id="evalbtn" type="button" aria-pressed="false" title="Genera un caso con un paciente aleatorio y puntúa el régimen que propongas">Modo evaluación</button>
+  </div>
+</header>
+
+<dialog id="uso" aria-labelledby="uso-t">
+  <h2 id="uso-t">Uso previsto</h2>
+  <p><b>Uso docente, cualitativo/semicuantitativo.</b> El simulador enseña principios de farmacocinética y farmacodinamia en pacientes simulados. No está destinado a diagnosticar, tratar ni ajustar dosis de pacientes reales, y sus resultados no reemplazan el juicio clínico, la ficha técnica ni la monitorización.</p>
+  <p>Los parámetros son poblacionales y aproximados. Cada ficha y cada antecedente declara su nivel de evidencia y su procedencia (valor publicado, criterio de clasificación o calibración del modelo); los módulos marcados como experimentales no tienen contraste externo completo.</p>
+  <h3>Autor y licencia</h3>
+  <p>José Ignacio Farías Meza. Código bajo licencia indicada en el archivo LICENSE de la distribución. Se distribuye «tal cual», sin garantía de ningún tipo.</p>
+  <h3>Créditos de terceros</h3>
+  <ul>
+    <li>Láminas anatómicas derivadas de BodyParts3D, © The Database Center for Life Science, CC BY 4.0.</li>
+    <li>Tipografías IBM Plex e Instrument Serif, SIL Open Font License 1.1.</li>
+    <li>Prueba funcional del índice de riesgo con MIMIC-IV Clinical Database Demo 2.2 (Johnson et al., PhysioNet, doi 10.13026/dp1f-ex47), ODbL v1.0.</li>
+  </ul>
+  <form method="dialog"><button class="btn" id="usook" value="ok">Entiendo</button></form>
+</dialog>
+
+<main class="grid">
+  <aside class="col">
+    <section class="panel">
+      <div class="ph"><h2>Paciente</h2><span class="hint" id="clcr-eff"></span></div>
+      <div class="pt">
+        <label>Edad (años)<input id="pt-yrs" type="number" min="0" max="110" step="1"></label>
+        <label>Estado<select id="pt-state"><option value="std">Estándar</option><option value="emb">Embarazada</option></select></label>
+        <label class="full" id="trimwrap" hidden>Edad gestacional<select id="pt-trim"></select></label>
+        <label>Sexo<select id="pt-sex"><option value="M">Hombre</option><option value="F">Mujer</option></select></label>
+        <label>Peso (kg)<input id="pt-w" type="number" min="5" max="250" step="1"></label>
+        <label>Talla (cm)<input id="pt-h" type="number" min="100" max="220" step="1"></label>
+        <label>Contextura<select id="pt-build"></select></label>
+        <p class="full bodyc" id="bodyc"></p>
+        <label title="Capacidad renal intrínseca del paciente; el monitor la ajusta por la ERC marcada y por el estado actual (efectivo)">ClCr basal (mL/min)<input id="pt-clcr" type="number" min="5" max="220" step="5"></label>
+        <label class="full">Terapia extracorpórea<select id="pt-ecc"><option value="none">Ninguna</option><option value="crrt">TRRC continua (CVVH/CVVHDF)</option><option value="hd">Hemodiálisis intermitente</option></select></label>
+        <label id="eccdw" hidden>Dosis de efluente (mL/kg/h)<input id="pt-eccdose" type="number" min="10" max="60" step="5"></label>
+        <label id="eccsw" hidden>Sesión<select id="pt-eccivl"><option value="24">Diaria, 4 h</option><option value="48">Días alternos, 4 h</option><option value="48.6">Días alternos, 6 h</option></select></label>
+        <label class="full"><span class="ecmow"><input id="pt-ecmo" type="checkbox"> ECMO (secuestro en el circuito)</span></label>
+        <p class="full bodyc" id="eccnote" hidden></p>
+        <label class="full">Vía aérea y ventilación<select id="pt-vent"><option value="esp">Respiración espontánea</option><option value="vm">Ventilación mecánica controlada</option></select></label>
+        <label>Oxígeno inspirado (FiO₂ %)<input id="pt-fio2" type="number" min="21" max="100" step="1"></label>
+        <label id="vmrrw" hidden>Frecuencia programada (/min)<input id="pt-vmrr" type="number" min="4" max="35" step="1"></label>
+        <label id="vmvtw" hidden>Volumen corriente (mL)<input id="pt-vmvt" type="number" min="150" max="900" step="10"></label>
+        <p class="full bodyc" id="ventnote" hidden></p>
+        <label>Glucemia basal<input id="pt-glu0" type="number" min="50" max="700" step="5"></label>
+        <label>CYP3A4<select id="pt-CYP3A4"><option value="PM">Baja (inhibida)</option><option value="IM">Reducida</option><option value="NM">Normal</option><option value="UM">Alta (inducida)</option></select></label>
+        <label>CYP2D6<select id="pt-CYP2D6"><option value="PM">Lento (PM)</option><option value="IM">Intermedio</option><option value="NM">Normal</option><option value="UM">Ultrarrápido</option></select></label>
+        <label>CYP2C19<select id="pt-CYP2C19"><option value="PM">Lento (PM)</option><option value="IM">Intermedio</option><option value="NM">Normal</option><option value="UM">Ultrarrápido</option></select></label>
+        <label>CYP2C9<select id="pt-CYP2C9"><option value="PM">Lento (PM)</option><option value="IM">Intermedio</option><option value="NM">Normal</option></select></label>
+        <p class="full ph2h">Conjugación hepática (fase II)</p>
+        <label>UGT1A1<select id="pt-UGT1A1"><option value="PM">Baja (Gilbert, *28/*28)</option><option value="IM">Reducida</option><option value="NM">Normal</option><option value="UM">Alta (inducida)</option></select></label>
+        <label>UGT2B7<select id="pt-UGT2B7"><option value="PM">Baja (inhibida)</option><option value="IM">Reducida</option><option value="NM">Normal</option><option value="UM">Alta (inducida)</option></select></label>
+        <label>UGT1A4/1A6/1A9<select id="pt-UGT1A9"><option value="PM">Baja</option><option value="IM">Reducida</option><option value="NM">Normal</option><option value="UM">Alta (inducida)</option></select></label>
+        <label>SULT1A1/1A3<select id="pt-SULT1A1"><option value="PM">Baja</option><option value="IM">Reducida</option><option value="NM">Normal</option><option value="UM">Alta (más copias)</option></select></label>
+        <label>NAT2<select id="pt-NAT2"><option value="PM">Acetilador lento</option><option value="IM">Intermedio</option><option value="NM">Acetilador rápido</option></select></label>
+        <label>OATP1B1 (SLCO1B1)<select id="pt-OATP1B1"><option value="PM">Muy reducido (521CC)</option><option value="IM">Reducido (521TC)</option><option value="NM">Normal (521TT)</option></select></label>
+        <label>Glutatión hepático<select id="pt-GSH"><option value="PM">Depleción grave</option><option value="IM">Reducido</option><option value="NM">Normal</option></select></label>
+        <p class="full bodyc" id="enzact"></p>
+        <div class="full bodyc" id="ptadj"></div>
+      </div>
+      <div id="conds">
+        <h3 class="lbl" style="margin:14px 0 6px">Antecedentes y estado actual</h3>
+        <div class="chips" id="condact"></div>
+        <div id="condgrp"></div>
+      </div>
+    </section>
+    <section class="panel">
+      <div class="ph"><h2>Fármacos</h2><span class="hint" id="libcount"></span></div>
+      <input id="q" type="search" placeholder="Buscar fármaco o grupo" style="width:100%" aria-label="Buscar fármaco">
+      <div class="chips" id="grp"></div>
+      <div class="lib" id="lib"></div>
+    </section>
+  </aside>
+
+  <section class="col">
+    <section class="panel">
+      <div class="ph"><h2>Régimen activo</h2><span class="hint">hasta 8 fármacos</span></div>
+      <div class="regs" id="regs"></div>
+    </section>
+    <section class="panel">
+      <div class="ph"><h2>Vista anatómica por capas</h2><span class="hint">toque un órgano</span></div>
+      <div class="anatbar">
+        <span class="lbl">Proyección</span><div class="chips" id="vbtns"></div>
+        <label class="lbl" for="rgnsel">Región</label><select id="rgnsel" aria-label="Región anatómica"></select>
+        <label class="lbl" for="structsel">Estructura</label><select id="structsel" aria-label="Estructura del modelo"></select>
+      </div>
+      <div class="layers" id="layers"></div>
+      <div class="distbar"><label class="lbl" for="distsel">Distribución de</label><select id="distsel"></select><span class="hint">círculos = nivel tisular relativo · línea animada = fármaco en plasma</span></div>
+      <div class="bodywrap">
+        <div>
+          <svg id="body" viewBox="36 8 228 606" role="img" aria-label="Figura anatómica frontal con órganos coloreados según el impacto farmacológico"></svg>
+          <div class="legend"><span>sin cambio</span><span class="ramp"></span><span>máximo impacto</span></div>
+        </div>
+        <div class="insp" id="insp"></div>
+      </div>
+      <div class="time">
+        <div class="tv" id="tv">0,0 h<small>tiempo</small></div>
+        <input id="tslider" type="range" min="0" max="72" step="0.05" aria-label="Tiempo de observación">
+        <div class="ctrl">
+          <button class="btn pri" id="play" type="button">Reproducir</button>
+          <label class="lbl" for="spd">Velocidad</label><select id="spd" aria-label="Velocidad de reproducción"><option value="6">Rápida</option><option value="12" selected>Normal</option><option value="30">Lenta (×0,4)</option><option value="60">Muy lenta (×0,2)</option><option value="150">Paso a paso (×0,08)</option></select>
+          <button class="btn" id="peak" type="button">Ir al máximo efecto</button>
+          <select id="horizon" aria-label="Horizonte"><option value="8">8 h</option><option value="12">12 h</option><option value="24">24 h</option><option value="72">72 h</option><option value="168">7 días</option><option value="336">14 días</option><option value="672">28 días</option></select>
+        </div>
+      </div>
+    </section>
+    <section class="panel">
+      <div class="ph"><h2>Riesgo relativo de muerte por causa</h2><span class="distbar" style="margin:0"><label class="lbl" for="calmode">Coeficientes</label><select id="calmode"><option value="lit">Literatura y supuestos</option><option value="demo">Calibrado MIMIC · prueba con el demo</option><option value="file">Calibrado MIMIC · cargar coef.json…</option></select><input type="file" id="calfile" accept=".json,application/json" hidden aria-label="Archivo de calibración en formato JSON"></span></div>
+      <div id="calnote" class="calnote" hidden></div>
+      <p class="kpnote">Índice docente semicuantitativo: cada causa suma componentes ln(RR) = β·x a partir de desviaciones fisiológicas sobre umbrales clínicos. Los marcados «lit.» usan coeficientes publicados (hiperkalemia, hipoglucemia, hiponatremia, QTc, PAM, lactato, SOFA, protección antitrombótica); los «sup.» son supuestos docentes. El total pondera cada causa por su participación aproximada en la mortalidad hospitalaria de adultos. El coma se separa en dos términos: el debido a enfermedad, toxicidad o hipoxia, y el inducido por sedantes, que pesa mucho menos. Compara el basal del paciente con el efecto del régimen; no es un pronóstico individual. En modo calibrado, los coeficientes vienen de MIMIC-IV y se agrega una probabilidad de muerte para un paciente de UCI de referencia.</p>
+      <div id="mort"></div>
+    </section>
+    <section class="panel">
+      <div class="ph"><h2>Interacciones y alertas</h2><span class="hint" id="alcount" role="status" aria-live="polite" aria-atomic="true"></span></div>
+      <div class="find" id="find"></div>
+      <div class="alerts" id="alerts"></div>
+    </section>
+  </section>
+
+  <aside class="col col-r">
+    <section class="panel">
+      <div class="ph"><h2>Monitor clínico</h2><span class="hint">valor en t · Δ vs basal del paciente</span></div>
+      <div class="ptsum" id="ptsum"></div>
+      <div id="mon"></div>
+    </section>
+  </aside>
+
+  <section class="panel wide" id="eegp">
+    <div class="ph"><h2>Actividad cerebral</h2><span class="hint">EEG frontal simulado según el mecanismo de los fármacos · análogo docente, no un monitor real</span></div>
+    <div class="eeggrid">
+      <div class="eegmon" id="eegmon"></div>
+      <div class="eegdsa">
+        <div class="eegcap"><b>Espectrograma</b> <span class="k">potencia por frecuencia a lo largo del horizonte · línea blanca: SEF95 · línea vertical: instante actual</span></div>
+        <div class="eegwrap"><canvas id="eegdsa" width="800" height="240" role="img" aria-label="Espectrograma del EEG simulado: frecuencia de 0 a 45 Hz en el eje vertical y tiempo en el horizontal"></canvas><div class="eegy"><span>45 Hz</span><span>γ</span><span>β</span><span>α</span><span>θ</span><span>δ</span></div></div>
+        <div class="eegcap" style="margin-top:8px"><b>Índice de profundidad hipnótica</b> <span class="k">tendencia en el horizonte · franja verde: 40–60, anestesia general</span></div>
+        <div class="eegwrap"><canvas id="eegtr" width="800" height="90" role="img" aria-label="Tendencia del índice de profundidad hipnótica"></canvas></div>
+        <div class="eegx" id="eegx"></div>
+      </div>
+    </div>
+    <p class="eegnote" id="eegnote"></p>
+  </section>
+  <section class="panel wide" id="ecgp">
+    <div class="ph"><h2>Monitor cardíaco</h2><span class="hint">trazado sintetizado desde los intervalos que el modelo calcula · análogo docente, no un monitor real</span></div>
+    <div class="eeggrid">
+      <div class="eegmon" id="ecgmon"></div>
+      <div class="eegdsa">
+        <div class="eegcap" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><b>Trazado</b> <span class="k" id="ecgcapk">en tiempo real con la frecuencia del instante actual · 25 mm/s, 10 mm/mV</span><button class="btn sm" id="ecglive" type="button" aria-pressed="true" style="margin-left:auto">❚❚ Pausar</button></div>
+        <div class="eegwrap"><canvas id="ecgraw" width="800" height="230" role="img" aria-label="Trazado electrocardiográfico simulado que se desplaza en tiempo real con la frecuencia y el ritmo del instante actual"></canvas></div>
+        <div class="eegcap" style="margin-top:8px"><b>QTc y riesgo arrítmico</b> <span class="k">tendencia en el horizonte · franja roja: QTc sobre 500 ms</span></div>
+        <div class="eegwrap"><canvas id="ecgtr" width="800" height="90" role="img" aria-label="Tendencia del QTc y del riesgo arrítmico"></canvas></div>
+        <div class="eegx" id="ecgx"></div>
+      </div>
+    </div>
+    <p class="eegnote" id="ecgnote"></p>
+  </section>
+  <section class="panel wide">
+    <div class="ph"><h2>Farmacocinética fisiológica (PBPK)</h2><span class="distbar" style="margin:0"><label class="lbl" for="pktis">Tejido</label><select id="pktis"></select><button class="btn sm" id="popbtn" type="button" aria-pressed="false" title="Simula pacientes virtuales con la variabilidad entre individuos que queda después de las covariables">Variabilidad P5–P95</button><select id="popn" aria-label="Número de pacientes virtuales"><option value="50">50</option><option value="100" selected>100</option><option value="200">200</option></select><span id="popst" class="hint"></span></span></div>
+    <div class="pkleg"><span><i class="hl"></i>sujeto sano de referencia</span><span><i></i>con interacciones</span><span><i class="dash"></i>sin interacciones</span><span><i class="dot"></i>biofase (sitio efecto)</span><span><i class="tis"></i>concentración en tejido</span><span><i class="hdband"></i>sesión de hemodiálisis</span><span><i class="band"></i>rango de referencia</span><span><i class="dash" style="border-color:var(--crit)"></i>umbral tóxico</span><span><i class="iiv"></i>pacientes virtuales P5–P95</span><span><i class="map"></i>predicción individual (bayesiana)</span><span><i style="border-top:2px dashed var(--muted)"></i>aporte de cada línea, si el fármaco está en varias (la curva gruesa es la suma)</span><span><i class="obs"></i>nivel medido</span><span><i class="dash" style="border-color:var(--accent)"></i>CIM (expresada en concentración total)</span></div>
+    <p class="iivnote" id="iivnote" hidden></p>
+    <div id="pk"></div>
+  </section>
+  <section class="panel wide" id="tdmp">
+    <div class="ph"><h2>Monitorización de niveles (estimación bayesiana)</h2><span class="hint">prior poblacional + niveles medidos → parámetros del paciente</span></div>
+    <div id="tdm"></div>
+  </section>
+  <section class="panel wide" id="evalp" hidden>
+    <div class="ph"><h2>Modo evaluación</h2><span class="hint">caso generado · el régimen lo propone el estudiante</span></div>
+    <div id="evalbox"></div>
+  </section>
+  <section class="panel wide" id="pkpdp">
+    <div class="ph"><h2>PK/PD antimicrobiana</h2><span class="hint">índice libre vs CIM · probabilidad de alcanzar la meta (PTA)</span></div>
+    <div id="pkpd"></div>
+  </section>
+  <section class="panel wide">
+    <div class="ph"><h2>Partición tisular</h2><span class="distbar" style="margin:0"><label class="lbl" for="kpmode">Kp</label><select id="kpmode"><option value="esc">R&amp;R escalado al Vss observado</option><option value="puro">R&amp;R puro (predicción a priori)</option></select><label class="lbl" for="kpcomp">Composición</label><select id="kpcomp"><option value="humana">humana</option><option value="rata">rata (método original)</option></select><label class="lbl" for="kpmeth">Método</label><select id="kpmeth"><option value="comb">Combinado R&amp;R + Poulin–Theil</option><option value="rr">Rodgers–Rowland</option><option value="schmitt">Schmitt si hay afinidad de membrana</option></select></span></div>
+    <p class="kpnote">Coeficientes tejido/plasma (Kp, concentración total) calculados desde logP, pKa, tipo de ionización, fracción libre y razón sangre/plasma con la composición tisular de Rodgers y Rowland (2005 para bases con pKa ≥ 7; 2006 para ácidos, neutros y bases débiles). El cerebro se corrige por la penetración a través de la barrera hematoencefálica. logP, pKa y B:P contrastados con DrugBank, HMDB, T3DB y FooDB (verificaciones del 26 y 27-10-2026); en los marcados «logP predicho» el pKa está verificado pero el logP solo cuenta con predicciones concordantes (ChemAxon, ALOGPS); en los «por confirmar» faltan datos. Péptidos y heparinas se modelan confinados al líquido extracelular. Por defecto se usa composición tisular humana: agua, lípidos neutros y fosfolípidos de Poulin y Theil (2002) y músculo, plasma y eritrocitos de Rodgers y Rowland (2007); la de rata es la del método original. Con 132 fármacos humanos de Rodgers y Rowland (2007), esta implementación predice el Vss dentro de 2× en 65 % con la humana y 67 % con la de rata (publicado: 64 %). La humana no acierta más, pero elimina la subestimación sistemática (error medio 1,00 vs 0,86) y lleva menos fármaco al tejido adiposo, lo que acerca la vida media terminal de los lipofílicos (fentanilo). Por defecto los Kp combinan, tejido por tejido, Rodgers–Rowland y Poulin–Theil con la corrección de Berezhkovskiy (media geométrica; los ácidos solo con Rodgers–Rowland, porque Poulin–Theil no considera su ionización intracelular): con los 132 fármacos acierta dentro de 2× en 72 % frente a 65 % de Rodgers–Rowland solo. El método de Schmitt (2008) se aplica solo a fármacos con afinidad de membrana medida (midazolam, diazepam, haloperidol); en los demás se usa Rodgers–Rowland. En el simulador su lípido neutro se trata como aceite vegetal, porque con octanol sobreestima el Vss humano unas 3 veces. En modo escalado se conserva la proporción entre tejidos y se ajusta al Vss observado; en modo puro el Vss y la t½ son los que predice el modelo, útil para discutir sus límites (por ejemplo, bases lisosomotrópicas como sertralina y fluoxetina).</p>
+    <div id="kp"></div>
+  </section>
+  <section class="panel rec-col">
+    <div class="ph"><h2>Panel de receptores</h2><span class="hint">bloqueo ← · → activación · una diana reúne a todos los fármacos que la tocan, en el sentido en que la tocan</span></div>
+    <div class="recleg" id="recleg"></div>
+    <svg id="rec" role="img" aria-label="Activación y bloqueo de dianas por fármaco"></svg>
+    <div id="kitab"></div>
+  </section>
+</main>
+
+<footer>
+  <details class="fsec"><summary>Cómo leer el modelo</summary><p>Farmacocinética fisiológica (PBPK) de perfusión limitada: plasma más 11 tejidos con volúmenes y flujos sanguíneos de referencia (Brown 1997, ICRP 89) que se ajustan al peso, la edad y el gasto cardíaco de la condición clínica. Los coeficientes tejido/plasma se escalan para reproducir el Vss de cada fármaco; el hígado sigue el modelo well-stirred con primer paso, de modo que el aclaramiento de los fármacos de alta extracción depende del flujo hepático. Los metabolitos activos se modelan con un compartimento, y la biofase con keo. La ocupación de cada diana sigue Hill con antagonismo competitivo (Gaddum); el efecto se integra en un modelo hemodinámico con barorreflejo y uno ventilatorio con respuesta al CO₂.</p></details>
+  <details class="fsec"><summary>Límites</summary><p>Las preparaciones EV siguen la tabla de diluciones del Anexo 2 (J. Santana); los efectos locales (flebitis, extravasación, dolor) y los dependientes de la velocidad son modelos docentes de dirección y magnitud aproximada. El riesgo relativo de muerte es un índice comparativo, no una probabilidad. Las alertas de estado ácido-base, hipoventilación compensada, lesión hepática establecida, metahemoglobinemia y nivel sobre el rango de referencia se calculan desde el propio modelo; la de nivel solo se aplica a los fármacos con monitorización o con toxicidad concentración-dependiente reconocida, porque en el resto el rango de la ficha describe la concentración habitual y superarlo no es por sí mismo un hallazgo. La saturación de Michaelis–Menten es del fármaco y no de cada línea del régimen. La masa administrada es exacta para cualquier duración y cualquier paso de integración: la velocidad de infusión se pondera por el solape real entre el paso y la ventana de administración. El paso es de 0,025 h y las partes rígidas —el reparto a los tejidos y la cascada hepática— lo subdividen solas cuando se mueven rápido. La magnitud absoluta de la transaminasa en la intoxicación por paracetamol sigue dependiendo algo del paso, por el acoplamiento entre la formación del metabolito y la reserva de glutatión: está calibrada contra los anclajes publicados al paso de producción y debe leerse como orden de magnitud, mientras que la forma de la respuesta —el beneficio del antídoto precoz— es robusta. Los antídotos se verifican contra la dosis publicada y su punto final clínico, y se comprueba además que una dosis insuficiente no lo alcance. El idarucizumab actúa sobre la misma diana que el dabigatrán, de modo que la reversión es competitiva y específica: no toca a los inhibidores del factor Xa, que necesitan otro antídoto. El registro del modo evaluación sigue siendo de cada navegador; para reunir al curso, cada estudiante genera un código de entrega y el docente los pega en el consolidado, sin que nada viaje a ningún servidor. La figura dibuja el bazo junto al estómago y lo colorea con el compartimento esplácnico, porque el modelo agrupa intestino y bazo: ambos drenan por la vena porta y comparten el primer paso hepático. Los riñones muestran el límite corticomedular, las pirámides y la pelvis, y los uréteres bajan por detrás del colon hasta la vejiga, que pertenece al mismo compartimento renal del que sale la diuresis del panel. En el paciente con tolerancia a opioides el efecto no se calcula sobre la ocupación total del receptor sino sobre la reserva que se recluta por encima del nivel al que está adaptado, y ese nivel es distinto para cada efecto: a la analgesia se desarrolla tolerancia y a la miosis y al enlentecimiento digestivo no. Así el paciente sigue miótico y constipado, no obtiene analgesia de su propio consumo, y responde a la dosis aunque necesite varias veces la habitual. El panel de actividad enzimática muestra ahora también CYP2B6, el transportador renal OCT2 y la recaptación neuronal, que el modelo ya usaba sin enseñarlas. El deslizador de tiempo anuncia la hora y las concentraciones de ese instante, de modo que quien usa lector de pantalla sigue la curva sin ver la gráfica. Cada caso del modo evaluación queda identificado por un código de plantilla y semilla: repartirlo da a todo el curso exactamente el mismo paciente, y pegar el de un intento ya registrado lo reabre para revisarlo. Los colores de la interfaz cumplen el contraste mínimo de accesibilidad en los dos temas, y el documento declara su idioma para los lectores de pantalla. El modo evaluación trae doce casos y la rúbrica califica lo que la indicación agrega: las alertas graves que el paciente ya presenta sin ningún fármaco se descuentan, porque son del cuadro clínico y no de la receta. Cada caso se comprueba resoluble: una rúbrica que nadie puede satisfacer enseña peor que ninguna. La abstinencia de opioides es un curso y no un estado, con el inicio, el pico y la resolución calibrados por separado para el opioide de acción corta y para la metadona. Cada parámetro que el modelo sigue tiene o una regla de alerta propia, o una exención escrita con su razón, o un umbral crítico que una regla genérica lee: así ningún hallazgo queda calculado sin avisar. Esa regla genérica se omite donde el valor crítico es la situación de base del paciente, como la anuria de quien está en diálisis. Varios fármacos admiten ahora infusión continua además del bolo (sulfato de magnesio, potasio, morfina, midazolam, furosemida, N-acetilcisteína, vancomicina, meropenem, piperacilina-tazobactam y bicarbonato), que es como se usan en la práctica. Cada contexto clínico se compara contra su control pareado —el mismo paciente sin la condición—, porque compararlo contra un adulto sano genérico mezcla el efecto del contexto con el del sexo, la edad y el peso. Los rangos de referencia y los umbrales tóxicos de las fichas se contrastan contra la compilación de Schulz y cols. (Crit Care 2020, más de 1100 fármacos), y las curvas de concentración–efecto contra el signo que la literatura describe a esa concentración. En los aminoglucósidos el rango de la ficha es el pico en intervalo extendido, no la concentración de la pauta clásica, y la toxicidad se evalúa sobre el valle. La neurotoxicidad del β-lactámico también se evalúa sobre el valle: el pico de un bolo con función renal normal es alto y bien tolerado. La transaminasa tiene un techo de 25 000 U/L: por encima de esa cifra ya no discrimina gravedad, y quien lo hace es la función sintética (INR). Un régimen cuya suspensión cae en el instante del inicio o antes no administra ninguna dosis, y la tarjeta lo explica: antes la hora de suspensión seguía escrita en pantalla mientras el modelo la ignoraba y el fármaco corría hasta el final del horizonte. Mover el inicio más allá de una suspensión ya escrita la retira con aviso, en vez de dejar en pantalla una instrucción que no se aplica. Una dosis nula o negativa y un intervalo no positivo tampoco administran nada: una dosis negativa llegaba a producir concentraciones negativas y, con ellas, el efecto farmacológico invertido. Donde no hay administración no se muestran advertencias de preparación, porque no hay nada que preparar. La biblioteca admite ocho fármacos a la vez y lo indica al llegar al tope, en lugar de ignorar el clic. Dos líneas iguales del mismo fármaco que se solapan en el tiempo (la duplicación que se comete sin querer) se señalan como duplicidad terapéutica; carga + mantención, que son dosis o modos distintos, no se marcan. Las reglas de dosis máxima suman ahora todas las líneas de un mismo fármaco: repartir la dosis en dos líneas las esquivaba por completo. El paracetamol tiene además su tope diario explícito (4 g/día en el adulto, 75 mg/kg/día por debajo de unos 53 kg, 2 g/día con hepatopatía). Veintiún fármacos llevan además su techo de dosis diaria tomado de la ficha del producto, con la procedencia escrita en la propia alerta: paracetamol, ibuprofeno, tramadol, atorvastatina, enalapril, losartán, amlodipino, bisoprolol, metformina, sertralina, escitalopram, fluoxetina, amitriptilina, quetiapina, ondansetrón, claritromicina, rifampicina, ceftriaxona, meropenem, piperacilina-tazobactam y cefepime. El techo se ajusta por peso donde la ficha lo fija por kilo (paracetamol) y por función renal donde la ficha lo baja (tramadol, bisoprolol, claritromicina); el ondansetrón tiene además un tope por dosis aislada de 16 mg por vía intravenosa, por prolongación del QT. Cuando una indicación autoriza una dosis diaria más alta que la habitual, el techo es la más alta y la alerta explica la diferencia, para no avisar en un uso legítimo. Los fármacos que se titulan contra efecto (vasopresores, sedación, insulina, oxitocina, antídotos) y los de margen estrecho guiados por concentración (vancomicina, aminoglucósidos, fenitoína, digoxina) no llevan techo diario a propósito: su exceso se detecta por concentración y efecto, que es como se vigilan en la práctica. Las alertas de preparación y de velocidad identifican la línea a la que se refieren cuando un fármaco va en más de una. El archivo de coeficientes de calibración se rechaza indicando el motivo cuando γ o los coeficientes no son números posibles, en vez de falsear toda la mortalidad sin que nada lo delate. Las alertas que dependen de la velocidad de administración llevan el nombre del fármaco en el título, y el cuadro propio de la vancomicina (síndrome del hombre rojo) se distingue de la liberación de histamina por morfina, que antes compartían título y dejaban dos alertas aparentemente repetidas. Cuando se acumulan muchas alertas, las que aparecen en otro momento del horizonte se agrupan plegadas con su recuento y cuántas son graves: nada se recorta ni se oculta, y el pliegue se mantiene al mover el cursor de tiempo. El consolidado de curso descarta los intentos cuyo caso no existe en esta versión o cuyas cifras son imposibles, y dice cuántos descartó, en vez de sumarlos a la planilla como si fueran válidos. El nombre del estudiante se toma del campo cuando está a la vista y del estado cuando no, para que un intento no quede sin nombre. En pantalla de teléfono las tablas anchas llevan su propia barra horizontal y las etiquetas largas del gráfico de dianas se recortan con el texto completo al apuntarlas, de modo que la página no arrastra barra horizontal. Con el régimen lleno la página supera los 15 000 px y el navegador recomponía toda ella en cada movimiento del cursor de tiempo. Ahora los paneles que no están a la vista quedan fuera del cálculo, lo que baja el repintado de 196 a 113 ms, y una pasada de medición tras cada cambio de régimen le enseña al navegador el alto real de cada panel para que la barra de desplazamiento no dé saltos. Al imprimir se compone la página entera. El simulador se maneja por completo con el teclado: los 243 controles tienen nombre accesible, el indicador de foco se ve en todos, el deslizador de tiempo anuncia la hora y las concentraciones de cada fármaco, y el recuento de alertas avisa al lector de pantalla cuando cambia. El panel de monitorización de niveles se validó con pacientes de solución conocida en los siete fármacos que lo tienen: el ajuste bayesiano reduce el error del clearance entre un 50 y un 80 % frente a la predicción poblacional, su intervalo de 95 % cubre el valor verdadero, y la dosis que sugiere lleva al paciente al rango mucho más a menudo que la dosis poblacional. El panel avisa ahora cuando los niveles son incompatibles con cualquier paciente plausible (un error de unidades, pico y valle intercambiados, una muestra tomada por la vía de la infusión), en vez de estimar con aparente seguridad un clearance imposible. La inducción enzimática de la fenitoína estaba casi apagada porque su concentración de referencia se calculaba con la dosis de carga: el midazolam oral bajaba a la mitad cuando debía caer al 6 %; corregida, reproduce las interacciones publicadas con midazolam, quetiapina y lamotrigina, y la de rifampicina con lamotrigina calza con Ebert 2000. Bajo cada gráfico de un fármaco con meta de monitorización o PK/PD, una tira muestra cómo va la meta en el paciente simulado y en el tiempo: el AUC24 por día (vancomicina), el valle o el pico de cada intervalo (fenitoína, digoxina, metadona, lamotrigina, aminoglucósidos) y el %fT>CIM o el fAUC/CIM por día en los antimicrobianos; el cursor marca la ventana en curso con su valor acumulado y la última completa. El recuadro gris de encima es el porcentaje de pacientes virtuales que cumple la misma meta en la última ventana completa. Solo tienen meta los fármacos en que está establecida: todos los antimicrobianos (fT>CIM ≥ 40 % en carbapenémicos, 40–50 % en penicilinas y 60–70 % en cefalosporinas; AUC24 400–600 en vancomicina, donde el valle ya no es meta según Rybak 2020; Cmax/CIM ≥ 8 con valle bajo en aminoglucósidos; fAUC24/CIM ≥ 25 en macrólidos; Cmax de 8–24 mg/L a las 2 h en rifampicina, Alsultan y Peloquin 2014), los de monitorización clásica (fenitoína, digoxina, lamotrigina), los psicofármacos con rango de referencia AGNP 2026 (sertralina, escitalopram, fluoxetina con norfluoxetina, amitriptilina con nortriptilina, quetiapina, haloperidol) y la anti-Xa de enoxaparina y heparina (CHEST 2012; en la enoxaparina, de profilaxis o de tratamiento según la dosis por kilo). El resto muestra solo sus niveles sistémicos, y el umbral tóxico si lo tiene. La metadona no tiene meta: su valle no predice la respuesta mejor que la dosis (Hallinan 2006), y el umbral de 400 ng/mL solo orienta cuando sigue el consumo pese a la dosis (Eap 2000). Con 600 mg de rifampicina la Cmax simulada queda cerca de 7 mg/L, bajo la meta, como en buena parte de los pacientes con tuberculosis: es lo que motiva los ensayos con dosis altas. El simulador se audita además por primeros principios, sin depender de la literatura: balance de masa (el AUC de una dosis iguala F·dosis/clearance), proporcionalidad con la dosis, superposición en dosis repetidas, estado estacionario de la infusión continua, convergencia del paso de integración y límites fisiológicos bajo sobredosis de 30 veces en los 81 fármacos y en combinaciones al azar. Esa auditoría corrigió la integración de la distribución a los tejidos, que dejaba la primera hora de los fármacos lipofílicos hasta 22 % baja, y puso un techo fisiológico a la presión arterial (hacia 220 mmHg de media). La amitriptilina y la fluoxetina se simulan con su metabolito activo (nortriptilina, formada por CYP2C19; norfluoxetina, por CYP2D6, con semivida de unos 9 días), y su meta es la suma de ambos, como en la guía AGNP. La inhibición de CYP2D6 y CYP2C19 la ejercen la fluoxetina y la norfluoxetina juntas, que compiten por el mismo centro activo: se suman sus concentraciones normalizadas y la saturación se aplica una sola vez, porque tratarlas como dos inhibidores independientes exageraría el efecto a dosis altas. El reparto entre las dos viene de la razón de sus Ki medidos en el mismo ensayo (la norfluoxetina es 1,25 veces menos potente, Stevens y Wrighton 1993) y el nivel absoluto sigue anclado a los estudios in vivo de siempre (desipramina ×4,8, Preskorn 1994; omeprazol ×7,1, Sager 2014). Lo que cambia con el reparto es el curso en el tiempo: en meseta las dos especies aportan la mitad cada una, pero tres semanas después de suspender la fluoxetina ya casi no queda y el 87 % del efecto residual lo pone la norfluoxetina, de modo que el modelo reproduce lo que describió Preskorn —con sertralina la desipramina vuelve a la basal en una semana y con fluoxetina sigue elevada a las tres— y la razón de la espera de cinco semanas antes de iniciar un IMAO. El propofol, además de modular el receptor GABA-A como las benzodiazepinas, lo abre directamente a concentraciones altas: por eso pasa de sedación a anestesia general, y las benzodiazepinas no. Esa apertura directa es también la que deprime la ventilación: aplana la respuesta al CO₂ y baja sobre todo el volumen corriente, de modo que en ventilación espontánea 2 mg/kg/h dejan el PaCO₂ cerca de 44 mmHg, 8 mg/kg/h hipoventilan a 60 y 12 mg/kg/h llevan a la apnea y a la desaturación —que es la razón por la que el propofol no se administra sin control de la vía aérea—, mientras el midazolam, que solo modula, conserva su techo. Su equilibrio con la biofase es rápido (semivida de unos 2,6 min, Marsh 1991), por lo que un bolo de inducción actúa en 30 a 60 segundos. La ketamina es el contraste: antagonista NMDA, produce anestesia disociativa con la ventilación y los reflejos de vía aérea conservados, broncodilatación, analgesia ya a dosis subanestésicas y alza de presión y frecuencia por bloqueo de la recaptación de noradrenalina. Se puede dar en infusión, en bolo endovenoso o intramuscular, que son las tres formas de uso real. Sus fenómenos de emergencia —sueños vívidos, alucinaciones, agitación al despertar— son fenómenos de la BAJADA y no de la anestesia: el modelo los calcula desde cuánta disociación hubo y cuánto ha caído desde el pico, de modo que valen cero mientras el paciente está disociado y aparecen al emerger. Una benzodiazepina los atenúa, que es como se manejan: con ketamina 1,5 mg/kg endovenosa el modelo espera agitación al despertar en uno de cada cuatro pacientes y en uno de cada doce si se asocia midazolam 0,03 mg/kg, que son las cifras del ensayo aleatorizado de Sener 2011. Una dosis analgésica no los produce. El panel de actividad cerebral es un EEG frontal simulado: el espectro se arma con la firma descrita para cada mecanismo (Purdon y Brown 2015) y con el estado metabólico del paciente, y de ahí salen un índice de profundidad hipnótica del tipo del BIS, la tasa de supresión y el SEF95. Es un análogo cualitativo para enseñar por qué un mismo RASS puede verse con índices distintos; no reproduce el algoritmo de ningún monitor comercial ni predice el trazado de un paciente real. El EEG depende además de la edad (Purdon 2015, 155 pacientes de 18 a 90 años): el adulto mayor oscila con una amplitud 2 a 3 veces menor, pierde alfa más que ondas lentas, su pico alfa baja de frecuencia y entra antes en brote-supresión a la misma dosis. El modelo reproduce a propósito la última conclusión de ese trabajo —que los índices comerciales no corrigen por edad— dejando el índice sin corregir y avisándolo en los patrones, en vez de corregirlo por dentro; la regresión es continua en los años y no se aplica bajo los 18, donde el EEG tiene su propia maduración. El espectro llega ahora a 45 Hz, porque la banda gamma es la firma del antagonismo NMDA y con el techo anterior de 30 Hz el SEF95 de la ketamina quedaba pegado al borde. La ketamina produce gamma rápida a dosis bajas y altas, interrumpida por ondas lento-delta solo en anestesia (Adam 2024), y su índice SUBE en lugar de bajar: el panel lo marca como no interpretable, porque el índice biespectral no sirve para titular ketamina. Los antipsicóticos, típicos y atípicos, dan enlentecimiento difuso dependiente de la dosis con caída de la alfa; en los atípicos sedantes como la quetiapina ese enlentecimiento viene sobre todo del bloqueo H1 y muscarínico, no del D2, y es un fenómeno del pico: en el valle de doce horas ya casi no hay ocupación. El vademécum incluye los tres anestésicos inhalados de uso corriente (sevoflurano, desflurano e isoflurano). Lo que se fija es la fracción inspirada, la que marca el vaporizador, y lo que el modelo muestra es la fracción espirada, que es la que se titula en pabellón; la referencia no es un rango de concentración sino la MAC del propio paciente, que baja un 6 % por década según el metaanálisis de Mapleson (1996), de modo que el mismo porcentaje en el vaporizador es una profundidad distinta a los 30 y a los 80 años. Las concentraciones a las que actúan están escritas en múltiplos de MAC y son las mismas para los tres: eso es lo que significa la MAC, y por eso a 1 MAC los tres dan la misma profundidad aunque el vaporizador marque 6,8, 1,9 o 1,2 %. Quien manda en la velocidad es la solubilidad en sangre: el desflurano, el menos soluble, sube la fracción alveolar hacia la inspirada más rápido y despierta igual de rápido dure lo que dure el caso, mientras que en el isoflurano, el más soluble, el despertar se triplica entre un caso de media hora y uno de ocho. Se eliminan por exhalación, así que la insuficiencia hepática o renal no prolonga el despertar. Su firma en el EEG es la del propofol —alfa frontal y ondas lentas— con theta marcada encima, que es la diferencia que describe Purdon. El modelo tiene un solo aclaramiento por fármaco, de modo que la curva de entrada real, que es de dos fases, se aproxima con una sola: los valores reproducen FA/FI a los cinco minutos y el orden de los despertares, pero el despertar absoluto queda más largo que el tiempo clínico de apertura ocular, en parte porque el criterio del modelo es más exigente y en parte porque no se modela el aumento del flujo de gas fresco al final del caso. Los rangos de los psicofármacos siguen la edición 2026 de la guía AGNP (Hart y cols., <em>Pharmacopsychiatry</em> 2026;59:166–295), que rehízo el método para fijarlos y revisó 88 de los 160 rangos. Cuatro de los seis del simulador cambiaron y se estrecharon: la sertralina de 10–150 a 10–50 ng/mL, el escitalopram de 15–80 a 20–40, la fluoxetina con norfluoxetina de 120–500 a 150–300 y el haloperidol de 1–10 a 1–5; la amitriptilina con nortriptilina (80–200) y la quetiapina (100–500) quedaron igual. Con rangos más estrechos pasan a importar dos cosas que antes se confundían con el techo del rango. La primera es el <em>nivel de alerta de laboratorio</em>, que es la concentración a la que el laboratorio debe avisar al clínico por su cuenta y está bastante más arriba: una vez y media el techo en la amitriptilina y cuatro veces en el escitalopram, de modo que un paciente puede estar sobre el máximo terapéutico y aún lejos de donde el laboratorio avisa. La segunda es el grado de recomendación de monitorizar: en la amitriptilina y el haloperidol la guía la considera obligatoria para titular la dosis, mientras que en la fluoxetina no halló relación entre concentración y respuesta, de modo que ahí el rango describe lo que se espera con 20 mg al día y no un objetivo que convenga alcanzar. El simulador distingue las tres cosas en sus avisos. La figura anatómica tiene proporciones reales (cabeza de 1/7,5 de la talla, pubis a media altura), con capas de piel, esqueleto y músculo, árbol arterial y venoso, órganos, sistema nervioso y linfático; es un esquema frontal, no un atlas. Un fármaco que aparece en varias líneas del régimen (carga y mantención, oral y endovenoso, un rescate sobre la infusión) es un solo fármaco en el cuerpo: cada línea conserva su absorción y su curva de aporte, pero el gráfico muestra la suma y todo lo que depende de la concentración (saturación, inhibición e inducción que ejerce, efecto, QTc, NAPQI, alertas de nivel y monitorización) mira el total; un fármaco no se inhibe ni se induce a sí mismo por estar en dos líneas. Las demás interacciones de inducción e inhibición se contrastaron con estudios publicados que usan fármacos del vademécum o sondas equivalentes: la rifampicina induce el CYP3A4 con la potencia que exige el midazolam oral a los cinco días (Backman 1996, AUC al 4 %), y con ese valor reproduce sin ajuste la metadona oral y endovenosa (Kharasch 2004); la claritromicina reproduce sin ajuste el midazolam endovenoso y oral (Gorski 1998); el dolutegravir inhibe el OCT2 renal lo suficiente para subir la metformina un 79 % con 50 mg/día (Song 2016); la fluoxetina y el escitalopram se ajustaron a la desipramina (×4,8, Preskorn 1994) y al metoprolol (×1,82, ficha FDA), y la sertralina calzó sin cambios (×1,2–1,4). Como la desipramina y el metoprolol no están en el vademécum, esas tres se prueban con un sustrato sonda que solo copia su vía de eliminación. La fluoxetina inhibe además el CYP2C19 con la potencia que exige el omeprazol (×7,1, Sager 2014), y en ese mismo estudio no toca el midazolam, como en el modelo; el omeprazol pasó a depender del CYP2C19 en un 93 %, como en ese trabajo. La inducción por rifampicina se comprobó también, sin ajustar nada, con atorvastatina (Backman 2005), ondansetrón (Villikka 1999), diazepam (Ohnhaus 1987), losartán (Williamson 1998) y dolutegravir (ficha FDA), y la de fenitoína con metadona (−50 % en 3–4 días); la claritromicina con atorvastatina queda entre los dos estudios publicados (×1,8 y ×4,5). La rifampicina dejó de inducir el CYP2D6, que no es inducible (Derungs 2016), y el losartán pasó a un CYP3A4 menor, porque la eritromicina no lo modifica. Quedan sin estudio cuantitativo con un sustrato del vademécum la inhibición de CYP2C9 por fluoxetina y la inducción de UGT2B7 por rifampicina; el modelo tampoco tiene la inhibición de OATP1B1 que hace que la rifampicina tomada a la misma hora que la atorvastatina la suba en vez de bajarla. Gentamicina y amikacina pasaron a un volumen de 0,25 L/kg y un clearance igual al de creatinina, como indican sus fichas, y la amikacina a 15 mg/kg/día como dosis por defecto. El techo de la lamotrigina depende de la comedicación (200 mg/día en el niño, 500 en monoterapia, 700 con fenitoína o rifampicina) y el del ácido acetilsalicílico es 3,9 g/día. Uso docente, cualitativo/semicuantitativo. Los parámetros son poblacionales y aproximados; no representan a un paciente real ni sirven para decidir dosis. Los Kp tisulares son predicciones mecanísticas (Rodgers–Rowland o Schmitt) con errores típicos de hasta 2× y la distribución es limitada por perfusión, no por permeabilidad. Tampoco modela tolerancia ni adaptación crónica de receptores. La depresión respiratoria opioide deja de ser proporcional cerca de la ocupación completa del receptor μ: sobre ese umbral el impulso respiratorio se pierde y aparece apnea, y la ocupación de GABA-A se suma, lo que reproduce la sinergia descrita con sedantes. La tolerancia a opioides se modela como mecanismo funcional y desigual entre efectos: la analgesia y la sedación toleran por completo, la depresión respiratoria solo en parte y la miosis y la constipación no toleran, de modo que el paciente tolerante conserva la pupila puntiforme y el margen entre el efecto buscado y la apnea se estrecha en vez de ensancharse. La abstinencia no es la ausencia de efecto sino el extremo opuesto, y se dispara por la caída de la activación μ bajo el nivel al que el paciente está adaptado, tanto al retirar el agonista como al dar un antagonista o un agonista parcial de mayor afinidad (abstinencia precipitada). El grado de tolerancia varía enormemente entre individuos y los cocientes entre efectos son calibración docente: el modelo enseña la dirección y el orden de magnitud, no predice cuán tolerante está un paciente concreto. Los ligandos que declaran una constante de disociación (koff) ocupan el receptor con un estado integrado en el tiempo y los demás compiten por la capacidad restante: por eso la buprenorfina mantiene la ocupación mucho después del peak plasmático y la naloxona a dosis habitual no la desplaza, mientras que sí desplaza a un agonista de disociación rápida. El daño hepático por metabolito reactivo sí usa un modelo de respuesta indirecta con compartimentos de tránsito (glutatión como reserva → unión covalente → necrosis → marcadores, cada paso con su constante), ajustado para reproducir el curso descrito en la literatura: sin daño con dosis terapéuticas, transaminasas desde las 24 h con peak hacia las 72–96 h, y protección casi completa si la N-acetilcisteína se inicia dentro de las primeras horas. Reproduce la forma de la curva y el efecto del momento del antídoto, no predice a un paciente concreto. La lesión muscular y la renal usan la misma cascada: la CK sale de un estado con eliminación propia (t½ ≈ 36 h), por lo que sigue subiendo cuando el agente ya se retiró, y la creatinina se integra como marcador de acumulación, de modo que va por detrás de la caída de la filtración y no sirve para decidir en las primeras horas. Ambas incorporan un umbral de exposición: las dosis autorizadas no acumulan daño y sí lo hacen la sobreexposición y las interacciones. El resto de los toxidromes se modela como el estado con que llega el paciente (ocupación de receptores de origen tóxico que compite con el antídoto), no como la toxicocinética del tóxico ingerido: no sirven para estimar dosis tóxicas ni tiempos de evolución reales. Las conductas y las dosis de antídoto siguen TOXBASE/NPIS, Goldfrank's Toxicologic Emergencies (11.ª ed.) y la base de antídotos del HPM; ante una intoxicación real, consultar al centro de información toxicológica (en Chile, CITUC). La composición corporal (masa libre de grasa por Janmahasatian 2005, volemia por Lemmens 2006) usa supuestos docentes para el reparto entre músculo y grasa según la contextura; no reemplaza una medición (DEXA, bioimpedancia). La banda de variabilidad simula pacientes virtuales con la variabilidad aleatoria (log-normal) que queda después de las covariables del simulador; para vancomicina, aminoglucósidos, digoxina y lamotrigina usa la de modelos poblacionales publicados (en la digoxina también su error residual, 30 %, que hace que dos niveles informen menos que en los demás fármacos); en la metadona la de Foster 2004, y en la fenitoína la de Vmax y la de Km por separado (Grasela 1983, Chan 1990), porque en ella la variabilidad de Km, cercana al 50 %, es la mayor. En un fármaco saturable el panel estima Vmax y Km, y no Vmax y volumen: el volumen apenas mueve la predicción del valle y su variabilidad es pequeña, mientras que Km decide la curvatura de la relación dosis–concentración, que es lo que importa al cambiar la dosis. Es lo que hacen los métodos clásicos de la fenitoína (Ludden 1977; Vozeh y Sheiner 1981) con dos niveles a dosis distintas. Antes se estimaba un Vmax aparente con el Km poblacional, y el efecto de Km se colaba en él de forma no lineal: dejaba un sesgo estructural y la dosis sugerida llevaba al rango a menos pacientes que la poblacional. Con Vmax y Km estimados, el sesgo desaparece y la dosis sugerida acierta en la gran mayoría. El volumen queda en su valor poblacional y el panel lo dice. La meta de la metadona es un valle racémico de al menos 400 ng/mL (250 si se mide solo la R-metadona, Eap 2002) y para el resto un valor típico por vía de eliminación, por lo que es una aproximación de orden de magnitud. La inducción enzimática sigue el recambio de la enzima (t½ 72 h), de modo que tarda una a dos semanas en instalarse y otro tanto en revertir al suspender el inductor; la inhibición irreversible (claritromicina) persiste lo que tarda la enzima en resintetizarse. La maduración pediátrica usa el modelo sigmoideo de Anderson y Holford sobre la edad posmenstrual, combinado con escalamiento alométrico del aclaramiento (peso elevado a 0,75); es una aproximación docente y solo las vías de glucuronidación y la función renal están bien descritas. La línea de tiempo se puede arrastrar sobre cualquier curva de concentración, que muestra el valor simulado junto al cursor mientras avanza; la reproducción tiene velocidades más lentas para seguir cambios rápidos. El modo evaluación puntúa con el mismo modelo que se muestra en los paneles: es una rúbrica docente sobre un modelo aproximado, no una evaluación clínica ni una medida de competencia. Las terapias extracorpóreas se derivan de propiedades del fármaco, no de tablas por fármaco: en TRRC el aclaramiento es el efluente por el coeficiente de cribado (fracción libre corregida por la masa molar); en hemodiálisis intermitente es el aclaramiento del dializador solo durante la sesión; en ECMO el circuito se modela como un compartimento más del PBPK (volumen de cebado, flujo de la bomba y partición por lipofilia), de modo que secuestra fármaco y después lo devuelve. Reproduce la dirección y el orden de magnitud descritos (vancomicina con cribado ≈ 0,8; fentanilo y midazolam con pérdida inicial ≈ 50 % en el circuito y morfina sin pérdida), no la depuración de un equipo concreto ni de un filtro concreto. La estimación bayesiana (máximo a posteriori) individualiza dos parámetros del modelo del simulador —clearance y volumen, o Vmax y Km en un fármaco saturable—, no de un modelo poblacional validado para la dosificación: en un estudio de simulación–estimación recupera el clearance con un error cuadrático medio de 7–12 % con dos niveles bien separados, frente a 30–72 % de la predicción poblacional, y no mejora con un solo pico de aminoglucósido. La hipertermia maligna solo se expresa en el paciente con la condición «variante de RYR1»: el volátil o la succinilcolina abren el canal, la carga se sostiene sola y solo el dantroleno la revierte, de modo que retirar el gatillo no basta; la CK sube con retraso porque viene de la lesión muscular, y el dantroleno tardío la deja pasar. Los efectos de PPARγ (glucemia y retención de líquidos) se integran con una t½ de siete días y se cuentan desde el inicio de la simulación, no desde el tramo previo que alinea la farmacocinética crónica. Las sulfonilureas acumulan su metabolito activo con la función renal baja; el modelo no incluye octreotida, el antídoto de la hipoglucemia refractaria. El trimetoprim sube la creatinina por OCT2/MATE sin tocar la filtración y la exposición a metformina por la misma vía; la amilorida y el trimetoprim comparten el bloqueo de ENaC y el riesgo de hiperkalemia se suma al del IECA y la enfermedad renal. Las CE50 de estos fármacos están calibradas al efecto clínico descrito, no medidas en el receptor, y el riesgo relativo de muerte todavía no incluye la hipertermia maligna ni la hiperkalemia por bloqueo de ENaC como causas propias. Los déficits enzimáticos son condiciones del paciente: la butirilcolinesterasa baja prolonga horas el bloqueo de la succinilcolina (y también la baja la hepatopatía); el déficit de G6PD hace ineficaz al azul de metileno y lo vuelve hemolítico; el déficit de antitrombina vuelve resistente a la heparina; y el defecto de la β-oxidación duplica el riesgo de síndrome por infusión de propofol. Quedan fuera por no tener fármaco en el vademécum la DPD (fluorouracilo), la TPMT y NUDT15 (tiopurinas), y SLCO1B1 solo cubre la atorvastatina (selector «OATP1B1» del paciente: la variante 521CC sube la exposición ×2,5 y la 521TC ×1,4; es un factor sobre toda su depuración hepática, no un transportador completo).</p></details>
+  <details class="fsec"><summary>Fisiología unificada (v58–v59)</summary><p>El gasto cardíaco y la filtración que usa la farmacocinética son los mismos que muestra el monitor. En el estado basal, el flujo de cada tejido y el flujo hepático escalan con el gasto cardíaco del paciente (que depende de su tamaño, edad y condiciones) y la depuración renal usa su filtración, que cae con la presión de perfusión. Durante la simulación, lo que el régimen le hace al gasto, a la presión y al riñón vuelve sobre la depuración de los fármacos: una lesión renal por nefrotóxicos reduce la eliminación del propio fármaco, y recuperar la presión en el shock la aumenta. Cuando ocurre, el resumen del paciente muestra el rango de flujo y de filtración. El flujo hepático se supone proporcional al gasto cardíaco.</p></details>
+  <details class="fsec"><summary>Anestésicos inhalados en fase gaseosa (v61)</summary><p>Los tres volátiles se calculan en unidades de gas: cada tejido guarda anestésico según su coeficiente de partición tejido:gas medido en tejidos humanos, y el compartimento central es la sangre más la capacidad residual funcional. De ahí sale sola la curva de dos fases, un lavado rápido seguido de la captación lenta de músculo y grasa, y con ella la dependencia del despertar respecto de la duración del caso. La ventilación alveolar entra y saca el gas, y sigue a la PaCO₂ durante la simulación: un paciente que respira menos capta más lento. Límite conocido: el despertar absoluto queda más largo que el tiempo clínico de apertura ocular, porque el criterio del modelo (RASS &gt; −2) es más exigente y no se modela el aumento del flujo de gas fresco al final del caso.</p></details>
+  <details class="fsec"><summary>Ocupación GABA-A de los β-lactámicos (v63)</summary><p>El anillo β-lactámico se parece al GABA y estorba su receptor, así que la neurotoxicidad de estos antibióticos dejó de ser una «toxicidad» aparte y pasa a ser ocupación de GABA-A, visible en el panel de receptores en el lado del bloqueo y junto a la modulación positiva de las benzodiacepinas, el propofol y los inhalados. Son dos sitios distintos del mismo receptor y el modelo los mantiene separados: el β-lactámico no le quita ocupación a la benzodiacepina —que sigue siendo el tratamiento de estas crisis— y los dos sentidos se encuentran después, en el umbral convulsivo y en la conciencia. Lo tienen cefepime, meropenem, piperacilina-tazobactam, ceftriaxona, amoxicilina con o sin clavulánico y el tramadol a concentraciones tóxicas; la CE50 de cada uno está anclada a su concentración neurotóxica publicada (meropenem y piperacilina, Imani 2017; amoxicilina, Lalanne 2023; cefalosporinas, Amakhin 2018 y los casos descritos en diálisis), y el riesgo escala solo con la acumulación renal, la edad y la epilepsia. El flumazenil ocupa el sitio benzodiacepínico sin abrir el canal: revierte la sedación y con ella la protección del umbral convulsivo.</p></details>
+  <details class="fsec"><summary>Efectos fuera de la diana principal (v64)</summary><p>No todas las reacciones adversas salen del mecanismo de acción del fármaco, y varias no dependen de la concentración de un instante sino de cuánto tiempo lleva el paciente expuesto. Esas necesitan memoria, así que el modelo las integra paso a paso junto al daño hepático y al muscular: el síndrome por infusión de propofol, que depende de la velocidad sostenida y del tiempo y se acelera en el niño, el paciente crítico y el que recibe catecolaminas o corticoides; la trombocitopenia inducida por heparina, que es inmune, aparece entre el día 5 y el 10 y produce trombosis y no sangrado; la supresión del eje suprarrenal por corticoides, que no se ve mientras el corticoide está puesto y aparece al retirarlo; y la acumulación de bradicinina del inhibidor de la ECA, que explica una tos que no depende de la dosis. Otras dependen de la concentración que se alcanza y no del tiempo: la reacción de infusión de la vancomicina, que es degranulación directa del mastocito y no alergia; el bloqueo neuromuscular del aminoglucósido, que se suma al del magnesio; y la ototoxicidad de la furosemida en dosis altas. Cada una tiene su fuente en el código y aparece en los parámetros clínicos, en las alertas y en el riesgo de muerte por causa.</p></details>
+  <details class="fsec"><summary>Vista anatómica por capas (v65)</summary><p>La figura tiene ahora dos proyecciones del mismo cuerpo, anterior y posterior, con las mismas capas y los mismos órganos, de modo que el coloreado por impacto, la distribución tisular y el inspector funcionan igual en las dos. La proyección posterior existe porque hay cosas que solo se entienden de espaldas: el riñón aparece donde de verdad está, retroperitoneal y por delante solo del plano muscular, que es la razón de que se aborde por vía lumbar; el páncreas se dibuja en ese mismo plano; la médula se ve completa en su canal hasta la cola de caballo; y los grupos musculares que más masa aportan al volumen de distribución —dorsal ancho, glúteo, isquiotibiales, gemelos— se ven por su cara real. Las capas de músculo y esqueleto, que antes iban juntas, se encienden por separado. Se agregó el acercamiento por región —cabeza y cuello, tórax, abdomen y pelvis, extremidades— porque a tamaño de cuerpo entero el detalle de un órgano no se ve, y un selector que recorre los once tejidos del motor más las otras estructuras: al elegir uno enciende su capa, acerca su región y abre su ficha, que es la forma de pasar del nombre del compartimento al sitio del cuerpo donde está.</p></details>
+  <details class="fsec"><summary>Correcciones y contraste externo (v66)</summary><p>La velocidad en mL/h de la oxitocina en el panel de preparación salía mil veces menor (la conversión de mUI/min se aplicaba dos veces); el motor siempre usó la dosis correcta. El amonio ya no depende del INR, que también sube con los anticoagulantes, y la cirrosis aporta el suyo según la clase de Child-Pugh: medianas de 45, 66 y 108 μmol/L (Tarantino 2009, doi 10.1186/1471-230X-9-21). El panel del paciente muestra ahora, frente al mismo paciente sin antecedentes, qué cambia cada antecedente en la farmacocinética y en el basal del monitor. La composición corporal se contrastó con 100 adultos virtuales de PK-Sim (cerebro, músculo, grasa, piel, hueso y gasto cardíaco dentro de ±25 % en 81 a 100 de cada 100) y el flujo renal con resonancia de contraste de fase en voluntarios sanos (934 mL/min frente a 838 ± 244 de Bax 2005). Ambos errores los señaló una auditoría independiente hecha con otra herramienta sobre una versión anterior del código.</p></details>
+  <details class="fsec"><summary>Riñón por edad y sexo, absorción oral y nivel de evidencia (v67)</summary><p>El flujo sanguíneo renal cae con la edad según lo medido en sanos seleccionados (flujo plasmático renal 618 mL/min/1,73 m² a los 30 años y 361 a los 67; Fuiano 2001, doi 10.1046/j.1523-1755.2001.0590031052.x); el flujo que el riñón deja de recibir pasa al resto del cuerpo, así que el gasto cardíaco no cambia. La mujer tiene ahora sus propias masas de órganos y fracciones de flujo de referencia (ICRP 89: riñones 275 g, hígado 1400 g, corazón 250 g, encéfalo 1300 g; riñones 17 % del gasto, hígado 27 %). En la vía oral ya no se absorbe más fármaco del que se tragó: cuando el F declarado supera lo que permite la extracción hepática sistémica (paracetamol, escitalopram, trimetoprim), la diferencia se aplica como un primer paso hepático menor, que es lo que ocurre con las concentraciones portales altas de la absorción. La tos del IECA dejó de depender de la dosis (efecto de clase; Bezalel 2015). Cada curva de concentración y cada variable del monitor llevan un nivel de evidencia: A, contrastada con valores publicados que no se usaron para calibrarla; B, mecanismo con dirección fundamentada y magnitud sin contraste independiente; C, índice docente sintético. Se probó además adelantar la separación de los tejidos muy perfundidos para subir el pico de los β-lactámicos: mejora poco (cefepime de 0,64 a 0,72 del pico medido) porque la causa es otra, la difusión limitada por la permeabilidad de los fármacos hidrofílicos, que el modelo de perfusión no representa.</p></details>
+  <details class="fsec"><summary>Antídoto del paracetamol y biodisponibilidad oral (v68)</summary><p>La cascada de daño hepático se recalibró contra datos publicados y el antídoto pasó a servir donde más importa. Antes, en una sobredosis masiva el glutatión se agotaba en la primera hora y la N-acetilcisteína no cambiaba nada: el daño era el mismo iniciándola a las 6 h que no dándola, lo contrario de lo observado (Prescott 1979, doi 10.1136/bmj.2.6198.1097: en alto riesgo tratado antes de las 8 h, cero casos de daño hepático grave y ALT máxima media de 30 UI/L). Se corrigieron dos cosas. El tiol que intercepta el metabolito reactivo es la suma del glutatión almacenado y del aporte del antídoto, porque la N-acetilcisteína da cisteína para sintetizarlo y además conjuga el metabolito: representarla solo como velocidad de reposición de la reserva no puede funcionar cuando la reserva ya está en cero. Y entre el aducto y la muerte celular hay un tramo reversible de dos tránsitos propios (transición de permeabilidad mitocondrial, activación de JNK) en el que el antídoto aún aborta la lesión; pasado ese tramo solo acelera la reparación. Eso reproduce que la protección sea casi completa antes de las 8 h, parcial entre las 8 y las 15 h y nula después. Las constantes se ajustaron a la tabla IV de Prescott (ALT máxima media de 30, 396, 2723, 4107 y 6981 UI/L según el retraso del antídoto), al umbral de dosis tóxica de la guía australiana y neozelandesa (10 g o 200 mg/kg, lo que sea menor; Chiew 2020, doi 10.5694/mja2.50428) y a los dos anclajes del modelo MALD (la reserva de glutatión se agota con 6 g y 20 g equivalen a un 70 % de necrosis; Remien 2012, doi 10.1002/hep.25656). El motor queda dentro de lo descrito en el umbral de dosis, en los dos umbrales clínicos de ALT (50 y 1000 U/L), en el día del máximo y en el extremo precoz; en el tramo intermedio del retraso (10 a 15 h) se queda entre la mitad y un tercio de la media publicada, es decir, es optimista con el antídoto tardío. Queda documentado. En la vía oral, el paracetamol declara ahora F = 0,80 y no 0,88: el modelo bien agitado ata la biodisponibilidad a la razón de extracción y con el aclaramiento de su propia ficha el techo es 0,77, de modo que 0,88 exigiría absorber más fármaco del ingerido. El rango publicado es 0,62–0,89 con una pérdida presistémica de alrededor del 20 % (Forrest 1982; monografía de bioexención, J Pharm Sci 2006), y el primer paso es hepático y no intestinal (Clements 1984). Una prueba nueva recorre los 39 fármacos orales de la biblioteca y exige que cada uno alcance el F que declara: era el único que no lo hacía.</p></details>
+  <details class="fsec"><summary>Topes del monitor y escenas de paracetamol (v69)</summary><p>Dos topes recortaban casos reales y, al recortarlos, escondían el comportamiento del modelo. El de la cascada subió de 25 000 a 60 000 y el de la ALT del monitor de 12 000 a 30 000 U/L, porque en la falla hepática fulminante por paracetamol la ALT pasa habitualmente de 10 000 y hay series con valores de 20 000 a 30 000. Saturar ahí es peor que mostrar un número grande: es exactamente lo que ocultó, antes de la v68, que a 30 g el antídoto no hacía nada, porque todas las horas de inicio chocaban con el mismo tope. Las escenas de paracetamol se rearmaron. La que se llamaba «15 g + NAC a las 12 h (tardía)» ya no enseñaba lo que decía: con la calibración de la v68 el antídoto a esa hora deja la ALT en 214 U/L, sin hepatotoxicidad, porque 15 g no es una ingesta de alto riesgo. La lección del antídoto tardío pasó a la sobredosis masiva, que es el grupo de alto riesgo de Prescott y donde el motor concuerda mejor: 30 g sin antídoto, con antídoto a las 4 h y con antídoto a las 12 h, que da 1394 U/L, hepatotoxicidad pese al tratamiento. La escena de alcoholismo crónico usaba 4 g cada 6 h, cuatro veces el techo diario, sin decirlo en el nombre, y la ALT quedaba clavada en el tope: ahora son dos, la dosis normal de 4 g al día, que ese paciente tolera igual que lo muestran los ensayos, y 8 g al día, que sí lo daña, con la dosis declarada en el nombre de ambas.</p></details>
+  <details class="fsec"><summary>Vías de conjugación del paracetamol, unidades y potencia (v70)</summary><p>Se cerró el tramo intermedio del antídoto, y la causa estaba antes de la cascada. La formación del metabolito reactivo crecía con el cuadrado de la concentración, de modo que entre una dosis terapéutica y una sobredosis masiva el NAPQI se multiplicaba por 484. Lo publicado es que la fracción oxidativa sube bastante menos, porque lo que cambia es el reparto entre vías: la sulfatación se satura primero y la glucuronidación toma el relevo, así que el sulfato cae del 32 % al 9-10 % y el glucurónido sube del 55 % al 65 %. Ahora esas tres vías compiten de forma explícita, con sus constantes ajustadas a las fracciones urinarias medidas (Li 2021, doi 10.1111/bcp.14642; Clin Toxicol 2025, doi 10.1080/24734306.2025.2594956), y la fracción al citocromo sube 1,85 veces y no 484. Con eso la reserva de glutatión dura siete horas en la sobredosis masiva, que es la ventana clínica de ocho, y el antídoto protege por el motivo real: llega antes de que la reserva se agote. Los cinco puntos de la tabla IV de Prescott quedan dentro de 2,1 veces y el de las 6 h en 27 U/L contra los 30 publicados, con cero hepatotoxicidad; a las 11 y 13 h la ALT cruza los 1000 U/L, como corresponde. Dos baterías nuevas: la de unidades y dimensiones, que era la única de las cinco pruebas que pide la línea 5 que faltaba, y que recalcula cada dosis y cada velocidad de infusión fuera del motor para compararlas con lo que el motor aplicó (encontró dos signos micro distintos mezclados en la biblioteca y convirtió tres números mágicos en constantes con fuente: la potencia anti-Xa de la enoxaparina y el magnesio y el calcio elementales de sus sales); y la de potencia farmacodinámica, que ancla la escala de efecto por fuera con el par equianalgésico de la tabla de Davis (morfina 10 mg y fentanilo 0,1 mg por vía parenteral, que el motor reproduce con razón 1,23) y deja anotado el mecanismo de cada uno de los diez enlaces con constante de unión publicada. Se revisó también el intestino: parecía contarse dos veces en la distribución, pero en los 86 fármacos no gaseosos el intestino y el hígado se funden en el volumen central y su flujo no se usa, así que no había doble conteo; en los tres halogenados sí son explícitos, y ahí poner la porta en serie empeora la curva FA/FI, que está medida. Queda anotado.</p></details>
+  <details class="fsec"><summary>Cortocircuito portosistémico, procedencia de las condiciones y cableado de las dianas (v71)</summary><p>La cirrosis no tenía cortocircuito portosistémico, y era la causa de dos incoherencias que parecían de otra cosa. En la cirrosis avanzada parte de la sangre portal esquiva el hígado por las colaterales, de modo que la biodisponibilidad oral sube y el aclaramiento hepático baja a la vez; sin ese camino, el modelo bien agitado solo podía representar la enfermedad bajando la actividad enzimática, y eso no reproduce lo que se mide. Ahora la fracción derivada es del 10 %, 30 % y 55 % en Child-Pugh A, B y C, y con ella la sertralina y la quetiapina en Child C y la semivida del losartán caen dentro de lo publicado. La fracción extraída de referencia se desligó además de los factores del paciente: antes el hígado de referencia contra el que se compara el enfermo se calculaba con el aclaramiento del propio enfermo, así que la enfermedad se cancelaba parcialmente consigo misma. Las 53 condiciones clínicas declaran su procedencia en la propia interfaz, con tres etiquetas que no se mezclan: valor publicado, criterio de clasificación y calibración del modelo. La distinción importa más que la cita: un número tomado de una guía y uno ajustado para que el modelo cuadre no merecen la misma confianza, y hasta ahora el usuario no podía distinguirlos. Una batería exige que las 53 estén cubiertas, que las de valor publicado o criterio nombren su fuente y que las de calibración lo digan sin disfrazarse. Se añadió también la batería del cableado, que era un hueco grande: 405 enlaces unen 90 dianas receptoriales con 68 variables monitorizadas, y nada comprobaba ni que apuntaran a variables existentes ni que lo hicieran en la dirección correcta. Un error de signo ahí no lo detecta ninguna otra prueba, porque la farmacocinética y la curva de ocupación siguen bien y solo el efecto sale al revés. Encontró uno: bajar la modulación del GABA-A sedaba, cuando la abstinencia de benzodiacepinas agita, y las otras tres variables de ese mismo mapa ya describían un estado hiperexcitable. Las 22 fichas que no declaraban rango de referencia dejaron de tener el hueco en blanco, y resultó que casi todas estaban bien: lo que faltaba era decir por qué. Se reparten en tres casos distintos y ahora los tres son explícitos. La aspirina no se monitoriza, porque su semivida es de unos quince minutos: lo que se mide es el salicilato, y ese rango ya estaba en la ficha del metabolito. Seis se ajustan contra una variable fisiológica y no contra su propia concentración: el potasio, el calcio, el bicarbonato, la metahemoglobina y el INR, que el monitor ya mostraba con su rango y a los que ahora la ficha enlaza. Ahí hay un detalle que conviene ver en clase: el rango terapéutico del magnesio en la profilaxis de la eclampsia (4,8–8,4 mg/dL) está por encima del normal (1,7–2,4), de modo que estar en el objetivo se ve como una cifra alta, y además es un rango de consenso y no de ensayo, porque la revisión farmacocinética de Okusanya concluye que la concentración mínima eficaz es probablemente más baja. Las catorce restantes son antídotos y fármacos que se titulan a respuesta clínica o por protocolo de peso, donde no hay cifra que buscar y poner una sería inventarla: la atropina se duplica hasta secar las secreciones, la naloxona hasta recuperar la ventilación, el carbón activado no se absorbe siquiera. Cada una declara el motivo y la interfaz lo muestra. La que sí tenía cifra y no la llevaba es la pralidoxima, y va con su discusión incluida: el umbral clásico de 4 mg/L sale de nueve gatos envenenados en 1961 y es el que figura en la ficha técnica, mientras que Eyer sostiene que para los organofosforados corrientes hacen falta unos 13,8 mg/L, así que el rango declarado abarca las dos posiciones. Dos arreglos menores: el máximo de concentración se muestreaba con un paso que dependía de la malla, así que la infusión corta por defecto pasó a un valor fijo de 0,075 h, que cae en un número entero de pasos; y las cuatro fichas cuyo aclaramiento, volumen y semivida declarados no son consistentes entre sí quedan marcadas como tales y exentas de la prueba de semivida simulada, en vez de contarse como desviaciones del motor, que es lo que eran hasta ahora.</p></details>
+  <details class="fsec"><summary>Próxima fase</summary><p>Topología porta en serie para los tres halogenados, con recalibración de su curva de lavado contra las medidas publicadas. Constantes de unión publicadas en las 89 fichas, para que la potencia de los 183 enlaces deje de expresarse como múltiplo de la concentración que el propio motor produce. Fuentes para las 15 fichas sin valores de referencia que se usan en escenarios docentes, empezando por la N-acetilcisteína y el sulfato de magnesio. Tejidos con difusión limitada por la permeabilidad para los fármacos hidrofílicos, que es lo que falta para el pico de los β-lactámicos y la vancomicina. Verificación de las magnitudes de las 53 condiciones contra la literatura, que es el paso siguiente a haberles puesto procedencia: saber de dónde viene un número no es lo mismo que haber comprobado que es el correcto. Revisión de los 12 casos del modo evaluación, del escalado pediátrico y del embarazo, y de la matriz de interacciones. Salida del isoflurano, aciclovir contrastado con PK-Sim y recalibración del índice de riesgo con MIMIC-IV.</p></details>
+</footer>
+
+<script src="anat.js"></script>
+<script>
+</script>
+
+</body></html>

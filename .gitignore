@@ -1,0 +1,11 @@
+node_modules/
+desktop/web/
+desktop/LICENSE
+desktop/NOTICE.md
+dist/
+simulador.html
+val_pk.json
+val/*.json
+!val/huella.json
+__pycache__/
+*.pyc
