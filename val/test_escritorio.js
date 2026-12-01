@@ -9,7 +9,7 @@ const exe = require(path.join(dir, 'node_modules', 'electron'));
 (async () => {
   let n = 0, bad = 0; const chk = (ok, q, v) => { n++; if (!ok) bad++; console.log(`${ok ? 'OK   ' : 'FALLA'} ${q}: ${v}`); };
   const errs = [], fuera = [];
-  const app = await pw._electron.launch({ executablePath: exe, args: [dir, '--no-sandbox'], env: Object.assign({}, process.env, { ELECTRON_DISABLE_SECURITY_WARNINGS: '1' }) });
+  const app = await pw._electron.launch({ executablePath: exe, args: [dir, '--no-sandbox'], env: Object.assign({}, process.env, { ELECTRON_DISABLE_SECURITY_WARNINGS: '1', SFH_USER_DATA: require('fs').mkdtempSync(require('path').join(require('os').tmpdir(), 'sfh-prueba-')) }) });
   const win = await app.firstWindow();
   win.on('pageerror', e => errs.push(e.message)); win.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
   win.on('request', r => { const u = r.url(); if (!/^(sfh|data|blob):/.test(u)) fuera.push(u); });

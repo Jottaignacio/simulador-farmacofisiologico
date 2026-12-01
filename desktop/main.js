@@ -10,6 +10,8 @@ const { app, BrowserWindow, protocol, net, ipcMain, dialog, Menu, shell } = requ
 const path = require('path'), fs = require('fs'), url = require('url');
 
 const WEB = path.join(__dirname, 'web');
+// carpeta de datos alternativa (las pruebas automáticas arrancan siempre con una limpia)
+if (process.env.SFH_USER_DATA) app.setPath('userData', process.env.SFH_USER_DATA);
 protocol.registerSchemesAsPrivileged([{ scheme: 'sfh', privileges: { standard: true, secure: true, supportFetchAPI: true } }]);
 
 // --- almacenamiento en archivo ---
