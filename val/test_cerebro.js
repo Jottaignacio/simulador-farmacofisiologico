@@ -55,7 +55,14 @@ chk(w.desflurano[1] <= 15, 'despertar del desflurano tras 2 h', Math.round(w.des
   const b = frac(), ci = frac({ conds: { cirr: { st: 'C' } } }), er = frac({ clcr: 12, conds: { erc: { st: 'g5' } } });
   const dE = Math.max(Math.abs(er[0] / b[0] - 1), Math.abs(er[1] / b[1] - 1)), dC = Math.max(Math.abs(ci[0] / b[0] - 1), Math.abs(ci[1] / b[1] - 1));
   chk(dE < 0.02, 'sevoflurano 2 h: la ERC G5 no cambia la fracción espirada (no se elimina por el riñón)', `${(100 * dE).toFixed(1)} %`, '< 2 %');
-  chk(dC < 0.35, 'sevoflurano 2 h: la cirrosis Child C cambia la fracción espirada dentro de lo que justifica su circulación hiperdinámica', `${(100 * dC).toFixed(1)} %`, '< 35 %');
+  // v72: la v71 atribuía este cambio a la «circulación hiperdinámica», que el modelo no tiene (gasto ×1,00 en Child C).
+  // Medido por descomposición: ~15 de los 25 puntos vienen de la hipoventilación (la sensibilidad GABA-A ×2 de la
+  // cirrosis profundiza la anestesia a la misma dosis, el volumen minuto baja de 6,3 a 5,7 L/min y la PaCO₂ sube de 43 a
+  // 47) y ~9 del cortocircuito portosistémico y la menor función hepática; el flujo hepático y el volumen, menos de 1.
+  chk(dC < 0.35, 'sevoflurano 2 h: la cirrosis Child C enlentece el lavado dentro de lo que explican la hipoventilación por mayor sensibilidad GABA-A y el cortocircuito', `${(100 * dC).toFixed(1)} %`, '< 35 %');
+  { const pc = (ptx, t) => { const pt = P(ptx), mac = E.macOf(E.DB.sevoflurano, pt); const s = E.simulate([it('sevoflurano', mac, 'continua', { end: 2 })], pt, 4, true); return E.pdAt(s, Math.round(t / E.DT)).v; };
+    const a = pc({}, 2.25), c = pc({ conds: { cirr: { st: 'C' } } }, 2.25), co = c.co / a.co;
+    chk(c.paco2 > a.paco2 && c.mv < a.mv && Math.abs(co - 1) < 0.05, 'sevoflurano 2 h: en la cirrosis Child C la causa es ventilatoria, no hemodinámica', `PaCO₂ ${f2(a.paco2)} → ${f2(c.paco2)}, volumen minuto ${f2(a.mv)} → ${f2(c.mv)} L/min, gasto ×${f2(co)}`, 'PaCO₂ sube, volumen minuto baja, gasto sin cambio'); }
   const wb = wake('sevoflurano', 2), wc = wake('sevoflurano', 2, { conds: { cirr: { st: 'C' } } });
   chk(wc > wb, 'sevoflurano 2 h: el cirrótico Child C despierta más tarde (mayor sensibilidad, no menor eliminación)', `${Math.round(wb)} → ${Math.round(wc)} min`, 'más tarde'); }
 // ---- 7. firmas del EEG

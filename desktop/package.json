@@ -62,5 +62,10 @@
       "icon": "build/icon.png"
     },
     "publish": null
-  }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Jottaignacio/simulador-farmacofisiologico.git"
+  },
+  "homepage": "https://github.com/Jottaignacio/simulador-farmacofisiologico"
 }

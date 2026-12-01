@@ -22,7 +22,7 @@ jobs:
       - name: Dependencias
         run: |
           pip install pandas statsmodels
-          cd desktop && npm ci && npm i --no-save playwright@1
+          cd desktop && npm ci && npm i --no-save playwright@1 && npx playwright install chromium
           sudo apt-get update && sudo apt-get install -y xvfb
       - name: Baterías
         env: { PLAYWRIGHT: '${{ github.workspace }}/desktop/node_modules/playwright' }
