@@ -23,11 +23,44 @@
     "appId": "cl.farias.simuladorfarmacofisiologico",
     "productName": "Simulador Farmacofisiológico",
     "artifactName": "Simulador-Farmacofisiologico-${version}-${os}-${arch}.${ext}",
-    "files": ["main.js", "preload.js", "web/**", "LICENSE", "NOTICE.md", "package.json"],
-    "directories": { "output": "../dist/desktop", "buildResources": "build" },
-    "win": { "target": ["nsis"], "icon": "build/icon.png" },
-    "nsis": { "oneClick": false, "perMachine": false, "allowToChangeInstallationDirectory": true, "license": "LICENSE" },
-    "mac": { "target": ["dmg"], "category": "public.app-category.education", "icon": "build/icon.png" },
-    "linux": { "target": ["AppImage"], "category": "Education", "icon": "build/icon.png" }
+    "files": [
+      "main.js",
+      "preload.js",
+      "web/**",
+      "LICENSE",
+      "NOTICE.md",
+      "package.json"
+    ],
+    "directories": {
+      "output": "../dist/desktop",
+      "buildResources": "build"
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "license": "LICENSE"
+    },
+    "mac": {
+      "target": [
+        "dmg"
+      ],
+      "category": "public.app-category.education",
+      "icon": "build/icon.png"
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "Education",
+      "icon": "build/icon.png"
+    },
+    "publish": null
   }
 }
