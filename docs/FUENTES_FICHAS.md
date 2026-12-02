@@ -63,3 +63,9 @@ independiente para la batería 2b, porque se ajustó contra la misma fuente con 
 La prueba «la ocupación de la buprenorfina persiste a las 24 h» (batería 14) bajó su umbral de 0,85 a 0,70 con la nueva
 t½. El motor no modela la disociación lenta del receptor: la persistencia que mide esa prueba es la de la unión
 saturada, no la del koff.
+
+## Correcciones de condiciones derivadas de este contraste
+
+| Condición | Antes | Ahora | Fuente |
+|---|---|---|---|
+| Cetoacidosis diabética | pH 7,62 con HCO₃⁻ 24 (el estado añadía la hiperventilación de Kussmaul sin la acidosis que la causa) | gap aniónico +13 → HCO₃⁻ 11 mmol/L y pH 7,28 | Consenso ADA/EASD/AACE/DTS 2024 (pH < 7,3 y/o HCO₃⁻ < 18 mmol/L). El bicarbonato no se fija aparte: el motor ya lo deriva del gap aniónico, y la PaCO₂ resultante (24,3 mmHg) cae dentro de la compensación esperada de Winters (24,5 ± 2) |
