@@ -13,7 +13,7 @@ Ningún dominio se declara «revisado externamente» sin los entregables R1–R6
 
 ## Contraste de condiciones clínicas (E3)
 
-Las 53 condiciones del motor quedan contrastadas, repartidas en tres tandas y la batería 14.
+Las 54 condiciones del motor quedan contrastadas, repartidas en tres tandas, la batería de terapias extracorpóreas (hipotermia) y la batería 14.
 
 | Tanda | Qué cubre | Cómo se corre | Salida |
 |---|---|---|---|
@@ -28,7 +28,7 @@ Las 53 condiciones del motor quedan contrastadas, repartidas en tres tandas y la
 |---|---|---|---|
 | Interacciones | Los 7 inhibidores y 2 inductores del motor: 5 pares con cociente de AUC publicado y los demás con motivo declarado (10 criterios) | `node val/test_lit_interacciones.js` | `val/interacciones_contraste.json` |
 | Pediatría y embarazo | Maduración enzimática, alometría de la depuración y cambios por trimestre contra Tracy 2005 y Pennell 2008 (22 criterios) | `node val/test_lit_pediatria_embarazo.js` | `val/pediatria_embarazo_contraste.json` |
-| Terapias extracorpóreas | TRRC, hemodiálisis intermitente y ECMO contra Boereboom 1999 y Shekar 2012; la hipotermia queda declarada como ausencia (12 criterios) | `node val/test_lit_extracorporeas.js` | `val/extracorporeas_contraste.json` |
+| Terapias extracorpóreas e hipotermia | TRRC, hemodiálisis intermitente y ECMO contra Boereboom 1999 y Shekar 2012; módulo de hipotermia contra Tortorici 2007 y Empey 2012 (18 criterios) | `node val/test_lit_extracorporeas.js` | `val/extracorporeas_contraste.json` |
 
 Las filas `pendiente` de esos JSON son las discrepancias encontradas y todavía no corregidas, cada una con su
 severidad y su fuente: son el insumo del entregable E9 (limitaciones). Las filas `criterio` son definiciones
@@ -38,14 +38,16 @@ publicadas que el motor tiene que cumplir; si una falla, la batería falla. Para
 grep -h '"severidad"' val/*_contraste*.json | sort | uniq -c
 ```
 
+En total: **138 criterios y 30 discrepancias documentadas** (19 leves y 11 moderadas, ninguna grave).
+
 ### Discrepancias moderadas abiertas (resumen)
 
 | Dónde | Qué |
 |---|---|
 | Embarazo | La procedencia declarada incluye la caída de la albúmina y el modelo no la baja: la fracción libre no sube |
-| TRRC | El cribado de la vancomicina queda en 0,39 frente al 0,73–0,89 medido, lo que subestimaría su dosis por un factor cercano a 2 |
-| ECMO | El circuito conserva masa, así que no reproduce la adsorción irreversible de fentanilo y midazolam |
-| Hipotermia | No existe como módulo: la temperatura no modula la depuración |
+| TRRC y sepsis | Ninguna condición expande el volumen de distribución del paciente crítico: con el aclaramiento ya corregido, el valle de vancomicina de 1 g c/24 h en TRRC queda en 8,5 mg/L frente a los 15–20 de las referencias clínicas, que suponen ese volumen expandido |
+| ECMO | El circuito secuestra de forma reversible y reproduce el peak más bajo y el volumen aparente mayor, pero no la adsorción irreversible al PVC y a la membrana, que obligaría a subir también la dosis de mantención |
 | Preeclampsia y sepsis | El monitor no tiene recuento de plaquetas, solo agregación, así que no hay trombocitopenia |
 | EPOC | La exacerbación baja la PaCO₂ en vez de subirla, al revés de su propia procedencia |
 | Obesidad | El estado no cambia el peso ni la talla del paciente |
+| Cirrosis y ERC | Cirrosis sin circulación hiperdinámica; ERC G4–G5 sin acidosis ni anemia |

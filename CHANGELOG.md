@@ -1,14 +1,42 @@
 # Cambios
 
-## 1.0.0-rc.1 (candidata, 2026-12-01)
+## 1.0.0-rc.1 (candidata, 2026-12-02)
 
-Primera distribución fuera de Claude. Parte del motor v71 publicado como artefacto, sin cambios en sus resultados.
+Primera distribución fuera de Claude. Parte del motor v71 publicado como artefacto.
+
+### Distribución
 
 - **App de escritorio** (Windows, macOS, Linux) con Electron: funciona sin internet, guarda los registros del modo evaluación en un archivo de la carpeta de datos del usuario (respaldo e importación desde el menú Archivo) y guarda las planillas con el diálogo nativo.
 - **Tipografías incluidas** en la distribución en vez de cargarlas desde Google Fonts.
 - **Exportación de planillas** que funciona en cualquier navegador, no solo dentro de Claude.
 - **Uso previsto declarado** al abrir la aplicación, en el encabezado y en cada planilla exportada.
-- **Conducto de calibración v4** del índice de riesgo, probado de punta a punta con la demo abierta de MIMIC-IV 2.2 (98 pacientes, 10 muertes, γ = 0,19). El demo del simulador se regeneró con él.
-- **Baterías de validación** reunidas en el repositorio, más una batería de la app de escritorio y una de la calibración.
+- **Conducto de calibración v4** del índice de riesgo, probado de punta a punta con la demo abierta de MIMIC-IV 2.2 (98 pacientes, 10 muertes, γ = 0,19). Es una prueba del procedimiento, no una calibración.
 
-Pendiente antes de la versión 1.0.0: la revisión externa (ver docs/VALIDACION_EXTERNA.md) y el contraste con la literatura de las condiciones, las fichas sin fuente, la matriz de interacciones, pediatría, embarazo y soporte vital.
+### Contraste con la literatura
+
+Seis baterías nuevas, 138 criterios, 30 discrepancias declaradas (19 leves y 11 moderadas, ninguna grave). Todas corren con `bash val/test_todo.sh` y dejan su JSON en `val/`. Resumen en `docs/VALIDACION_EXTERNA.md`.
+
+- **Fichas**: 75 de las 89 con al menos una métrica contrastada contra la ficha técnica de la FDA (DailyMed, sección 12.3) o de la EMA y el Reino Unido (sección 5.2); **70 alcanzan nivel de evidencia A** (eran 51). Las 14 restantes quedan explicadas una por una en `docs/FUENTES_FICHAS.md`.
+- **Condiciones**: las 54 contrastadas, en tres tandas más la batería de cascadas.
+- **Interacciones**: los 7 inhibidores y 2 inductores inventariados; 5 pares con cociente de AUC publicado, todos dentro de 2 veces.
+- **Pediatría y embarazo**: maduración, alometría y cambios por trimestre contra Tracy 2005 y Pennell 2008.
+- **Terapias extracorpóreas**: TRRC, hemodiálisis y ECMO contra Boereboom 1999 y Shekar 2012.
+
+### Correcciones del motor
+
+- **Cetoacidosis diabética**: el estado añadía la hiperventilación de Kussmaul sin la acidosis que la causa, así que el paciente salía con pH 7,62 y bicarbonato normal. Ahora sube el gap aniónico 13 mmol/L y el motor deriva de ahí el bicarbonato (11) y el pH (7,28), dentro del consenso ADA/EASD 2024. La PaCO₂ que el modelo ya producía coincide con la compensación esperada de Winters.
+- **Buprenorfina**: la semivida era la terminal sublingual (30 h) y dejaba la depuración siete veces por debajo de la de su ficha endovenosa. Queda en 4,4 h.
+- **Octreotida**: absorción subcutánea demasiado lenta (ka 1,5 → 6 /h; la ficha describe el peak antes de 30 min).
+- **Idarucizumab**: volumen de distribución 0,06 → 0,127 L/kg (Vdss 8,9 L tras 5 g, ficha de Praxbind).
+- **Amilorida**: absorción oral demasiado rápida (ka 0,22 /h; peak a las 3–4 h en la ficha).
+- **Vancomicina en terapia de reemplazo renal**: el coeficiente de cribado se estimaba encadenando paso por membrana y fracción libre, lo que daba 0,39 frente al 0,73–0,89 medido, y dejaba su aclaramiento a la mitad. Las fichas ahora pueden declarar un cribado medido y manda sobre la estimación.
+- **Lesión renal aguda** estadio 1: la creatinina subía ×1,43, bajo el umbral de 1,5 veces de KDIGO. Ahora ×1,67.
+- **Falla hepática aguda**: amonio de 60 a 130 μmol/L.
+
+### Nuevo
+
+- **Módulo de hipotermia** (35 °C y 33 °C): baja la actividad del citocromo P450 un 14,5 % por grado bajo 37 °C, el punto medio del rango de 7 % a 22 % por grado que describe la revisión de Tortorici 2007. A 33 °C el AUC del midazolam sube 1,7 veces y el del fentanilo 1,4.
+
+### Pendiente antes de la versión 1.0.0
+
+La revisión externa por un par independiente (paquete en `docs/VALIDACION_EXTERNA.md`).

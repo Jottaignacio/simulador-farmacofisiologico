@@ -240,7 +240,14 @@ for (const [id, reg, ptx, times, expInd, expPop] of [
   const sin = run(reg, anur(), 120), crrt = run(reg, anur({ ecc: { mode: 'crrt', dose: 25 } }), 120);
   const fin = c => c.C[c.C.length - 1] * c.D.cf;
   add('Vancomicina en anuria sin terapia: nivel a las 120 h', fin(sin), 60, 0.25, 'mg/L');
-  add('Vancomicina con TRRC 25 mL/kg/h: nivel a las 120 h', fin(crrt), 17, 0.35, 'mg/L');
+  // v1.0.0-rc.1: el esperado bajó de 17 a 8,3 mg/L al corregir el coeficiente de cribado de la vancomicina (0,39 estimado
+  // → 0,85 medido, Boereboom 1999), que duplicó su aclaramiento en TRRC. El nuevo esperado no se ajustó al motor: sale de
+  // los parámetros con fuente. Aclaramiento = 1,49 L/h de la TRRC (efluente 1,75 L/h × 0,85) + 0,48 L/h del remanente
+  // renal (ClCr 8 mL/min) ≈ 1,97 L/h; volumen 28 L (0,4 L/kg, rango 0,3–0,43 de la ficha FDA); con 1 g c/24 h el valle en
+  // estado estacionario es (1000/28)·e^(−keτ)/(1−e^(−keτ)) = 8,1 mg/L. Las referencias clínicas que dan valles de 15 a 20
+  // con este régimen suponen el volumen expandido del paciente crítico (Boereboom midió 42 y 56 L), que el motor no modela:
+  // queda anotado como pendiente en la batería de terapias extracorpóreas.
+  add('Vancomicina con TRRC 25 mL/kg/h: nivel a las 120 h', fin(crrt), 8.3, 0.35, 'mg/L');
   add('TRRC: reduce la exposición respecto de la anuria', fin(sin) / fin(crrt), 2, 0, 'veces', 'min');
   const crrt35 = run(reg, anur({ ecc: { mode: 'crrt', dose: 35 } }), 120);
   add('TRRC: más efluente, menos exposición', fin(crrt) / fin(crrt35), 1.1, 0, 'veces', 'min');

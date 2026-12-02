@@ -590,7 +590,7 @@ const DRUGS = [
      propio fármaco, los parámetros anteriores (1 · 2,1 · 4), ajustados sin lazo, daban una respuesta de todo o nada: 0 % de
      pérdida con 1,5 g c/12 h y 92 % con 2 g c/12 h. Con 0,4 · 1,6 · 2 la respuesta es gradual a los 10 días:
      1 g c/12 h 0 % · 1,5 g c/12 h 2 % · 2 g c/12 h 25 % (valle 35 mg/L; objetivo de calibración 28 %) · 1,5 g c/8 h 57 %. Calibrado. */
-  { id: 'vancomicina', mw: 1449.3, n: 'Vancomicina', g: 'ai', route: 'ivc', dur: 1, alt: { inf: { ru: 'mgkgh', u: 'mg/kg/h', d: 1.3, r: [0.3, 4] } }, u: 'mg', d: 1000, r: [250, 4000], tau: 12, mode: 'repetida', F: 1, vd: 0.4, th: 5, path: { renal: 0.9, plasma: 0.1 }, cu: 'mg/L', cf: 1, ref: [10, 20], refL: 'meta AUC24 400–600 (CIM 1); el valle ya no es meta (Rybak 2020)', tox: 30, toxL: 'nefrotoxicidad', pb: 50,
+  { id: 'vancomicina', scm: 0.85 /* coeficiente de cribado medido: 0,73–0,86 in vitro con filtros PAN y 0,88–0,89 en pacientes críticos (Boereboom, Intensive Care Med 1999, doi 10.1007/s001340051018). La estimación por paso y fracción libre daba 0,39 */, mw: 1449.3, n: 'Vancomicina', g: 'ai', route: 'ivc', dur: 1, alt: { inf: { ru: 'mgkgh', u: 'mg/kg/h', d: 1.3, r: [0.3, 4] } }, u: 'mg', d: 1000, r: [250, 4000], tau: 12, mode: 'repetida', F: 1, vd: 0.4, th: 5, path: { renal: 0.9, plasma: 0.1 }, cu: 'mg/L', cf: 1, ref: [10, 20], refL: 'meta AUC24 400–600 (CIM 1); el valle ya no es meta (Rybak 2020)', tox: 30, toxL: 'nefrotoxicidad', pb: 50,
     tg: [['PGW', -1, 0.3, 2], ['NEPHTOX', 0.4, 1.6, 2], ['OTOTOX', 1, 3, 4], ['HIST', 1, 2.44, 3]],   // v64: la reacción de infusión no es alérgica sino degranulación directa del mastocito (MRGPRX2) y depende de la velocidad (Zhu 2022, doi 10.1007/s12016-021-08919-5)
     iiv: { cl: 0.27, v: 0.25, src: 'Staatz 2006 (CL 27 %); V aproximado' },
     pkpd: { idx: 'auc', tgt: 400, fu: 1, bp: [['S. aureus (CIM por microdilución)', 1], ['S. aureus, CIM 2 (límite EUCAST)', 2]] },
@@ -2005,10 +2005,14 @@ function eccCL(c, ecc, t) {
   if (!ecc || !ecc.mode || ecc.mode === 'none' || c.kind === 'l') return 0;
   const D = c.D, pass = eccPass(D), fu = eccFu(D, c.fuR);
   if (pass < 1e-3) return 0;
-  if (ecc.mode === 'crrt') return ecc.qeff * fu * pass * (ecc.sc != null ? ecc.sc : 1);
+  // v1.0.0-rc.1: si la ficha trae un coeficiente de cribado medido (scm), manda sobre la estimación por paso y
+  // fracción libre. Encadenar ambos factores penaliza dos veces a los fármacos cuyo cribado publicado se mide sobre la
+  // concentración total y cuya unión a proteínas baja en el paciente crítico (vancomicina: estimado 0,39, medido 0,73–0,89).
+  const scEff = D.scm != null ? D.scm : fu * pass;
+  if (ecc.mode === 'crrt') return ecc.qeff * scEff * (ecc.sc != null ? ecc.sc : 1);
   // hemodiálisis intermitente: solo durante la sesión
   const per = ecc.ivl || 48, dur = ecc.dur || 4, ph = ((t - (ecc.t0 || 0)) % per + per) % per;
-  return ph < dur ? ECCK.hdCL * fu * pass : 0;
+  return ph < dur ? ECCK.hdCL * scEff : 0;
 }
 const eccOn = (ecc, t) => !!ecc && ecc.mode === 'crrt' || (!!ecc && ecc.mode === 'hd' && (((t - (ecc.t0 || 0)) % (ecc.ivl || 48) + (ecc.ivl || 48)) % (ecc.ivl || 48)) < (ecc.dur || 4));
 // partición del fármaco al circuito de ECMO (tubuladura de PVC y membrana de polimetilpenteno):
@@ -2482,6 +2486,7 @@ const CSRC = {
   obes: { t: 'cal', s: 'Obesidad: el motor no la trata como una condición con desviaciones propias del monitor, sino a través de la composición corporal (masa libre de grasa por Janmahasatian, volúmenes y flujos por ICRP 89), que es donde está la procedencia. Ver la batería 13. Las desviaciones del monitor propias de la obesidad no se aplican: lo que cambia es la composición, y la fracción de masa magra con que escala el aclaramiento es calibración sobre la ecuación de Janmahasatian.' },
   bche: { t: 'cal', s: 'Déficit de butirilcolinesterasa: la actividad plasmática queda en 0,4 de lo normal en el heterocigoto y en 0,05 en el homocigoto, y con eso la succinilcolina y el mivacurio prolongan su efecto. El orden de magnitud es el que se describe para las variantes atípicas, pero los dos números son calibración. La hepatopatía baja además la enzima con la raíz de la función hepática, también calibrada.' },
   g6pd: { t: 'cal', s: 'Déficit de glucosa-6-fosfato deshidrogenasa: el motor lo usa como condición que habilita la hemólisis por fármacos oxidantes y que contraindica el azul de metileno, que es la conducta establecida. La magnitud de la hemólisis es calibración.' },
+  hipoterm: { t: 'pub', s: 'Hipotermia terapéutica o accidental. La magnitud del efecto sobre la depuración viene de Tortorici, Kochanek y Poloyac, Crit Care Med 2007 (revisión de 21 estudios): la hipotermia leve a moderada baja el aclaramiento sistémico de los fármacos metabolizados por citocromo P450 entre un 7 % y un 22 % por cada grado bajo 37 °C durante el enfriamiento. El motor aplica el punto medio de ese rango, 14,5 % por grado, compuesto por grado y solo sobre las vías de citocromo: a 33 °C queda en 0,53 de la actividad normal. Lo demás es calibración de dirección: bradicardia proporcional al descenso térmico y riesgo arrítmico aumentado a 30 °C, que es el rango donde se describe la fibrilación ventricular por frío. La depuración renal no se modifica porque la revisión citada no da una magnitud para ella, y la pérdida de potencia farmacodinámica que esa misma revisión describe no está modelada. No hay estado de hipotermia accidental profunda porque el monitor tiene piso de 33 °C.', doi: '10.1097/01.ccm.0000281517.97507.6e' },
   hm: { t: 'cal', s: 'Susceptibilidad a hipertermia maligna por variante del RYR1: condición que habilita la cascada de hipertermia maligna con los halogenados y la succinilcolina, y que indica dantroleno. La secuencia es la descrita; la velocidad de la cascada y los umbrales son calibración.' },
   hipo: { t: 'cal', s: 'Hipotiroidismo: baja la glucuronidación (factor 0,8 sobre UGT1A1, UGT2B7 y UGT1A9), el metabolismo basal y la frecuencia cardíaca. La dirección está descrita (la hormona tiroidea regula la expresión de las UGT y el gasto metabólico); las magnitudes son calibración.' },
   hiper: { t: 'cal', s: 'Hipertiroidismo: sube la glucuronidación (factor 1,2 sobre las mismas UGT), el metabolismo basal, la frecuencia y el temblor. Mismo respaldo que el hipotiroidismo: dirección descrita, magnitudes calibradas.' },
@@ -2563,6 +2568,7 @@ const CONDS = [
   { id: 'constip', g: 'gi', n: 'Constipación', o: ['intestino'], st: { leve: 'Leve', sev: 'Severa (impactación)' } },
   { id: 'embarazo', g: 'ot', n: 'Complicación obstétrica', o: ['utero'], st: { parto: 'Trabajo de parto', pe: 'Preeclampsia severa', hpp: 'Hemorragia posparto' }, preg: 1 },
   { id: 'hm', g: 'ot', n: 'Susceptibilidad a hipertermia maligna (variante RYR1)', o: ['musculo'], st: { sus: 'Variante patogénica de RYR1 (susceptible)' } },
+  { id: 'hipoterm', g: 'ot', n: 'Hipotermia (terapéutica o accidental)', o: ['snc', 'corazon', 'higado'], st: { leve: 'Leve, 35 °C (control dirigido de temperatura)', mod: 'Moderada, 33 °C (hipotermia terapéutica tras paro cardíaco)' } },
   { id: 'bche', g: 'ot', n: 'Déficit de butirilcolinesterasa (pseudocolinesterasa)', o: ['musculo'], st: { par: 'Parcial (heterocigoto, ≈ 45 % de actividad)', sev: 'Grave (homocigoto atípico, ≈ 4 %)' } },
   { id: 'g6pd', g: 'ot', n: 'Déficit de G6PD', o: ['linfa', 'vasos'], st: { def: 'Déficit (variante A⁻ o mediterránea)' } },
   { id: 'atdef', g: 'ot', n: 'Déficit de antitrombina', o: ['vasos'], st: { par: 'Parcial (≈ 50 %)', sev: 'Grave (≈ 25 %)' } },
@@ -2767,6 +2773,12 @@ function patientModel0(pt) {
   if ((x = s('hipo')) && x !== 'comp') ['UGT1A1', 'UGT2B7', 'UGT1A9'].forEach(k => m2(k, 0.8));
   if ((x = s('hiper')) && x !== 'comp') ['UGT1A1', 'UGT2B7', 'UGT1A9'].forEach(k => m2(k, 1.2));
   if ((x = s('desnut'))) { add('bunUp', x === 'mod' ? 8 : 18); M.gsh *= x === 'mod' ? 0.7 : 0.45; m2('SULT1A1', x === 'mod' ? 0.85 : 0.6); M.alb = Math.min(M.alb, x === 'mod' ? 3.2 : 2.5); M.hep *= x === 'mod' ? 0.95 : 0.85; if (x !== 'mod') { add('glu', -10); add('k', -0.3); add('mg', -0.2); } }
+  if ((x = s('hipoterm'))) {   // Tortorici 2007: −7 % a −22 % del aclaramiento por citocromo por grado bajo 37 °C; el motor usa el punto medio
+    const T = x === 'leve' ? 35 : 33, dT = 37 - T, fCyp = Math.pow(1 - 0.145, dT);
+    const cy = {}; ['CYP3A4', 'CYP2D6', 'CYP2C9', 'CYP2C19', 'CYP2E1', 'CYP2B6'].forEach(k => (cy[k] = fCyp * ((M.cyp && M.cyp[k]) || 1)));
+    M.cyp = Object.assign(M.cyp || {}, cy);
+    add('temp', T - 36.8); add('hr', -0.12 * dT);
+  }
   if ((x = s('oh'))) { if (x === 'cron') { M.gsh *= 0.6; M.cyp = Object.assign(M.cyp || {}, { CYP2E1: 2.2 * ((M.cyp && M.cyp.CYP2E1) || 1) }); add('alt', 25); add('alp', 20); mul(M.sens, 'NAPQI', 1.3); } }
   if (pt.age === 'mayor') ['UGT1A1', 'UGT2B7', 'UGT1A9', 'SULT1A1'].forEach(k => m2(k, 0.9));
   if (pt.age === 'emb') { const f = { 1: 0.3, 2: 0.7, 3: 1 }[pt.trim || 3] || 1; m2('UGT1A9', 1 + 1.0 * f); m2('UGT2B7', 1 + 0.4 * f); m2('UGT1A1', 1 + 0.3 * f); }

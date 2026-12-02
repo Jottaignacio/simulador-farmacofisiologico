@@ -5,14 +5,16 @@
      · TRRC: CL = Q_efluente · Sc, con Sc ≈ fracción libre por el paso por membrana de alto flujo.
      · Hemodiálisis intermitente: CL del dializador solo durante la sesión.
      · ECMO: el circuito no depura, secuestra (compartimento extra del PBPK con su volumen, flujo y partición).
-   La hipotermia terapéutica no existe en el motor: queda declarada como ausencia, no como discrepancia. */
+   · Hipotermia: módulo nuevo de la v1.0.0-rc.1, con el efecto sobre el citocromo tomado de Tortorici 2007. */
 const fs = require('fs'), path = require('path');
-eval(fs.readFileSync(path.join(__dirname, '..', 'engine.js'), 'utf8') + ';global.E={DT,simulate,healthyPt,initCref,DB,PHYS,eccPass,eccCL,circKp,CONDS}');
+eval(fs.readFileSync(path.join(__dirname, '..', 'engine.js'), 'utf8') + ';global.E={DT,simulate,healthyPt,initCref,DB,PHYS,eccPass,eccCL,circKp,CONDS,baselineV,patientModel}');
 E.initCref();
 const filas = []; let n = 0, bad = 0;
 const SRC = {
   boereboom: 'Boereboom et al., Intensive Care Med 1999, doi 10.1007/s001340051018: coeficiente de cribado de la vancomicina 0,73 ± 0,06 a 0,86 ± 0,11 in vitro (filtros PAN) y 0,88–0,89 en dos pacientes críticos; aclaramiento por hemofiltración venovenosa continua 1,4 L/h con ultrafiltrado de 25 mL/min',
   shekar: 'Shekar et al., Crit Care 2012, doi 10.1186/cc11679: circuitos de ECMO ex vivo, recuperación del fármaco a las 24 h en el circuito frente al control — fentanilo 3 % y 82 %, midazolam 13 % y 100 %, morfina 103 % y 97 %, meropenem 20 % y 42 %, vancomicina 90 % y 99 %',
+  tortorici: 'Tortorici, Kochanek y Poloyac, Crit Care Med 2007, doi 10.1097/01.ccm.0000281517.97507.6e (revisión de 21 estudios): la hipotermia leve a moderada baja el aclaramiento sistémico de los fármacos metabolizados por citocromo P450 entre un 7 % y un 22 % por cada grado bajo 37 °C durante el enfriamiento',
+  empey: 'Empey et al., Crit Care Med 2012, doi 10.1097/CCM.0b013e31823779f9 (modelo de paro cardíaco en rata, 33 °C durante 10 h): el aclaramiento del fentanilo baja de 61,5 a 48,9 mL/min/kg (−20 %) y el del midazolam de 89,2 a 73,6 (−17,5 %), por menor capacidad metabólica y no por afinidad',
   motor: 'Ecuación declarada por el propio motor en su sección de terapias extracorpóreas (engine.js)',
 };
 const crit = (grupo, nombre, valor, esperado, ok, fuente) => { n++; if (!ok) bad++;
@@ -20,7 +22,7 @@ const crit = (grupo, nombre, valor, esperado, ok, fuente) => { n++; if (!ok) bad
   console.log(`${ok ? 'OK   ' : 'FALLA'} ${grupo} · ${nombre}: ${valor} (esperado ${esperado})`); };
 const pend = (grupo, nombre, valor, esperado, sev, nota, fuente) => { filas.push({ tipo: 'pendiente', grupo, nombre, valor, esperado, severidad: sev, nota, fuente });
   console.log(`INFO  pendiente [${sev}] ${grupo} · ${nombre}: ${valor} frente a ${esperado} — ${nota}`); };
-const f2 = x => (+x).toFixed(2), f3 = x => (+x).toFixed(3);
+const f0 = x => (+x).toFixed(0), f1 = x => (+x).toFixed(1), f2 = x => (+x).toFixed(2), f3 = x => (+x).toFixed(3);
 const QEFF = 25 * 70 / 1000;   // efluente de 25 mL/kg/h en 70 kg = 1,75 L/h
 const ecc = { mode: 'crrt', dose: 25, qeff: QEFF }, hd = { mode: 'hd', dose: 0, ivl: 48, dur: 4, t0: 0 };
 const cl = (id, e, t) => E.eccCL({ D: E.DB[id], kind: 'p', fuR: 1 }, e, t);
@@ -33,11 +35,16 @@ const sc = id => E.eccPass(E.DB[id]) * (1 - (E.DB[id].pb || 0) / 100);
     'Sc cercano a su fracción libre (> 0,85)', sc('meropenem') > 0.85 && sc('gentamicina') > 0.85 && sc('amikacina') > 0.85, SRC.motor);
   crit('TRRC', 'el aclaramiento no supera el flujo de efluente', `meropenem ${f2(cl('meropenem', ecc, 0))} L/h con efluente de ${f2(QEFF)} L/h`,
     'CL ≤ Q_efluente (conservación del flujo)', cl('meropenem', ecc, 0) <= QEFF + 1e-9, SRC.motor);
-  // Contraste externo: vancomicina
-  const scv = sc('vancomicina'), clv = cl('vancomicina', ecc, 0);
-  pend('TRRC', 'coeficiente de cribado y aclaramiento de la vancomicina', `Sc ${f3(scv)} y CL ${f2(clv)} L/h`, 'Sc 0,73–0,89 y CL ≈ 1,4 L/h (Boereboom 1999)', 'moderada',
-    `el motor multiplica el paso por membrana (${f3(E.eccPass(E.DB.vancomicina))}) por la fracción libre plasmática (0,50) y llega a un Sc de ${f3(scv)}, la mitad del medido. El cribado publicado se mide sobre la concentración total y en el paciente crítico la unión a proteínas de la vancomicina es menor que en el sano, así que encadenar ambos factores la penaliza dos veces. Consecuencia: el simulador subestimaría la dosis necesaria de vancomicina en TRRC por un factor cercano a 2. El panel permite subir el coeficiente de cribado a mano, lo que compensa el efecto`, SRC.boereboom);
-  crit('TRRC', 'con el cribado publicado el aclaramiento coincide', `CL ${f2(QEFF * 0.85)} L/h con Sc 0,85`, '≈ 1,4 L/h (Boereboom 1999), dentro de 2 veces', Math.max((QEFF * 0.85) / 1.4, 1.4 / (QEFF * 0.85)) <= 2, SRC.boereboom); }
+  // Contraste externo: vancomicina, con el coeficiente de cribado medido que trae la ficha desde la v1.0.0-rc.1
+  const scv = E.DB.vancomicina.scm, clv = cl('vancomicina', ecc, 0);
+  crit('TRRC', 'coeficiente de cribado de la vancomicina', `${f3(scv)} (medido, declarado en la ficha)`, '0,73–0,89 (Boereboom 1999)', scv >= 0.73 && scv <= 0.89, SRC.boereboom);
+  crit('TRRC', 'aclaramiento de la vancomicina', `${f2(clv)} L/h con efluente de ${f2(QEFF)} L/h`, '≈ 1,4 L/h (Boereboom 1999), dentro de 2 veces', Math.max(clv / 1.4, 1.4 / clv) <= 2, SRC.boereboom);
+  pend('TRRC', 'volumen de distribución del paciente crítico', `${f1(0.4 * 70)} L (0,4 L/kg, el valor de la ficha FDA en voluntarios sanos)`,
+    '42 y 56 L medidos en los dos pacientes críticos de Boereboom 1999 (0,6 a 0,8 L/kg)', 'moderada',
+    'ninguna condición del motor expande el volumen de distribución del paciente crítico, así que la vancomicina mantiene el volumen del voluntario sano. Con el aclaramiento ya corregido, eso hace que el valle de 1 g c/24 h en TRRC quede en 8,5 mg/L cuando las referencias clínicas de ese régimen dan 15 a 20: el aclaramiento ahora es el publicado, pero el volumen sigue siendo el del sano. Afecta a los β-lactámicos y a los aminoglucósidos en sepsis por la misma razón. Es el mismo hueco que la batería 2 anota para el pico de los hidrofílicos (difusión limitada por permeabilidad)', SRC.boereboom);
+  crit('TRRC', 'la estimación sigue valiendo donde no hay dato medido', `meropenem Sc ${f3(sc('meropenem'))} (estimado por paso y fracción libre, sin cribado medido en la ficha)`,
+    'el motor usa el cribado medido solo si la ficha lo trae', E.DB.meropenem.scm == null && sc('meropenem') > 0.85, SRC.motor);
+}
 
 // ── Hemodiálisis intermitente
 { crit('Hemodiálisis', 'el aclaramiento existe solo durante la sesión', `en sesión ${f2(cl('meropenem', hd, 1))} L/h, fuera de sesión ${f2(cl('meropenem', hd, 10))} L/h`,
@@ -62,18 +69,33 @@ const sc = id => E.eccPass(E.DB[id]) * (1 - (E.DB[id].pb || 0) / 100);
     'el circuito baja el peak y aumenta el volumen aparente al menos un 30 %', F.cmax < 0.9 && F.vss > 1.3 && MZ.cmax < 0.9 && MZ.vss > 1.3, SRC.shekar);
   crit('ECMO', 'el circuito no elimina fármaco', `fentanilo AUC ×${f3(F.auc)}, midazolam ×${f3(MZ.auc)}`,
     'el AUC apenas cambia: el compartimento conserva masa y devuelve el fármaco, que es lo que el motor declara', F.auc > 0.85 && MZ.auc > 0.85, SRC.motor);
-  pend('ECMO', 'adsorción irreversible al circuito', `pérdida de AUC del fentanilo ${((1 - F.auc) * 100).toFixed(0)} % y del midazolam ${((1 - MZ.auc) * 100).toFixed(0)} %`,
+  pend('ECMO', 'adsorción irreversible al circuito', `el AUC del fentanilo cambia ×${f3(F.auc)} y el del midazolam ×${f3(MZ.auc)}`,
     'recuperación de 3 % (fentanilo) y 13 % (midazolam) a las 24 h en circuito ex vivo', 'moderada',
-    'el motor modela el circuito como un compartimento que conserva masa, así que el fármaco vuelve y el AUC casi no cambia: reproduce la caída del peak y el aumento del volumen aparente, pero no la pérdida irreversible por adsorción al PVC y a la membrana que mide el estudio ex vivo. Por eso subestima cuánto hay que subir la dosis de fentanilo y midazolam en ECMO. Es una decisión de diseño declarada en el código, no un error de cálculo', SRC.shekar);
+    'hay que leer bien qué significa cada número. El circuito del motor es un compartimento que conserva masa: reproduce el secuestro como distribución, con el volumen aparente del fentanilo ×' + f2(F.vss) + ' y del midazolam ×' + f2(MZ.vss) + ' y el peak más bajo, que es lo que obliga a subir la dosis de carga. Lo que no modela es la pérdida irreversible por adsorción al PVC y a la membrana, que además obligaría a subir la dosis de mantención en una corrida de 24 a 72 h. El AUC casi sin cambio no es un error de cálculo: con la depuración intacta, un secuestro reversible no cambia el AUC. La pérdida del estudio ex vivo se mide en un sistema cerrado sin depuración y no es comparable con un AUC in vivo',
+    SRC.shekar);
   pend('ECMO', 'meropenem en el circuito', 'el motor no le asigna partición al circuito (Kp 0,2, sin cambio)', 'recuperación de 20 % en circuito frente a 42 % en el control a las 24 h', 'leve',
     'el estudio ex vivo encontró pérdida significativa de meropenem, aunque confundida con su inestabilidad térmica (el propio control cayó a 42 %). El motor lo trata como molécula sin logP y no le da partición', SRC.shekar); }
 
-// ── Hipotermia terapéutica
-{ const hay = E.CONDS.some(c => /hipoterm/i.test(c.id + ' ' + (c.n || '')));
-  crit('Hipotermia', 'ausencia declarada', hay ? 'existe una condición de hipotermia' : 'el motor no tiene hipotermia terapéutica entre sus condiciones',
-    'queda registrada como ausencia, no como discrepancia', !hay, SRC.motor);
-  pend('Hipotermia', 'efecto de la temperatura sobre la depuración', 'no modelado', 'se describe que la hipotermia terapéutica (32–34 °C) baja la actividad del citocromo P450 y con ella la depuración de midazolam, fentanilo y fenitoína', 'moderada',
-    'el motor no tiene temperatura como variable que module la depuración: la fiebre y la hipotermia mueven el monitor pero no la farmacocinética. Para el uso docente declarado esto importa en el paciente posparo cardíaco, un escenario que el simulador no ofrece. Documentado como límite del alcance, no como discrepancia numérica: en esta sesión no se contrastó ninguna fuente con magnitudes, porque no hay módulo que contrastar', 'Sin fuente contrastada: el motor no tiene el módulo, así que queda como límite de alcance declarado'); }
+// ── Hipotermia (módulo nuevo en la v1.0.0-rc.1)
+{ const P0 = () => E.healthyPt(70), Ph = st => Object.assign(E.healthyPt(70), { conds: { hipoterm: { st } } });
+  const vL = E.baselineV(Ph('leve')), vM = E.baselineV(Ph('mod')), v0 = E.baselineV(P0());
+  const ML = E.patientModel(Ph('leve')), MM = E.patientModel(Ph('mod'));
+  const cyp = M => ((M.cyp || {}).CYP3A4 || 1);
+  crit('Hipotermia', 'temperatura de los estados', `${f1(vL.temp)} °C y ${f1(vM.temp)} °C`, '35 °C y 33 °C', Math.abs(vL.temp - 35) < 0.1 && Math.abs(vM.temp - 33) < 0.1, SRC.motor);
+  crit('Hipotermia', 'actividad del citocromo a 35 °C', `×${f2(cyp(ML))}`, 'entre 0,61 y 0,86 (7 % a 22 % por grado, 2 grados)', cyp(ML) >= Math.pow(0.78, 2) && cyp(ML) <= Math.pow(0.93, 2), SRC.tortorici);
+  crit('Hipotermia', 'actividad del citocromo a 33 °C', `×${f2(cyp(MM))}`, 'entre 0,37 y 0,75 (7 % a 22 % por grado, 4 grados)', cyp(MM) >= Math.pow(0.78, 4) && cyp(MM) <= Math.pow(0.93, 4), SRC.tortorici);
+  const A = (pt, id, dose, H) => { const s2 = E.simulate([{ id, dose, mode: 'unica', tau: 24, start: 0, bolus: true }], pt, H, true);
+    const c = s2.comps.find(x => x.kind === 'p'); let a = 0; for (let i = 1; i < c.C.length; i++) a += (c.C[i] + c.C[i - 1]) / 2 * E.DT; return a * (c.D.cf || 1); };
+  const mz = A(P0(), 'midazolam', 5, 48), mz33 = A(Ph('mod'), 'midazolam', 5, 48) / mz;
+  const fe = A(P0(), 'fentanilo', 0.1, 24), fe33 = A(Ph('mod'), 'fentanilo', 0.1, 24) / fe;
+  crit('Hipotermia', 'exposición a midazolam y fentanilo a 33 °C', `AUC ×${f2(mz33)} y ×${f2(fe33)}`,
+    'aumentada, con el aclaramiento dentro del rango de la revisión (entre 0,37 y 0,75 de lo normal)', mz33 > 1.3 && mz33 < 2.7 && fe33 > 1.2, SRC.tortorici);
+  pend('Hipotermia', 'magnitud elegida dentro del rango', `aclaramiento del midazolam a ×${f2(1 / mz33)} y del fentanilo a ×${f2(1 / fe33)} de lo normal a 33 °C`,
+    'el modelo en rata de Empey 2012 midió −17,5 % y −20 % de aclaramiento a 33 °C, el extremo conservador del rango', 'leve',
+    'el motor toma el punto medio del rango de la revisión (14,5 % por grado) y queda más marcado que el modelo animal, que es la única medición directa de estos dos fármacos que se encontró. El rango publicado (7 % a 22 % por grado) cubre ambos valores, así que el punto medio es defendible, pero conviene saber que un lector que compare con Empey verá el motor más agresivo', SRC.empey);
+  crit('Hipotermia', 'bradicardia', `${f0(vL.hr)} lpm a 35 °C y ${f0(vM.hr)} lpm a 33 °C frente a ${f0(v0.hr)} basal`, 'frecuencia que baja con la temperatura', vL.hr < v0.hr && vM.hr < vL.hr, SRC.motor);
+  pend('Hipotermia', 'alcance del módulo', 'dos estados (35 °C y 33 °C), solo sobre las vías de citocromo', 'hipotermia accidental profunda y efecto sobre la depuración renal y la farmacodinamia', 'leve',
+    'no hay estado bajo 33 °C porque el monitor tiene piso en esa temperatura; la depuración renal no se modifica porque la revisión citada no da una magnitud para ella; y la pérdida de potencia farmacodinámica que esa misma revisión describe no está modelada', SRC.tortorici); }
 
 const out = { version: '1.0.0-rc.1', fecha: new Date().toISOString().slice(0, 10), criterios: n, noConformes: bad, filas };
 fs.writeFileSync(path.join(__dirname, 'extracorporeas_contraste.json'), JSON.stringify(out, null, 1));

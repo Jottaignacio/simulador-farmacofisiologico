@@ -1,6 +1,6 @@
 # Simulador Farmacofisiológico
 
-Simulador docente de farmacocinética fisiológica (PBPK) y farmacodinamia por sistemas. Cada fármaco recorre dosis → concentración plasmática → tejidos → ocupación de dianas → respuesta de órganos, sobre un paciente configurable (edad, peso, composición corporal, genotipo CYP y 53 condiciones clínicas).
+Simulador docente de farmacocinética fisiológica (PBPK) y farmacodinamia por sistemas. Cada fármaco recorre dosis → concentración plasmática → tejidos → ocupación de dianas → respuesta de órganos, sobre un paciente configurable (edad, peso, composición corporal, genotipo CYP y 54 condiciones clínicas).
 
 > **Uso docente, cualitativo/semicuantitativo.** No está destinado a diagnosticar, tratar ni ajustar dosis de pacientes reales.
 

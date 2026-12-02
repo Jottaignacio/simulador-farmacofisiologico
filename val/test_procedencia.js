@@ -1,7 +1,7 @@
 'use strict';
 /* Batería 17 — procedencia de las condiciones clínicas y explicación del rango de referencia de las fichas (v70–v71;
    reescrita desde su especificación en 1.0.0-rc.1, porque el script original no se conservó). Uso: node val/test_procedencia.js
-   · las 53 condiciones declaran procedencia con una de tres etiquetas que no se mezclan: valor publicado (pub),
+   · las 54 condiciones declaran procedencia con una de tres etiquetas que no se mezclan: valor publicado (pub),
      criterio de clasificación (clas) o calibración del modelo (cal);
    · pub y clas nombran su fuente; cal lo dice sin disfrazarse de dato;
    · las condiciones prioritarias de la línea 3 llevan una explicación larga, no una línea;
