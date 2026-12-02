@@ -2,14 +2,14 @@
 Uso: python3 -I val/test_evidencia.py   (después de val/lit.py, que deja val/lit_actual.json)
 Regla del motor (engine.js, EVID_PK): A = la curva del fármaco cae dentro de 2 veces de valores publicados NO usados para
 calibrarla; B = mecanismo exploratorio. Aquí: A si el fármaco tiene al menos una métrica independiente (no está en
-FIT_TMAX, FIT_TH ni FIT_AUC de ref.py, ni en CALIBRATED) y todas sus métricas caen dentro de 2 veces; desflurano e
+FIT_TMAX, FIT_TH, FIT_AUC ni FIT_VSS de ref.py, ni en CALIBRATED) y todas sus métricas caen dentro de 2 veces; desflurano e
 isoflurano son A por la captación medida de Yasuda 1991 (val/test_cerebro.js)."""
 import json, os, subprocess, sys
 here = os.path.dirname(os.path.abspath(__file__)); root = os.path.dirname(here)
 sys.path.insert(0, os.path.join(here, 'lit'))
-from ref import FIT_TMAX, FIT_TH, FIT_AUC, CALIBRATED
+from ref import FIT_TMAX, FIT_TH, FIT_AUC, FIT_VSS, CALIBRATED
 L = json.load(open(os.path.join(here, 'lit_actual.json')))
-fit = {'Tmax': FIT_TMAX, 't½': FIT_TH, 'AUC': FIT_AUC}
+fit = {'Tmax': FIT_TMAX, 't½': FIT_TH, 'AUC': FIT_AUC, 'Vss': FIT_VSS}
 by = {}
 for r in L['filas']:
     e = max(r['err'], 1 / r['err']); indep = r['id'] not in CALIBRATED and r['id'] not in fit.get(r['m'], set())

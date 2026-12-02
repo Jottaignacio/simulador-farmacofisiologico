@@ -58,6 +58,31 @@ REF = {
  'amilorida': dict(tmax=(3, 4), th=(6, 9), src='Ficha FDA amilorida (pico plasmático a las 3–4 h; t½ 6–9 h)', url=L('5eedadbd-9be9-b920-e063-6394a90afa68')),
  'trimetoprim': dict(cmax=(1.0, 100), tmax=(1, 4), th=(8, 10), src='Ficha FDA trimetoprim (100 mg oral: Cmax ≈ 1,0 μg/mL a las 1–4 h; t½ 8–10 h)', url=L('e53ccf1b-315f-4454-824e-f69769908597')),
  'fenitoina': dict(th=(7, 42), src='Ficha FDA fenitoína (oral, t½ media 22 h, dosis-dependiente)', url=L('46d5c0d1-a97b-46d9-8cf4-994780673337')),
+ # 1.0.0-rc.1 (1 dic 2026): segunda tanda, fichas técnicas EMA/MHRA (eMC, sección 5.2) y FDA (DailyMed/Drugs@FDA)
+ 'metadona': dict(th=(15, 40), src='SmPC Reino Unido metadona inyectable 5.2 (t½ 15–40 h)', url='https://www.medicines.org.uk/emc/product/3578/smpc'),
+ 'buprenorfina': dict(th=(1.2, 7.2), vss=6.14, src='Ficha FDA Buprenex (0,3 mg EV posoperatorio: t½ 1,2–7,2 h, media 2,2); ficha FDA Butrans 12.3 (Vd EV ≈ 430 L)', url='https://www.accessdata.fda.gov/drugsatfda_docs/label/2022/018401s026lbl.pdf'),
+ 'octreotida': dict(tmax=(0.1, 0.5), th=1.67, vss=0.27, src='SmPC Reino Unido octreotida 5.2 (s.c.: pico antes de 30 min; Vd 0,27 L/kg; CL 160 mL/min; t½ 100 min)', url='https://www.medicines.org.uk/emc/product/13627/smpc'),
+ 'dantroleno': dict(th=(9, 11), vss=0.70, src='SmPC Reino Unido Agilus 5.2 (Vd 49,2 L tras 120 mg EV; t½ 9–11 h; Cmax en sangre total 4,2 µg/mL tras 2,4 mg/kg)', url='https://www.medicines.org.uk/emc/product/15912/smpc'),
+ 'hidrocortisona': dict(cmax=(185.4, 40), th=(1.3, 1.9), vss=(0.30, 0.54), src='SmPC Reino Unido hidrocortisona 100 mg inyectable 5.2, tabla 2 (5–40 mg EV: pico a 10 min 1854 ng/mL con 40 mg; Vdss 20,7–37,5 L; t½ 1,3–1,9 h; no lineal)', url='https://www.medicines.org.uk/emc/product/14379/smpc'),
+ 'insulina': dict(tmax=(1.5, 2.5), th=(2, 5), src='SmPC Reino Unido Actrapid 5.2 (s.c.: Cmax a 1,5–2,5 h; t½ aparente 2–5 h, limitada por la absorción)', url='https://www.medicines.org.uk/emc/product/3849/smpc'),
+ 'succinilcolina': dict(th=(0.00325, 0.0046), vss=(0.0056, 0.0164), src='SmPC Reino Unido suxametonio 5.2 (1 y 2 mg/kg: t½ 16,6 y 11,7 s; Vd 16,4 y 5,6 mL/kg; DE muy amplias)', url='https://www.medicines.org.uk/emc/product/5189/smpc'),
+ 'salbutamol': dict(th=(4, 6), src='SmPC Reino Unido Ventolin Evohaler 5.2 (t½ EV 4–6 h)', url='https://www.medicines.org.uk/emc/product/850/smpc'),
+ # prednisona: se contrasta la prednisolona, que es la fracción activa medida por la ficha del simulador
+ 'prednisona': dict(tmax=(1, 3), th=3, src='SmPC Reino Unido prednisolona comprimidos 5.2 (pico a 1–3 h; t½ plasmática ≈ 3 h)', url='https://www.medicines.org.uk/emc/product/14314/smpc'),
+ 'naloxona': dict(th=(1, 1.5), vss=2.0, src='SmPC Reino Unido naloxona 400 µg/mL 5.2 (Vss ≈ 2 L/kg; t½ 1–1,5 h; CL 22 mL/min/kg)', url='https://www.medicines.org.uk/emc/product/8967/smpc'),
+ 'flumazenil': dict(th=(0.67, 1.33), vss=(0.9, 1.1), src='SmPC Reino Unido flumazenil 5.2 (Vss 0,9–1,1 L/kg; t½ 40–80 min)', url='https://www.medicines.org.uk/emc/product/6300/smpc'),
+ 'atropina': dict(th=(2, 5), src='SmPC Reino Unido atropina 1 mg/mL 5.2 (t½ 2–5 h)', url='https://www.medicines.org.uk/emc/product/3587/smpc'),
+ 'pralidoxima': dict(th=(1.23, 3.0), src='Ficha FDA Protopam (t½ aparente 74–77 min; ≈ 3 h tras 1 g IM) y DuoDote (107–153 min)', url=L('2741d8fd-51c2-46be-880b-99f2b20a6137')),
+ 'nac': dict(th=5.6, vss=0.47, src='Ficha FDA Acetadote 12.3 (Vdss 0,47 L/kg; t½ terminal 5,6 h)', url=L('472f158a-5ab9-4308-8e49-1116e6ea3d39')),
+ 'glucagon': dict(th=(0.05, 0.1), src='SmPC Reino Unido GlucaGen 5.2 (t½ en sangre 3–6 min; CL ≈ 10 mL/kg/min)', url='https://www.medicines.org.uk/emc/product/1289/smpc'),
+ 'vitk': dict(th=(1.5, 3), src='SmPC Reino Unido Konakion MM 5.2 (t½ plasmática 1,5–3 h)', url='https://www.medicines.org.uk/emc/product/9755/smpc'),
+ 'idaruci': dict(th=10.3, vss=0.127, src='SmPC Praxbind 5.2 (5 g EV: Vdss 8,9 L; CL 47 mL/min; t½ inicial 47 min y terminal 10,3 h)', url='https://www.medicines.org.uk/emc/product/5073/smpc'),
+ 'hidroxocob': dict(th=(26, 31), src='SmPC Cyanokit 5.2 (5–10 g EV: t½ de cobalaminas totales 26–31 h)', url='https://www.medicines.org.uk/emc/product/4786/smpc'),
+ 'carnitina': dict(th=17.4, src='Ficha FDA Carnitor inyectable (20 mg/kg EV: t½ terminal aparente 17,4 h; CL 4,00 L/h)', url=L('cf801cc4-775e-433d-9d32-e5d9a98981d3')),
+ 'oxitocina': dict(th=(0.017, 0.33), src='Ficha FDA Pitocin (t½ 1–6 min) y SmPC Reino Unido oxitocina 10 UI/mL (3–20 min)', url='https://www.medicines.org.uk/emc/product/1769/smpc'),
+ 'adrenalina': dict(th=(0.01, 0.083), src='Ficha FDA epinefrina 12.3 (t½ efectiva < 5 min; estado estacionario a los 10–15 min de infusión)', url=L('5725a519-3ad6-7e5e-e063-6394a90a111f')),
+ 'heparina': dict(th=(0.5, 2), vss=0.07, src='Ficha FDA heparina sódica 12.3 (Vd 0,07 L/kg; t½ 0,5–2 h, dosis-dependiente)', url='https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/019953s048lbl.pdf'),
+ 'aas': dict(th=(0.33, 1.0), src='Ficha FDA Durlaza 12.3 (t½ plasmática del ácido acetilsalicílico 20–60 min)', url=L('4c2a1403-3862-1efd-0a91-444989222b37')),
 }
 DDI = [
  dict(label='Omeprazol 30 mg/día → escitalopram 20 mg', key='Omeprazol → escitalopram', obs=1.51, src='Rao, Clin Pharmacokinet 2007', url='https://doi.org/10.2165/00003088-200746040-00002', nota='AUC +51 %. Usado para ajustar la inhibición dependiente del tiempo del omeprazol (calibración).', cal=True),
@@ -66,7 +91,10 @@ DDI = [
  dict(label='Omeprazol 40 mg/día × 7 días → diazepam', key='Omeprazol → diazepam', obs=22.4/10.1, src='Gugler y Jensen, Gastroenterology 1985', url='https://pubmed.ncbi.nlm.nih.gov/3932118/', nota='Clearance de diazepam 22,4 → 10,1 mL/kg·h (AUC ×2,22). No usado para ajustar: validación independiente.', cal=False),
  dict(label='Omeprazol 40 mg/día × 7 días → fenitoína', key='Omeprazol → fenitoína', obs=25.1/21.4, src='Gugler y Jensen, Gastroenterology 1985', url='https://pubmed.ncbi.nlm.nih.gov/3932118/', nota='Clearance de fenitoína 25,1 → 21,4 mL/kg·h (AUC ×1,17). Validación independiente.', cal=False),
 ]
-FIT_TMAX = {'haloperidol', 'paracetamol','ibuprofeno','tramadol','amlodipino','bisoprolol','azitromicina','quetiapina','fluoxetina','sertralina','escitalopram','atorvastatina','amoxicilina','amoxiclav','diazepam','tld'}
-FIT_TH = {'quetiapina','sertralina'}
+# Métricas ajustadas contra su propia referencia: no cuentan como validación independiente en val/test_evidencia.py.
+# octreotida (ka), buprenorfina (t½) e idarucizumab (Vd) se ajustaron a la ficha técnica en la v1.0.0-rc.1.
+FIT_TMAX = {'haloperidol', 'paracetamol','ibuprofeno','tramadol','amlodipino','bisoprolol','azitromicina','quetiapina','fluoxetina','sertralina','escitalopram','atorvastatina','amoxicilina','amoxiclav','diazepam','tld','octreotida'}
+FIT_TH = {'quetiapina','sertralina','buprenorfina'}
 FIT_AUC = {'amoxicilina','amoxiclav'}
+FIT_VSS = {'idaruci'}
 CALIBRATED = {'psilocibina': 'Ka calibrado contra los datos de psilocina usados al construir el modelo: no es validación independiente.'}
