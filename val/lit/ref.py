@@ -43,6 +43,20 @@ REF = {
  'cefepime': dict(cmax=(163.9, 2000), auc=(284.8, 2000), th=2.0, src='Ficha FDA Maxipime, tabla 1 (2 g en 30 min: Cmax 163,9 µg/mL, AUC 284,8 µg·h/mL, t½ 2,0 ± 0,3 h)', url='https://www.accessdata.fda.gov/drugsatfda_docs/label/2009/050679s032lbl.pdf'),
  'piptazo': dict(cmax=(298, 4000), auc=(322, 4000), th=0.84, src='Ficha FDA Zosyn (4,5 g en 30 min: piperacilina Cmax 298 µg/mL, AUC 322 µg·h/mL, t½ 0,84 h)', url='https://webarchive.library.unt.edu/eot2008/20081028094336/http:/www.fda.gov/MEDWATCH/SAFETY/2008/Apr_PI/Zosyn_Galaxy_PI.pdf'),
  'lamotrigina': dict(tmax=(1.4, 4.8), th=(11.6, 61.6), vss=(0.9, 1.3), src='Ficha FDA lamotrigina, tabla 14 (dosis repetidas en voluntarios sanos: Tmax 1,7 h, t½ 25,4 h con rango 11,6–61,6; Vd/F 0,9–1,3 L/kg)', url='https://ndclist.com/ndc/33261-648/label'),
+ # 1.0.0-rc.1 (1 dic 2026): fichas sin fuente, primera tanda, desde la ficha técnica de la FDA (DailyMed, vía openFDA)
+ 'digoxina': dict(th=(36, 48), vss=(6.8, 7.1), src='Ficha FDA digoxina 12.3 (t½ 1,5–2 días; Vd 475–500 L)', url=L('98d2ad5b-9ffa-4456-9a01-567636c3a4d2')),
+ 'dabigatran': dict(tmax=1.0, th=(12, 17), vss=(0.71, 1.0), src='Ficha FDA dabigatrán 12.3 (Cmax a la 1 h en ayunas; Vd 50–70 L; t½ 12–17 h)', url=L('e7eff2fc-3fac-4ad5-985b-2b8cc28eb84a')),
+ 'rifampicina': dict(cmax=(7, 600), th=3.35, src='Ficha FDA rifampicina (600 mg oral: Cmax media 7 μg/mL, rango 4–32; t½ 3,35 ± 0,66 h dosis única)', url=L('50f706f9-5003-4e15-bece-85b6213b1f5c')),
+ 'claritromicina': dict(th=(3, 4), src='Ficha FDA claritromicina 12.3 (t½ 3–4 h)', url=L('1d328f5d-73c1-4df7-a3df-71d0e0221181')),
+ 'gentamicina': dict(cmax=(20, 350), src='Ficha FDA gentamicina (pico hasta 4 μg/mL por cada mg/kg; 350 mg = 5 mg/kg en 70 kg)', url=L('84f6eb1c-a287-489a-8c3e-aa5954cf1992')),
+ 'glimepirida': dict(vss=0.113, src='Ficha FDA glimepirida 12.3 (Vd 8,8 L, 113 mL/kg; CL 47,8 mL/min)', url=L('2794f86b-d521-414b-8154-5dd1e2519653')),
+ 'pioglitazona': dict(tmax=(0.5, 2), src='Ficha FDA pioglitazona 12.3 (Tmax dentro de 2 h en ayunas)', url=L('04577c39-a9c0-4c66-a775-4c79e2c3dea5')),
+ # ketamina: la ficha simula infusión continua, sin fase terminal que medir; el t½ beta de 2,5 h (ficha FDA) coincide con su parámetro
+ 'ketamina': dict(th=2.5, src='Ficha FDA ketamina 12.3 (fase beta: t½ 2,5 h)', url=L('64a483f2-eb08-4993-84ce-9d8ddc757f2c')),
+ 'amikacina': dict(cmax=(76, 1050), src='Ficha FDA Arikayce 12.3 (amikacina EV 15 mg/kg una vez al día en adultos sanos: Cmax media ≈ 76 μg/mL, AUC0-24 154)', url=L('499ab990-2b21-474f-aaba-d86388965f40')),
+ 'glibenclamida': dict(tmax=4, th=10, src='Ficha FDA gliburida (pico a las ≈ 4 h; t½ terminal ≈ 10 h, eliminación bifásica)', url=L('7e661288-2d24-4403-86a1-754afa1d04ff')),
+ 'amilorida': dict(tmax=(3, 4), th=(6, 9), src='Ficha FDA amilorida (pico plasmático a las 3–4 h; t½ 6–9 h)', url=L('5eedadbd-9be9-b920-e063-6394a90afa68')),
+ 'trimetoprim': dict(cmax=(1.0, 100), tmax=(1, 4), th=(8, 10), src='Ficha FDA trimetoprim (100 mg oral: Cmax ≈ 1,0 μg/mL a las 1–4 h; t½ 8–10 h)', url=L('e53ccf1b-315f-4454-824e-f69769908597')),
  'fenitoina': dict(th=(7, 42), src='Ficha FDA fenitoína (oral, t½ media 22 h, dosis-dependiente)', url=L('46d5c0d1-a97b-46d9-8cf4-994780673337')),
 }
 DDI = [

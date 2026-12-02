@@ -19,13 +19,14 @@ for k, ref in REF.items():
     if 'auc' in ref: v, rd = ref['auc']; rows.append((k, 'AUC', e['auc'] * rd / dose, err(e['auc'] * rd / dose, v)))
     if 'tmax' in ref: rows.append((k, 'Tmax', e['tmax'], err(e['tmax'], ref['tmax'])))
     if 'th' in ref and e['th']: rows.append((k, 't½', e['th'], err(e['th'], ref['th'])))
+    if 'vss' in ref and s['esc'].get('vssModel'): rows.append((k, 'Vss', s['esc']['vssModel'], err(s['esc']['vssModel'], ref['vss'])))
 ddi = []
 for x in DDI:
     if x['key'] in DD: ddi.append((x['label'], DD[x['key']], x['obs'], DD[x['key']] / x['obs']))
 out = {'filas': [dict(id=a, m=b, sim=c, err=e) for a, b, c, e in rows], 'ddi': [dict(n=a, sim=b, obs=c, err=e) for a, b, c, e in ddi]}
 json.dump(out, open(os.path.join(here, f'lit_{tag}.json'), 'w'), ensure_ascii=False, indent=1)
 ok = True
-for m in ['Cmax', 'Css', 'AUC', 'Tmax', 't½']:
+for m in ['Cmax', 'Css', 'AUC', 'Tmax', 't½', 'Vss']:
     es = [max(r[3], 1 / r[3]) for r in rows if r[1] == m]
     if not es: continue
     w2 = sum(1 for x in es if x <= 2); gm = math.exp(sum(math.log(x) for x in es) / len(es))
