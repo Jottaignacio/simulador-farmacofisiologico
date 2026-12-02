@@ -17,7 +17,14 @@ run "8. Efectos por tiempo de exposición y por concentración (v64)" node val/t
 run "9. PTA en dosis intermitente e infusión continua (v62)" node val/test_pta_continua.js
 run "10. ECG generado por el modelo (v62)" node val/test_ecg_vivo.js
 run "11. Pie de página (v63)" node val/test_pie.js
-run "12. Correcciones v66: oxitocina y amonio" node val/test_v66.js
+run "2b. Nivel de evidencia A/B de cada ficha coherente con la literatura" python3 -I val/test_evidencia.py
+run "12. Correcciones v66–v68: oxitocina, amonio y absorción oral" node val/test_v66.js
+run "14. Cascadas de daño, toxídromes, TDM y PK/PD" node val/test_cascadas.js
+run "15. Composición corporal frente a 100 adultos de PK-Sim y flujo renal medido" node val/test_osp.js
+run "16. Unidades y dimensiones" node val/test_unidades.js
+run "17. Potencia farmacodinámica contra anclajes externos" node val/test_potencia.js
+run "18. Procedencia de las condiciones clínicas y rango de referencia de las fichas" node val/test_procedencia.js
+run "19. Cableado de dianas a variables monitorizadas" node val/test_cableado.js
 if [ -z "$SIN_ESCRITORIO" ]; then run "13. Interfaz en navegador" node val/test_interfaz.js; fi
 for f in val/test_lit_*.js; do [ -e "$f" ] || continue; run "Literatura · $(head -1 "$f" | sed 's#^// ##; s#^/\* ##')" node "$f"; done
 if [ -z "$SIN_ESCRITORIO" ] && [ -d desktop/node_modules ]; then
