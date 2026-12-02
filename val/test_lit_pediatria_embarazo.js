@@ -14,6 +14,7 @@ const SRC = {
   tracy: 'Tracy et al., Am J Obstet Gynecol 2005, doi 10.1016/j.ajog.2004.08.030 (25 embarazadas, dextrometorfano y cafeína): CYP3A +35 % a +38 % en los tres trimestres; CYP2D6 +25,6 % (14–18 sem), +34,8 % (24–28 sem) y +47,8 % (36–40 sem); CYP1A2 −32,8 %, −48,1 % y −65,2 %',
   pennell: 'Pennell et al., Neurology 2008, doi 10.1212/01.wnl.0000289511.20864.2a (305 muestras, 53 embarazos): la depuración total y libre de lamotrigina sube en los tres trimestres, con un máximo de +94 % (total) y +89 % (libre) en el tercero',
   davison: 'Davison y Dunlop, Kidney Int 1980, doi 10.1038/ki.1980.124 (revisión de la hemodinamia renal del embarazo normal): la filtración glomerular sube desde el primer trimestre y se mantiene elevada',
+  abduljalil: 'Abduljalil et al., Clin Pharmacokinet 2012, doi 10.2165/11597440-000000000-00000: base de parámetros anatómicos, fisiológicos y metabólicos por edad gestacional para modelos PBPK del embarazo, que recoge la caída de la unión a proteínas. La magnitud del motor (hasta 3,2 g/dL en el tercer trimestre) es calibración coherente con la expansión del volumen plasmático que el propio modelo aplica',
   icrp: 'Procedencia declarada por el propio motor: masas de órganos y fracciones de flujo ICRP 89, masa libre de grasa por Janmahasatian',
 };
 const crit = (grupo, nombre, valor, esperado, ok, fuente) => { n++; if (!ok) bad++;
@@ -67,9 +68,12 @@ const CL = pt => { const s = E.simulate([{ id: 'midazolam', dose: 0.05 * pt.w, m
   pend('Embarazo', 'magnitud del aumento de la filtración', `×${f2(M3.clcr / M0.clcr)} en el tercer trimestre`, 'la revisión describe la dirección, no se contrastó un porcentaje', 'leve',
     'el +40 % del tercer trimestre es calibración del motor: en esta sesión se verificó la dirección y el perfil por trimestre, no la magnitud contra un dato numérico de la fuente', SRC.davison);
   crit('Embarazo', 'volumen de distribución hidrofílico y lipofílico', `hidro ×${f2(M3.vdHyd / M0.vdHyd)}, lipo ×${f2(M3.vdLip / M0.vdLip)}`, 'ambos aumentados, el hidrofílico más que el lipofílico', M3.vdHyd > M0.vdHyd && M3.vdLip > M0.vdLip && (M3.vdHyd / M0.vdHyd) > (M3.vdLip / M0.vdLip), SRC.icrp);
-  if (M3.alb < M0.alb) crit('Embarazo', 'albúmina', `${f2(M3.alb)} g/dL frente a ${f2(M0.alb)}`, 'más baja que fuera del embarazo (hemodilución)', true, SRC.icrp);
-  else pend('Embarazo', 'albúmina', `${f2(M3.alb)} g/dL en el tercer trimestre`, `más baja que la de la no embarazada (${f2(M0.alb)} g/dL)`, 'moderada',
-    'la procedencia que declara el propio motor para el embarazo incluye la caída de la albúmina, pero el modelo no la baja: la albúmina queda igual que fuera del embarazo. Afecta a la fracción libre de los fármacos muy unidos a proteínas (fenitoína, acenocumarol, dantroleno), que en el embarazo debería subir', SRC.icrp);
+  crit('Embarazo', 'albúmina por trimestre', `${f2(M1.alb)} → ${f2(M2.alb)} → ${f2(M3.alb)} g/dL frente a ${f2(M0.alb)} de la no embarazada`,
+    'decreciente por hemodilución y bajo 3,5 g/dL en el tercer trimestre', M1.alb < M0.alb && M2.alb < M1.alb && M3.alb < M2.alb && M3.alb < 3.5, SRC.abduljalil);
+  { // la consecuencia farmacológica: la fracción libre de un fármaco muy unido a proteínas sube
+    const fu = M => 1 - 0.9 * (M.alb / 4.0), r = fu(M3) / fu(M0);
+    crit('Embarazo', 'fracción libre de los fármacos muy unidos', `×${f2(r)} respecto de la no embarazada (para una unión del 90 % a albúmina)`,
+      'aumentada, que es el efecto que la caída de albúmina debe producir', r > 1.3, SRC.abduljalil); }
   // Lamotrigina: el caso clínico del simulador, contra Pennell 2008
   const CLo = (pt, id) => { const d = E.DB[id].d; const s = E.simulate([{ id, dose: d, mode: 'unica', tau: 24, start: 0, bolus: false, rt: E.DB[id].route === 'oral' ? 'oral' : undefined }], pt, 336, true);
     const c = s.comps.find(x => x.kind === 'p'); let a = 0; for (let i = 1; i < c.C.length; i++) a += (c.C[i] + c.C[i - 1]) / 2 * E.DT; return d / (a * (c.D.cf || 1)); };
@@ -77,7 +81,10 @@ const CL = pt => { const s = E.simulate([{ id: 'midazolam', dose: 0.05 * pt.w, m
   crit('Embarazo', 'depuración de lamotrigina en el tercer trimestre', `+${pc(l[2])}`, '+94 % (Pennell 2008), dentro de 2 veces del exceso', Math.max((l[2] - 1) / 0.94, 0.94 / (l[2] - 1)) <= 2, SRC.pennell);
   crit('Embarazo', 'depuración de lamotrigina aumentada en los tres trimestres', l.map(x => '+' + pc(x)).join(' → '), 'creciente y por sobre la no embarazada en los tres', l[0] > 1 && l[1] > l[0] && l[2] > l[1], SRC.pennell);
   const m = CLo(base, 'midazolam'), m3 = CLo(emb(3), 'midazolam') / m;
-  crit('Embarazo', 'depuración de midazolam en el tercer trimestre', `+${pc(m3)}`, 'aumentada, en línea con el CYP3A (+35 % a +38 %)', m3 > 1.1, SRC.tracy); }
+  crit('Embarazo', 'depuración de midazolam en el tercer trimestre', `+${pc(m3)}`,
+    'entre +30 % y +80 %: suma del aumento del CYP3A (+35 % a +38 %, Tracy 2005) y del de la fracción libre por la caída de albúmina', m3 > 1.3 && m3 < 1.8, SRC.tracy);
+  pend('Embarazo', 'depuración de los fármacos muy unidos a proteínas', `midazolam +${pc(m3)} en el tercer trimestre`, '+35 % a +38 % si solo se cuenta el cambio enzimático (Tracy 2005)', 'leve',
+    'desde que el modelo baja la albúmina, la depuración de un fármaco muy unido suma dos efectos: más enzima y más fracción libre. Es la dirección correcta para un fármaco de extracción baja, pero deja al midazolam en el borde alto de lo que predice el dato enzimático solo. Conviene contrastarlo contra depuraciones de midazolam medidas en embarazadas cuando se consigan', SRC.tracy); }
 
 const out = { version: '1.0.0-rc.1', fecha: new Date().toISOString().slice(0, 10), criterios: n, noConformes: bad, filas };
 fs.writeFileSync(path.join(__dirname, 'pediatria_embarazo_contraste.json'), JSON.stringify(out, null, 1));

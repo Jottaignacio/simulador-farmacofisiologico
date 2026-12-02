@@ -58,8 +58,8 @@ const f0 = x => (+x).toFixed(0), f1 = x => (+x).toFixed(1), f2 = x => (+x).toFix
 { const hc = V('hiper', 'comp'), ht = V('hiper', 'tox'), oc = V('hipo', 'comp'), om = V('hipo', 'mix');
   crit('Hipertiroidismo', 'compensado y tirotóxico', 'frecuencia, temperatura y metabolismo', `${f0(hc.hr)} → ${f0(ht.hr)} lpm; ${f1(hc.temp)} → ${f1(ht.temp)} °C; metabolismo ${f0(hc.metab)} → ${f0(ht.metab)} %`,
     'los tres crecen con la gravedad', ht.hr > hc.hr && ht.temp > hc.temp && ht.metab > hc.metab, SRC.burch);
-  pend('Hipertiroidismo', 'tirotóxico', 'frecuencia cardíaca', `${f0(ht.hr)} lpm con ${f1(ht.temp)} °C`, 'la tormenta tiroidea se describe con taquicardia marcada, habitualmente sobre 100–120 lpm', 'leve',
-    'el estado tirotóxico se queda en 94 lpm: la dirección y la fiebre son correctas, pero la magnitud de la taquicardia es menor que la del cuadro que la escala puntúa', SRC.burch);
+  crit('Hipertiroidismo', 'tirotóxico', 'frecuencia cardíaca y temperatura', `${f0(ht.hr)} lpm con ${f1(ht.temp)} °C`,
+    'taquicardia marcada (> 110 lpm) con fiebre, el cuadro que puntúa la escala', ht.hr > 110 && ht.temp >= 38, SRC.burch);
   crit('Hipotiroidismo', 'mixedematoso', 'frecuencia, temperatura y metabolismo', `${f0(om.hr)} lpm, ${f1(om.temp)} °C, metabolismo ${f0(om.metab)} %`,
     'bradicardia, hipotermia y metabolismo bajo (el cuadro mixedematoso)', om.hr < 60 && om.temp < 36 && om.metab < 80, SRC.motor);
   crit('Hipotiroidismo', 'compensado frente a mixedematoso', 'gradación', `metabolismo ${f0(oc.metab)} % y ${f0(om.metab)} %`, 'el compensado casi normal y el mixedematoso claramente bajo', oc.metab > 90 && om.metab < oc.metab, SRC.motor); }
@@ -74,10 +74,8 @@ const f0 = x => (+x).toFixed(0), f1 = x => (+x).toFixed(1), f2 = x => (+x).toFix
 { const pe = V('embarazo', 'pe'), hpp = V('embarazo', 'hpp'), pa = V('embarazo', 'parto');
   crit('Preeclampsia severa', 'activa', 'transaminasas', `ALT ${f0(pe.alt)} U/L frente a ${f0(v0.alt)} basal`, 'al menos el doble del basal (criterio de gravedad)', pe.alt >= 2 * v0.alt, SRC.acog);
   crit('Preeclampsia severa', 'activa', 'presión y umbral convulsivo', `${f0(pe.sbp)}/${f0(pe.dbp)} mmHg, umbral convulsivo ${f0(pe.seiz)} %`, 'hipertensión marcada con umbral convulsivo bajo', pe.sbp > 140 && pe.dbp > 90 && pe.seiz < v0.seiz, SRC.acog);
-  if (!(pe.sbp >= 160 || pe.dbp >= 110)) pend('Preeclampsia severa', 'activa', 'presión arterial', `${f0(pe.sbp)}/${f0(pe.dbp)} mmHg`, '≥ 160/110 (criterio de gravedad)', 'leve',
-    'queda justo por debajo del corte, igual que la crisis hipertensiva de la segunda tanda: el techo de presión del modelo es conservador', SRC.acog);
-  pend('Preeclampsia severa', 'activa', 'plaquetas', `el motor solo tiene agregación plaquetaria (${f0(pe.plt)} %), no recuento`, 'plaquetas < 100 000/µL (criterio de gravedad)', 'moderada',
-    'el monitor no tiene recuento de plaquetas en ninguna condición, solo el porcentaje de agregación, así que la trombocitopenia de la preeclampsia grave, del HELLP y de la sepsis no se puede representar. Es la misma limitación que ya quedó anotada en la sepsis', SRC.acog);
+  crit('Preeclampsia severa', 'activa', 'presión arterial (mmHg)', `${f0(pe.sbp)}/${f0(pe.dbp)}`, '≥ 160/110 (criterio de gravedad)', pe.sbp >= 160 || pe.dbp >= 110, SRC.acog);
+  crit('Preeclampsia severa', 'activa', 'recuento plaquetario (×10⁹/L)', f0(pe.pltc), '< 100 000/µL (criterio de gravedad)', pe.pltc < 100, SRC.acog);
   crit('Hemorragia posparto', 'activa', 'hemodinamia y coagulación', `PAS ${f0(hpp.sbp)}, FC ${f0(hpp.hr)} lpm, INR ${f2(hpp.inr)}, lactato ${f1(hpp.lact)}`,
     'hipotensión relativa con taquicardia, coagulopatía y lactato alto', hpp.sbp < v0.sbp && hpp.hr > v0.hr && hpp.inr > v0.inr && hpp.lact > v0.lact, SRC.motor);
   crit('Trabajo de parto', 'activo', 'tono uterino', `${f0(pa.uterus)} %`, 'por sobre el basal (es la diana de la oxitocina y de los tocolíticos)', pa.uterus > 100, SRC.motor); }
@@ -98,8 +96,9 @@ const f0 = x => (+x).toFixed(0), f1 = x => (+x).toFixed(1), f2 = x => (+x).toFix
 // ── Digestivas
 { const d = V('diarrea', 'sev'), c = V('constip', 'sev'), ds = V('distension', 'sev');
   crit('Diarrea', 'severa', 'potasio y motilidad', `K⁺ ${f1(d.k)} mmol/L, motilidad ${f0(d.motil)} %`, 'hipokalemia con motilidad aumentada', d.k < 3.5 && d.motil > 100, SRC.diarrea);
-  pend('Diarrea', 'severa', 'bicarbonato', `${f1(d.hco3)} mmol/L (igual al basal)`, 'acidosis metabólica por pérdida de bicarbonato en las heces', 'leve',
-    'el estado pierde potasio pero no bicarbonato, así que no reproduce la acidosis hiperclorémica de la diarrea secretora. El motor tiene la regla ácido-base y el impulso de bicarbonato, de modo que la corrección es posible', SRC.diarrea);
+  { const esp = 1.5 * d.hco3 + 8;
+    crit('Diarrea', 'severa', 'bicarbonato, gap aniónico y compensación', `HCO₃⁻ ${f1(d.hco3)} mmol/L con gap ${f1(d.ag)}, PaCO₂ ${f1(d.paco2)} frente a ${f1(esp)} esperada, pH ${(+d.ph).toFixed(2)}`,
+      'acidosis metabólica de gap normal (pérdida fecal de bicarbonato) con compensación respiratoria dentro de ± 2 mmHg', d.hco3 < 22 && d.ag < 12 && Math.abs(d.paco2 - esp) <= 2, SRC.diarrea); }
   crit('Constipación y distensión', 'severas', 'motilidad', `${f0(c.motil)} % y ${f0(ds.motil)} % frente a ${f0(v0.motil)} basal`, 'motilidad reducida en ambas', c.motil < v0.motil && ds.motil < v0.motil, SRC.motor); }
 
 // ── Condiciones sin anclaje numérico publicado: se comprueba el mecanismo declarado
@@ -132,8 +131,8 @@ const f0 = x => (+x).toFixed(0), f1 = x => (+x).toFixed(1), f2 = x => (+x).toFix
   const sm = ser('mod'), ss = ser('sev');
   crit('Síndrome serotoninérgico', 'moderado y grave', 'criterios de Hunter presentes', `índice serotoninérgico ${f0(sm.sero)} → ${f0(ss.sero)}; temperatura ${f1(sm.temp)} → ${f1(ss.temp)} °C; mioclonías ${f0(sm.myo)} → ${f0(ss.myo)}; temblor ${f0(sm.tremor)} → ${f0(ss.tremor)}`,
     'clonus, temblor e hipertermia crecientes con la gravedad', ss.sero > sm.sero && ss.temp > sm.temp && ss.myo > sm.myo && ss.tremor > sm.tremor && ss.temp > 38, SRC.hunter);
-  if (ss.rigid === 0) pend('Síndrome serotoninérgico', 'grave', 'rigidez', `${f0(ss.rigid)} (sin rigidez)`, 'la forma grave cursa con hipertonía, sobre todo de extremidades inferiores', 'leve',
-    'el estado genera mioclonías, temblor e hipertermia pero no rigidez, que es uno de los elementos de los criterios de Hunter en la forma grave. El impulso de rigidez existe en el motor y lo usan otros cuadros', SRC.hunter);
+  crit('Síndrome serotoninérgico', 'moderado y grave', 'hipertonía', `tono muscular ${f0(sm.tone)} % → ${f0(ss.tone)} % frente a ${f0(v0.tone)} basal`,
+    'hipertonía creciente, que es el elemento de rigidez de los criterios de Hunter', sm.tone > v0.tone && ss.tone > sm.tone, SRC.hunter);
   const pr = V('txpara', 'riesgo'), ph = V('txpara', 'hepa');
   crit('Sobredosis de paracetamol', 'en riesgo y con hepatotoxicidad', 'transaminasas e INR de entrada', `riesgo: ALT ${f0(pr.alt)} U/L e INR ${f2(pr.inr)}; establecida: ALT ${f0(ph.alt)} e INR ${f2(ph.inr)}`,
     'el estado de riesgo llega sin daño y el establecido con ALT sobre 1 000 e INR alterado', pr.alt <= 2 * v0.alt && pr.inr < 1.2 && ph.alt > 1000 && ph.inr > 1.5, SRC.para);

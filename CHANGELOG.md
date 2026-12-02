@@ -37,6 +37,28 @@ Seis baterías nuevas, 138 criterios, 30 discrepancias declaradas (19 leves y 11
 
 - **Módulo de hipotermia** (35 °C y 33 °C): baja la actividad del citocromo P450 un 14,5 % por grado bajo 37 °C, el punto medio del rango de 7 % a 22 % por grado que describe la revisión de Tortorici 2007. A 33 °C el AUC del midazolam sube 1,7 veces y el del fentanilo 1,4.
 
+### Auditoría del 2 de diciembre: condiciones corregidas
+
+Se revisaron todas las discrepancias declaradas, se clasificaron por prioridad (`docs/AUDITORIA.md`) y se corrigieron
+las de nivel 1 y 2. El contraste pasó de 138 a **158 criterios** y de 30 a **18 discrepancias** (16 leves y 2
+moderadas, ninguna grave).
+
+- **Trombocitopenia**, que faltaba en todas las condiciones que la tienen: sepsis 150 y shock séptico 90 ×10⁹/L (1 y 2 puntos del componente de coagulación del SOFA), cirrosis 190, 130 y 80 por clase de Child, preeclampsia grave 85 (criterio de gravedad de ACOG). El monitor ya tenía la variable; ninguna condición la usaba.
+- **Circulación hiperdinámica de la cirrosis**: Child B gasto ×1,17 con PAM 88 y FC 84, Child C ×1,38 con PAM 82 y FC 99, mientras el flujo hepático sigue cayendo. Esto cambió el lavado del sevoflurano en Child C, que ahora se enlentece por tres causas sumadas (hipoventilación, cortocircuito y gasto alto) y no por dos.
+- **Exacerbación de EPOC**: retiene CO₂ como declara su procedencia (PaCO₂ 50,5 mmHg, pH 7,30, SpO₂ 87,9 %) en vez de bajarlo; el mecanismo es respiración rápida y superficial con reflejo al CO₂ embotado.
+- **Hipoxemia**: neumonía grave SpO₂ 91,1 % y con sepsis 86,9 %; crisis asmática 85,8 % con hipocapnia conservada.
+- **ERC G4–G5**: acidosis metabólica (bicarbonato 21 y 19 mmol/L, bajo el umbral de 22 de KDOQI) con compensación respiratoria de Winters, y anemia (hemoglobina 11 y 10 g/dL).
+- **Embarazo**: la albúmina baja (3,76 → 3,44 → 3,20 g/dL por trimestre), que la procedencia declaraba y el modelo no aplicaba, con el aumento de fracción libre que eso implica.
+- **Presiones de gravedad**: crisis hipertensiva 182/129 (> 180/120, ACC/AHA) y preeclampsia grave 166/114 (≥ 160/110, ACOG).
+- **Diarrea severa**: acidosis metabólica de gap normal por pérdida fecal de bicarbonato (20 mmol/L, PaCO₂ 38, la compensación exacta de Winters).
+- **Tirotoxicosis**: 120 lpm con 38 °C, la taquicardia que puntúa la escala de Burch-Wartofsky.
+- **Vancomicina en terapia de reemplazo renal**: se añadió el caso del paciente séptico, que es la población de la literatura. Su volumen (0,64 L/kg) y su aclaramiento (2,51 L/h con efluente de 35 mL/kg/h) caen dentro de los rangos intercuartílicos medidos en 81 sépticos (Udy, Int J Antimicrob Agents 2013).
+
+Tres de las discrepancias que las baterías declaraban eran errores de medición propios y no del motor: el recuento
+plaquetario existía (se había mirado la agregación), la hipertonía del síndrome serotoninérgico existía (se había
+mirado otra variable) y la expansión del volumen en el paciente crítico existía (el escenario de la prueba no tenía
+sepsis). Las tres quedaron convertidas en criterios.
+
 ### Pendiente antes de la versión 1.0.0
 
 La revisión externa por un par independiente (paquete en `docs/VALIDACION_EXTERNA.md`).

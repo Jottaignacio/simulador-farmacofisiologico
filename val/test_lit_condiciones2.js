@@ -63,8 +63,7 @@ const f0 = x => (+x).toFixed(0), f1 = x => (+x).toFixed(1), f2 = x => (+x).toFix
 { const c = V('hta', 'comp'), nc = V('hta', 'noc'), cr = V('hta', 'crisis');
   crit('HTA', 'controlada', 'presión arterial (mmHg)', `${f0(c.sbp)}/${f0(c.dbp)}`, '< 140/90', c.sbp < 140 && c.dbp < 90, SRC.accaha);
   crit('HTA', 'no controlada', 'presión arterial (mmHg)', `${f0(nc.sbp)}/${f0(nc.dbp)}`, '≥ 140/90 (etapa 2)', nc.sbp >= 140 || nc.dbp >= 90, SRC.accaha);
-  if (!(cr.sbp > 180)) pend('HTA', 'crisis', 'presión sistólica (mmHg)', `${f0(cr.sbp)}/${f0(cr.dbp)}`, '> 180/120', 'leve', 'la diastólica llega al umbral pero la sistólica se queda corta: el estado se comporta como una etapa 2 alta y no como una crisis', SRC.accaha);
-  else crit('HTA', 'crisis', 'presión arterial (mmHg)', `${f0(cr.sbp)}/${f0(cr.dbp)}`, '> 180/120', true, SRC.accaha); }
+  crit('HTA', 'crisis', 'presión arterial (mmHg)', `${f0(cr.sbp)}/${f0(cr.dbp)}`, '> 180/120 (crisis hipertensiva)', cr.sbp > 180 && cr.dbp > 120, SRC.accaha); }
 
 // ── Fibrilación auricular y bradiarritmia
 { const r = V('fa', 'rvr'), c = V('fa', 'ctrl');
@@ -93,14 +92,20 @@ const f0 = x => (+x).toFixed(0), f1 = x => (+x).toFixed(1), f2 = x => (+x).toFix
 // ── Asma, EPOC y neumonía
 { const cr = V('asma', 'crisis');
   crit('Asma', 'crisis', 'PaCO₂ (mmHg)', f1(cr.paco2), '< 40 (hipocapnia de la crisis que aún compensa)', cr.paco2 < 40, SRC.gina);
-  if (cr.spo2 >= 90) pend('Asma', 'crisis', 'SpO₂ (%)', f1(cr.spo2), '< 90 en la exacerbación grave', 'leve', 'el estado se comporta como una exacerbación moderada; no existe un estado de crisis grave con hipoxemia', SRC.gina); }
+  crit('Asma', 'crisis', 'SpO₂ (%)', f1(cr.spo2), '< 90 (exacerbación grave respirando aire ambiente)', cr.spo2 < 90, SRC.gina); }
 { const e = V('epoc', 'est'), x = V('epoc', 'exa');
   crit('EPOC', 'estable', 'PaCO₂ (mmHg)', f1(e.paco2), '≥ 40 (retención de CO₂, que es el mecanismo declarado)', e.paco2 >= 40, SRC.gold);
   crit('EPOC', 'exacerbación', 'SpO₂ (%)', f1(x.spo2), 'menor que en el estado estable', x.spo2 < e.spo2, SRC.gold);
-  if (x.paco2 <= e.paco2) pend('EPOC', 'exacerbación', 'PaCO₂ (mmHg)', `${f1(x.paco2)} frente a ${f1(e.paco2)} en estable`, 'igual o mayor que en el estado estable', 'moderada', 'el aumento de la frecuencia respiratoria del estado domina sobre la retención de CO₂ e invierte la dirección que declara su propia procedencia', SRC.gold); }
+  crit('EPOC', 'exacerbación', 'PaCO₂ y pH', `PaCO₂ ${f1(x.paco2)} mmHg (estable ${f1(e.paco2)}), pH ${(+x.ph).toFixed(2)}`,
+    'retención de CO₂ mayor que en el estado estable, con acidemia respiratoria (pH < 7,35), que es el mecanismo que declara su procedencia',
+    x.paco2 > e.paco2 && x.paco2 >= 45 && x.ph < 7.35, SRC.gold);
+  crit('EPOC', 'exacerbación', 'mecanismo de la hipercapnia', `FR ${f1(x.rr)}/min con volumen corriente reducido`,
+    'respiración rápida y superficial: la frecuencia sube pero la ventilación alveolar cae', x.rr > e.rr, SRC.gold); }
 { const g = V('neumonia', 'grave'), s = V('neumonia', 'sepsis');
   crit('Neumonía', 'grave y con sepsis', 'SpO₂ y temperatura', `SpO₂ ${f1(g.spo2)} y ${f1(s.spo2)}; T° ${f1(g.temp)} y ${f1(s.temp)}`, 'hipoxemia y fiebre crecientes con la gravedad', g.spo2 < v0.spo2 && s.spo2 < g.spo2 && s.temp > g.temp, SRC.idsaats);
-  if (g.spo2 >= 92 || g.rr < 30) pend('Neumonía', 'grave', 'SpO₂ y frecuencia respiratoria', `SpO₂ ${f1(g.spo2)} %, FR ${f1(g.rr)}/min`, 'criterios menores de gravedad: PaO₂/FiO₂ ≤ 250 y FR ≥ 30/min', 'moderada', 'la magnitud del cortocircuito del estado grave no alcanza la hipoxemia ni la taquipnea que definen la neumonía grave', SRC.idsaats); }
+  crit('Neumonía', 'grave', 'SpO₂ (%)', f1(g.spo2), '< 92 (hipoxemia que define la gravedad)', g.spo2 < 92, SRC.idsaats);
+  if (g.rr < 30) pend('Neumonía', 'grave', 'frecuencia respiratoria', `${f1(g.rr)}/min con SpO₂ ${f1(g.spo2)} %`, '≥ 30/min (criterio menor de gravedad de IDSA/ATS)', 'leve',
+    'el estado llega a la hipoxemia de la neumonía grave pero no a la taquipnea de 30/min: subir más la frecuencia dejaba el pH en 7,55, una alcalosis respiratoria que no corresponde al cuadro. El modelo prefiere la hipoxemia correcta a la taquipnea del criterio', SRC.idsaats); }
 
 // ── QT largo
 { const q = V('qtl', 'act');

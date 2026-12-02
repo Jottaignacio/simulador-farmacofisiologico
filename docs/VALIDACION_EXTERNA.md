@@ -38,16 +38,17 @@ publicadas que el motor tiene que cumplir; si una falla, la batería falla. Para
 grep -h '"severidad"' val/*_contraste*.json | sort | uniq -c
 ```
 
-En total: **138 criterios y 30 discrepancias documentadas** (19 leves y 11 moderadas, ninguna grave).
+En total: **158 criterios y 18 discrepancias documentadas** (16 leves y 2 moderadas, ninguna grave). La auditoría del 2 de diciembre, con su clasificación por prioridad y lo que se corrigió, está en [AUDITORIA.md](AUDITORIA.md).
 
 ### Discrepancias moderadas abiertas (resumen)
 
 | Dónde | Qué |
 |---|---|
-| Embarazo | La procedencia declarada incluye la caída de la albúmina y el modelo no la baja: la fracción libre no sube |
-| TRRC y sepsis | Ninguna condición expande el volumen de distribución del paciente crítico: con el aclaramiento ya corregido, el valle de vancomicina de 1 g c/24 h en TRRC queda en 8,5 mg/L frente a los 15–20 de las referencias clínicas, que suponen ese volumen expandido |
+| Obesidad | El estado no cambia el peso ni la talla del paciente: el índice de masa corporal sigue siendo el del peso que se cargó |
 | ECMO | El circuito secuestra de forma reversible y reproduce el peak más bajo y el volumen aparente mayor, pero no la adsorción irreversible al PVC y a la membrana, que obligaría a subir también la dosis de mantención |
-| Preeclampsia y sepsis | El monitor no tiene recuento de plaquetas, solo agregación, así que no hay trombocitopenia |
-| EPOC | La exacerbación baja la PaCO₂ en vez de subirla, al revés de su propia procedencia |
-| Obesidad | El estado no cambia el peso ni la talla del paciente |
-| Cirrosis y ERC | Cirrosis sin circulación hiperdinámica; ERC G4–G5 sin acidosis ni anemia |
+
+El resto de lo que estaba abierto se corrigió el 2 de diciembre: trombocitopenia de la sepsis, de la cirrosis y de la
+preeclampsia; circulación hiperdinámica de la cirrosis; retención de CO₂ en la exacerbación de EPOC; hipoxemia de la
+neumonía grave y de la crisis asmática; acidosis y anemia de la ERC G4–G5; caída de la albúmina en el embarazo; presión
+de la crisis hipertensiva y de la preeclampsia grave; acidosis de la diarrea; taquicardia de la tirotoxicosis; y el
+volumen de distribución del séptico en terapia de reemplazo renal. Detalle y fuentes en [AUDITORIA.md](AUDITORIA.md).

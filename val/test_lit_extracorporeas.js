@@ -11,6 +11,7 @@ eval(fs.readFileSync(path.join(__dirname, '..', 'engine.js'), 'utf8') + ';global
 E.initCref();
 const filas = []; let n = 0, bad = 0;
 const SRC = {
+  udy: 'Udy et al., Int J Antimicrob Agents 2013, doi 10.1016/j.ijantimicag.2013.01.018 (81 pacientes sépticos en terapia de reemplazo renal continuo, 199 muestras, modelo poblacional monocompartimental): aclaramiento de vancomicina 2,9 L/h (rango intercuartílico 2,4–3,4) y volumen de distribución 0,8 L/kg (RIC 0,6–1,1). Ninguna covariable explicó los cambios de aclaramiento ni de volumen, de donde la conclusión de los autores de que la dosificación en ese escenario es poco predecible',
   boereboom: 'Boereboom et al., Intensive Care Med 1999, doi 10.1007/s001340051018: coeficiente de cribado de la vancomicina 0,73 ± 0,06 a 0,86 ± 0,11 in vitro (filtros PAN) y 0,88–0,89 en dos pacientes críticos; aclaramiento por hemofiltración venovenosa continua 1,4 L/h con ultrafiltrado de 25 mL/min',
   shekar: 'Shekar et al., Crit Care 2012, doi 10.1186/cc11679: circuitos de ECMO ex vivo, recuperación del fármaco a las 24 h en el circuito frente al control — fentanilo 3 % y 82 %, midazolam 13 % y 100 %, morfina 103 % y 97 %, meropenem 20 % y 42 %, vancomicina 90 % y 99 %',
   tortorici: 'Tortorici, Kochanek y Poloyac, Crit Care Med 2007, doi 10.1097/01.ccm.0000281517.97507.6e (revisión de 21 estudios): la hipotermia leve a moderada baja el aclaramiento sistémico de los fármacos metabolizados por citocromo P450 entre un 7 % y un 22 % por cada grado bajo 37 °C durante el enfriamiento',
@@ -39,9 +40,24 @@ const sc = id => E.eccPass(E.DB[id]) * (1 - (E.DB[id].pb || 0) / 100);
   const scv = E.DB.vancomicina.scm, clv = cl('vancomicina', ecc, 0);
   crit('TRRC', 'coeficiente de cribado de la vancomicina', `${f3(scv)} (medido, declarado en la ficha)`, '0,73–0,89 (Boereboom 1999)', scv >= 0.73 && scv <= 0.89, SRC.boereboom);
   crit('TRRC', 'aclaramiento de la vancomicina', `${f2(clv)} L/h con efluente de ${f2(QEFF)} L/h`, '≈ 1,4 L/h (Boereboom 1999), dentro de 2 veces', Math.max(clv / 1.4, 1.4 / clv) <= 2, SRC.boereboom);
-  pend('TRRC', 'volumen de distribución del paciente crítico', `${f1(0.4 * 70)} L (0,4 L/kg, el valor de la ficha FDA en voluntarios sanos)`,
-    '42 y 56 L medidos en los dos pacientes críticos de Boereboom 1999 (0,6 a 0,8 L/kg)', 'moderada',
-    'ninguna condición del motor expande el volumen de distribución del paciente crítico, así que la vancomicina mantiene el volumen del voluntario sano. Con el aclaramiento ya corregido, eso hace que el valle de 1 g c/24 h en TRRC quede en 8,5 mg/L cuando las referencias clínicas de ese régimen dan 15 a 20: el aclaramiento ahora es el publicado, pero el volumen sigue siendo el del sano. Afecta a los β-lactámicos y a los aminoglucósidos en sepsis por la misma razón. Es el mismo hueco que la batería 2 anota para el pico de los hidrofílicos (difusión limitada por permeabilidad)', SRC.boereboom);
+  // Volumen de distribución del paciente crítico: el motor sí lo expande (sepsis ×1,25, shock séptico ×1,6, edema
+  // ×1,2 y ×1,5, aclaramiento renal aumentado ×1,1). Lo que faltaba era comprobarlo contra la población medida.
+  const Mshock = E.patientModel(Object.assign(E.healthyPt(70), { clcr: 8, conds: { ira: { st: 'k3' }, sepsis: { st: 'shock' } } }));
+  const Msep = E.patientModel(Object.assign(E.healthyPt(70), { clcr: 8, conds: { ira: { st: 'k3' }, sepsis: { st: 'sep' } } }));
+  const vdShock = 0.4 * Mshock.vdHyd, vdSep = 0.4 * Msep.vdHyd;
+  crit('TRRC', 'volumen de distribución de la vancomicina en el séptico', `${f2(vdSep)} L/kg en sepsis y ${f2(vdShock)} L/kg en shock séptico (desde 0,4 del voluntario sano)`,
+    'el del shock dentro del rango intercuartílico de 0,6–1,1 L/kg medido en sépticos con TRRC (Udy 2013)', vdShock >= 0.6 && vdShock <= 1.1, SRC.udy);
+  { // aclaramiento total con efluente de 35 mL/kg/h, que es el centro de la práctica de la cohorte
+    const pt = Object.assign(E.healthyPt(70), { clcr: 8, conds: { ira: { st: 'k3' }, sepsis: { st: 'shock' } }, ecc: { mode: 'crrt', dose: 35 } });
+    const sim = E.simulate([{ id: 'vancomicina', dose: 1000, mode: 'repetida', tau: 24, start: 0, bolus: false }], pt, 120, true);
+    const c = sim.comps[0], V = c.pb.Vss, tr = c.C[c.C.length - 1] * c.D.cf;
+    const x = (tr / (1000 / V)) / (1 + tr / (1000 / V)), CL = (-Math.log(x) / 24) * V;
+    crit('TRRC', 'aclaramiento total de la vancomicina en el séptico', `${f2(CL)} L/h con efluente de 35 mL/kg/h`,
+      'dentro del rango intercuartílico de 2,4–3,4 L/h (Udy 2013)', CL >= 2.4 && CL <= 3.4, SRC.udy);
+    pend('TRRC', 'un solo factor de expansión para todos los hidrofílicos', `vdHyd ×${f2(Mshock.vdHyd)} en shock séptico, que en la vancomicina da ${f2(vdShock)} L/kg`,
+      'la vancomicina medida en sépticos con TRRC implica ×2 sobre el valor del sano (0,8 frente a 0,4 L/kg) y los aminoglucósidos solo ×1,3', 'leve',
+      'el motor expande el volumen hidrofílico con un factor único por condición, así que no puede acertarle a la vez a la vancomicina y a los aminoglucósidos. El factor elegido deja la vancomicina en el borde inferior del rango medido y los aminoglucósidos algo altos. Un volumen por fármaco dependiente de la condición resolvería esto, pero exige una fuente por fármaco', SRC.udy);
+  }
   crit('TRRC', 'la estimación sigue valiendo donde no hay dato medido', `meropenem Sc ${f3(sc('meropenem'))} (estimado por paso y fracción libre, sin cribado medido en la ficha)`,
     'el motor usa el cribado medido solo si la ficha lo trae', E.DB.meropenem.scm == null && sc('meropenem') > 0.85, SRC.motor);
 }

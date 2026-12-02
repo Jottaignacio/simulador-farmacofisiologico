@@ -248,6 +248,15 @@ for (const [id, reg, ptx, times, expInd, expPop] of [
   // con este régimen suponen el volumen expandido del paciente crítico (Boereboom midió 42 y 56 L), que el motor no modela:
   // queda anotado como pendiente en la batería de terapias extracorpóreas.
   add('Vancomicina con TRRC 25 mL/kg/h: nivel a las 120 h', fin(crrt), 8.3, 0.35, 'mg/L');
+  // v1.0.0-rc.1: el caso clínico que de verdad describe la literatura es el séptico, no el anúrico puro. En sépticos
+  // con TRRC el volumen medido es 0,8 L/kg (RIC 0,6–1,1) y el aclaramiento 2,9 L/h (RIC 2,4–3,4) (Udy, Int J Antimicrob
+  // Agents 2013). El motor expande el volumen hidrofílico ×1,6 en shock séptico, con lo que la vancomicina queda en
+  // 0,64 L/kg: dentro del rango medido. Con efluente de 25 mL/kg/h el aclaramiento resultante es 1,94 L/h y el valle
+  // 12,2 mg/L, bajo el objetivo de 15–20 que recomiendan las guías, que es justamente la conclusión de Udy: con dosis
+  // estándar el objetivo no se alcanza de forma predecible y hace falta monitorizar.
+  const sepsisCrrt = run(reg, P({ clcr: 8, conds: { ira: { st: 'k3' }, sepsis: { st: 'shock' } }, ecc: { mode: 'crrt', dose: 25 } }), 120);
+  add('Vancomicina en shock séptico con TRRC: nivel a las 120 h', fin(sepsisCrrt), 12.2, 0.3, 'mg/L');
+  add('Shock séptico: expande el volumen y sube el valle respecto del anúrico sin sepsis', fin(sepsisCrrt) / fin(crrt), 1.2, 0, 'veces', 'min');
   add('TRRC: reduce la exposición respecto de la anuria', fin(sin) / fin(crrt), 2, 0, 'veces', 'min');
   const crrt35 = run(reg, anur({ ecc: { mode: 'crrt', dose: 35 } }), 120);
   add('TRRC: más efluente, menos exposición', fin(crrt) / fin(crrt35), 1.1, 0, 'veces', 'min');
@@ -348,10 +357,16 @@ for (const [id, reg, ptx, times, expInd, expPop] of [
   const bu = E.simulate([it('buprenorfina', 8, 'unica', 8)], P(), 48, true);
   const occ = t => E.pdAt(bu, Math.round(t / E.DT)).a.MOR || 0;
   add('Buprenorfina: ocupación a las 2 h', occ(2), 0.54, 0.2, 'fracción');
-  // Umbral 0,70 desde la v1.0.0-rc.1: con la t½ de la ficha EV (4,4 h) la concentración a las 24 h es ≈ 3 % de la del peak
-  // y la ocupación conserva ≈ 76 % por la afinidad saturante. El motor no modela la disociación lenta del receptor,
-  // así que la persistencia que mide esta prueba es la de la unión saturada, no la del koff.
+  // Umbral 0,70 desde la v1.0.0-rc.1, y conviene decir bien por qué. El motor SÍ modela la disociación lenta del
+  // receptor: la ficha declara koff MOR 0,25 /h (t½ de disociación ≈ 2,8 h) y el paso de unión lenta la integra. Lo que
+  // cambió es la t½ plasmática, que pasó de 30 h (la terminal sublingual) a 4,4 h (la de la ficha endovenosa, que es la
+  // vía de esta ficha). Con 0,3 mg endovenosos la persistencia de 24 h no corresponde: eso es propiedad de las formas
+  // sublinguales y de depósito. La prueba de abajo mide lo que sí corresponde: la ocupación cae mucho menos que la
+  // concentración, que es el efecto del koff y de la afinidad saturante.
   add('Buprenorfina: la ocupación persiste a las 24 h', occ(24) / occ(2), 0.70, 0, 'fracción', 'min');
+  { const cc = t => { const i = Math.round(t / E.DT), c = bu.comps.find(x => x.kind === 'p'); return c.C[i] * (c.D.cf || 1); };
+    const persOcc = occ(24) / occ(2), persConc = cc(24) / cc(2);
+    add('Buprenorfina: la ocupación persiste mucho más que la concentración (koff lento)', persOcc / persConc, 10, 0, 'veces', 'min'); }
   add('Buprenorfina: techo del agonista parcial (8 vs 32 mg)', Math.abs(E.pdAt(E.simulate([it('buprenorfina', 32, 'unica', 8)], P(), 48, true), Math.round(2 / E.DT)).a.MOR - occ(2)), 0.08, 0, 'fracción', 'max');
   // Reversión: la naloxona a dosis habitual no desplaza a la buprenorfina; a dosis alta sí, y la ocupación vuelve
   const bn = (d) => { const s = E.simulate([it('buprenorfina', 8, 'unica', 8), it('naloxona', d, 'unica', 1, 2)], P(), 48, true); return t => E.pdAt(s, Math.round(t / E.DT)).a.MOR || 0; };

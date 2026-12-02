@@ -18,6 +18,7 @@ const SRC = {
   kdigoAKI: 'KDIGO 2012 Clinical Practice Guideline for Acute Kidney Injury, Kidney Int Suppl 2012;2:1-138 (estadios por creatinina)',
   moranne: 'Moranne et al., J Am Soc Nephrol 2009, doi 10.1681/ASN.2008020159 (NephroTest, 1038 pacientes con TFG medida)',
   sepsis3: 'Singer et al., JAMA 2016, doi 10.1001/jama.2016.0287 (Sepsis-3)',
+  cirrHd: 'Circulación hiperdinámica de la cirrosis descrita desde Kowalski y Abelmann: vasodilatación esplácnica y sistémica con gasto cardíaco alto, resistencia baja y presión arterial media en el límite inferior, tanto más marcada cuanto peor la clase de Child-Pugh. Las magnitudes del motor (gasto +17 % en B y +38 % en C) son calibración dentro de esa descripción',
   child: 'Clasificación de Child-Pugh (Pugh et al., Br J Surg 1973, doi 10.1002/bjs.1800600817)',
   tarantino: 'Tarantino et al., BMC Gastroenterol 2009, doi 10.1186/1471-230X-9-21 (amonio por clase de Child)',
   bernal: 'Bernal et al., Hepatology 2007, doi 10.1002/hep.21838 (amonio arterial en falla hepática aguda)',
@@ -36,9 +37,15 @@ const f1 = x => (+x).toFixed(1), f2 = x => (+x).toFixed(2);
 const G = { g3a: [45, 59], g3b: [30, 44], g4: [15, 29], g5: [0, 14.99] };
 for (const st in G) { const m = M('erc', st); crit('ERC', st, 'aclaramiento de creatinina (mL/min)', f1(m.clcr), `${G[st][0]}–${Math.round(G[st][1])}`, m.clcr >= G[st][0] && m.clcr <= G[st][1], SRC.kdigoCKD); }
 { const k4 = V('erc', 'g4').k, k5 = V('erc', 'g5').k; crit('ERC', 'g4–g5', 'potasio (mmol/L)', `${f1(k4)} y ${f1(k5)}`, 'mayor que en G3 y que el basal, < 6', k5 >= k4 && k4 > v0.k && k5 < 6, SRC.moranne); }
-{ const h = V('erc', 'g5').hco3, hb = V('erc', 'g5').hb;
-  if (h >= 23.5) pend('ERC', 'g5', 'bicarbonato (mmol/L)', f1(h), 'acidosis metabólica en ~39 % con TFG medida < 20', 'moderada', 'el motor no baja el bicarbonato en ninguna categoría; acidosis aparece desde TFG ~40', SRC.moranne);
-  if (hb >= 13) pend('ERC', 'g4–g5', 'hemoglobina (g/dL)', f1(hb), 'anemia en ~41 % con TFG medida < 20; umbral de detección 44 mL/min', 'moderada', 'la anemia de la ERC no está modelada; no cambia la farmacocinética, sí lo que muestra el monitor', SRC.moranne); }
+{ // v1.0.0-rc.1: la acidosis y la anemia de la ERC ya están en el motor; antes eran dos pendientes moderados
+  const hc = ['g3a', 'g3b', 'g4', 'g5'].map(st => V('erc', st).hco3), hbs = ['g3a', 'g3b', 'g4', 'g5'].map(st => V('erc', st).hb);
+  crit('ERC', 'g3b–g5', 'bicarbonato (mmol/L)', hc.map(f1).join(' → '), 'decreciente desde G3b y por debajo de 22 en G4–G5 (el umbral que KDOQI recomienda mantener)',
+    hc[1] < hc[0] && hc[2] < hc[1] && hc[3] < hc[2] && hc[2] < 22 && hc[3] < 22, SRC.moranne);
+  { const v5 = V('erc', 'g5'), esp = 1.5 * v5.hco3 + 8;
+    crit('ERC', 'g5', 'compensación respiratoria de la acidosis crónica', `PaCO₂ ${f1(v5.paco2)} mmHg frente a ${f1(esp)} esperada, pH ${(+v5.ph).toFixed(2)}`,
+      'dentro de ± 2 mmHg de 1,5·HCO₃⁻ + 8, con acidemia leve y no grave', Math.abs(v5.paco2 - esp) <= 2 && v5.ph > 7.25 && v5.ph < 7.38, SRC.moranne); }
+  crit('ERC', 'g3b–g5', 'hemoglobina (g/dL)', hbs.map(f1).join(' → '), 'decreciente desde G3b y anémica en G4–G5 (< 12)',
+    hbs[1] < hbs[0] && hbs[2] < hbs[1] && hbs[3] < hbs[2] && hbs[2] < 12 && hbs[3] < 12, SRC.moranne); }
 
 // ── Lesión renal aguda: creatinina frente a la basal
 const AKI = { k1: [1.5, 1.99], k2: [2.0, 2.99], k3: [3.0, 99] };
@@ -56,7 +63,9 @@ for (const st in AKI) { const r = V('ira', st).creat / v0.creat; crit('LRA', st,
   crit('Sepsis', 'shock', 'PAM sin vasopresor (mmHg)', f1(s.map), '< 65', s.map < 65, SRC.sepsis3);
   crit('Sepsis', 'shock', 'lactato (mmol/L)', f1(s.lact), '> 2', s.lact > 2, SRC.sepsis3);
   crit('Sepsis', 'sepsis y shock', 'gasto cardíaco', `×${f2(p.co / v0.co)} y ×${f2(s.co / v0.co)}`, 'aumentado (fase hiperdinámica), resistencia baja', p.co > v0.co && s.co > v0.co && s.svr < v0.svr, SRC.sepsis3);
-  if (s.pltc >= v0.pltc) pend('Sepsis', 'shock', 'recuento plaquetario (×10⁹/L)', f1(s.pltc), 'trombocitopenia frecuente; es componente del SOFA', 'moderada', 'la sepsis no baja las plaquetas en el modelo', SRC.sepsis3); }
+  { const ps = V('sepsis', 'sep').pltc;
+    crit('Sepsis', 'sepsis y shock', 'recuento plaquetario (×10⁹/L)', `${f1(ps)} y ${f1(s.pltc)} frente a ${f1(v0.pltc)} basal`,
+      'trombocitopenia creciente: < 150 en la sepsis (1 punto de coagulación del SOFA) y < 100 en el shock (2 puntos)', ps <= 150 && s.pltc < 100 && s.pltc < ps, SRC.sepsis3); } }
 
 // ── Cirrosis: puntaje de Child-Pugh reconstruido desde los laboratorios que muestra el monitor
 const pts = v => { const b = v.bd + v.bi, a = v.alb != null ? v.alb : null; return (b < 2 ? 1 : b <= 3 ? 2 : 3) + (v.inr < 1.7 ? 1 : v.inr <= 2.3 ? 2 : 3); };
@@ -64,8 +73,13 @@ const CH = { A: [5, 6], B: [7, 9], C: [10, 15] }, ASC = { A: 2, B: 4, C: 5 }; //
 for (const st in CH) { const v = V('cirr', st), m = M('cirr', st), albPts = m.alb > 3.5 ? 1 : m.alb >= 2.8 ? 2 : 3, tot = pts(v) + albPts + ASC[st];
   crit('Cirrosis', 'Child ' + st, 'puntaje de Child-Pugh con bilirrubina, albúmina e INR del monitor', String(tot), `${CH[st][0]}–${CH[st][1]}`, tot >= CH[st][0] && tot <= CH[st][1], SRC.child); }
 { const nh = ['A', 'B', 'C'].map(st => V('cirr', st).nh3); crit('Cirrosis', 'A, B, C', 'amonio (μmol/L)', nh.map(Math.round).join(', '), '45, 66, 108 ± 10 %', [45, 66, 108].every((x, i) => Math.abs(nh[i] / x - 1) < 0.1), SRC.tarantino); }
-{ const co = ['A', 'B', 'C'].map(st => V('cirr', st).co / v0.co);
-  if (!(co[2] > co[0] && co[2] > 1.05)) pend('Cirrosis', 'B y C', 'gasto cardíaco', co.map(x => '×' + f2(x)).join(', '), 'aumentado y creciente con la clase (circulación hiperdinámica)', 'moderada', 'el modelo no tiene circulación hiperdinámica: gasto, resistencia y presión quedan como en el sano. Falta una fuente con la magnitud por clase antes de ajustarlo', SRC.dincer + '; ' + SRC.berzigotti); }
+{ const co = ['A', 'B', 'C'].map(st => V('cirr', st).co / v0.co), mp = ['A', 'B', 'C'].map(st => V('cirr', st).map), hr = ['A', 'B', 'C'].map(st => V('cirr', st).hr);
+  crit('Cirrosis', 'B y C', 'circulación hiperdinámica', `gasto ${co.map(x => '×' + f2(x)).join(', ')}; PAM ${mp.map(x => f1(x)).join(', ')}; FC ${hr.map(x => f1(x)).join(', ')}`,
+    'gasto creciente con la clase (+15 % o más en B y +30 % o más en C), con presión arterial media que baja y taquicardia',
+    co[1] >= 1.15 && co[2] >= 1.3 && co[2] > co[1] && mp[2] < mp[0] && hr[2] > hr[0], SRC.cirrHd);
+  { const q = ['A', 'B', 'C'].map(st => M('cirr', st).qh);
+    crit('Cirrosis', 'B y C', 'el flujo hepático baja aunque el gasto suba', `flujo hepático ×${f2(q[1] / q[0])} en B y ×${f2(q[2] / q[0])} en C`,
+      'la circulación hiperdinámica es esplácnica y sistémica, pero la perfusión hepática efectiva cae', q[1] < q[0] && q[2] < q[1], SRC.cirrHd); } }
 
 // ── Hepatopatía aguda
 { const v = V('hepa', 'grave');
