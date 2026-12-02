@@ -73,4 +73,13 @@ jobs:
         run: python3 -I val/build.py && (cd dist && zip -qr ../instaladores/Simulador-Farmacofisiologico-${GITHUB_REF_NAME#v}-web.zip web)
       - name: Borrador de versión
         env: { GH_TOKEN: '${{ github.token }}' }
-        run: gh release create "$GITHUB_REF_NAME" instaladores/* --draft --title "Simulador Farmacofisiológico $GITHUB_REF_NAME" --notes-file CHANGELOG.md
+        # Si la versión ya existe (por ejemplo porque la etiqueta se creó desde la interfaz de GitHub), sube los
+        # instaladores a esa versión en vez de fallar. Zenodo archiva el código fuente de la etiqueta, no estos
+        # archivos, así que el orden entre publicar y subir instaladores no afecta al DOI.
+        run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" instaladores/* --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" instaladores/* --draft \
+              --title "Simulador Farmacofisiológico $GITHUB_REF_NAME" --notes-file CHANGELOG.md
+          fi

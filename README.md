@@ -17,7 +17,7 @@ Los instaladores están en [Releases](../../releases): Windows (`.exe`), macOS (
 | `desktop/` | App de escritorio (Electron) |
 | `val/` | Baterías de validación; `bash val/test_todo.sh` las corre todas |
 | `calibracion/` | Conducto de calibración del índice de riesgo con MIMIC-IV |
-| `docs/` | Firma de instaladores, validación externa |
+| `docs/` | Publicación y archivo en Zenodo, firma de instaladores, validación externa y fuentes de las fichas |
 
 ## Desarrollo
 
