@@ -6,6 +6,22 @@ configuración del repositorio y el envío de etiquetas. El código ya está en 
 El orden importa por un detalle: **Zenodo solo lista repositorios públicos y solo archiva versiones que se publican
 después de activar el interruptor.** Si publicas la versión antes de activarlo, no se acuña el DOI y hay que crear otra.
 
+## 0. Sellar la compilación que se va a publicar
+
+El orden importa: la huella del sello se calcula sobre el contenido publicado, así que la etiqueta tiene que apuntar a
+un árbol ya sellado. Antes de etiquetar:
+
+```
+python3 -I val/build.py          # recompila simulador.html y dist/web, y escribe SELLO.json
+python3 -I val/sello.py          # verifica las huellas y que el archivo publicado las lleve
+bash val/test_todo.sh            # las 29 baterías
+git add -A && git commit -m "Sello de la versión 1.0.0-rc.1"
+```
+
+Anota la huella corta que imprime el build (la misma que queda en `SELLO.json`): es el identificador de esta
+compilación y conviene pegarla en las notas de la versión de GitHub, para que cualquiera pueda comprobar que el
+archivo que descargó es el que se publicó.
+
 ## 1. Hacer público el repositorio
 
 GitHub → el repositorio → **Settings** → **General** → al final, **Danger Zone** → **Change repository visibility** →
@@ -59,7 +75,13 @@ Cuando tengas el DOI, hay que agregarlo en dos lugares para que la cita sea corr
 - `README.md`: la insignia, arriba del título:
   `[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.XXXXXXX.svg)](https://doi.org/10.5281/zenodo.XXXXXXX)`
 
-Pásame el DOI y lo dejo escrito, o hazlo directo si prefieres.
+- `val/build.py`: el campo `'doi': None` del sello pasa a llevar el DOI, de modo que toda copia posterior lo cargue
+  en sus etiquetas `meta`, en el pie y en los archivos que exporte.
+
+Pásame el DOI y lo dejo escrito, o hazlo directo si prefieres. Ojo con el orden: escribir el DOI cambia el contenido y
+por lo tanto la huella, así que después hay que volver a compilar, verificar el sello y commitear. Esa recompilación va
+**después** de publicar la versión etiquetada: la huella de la copia archivada en Zenodo es la de la etiqueta, y la
+nueva queda para la versión siguiente.
 
 ## Firma de los instaladores
 
