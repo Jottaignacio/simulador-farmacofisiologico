@@ -54,9 +54,19 @@ const sc = id => E.eccPass(E.DB[id]) * (1 - (E.DB[id].pb || 0) / 100);
     const x = (tr / (1000 / V)) / (1 + tr / (1000 / V)), CL = (-Math.log(x) / 24) * V;
     crit('TRRC', 'aclaramiento total de la vancomicina en el séptico', `${f2(CL)} L/h con efluente de 35 mL/kg/h`,
       'dentro del rango intercuartílico de 2,4–3,4 L/h (Udy 2013)', CL >= 2.4 && CL <= 3.4, SRC.udy);
-    pend('TRRC', 'un solo factor de expansión para todos los hidrofílicos', `vdHyd ×${f2(Mshock.vdHyd)} en shock séptico, que en la vancomicina da ${f2(vdShock)} L/kg`,
-      'la vancomicina medida en sépticos con TRRC implica ×2 sobre el valor del sano (0,8 frente a 0,4 L/kg) y los aminoglucósidos solo ×1,3', 'leve',
-      'el motor expande el volumen hidrofílico con un factor único por condición, así que no puede acertarle a la vez a la vancomicina y a los aminoglucósidos. El factor elegido deja la vancomicina en el borde inferior del rango medido y los aminoglucósidos algo altos. Un volumen por fármaco dependiente de la condición resolvería esto, pero exige una fuente por fármaco', SRC.udy);
+    // v1.0.0-rc.1: la ficha puede declarar vdCritK, cuánto del exceso de volumen del crítico le toca a ese fármaco.
+    const vdOf = (id, conds) => {
+      const p2 = Object.assign(E.healthyPt(70), { conds });
+      const s2 = E.simulate([{ id, dose: E.DB[id].d, mode: 'unica', tau: 24, start: 0, bolus: false }], p2, 48, true);
+      return s2.comps.find(x => x.kind === 'p').pb.Vss / 70;
+    };
+    const vSano = vdOf('vancomicina', {}), vShock = vdOf('vancomicina', { sepsis: { st: 'shock' } });
+    const gSano = vdOf('gentamicina', {}), gShock = vdOf('gentamicina', { sepsis: { st: 'shock' } });
+    crit('TRRC', 'volumen de la vancomicina en el shock séptico', `${f2(vShock)} L/kg frente a ${f2(vSano)} del sano (×${f2(vShock / vSano)})`,
+      '0,8 L/kg en sépticos con TRRC, el doble del sano (Udy 2013)', vShock > 0.7 && vShock < 0.9, SRC.udy);
+    crit('TRRC', 'volumen de los aminoglucósidos en el shock séptico', `${f2(gShock)} L/kg frente a ${f2(gSano)} del sano (×${f2(gShock / gSano)})`,
+      'alrededor de un 30 % más que en el sano, no un 60 %: la expansión no es igual para todos los hidrofílicos',
+      gShock / gSano > 1.2 && gShock / gSano < 1.45, SRC.udy);
   }
   crit('TRRC', 'la estimación sigue valiendo donde no hay dato medido', `meropenem Sc ${f3(sc('meropenem'))} (estimado por paso y fracción libre, sin cribado medido en la ficha)`,
     'el motor usa el cribado medido solo si la ficha lo trae', E.DB.meropenem.scm == null && sc('meropenem') > 0.85, SRC.motor);
@@ -110,8 +120,17 @@ const sc = id => E.eccPass(E.DB[id]) * (1 - (E.DB[id].pb || 0) / 100);
     'el modelo en rata de Empey 2012 midió −17,5 % y −20 % de aclaramiento a 33 °C, el extremo conservador del rango', 'leve',
     'el motor toma el punto medio del rango de la revisión (14,5 % por grado) y queda más marcado que el modelo animal, que es la única medición directa de estos dos fármacos que se encontró. El rango publicado (7 % a 22 % por grado) cubre ambos valores, así que el punto medio es defendible, pero conviene saber que un lector que compare con Empey verá el motor más agresivo', SRC.empey);
   crit('Hipotermia', 'bradicardia', `${f0(vL.hr)} lpm a 35 °C y ${f0(vM.hr)} lpm a 33 °C frente a ${f0(v0.hr)} basal`, 'frecuencia que baja con la temperatura', vL.hr < v0.hr && vM.hr < vL.hr, SRC.motor);
-  pend('Hipotermia', 'alcance del módulo', 'dos estados (35 °C y 33 °C), solo sobre las vías de citocromo', 'hipotermia accidental profunda y efecto sobre la depuración renal y la farmacodinamia', 'leve',
-    'no hay estado bajo 33 °C porque el monitor tiene piso en esa temperatura; la depuración renal no se modifica porque la revisión citada no da una magnitud para ella; y la pérdida de potencia farmacodinámica que esa misma revisión describe no está modelada', SRC.tortorici); }
+  { // v1.0.0-rc.1: tercer estado (hipotermia accidental profunda, 30 °C) y efecto sobre la depuración renal
+    const vS = E.baselineV(Ph('sev')), MS = E.patientModel(Ph('sev'));
+    crit('Hipotermia', 'estado profundo', `${f1(vS.temp)} °C con FC ${f0(vS.hr)} lpm, RASS ${f1(vS.rass)} e índice de arritmia ${f0(vS.arr)}`,
+      '30 °C con bradicardia marcada, depresión de conciencia y riesgo de arritmia por frío',
+      Math.abs(vS.temp - 30) < 0.1 && vS.hr < 45 && vS.rass < -1 && vS.arr > 20, SRC.motor);
+    crit('Hipotermia', 'citocromo a 30 °C', `×${f2(cyp(MS))}`, 'entre 0,19 y 0,61 (7 % a 22 % por grado, 7 grados)',
+      cyp(MS) >= Math.pow(0.78, 7) && cyp(MS) <= Math.pow(0.93, 7), SRC.tortorici);
+    const cl0 = E.patientModel(P0()).clcr, clL = ML.clcr, clM = MM.clcr, clS = MS.clcr;
+    crit('Hipotermia', 'depuración renal', `${f0(clL)}, ${f0(clM)} y ${f0(clS)} mL/min frente a ${f0(cl0)} basal`,
+      'cae de forma creciente con la temperatura, sin llegar a la mitad a 33 °C: a la calibración declarada (−6 % por grado) se suma la caída de gasto cardíaco por bradicardia, que es la otra vía por la que el frío baja la filtración',
+      clL < cl0 && clM < clL && clS < clM && clM / cl0 > 0.5 && clS / cl0 > 0.35, SRC.motor); } }
 
 const out = { version: '1.0.0-rc.1', fecha: new Date().toISOString().slice(0, 10), criterios: n, noConformes: bad, filas };
 fs.writeFileSync(path.join(__dirname, 'extracorporeas_contraste.json'), JSON.stringify(out, null, 1));

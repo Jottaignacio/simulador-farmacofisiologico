@@ -8,7 +8,7 @@ REF = {
  'fentanilo': dict(th=3.65, vss=4.0, src='Ficha FDA fentanilo citrato (t½ 219 min)', url=L('bfa8018a-4cbc-434b-e09e-782872b0340a')),
  'atorvastatina': dict(tmax=(1, 2), th=(7, 14), vss=5.44, src='Ficha FDA atorvastatina (Vd 381 L, t½ 14 h); Lennernäs, Clin Pharmacokinet 2003 (CL 625 mL/min, t½ ≈ 7 h)', url=L('6600f22e-d303-4fe3-8212-accd6fb06e62')),
  'enalapril': dict(tmax=(3, 4), th=11, src='Ficha FDA enalapril (enalaprilato: Tmax y t½ efectiva)', url=L('3fbc6cce-7ad5-49d5-9705-5f66ef92d544')),
- 'losartan': dict(cmax=(224, 50), auc=(442, 50), tmax=0.9, th=2.1, vss=0.49, src='Ficha FDA losartán (50 mg/día, sin acumulación)', url=L('a397502e-abe7-49cf-97c7-d53a616947eb')),
+ 'losartan': dict(nota='Los tres números de la ficha no cierran entre sí en un modelo monocompartimental: con aclaramiento 600 mL/min (36 L/h) y Vd 34 L el t½ es 0,693·34/36 = 0,65 h, no las 2 h que informa la misma ficha, que corresponden a una fase terminal multiexponencial. El motor respeta aclaramiento y volumen publicados y por eso da 0,67 h.', cmax=(224, 50), auc=(442, 50), tmax=0.9, th=2.1, vss=0.49, src='Ficha FDA losartán (50 mg/día, sin acumulación)', url=L('a397502e-abe7-49cf-97c7-d53a616947eb')),
  'amlodipino': dict(tmax=(6, 12), src='Ficha FDA amlodipino', url=L('5af8493b-2b73-859c-e063-6394a90a4620')),
  'furosemida': dict(th=2, src='Ficha FDA furosemida', url=L('dba00759-87b4-4ecf-998e-ba03ed3d2f1a')),
  'bisoprolol': dict(cmax=(16, 5), tmax=(2, 4), th=(9, 12), src='Ficha FDA bisoprolol', url=L('df37d337-9978-0c31-e053-2a95a90a3258')),
@@ -31,6 +31,7 @@ REF = {
  'sertralina': dict(tmax=(4.5, 8.4), th=26, src='Ficha FDA sertralina', url=L('623b9672-b41e-4ec9-b2cc-f5bb383c39ba')),
  'escitalopram': dict(tmax=(3, 5), th=(27, 32), vss=12, src='Ficha FDA escitalopram; Rao, Clin Pharmacokinet 2007', url=L('2db02476-325f-ee47-a7e5-b5aed56c364c')),
  'fluoxetina': dict(cmax=(35, 40), tmax=(6, 8), th=(24, 72), src='Ficha FDA fluoxetina (40 mg: 15–55 ng/mL; t½ aguda 1–3 días)', url=L('a08dadff-f209-48dc-b597-6f085be13640')),
+ # El 10 L/kg de la ficha FDA es Vd/F (ver VD_AP); el vss 2,8 declarado en el motor se fijó para conservar el t½, así que está en FIT_VSS.
  'quetiapina': dict(tmax=1.5, th=6, vss=10, src='Ficha FDA quetiapina', url=L('711f42c5-0719-46de-81fb-3d03801b9ed9')),
  'omeprazol': dict(cmax=(191, 20), th=(0.5, 1), src='Ficha FDA Prilosec (668 ng/mL por 1 mg/kg → 20 mg en 70 kg)', url=L('b6761f84-53ac-4745-a8c8-1e5427d7e179')),
  'vancomicina': dict(cmax=(63, 1000), auc=(219, 1000), th=(4, 6), vss=(0.3, 0.43), src='Ficha FDA vancomicina (1 g en 60 min: ≈ 63 mg/L al término; voluntarios sanos)', url=L('72e9c5e2-07cc-4a8b-ba64-b2e7619ea560')),
@@ -62,8 +63,12 @@ REF = {
  'metadona': dict(th=(15, 40), src='SmPC Reino Unido metadona inyectable 5.2 (t½ 15–40 h)', url='https://www.medicines.org.uk/emc/product/3578/smpc'),
  'buprenorfina': dict(th=(1.2, 7.2), vss=6.14, src='Ficha FDA Buprenex (0,3 mg EV posoperatorio: t½ 1,2–7,2 h, media 2,2); ficha FDA Butrans 12.3 (Vd EV ≈ 430 L)', url='https://www.accessdata.fda.gov/drugsatfda_docs/label/2022/018401s026lbl.pdf'),
  'octreotida': dict(tmax=(0.1, 0.5), th=1.67, vss=0.27, src='SmPC Reino Unido octreotida 5.2 (s.c.: pico antes de 30 min; Vd 0,27 L/kg; CL 160 mL/min; t½ 100 min)', url='https://www.medicines.org.uk/emc/product/13627/smpc'),
- 'dantroleno': dict(th=(9, 11), vss=0.70, src='SmPC Reino Unido Agilus 5.2 (Vd 49,2 L tras 120 mg EV; t½ 9–11 h; Cmax en sangre total 4,2 µg/mL tras 2,4 mg/kg)', url='https://www.medicines.org.uk/emc/product/15912/smpc'),
- 'hidrocortisona': dict(cmax=(185.4, 40), th=(1.3, 1.9), vss=(0.30, 0.54), src='SmPC Reino Unido hidrocortisona 100 mg inyectable 5.2, tabla 2 (5–40 mg EV: pico a 10 min 1854 ng/mL con 40 mg; Vdss 20,7–37,5 L; t½ 1,3–1,9 h; no lineal)', url='https://www.medicines.org.uk/emc/product/14379/smpc'),
+ 'dantroleno': dict(nota='El volumen del motor (0,37 L/kg) es la mitad del publicado (49,2 L = 0,70 L/kg) porque los dos números de la ficha no son compatibles en plasma: con 0,70 L/kg la Cmax simulada sube a 8,3 mg/L frente a los 4,2 µg/mL que la ficha midió en sangre total, matriz que diluye un fármaco que no entra al glóbulo rojo. Con 0,37 L/kg el modelo reproduce la Cmax y deja el volumen 1,9 veces bajo el publicado.', th=(9, 11), vss=0.70, src='SmPC Reino Unido Agilus 5.2 (Vd 49,2 L tras 120 mg EV; t½ 9–11 h; Cmax en sangre total 4,2 µg/mL tras 2,4 mg/kg)', url='https://www.medicines.org.uk/emc/product/15912/smpc'),
+ 'hidrocortisona': dict(nota='El Vss del motor (0,9 L/kg) queda 1,7 veces sobre el Vdss publicado porque la unión de la hidrocortisona a la transcortina es saturable: la ficha mide 20,7–37,5 L entre 5 y 40 mg, donde la transcortina todavía fija buena parte del fármaco, mientras el motor usa una unión fija. El valor del motor reproduce en cambio el peak de 10 minutos y el t½ de la misma tabla.', cmax=(185.4, 40), th=(1.3, 1.9), vss=(0.30, 0.54), src='SmPC Reino Unido hidrocortisona 100 mg inyectable 5.2, tabla 2 (5–40 mg EV: pico a 10 min 1854 ng/mL con 40 mg; Vdss 20,7–37,5 L; t½ 1,3–1,9 h; no lineal)', url='https://www.medicines.org.uk/emc/product/14379/smpc'),
+ 'metoprolol': dict(th=(3, 4), vss=(3.2, 5.6), src='Ficha FDA metoprolol tartrato 12.3 (F ≈ 50 % por primer paso saturable; Vd 3,2–5,6 L/kg; unión 10 %; t½ 3–4 h, 7–9 h en metabolizador lento de CYP2D6)', url=L('00de1f16-f979-4dbf-aa60-246ffac8d410'),
+  nota='El t½ simulado queda sobre el rango porque los tres números publicados no cierran en un modelo de hígado bien agitado: con Vd 4 L/kg y t½ 3,5 h el aclaramiento es 55 L/h, dos tercios del flujo hepático, lo que da una extracción de 0,67 y una biodisponibilidad cercana a 0,3, no al 50 % que informa la misma ficha. La ficha lo explica: el primer paso es saturable.'),
+ 'desipramina': dict(th=(21, 31), vss=24, src='Abernethy, Greenblatt y Shader, J Pharmacol Exp Ther 1985, PMID 3965690 (50 mg orales: t½ 21,2 h en varones jóvenes y 30,8 h en el adulto mayor); volumen y aclaramiento de consenso del apéndice farmacocinético clásico', url='https://pubmed.ncbi.nlm.nih.gov/3965690/'),
+ 'valproato': dict(th=(9, 16), vss=0.157, src='Ficha FDA ácido valproico 12.3 (aclaramiento 0,56 L/h/1,73 m² y volumen 11 L/1,73 m² para el valproato total; t½ terminal 9–16 h en monoterapia; β-oxidación mitocondrial > 40 % de la dosis)', url=L('453444b6-1f50-49de-ab3c-1e429c83bffa')),
  'insulina': dict(tmax=(1.5, 2.5), th=(2, 5), src='SmPC Reino Unido Actrapid 5.2 (s.c.: Cmax a 1,5–2,5 h; t½ aparente 2–5 h, limitada por la absorción)', url='https://www.medicines.org.uk/emc/product/3849/smpc'),
  'succinilcolina': dict(th=(0.00325, 0.0046), vss=(0.0056, 0.0164), src='SmPC Reino Unido suxametonio 5.2 (1 y 2 mg/kg: t½ 16,6 y 11,7 s; Vd 16,4 y 5,6 mL/kg; DE muy amplias)', url='https://www.medicines.org.uk/emc/product/5189/smpc'),
  'salbutamol': dict(th=(4, 6), src='SmPC Reino Unido Ventolin Evohaler 5.2 (t½ EV 4–6 h)', url='https://www.medicines.org.uk/emc/product/850/smpc'),
@@ -85,6 +90,10 @@ REF = {
  'aas': dict(th=(0.33, 1.0), src='Ficha FDA Durlaza 12.3 (t½ plasmática del ácido acetilsalicílico 20–60 min)', url=L('4c2a1403-3862-1efd-0a91-444989222b37')),
 }
 DDI = [
+ dict(label='Sertralina 50 mg/día × 10 días → desipramina 50 mg/día', key='Sertralina → desipramina', obs=1.37, src='Alderman, Preskorn, Greenblatt et al., J Clin Psychopharmacol 1997;17:284–291 (24 varones sanos metabolizadores extensivos, cruzado: AUC₂₄ de desipramina 611 → 838 ng·h/mL)', url='https://doi.org/10.1097/00004714-199708000-00008', nota='En el mismo estudio la paroxetina 20 mg subió el AUC un 421 %, lo que fija el orden de potencia inhibitoria entre los ISRS.'),
+ dict(label='Escitalopram 20 mg/día × 21 días → desipramina 50 mg', key='Escitalopram → desipramina', obs=2.0, src='Ficha FDA escitalopram, tabla 6', url=L('ba60c357-8e61-4a3d-b1dc-25602dbbfc2a'), nota='Cmax +40 % y AUC +100 % de la desipramina.'),
+ dict(label='Fluoxetina 20 mg/día → desipramina', key='Fluoxetina → desipramina', obs=4.5, src='Ficha FDA fluoxetina 7.7', url=L('77d5c10a-0cfc-4b89-942c-0fb5c67ae409'), nota='La ficha informa un aumento de más de 2 a 10 veces de los niveles estables de imipramina y desipramina; 4,5 es el centro geométrico de ese rango.'),
+
  dict(label='Omeprazol 30 mg/día → escitalopram 20 mg', key='Omeprazol → escitalopram', obs=1.51, src='Rao, Clin Pharmacokinet 2007', url='https://doi.org/10.2165/00003088-200746040-00002', nota='AUC +51 %. Usado para ajustar la inhibición dependiente del tiempo del omeprazol (calibración).', cal=True),
  dict(label='Fenitoína o carbamazepina crónica → midazolam oral 15 mg', key='Fenitoína crónica → midazolam oral', obs=0.057, src='Backman et al., Epilepsia 1996', url='https://doi.org/10.1111/j.1528-1157.1996.tb00021.x', nota='AUC 5,7 % del control. Usado junto con la quetiapina para ajustar la inducción de CYP3A4 por fenitoína (calibración). La vía oral de midazolam usa Fg = 0,57 de Thummel 1996.', cal=True),
  dict(label='Fenitoína 100 mg c/8 h → quetiapina', key='Fenitoína crónica → quetiapina', obs=0.2, src='Ficha FDA quetiapina (clearance oral ×5)', url='https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=711f42c5-0719-46de-81fb-3d03801b9ed9', nota='Cociente de AUC ≈ 1/5. Calibración.', cal=True),
@@ -93,8 +102,14 @@ DDI = [
 ]
 # Métricas ajustadas contra su propia referencia: no cuentan como validación independiente en val/test_evidencia.py.
 # octreotida (ka), buprenorfina (t½) e idarucizumab (Vd) se ajustaron a la ficha técnica en la v1.0.0-rc.1.
-FIT_TMAX = {'haloperidol', 'paracetamol','ibuprofeno','tramadol','amlodipino','bisoprolol','azitromicina','quetiapina','fluoxetina','sertralina','escitalopram','atorvastatina','amoxicilina','amoxiclav','diazepam','tld','octreotida'}
-FIT_TH = {'quetiapina','sertralina','buprenorfina'}
+# La profundidad de la cadena de tránsito subcutánea de la insulina (ntr 2) se eligió para que el peak cayera en la
+# ventana de la ficha, así que ni su Tmax ni su t½ aparente son métricas independientes: ambos dependen del mismo ntr.
+FIT_TMAX = {'insulina', 'haloperidol', 'paracetamol','ibuprofeno','tramadol','amlodipino','bisoprolol','azitromicina','quetiapina','fluoxetina','sertralina','escitalopram','atorvastatina','amoxicilina','amoxiclav','diazepam','tld','octreotida'}
+FIT_TH = {'quetiapina','sertralina','buprenorfina','insulina'}
 FIT_AUC = {'amoxicilina','amoxiclav'}
-FIT_VSS = {'idaruci'}
+FIT_VSS = {'idaruci', 'quetiapina'}
+# Volúmenes publicados que son aparentes (Vd/F) y no volúmenes verdaderos: la comparación correcta es contra Vss/F del
+# modelo, no contra su Vss. La ficha FDA de quetiapina informa 10 L/kg sin biodisponibilidad absoluta establecida, así que
+# ese número lleva el 1/F dentro. Los demás volúmenes de REF son Vss verdaderos (medidos con dosis EV) y no se dividen.
+VD_AP = {'quetiapina'}
 CALIBRATED = {'psilocibina': 'Ka calibrado contra los datos de psilocina usados al construir el modelo: no es validación independiente.'}

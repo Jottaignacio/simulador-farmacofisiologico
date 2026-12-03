@@ -61,9 +61,12 @@ for (const [p, s, via, H, [a, b], obs, src, fit] of CASOS)
 // Inventario: ningún inhibidor ni inductor puede quedar sin contraste ni sin motivo declarado
 const contrastados = new Set(CASOS.map(c => c[0]));
 const SIN_SUSTRATO = {
-  sertralina: ['CYP2D6', 'la cita del motor es desipramina (Preskorn 1994, AUC ×1,23; Alderman 1997, ×1,37) y la desipramina no está en el vademécum', true],
-  escitalopram: ['CYP2D6', 'la cita del motor es metoprolol (ficha FDA: 20 mg × 21 días, AUC ×1,82) y el metoprolol no está en el vademécum', true],
-  fluoxetina: ['CYP2D6, CYP2C19 y CYP2C9', 'ningún sustrato de CYP2D6 del vademécum (tramadol, amitriptilina, haloperidol, ondansetrón, metadona) tiene un cociente de AUC publicado con fluoxetina que se pueda usar como referencia', true],
+  // v1.0.0-rc.1: la desipramina y el metoprolol ya están en el vademécum, así que los tres inhibidores de CYP2D6
+  // (sertralina, escitalopram y fluoxetina) tienen ahora su cociente de AUC contrastado en la batería de literatura
+  // contra la desipramina, que es el sustrato de los propios estudios. Solo quedan los perpetradores ya cubiertos.
+  sertralina: ['CYP2D6', 'ya contrastado en la batería de literatura con desipramina (Alderman 1997: AUC ×1,37; simulado ×1,20)'],
+  escitalopram: ['CYP2D6', 'ya contrastado en la batería de literatura con desipramina (ficha FDA, tabla 6: AUC ×2,0; simulado ×1,92)'],
+  fluoxetina: ['CYP2D6, CYP2C19 y CYP2C9', 'la vía CYP2D6 ya está contrastada en la batería de literatura con desipramina (ficha FDA 7.7: más de 2 a 10 veces; simulado ×5,86); las vías CYP2C19 y CYP2C9 de la fluoxetina siguen sin sustrato con cociente publicado en el vademécum'],
   omeprazol: ['CYP2C19', 'ya contrastado en la batería 2 con escitalopram (Rao 2007), diazepam y fenitoína (Gugler 1985)'],
   fenitoina: ['inducción de CYP3A4, CYP2C9, CYP2C19 y UGT', 'ya contrastado en la batería 2 con midazolam oral (Backman 1996) y quetiapina (ficha FDA)'],
 };
@@ -77,6 +80,36 @@ for (const k of [...inh, ...ind]) {
   if (m[2])
     pend(`${k} → ${m[0]}`, 'leve', 'la inhibición está citada en el código pero no se puede reproducir dentro del simulador: el sustrato del estudio no está en el vademécum', 'comentario del propio motor en engine.js');
 }
+
+// v1.0.0-rc.1: orden de potencia inhibitoria sobre CYP2D6, con la desipramina como sustrato común
+{ // los cocientes vienen de val_pk.js, que es donde está el diseño correcto (inhibidor crónico en estado estable y
+  // sustrato en dosis única 20 días después); aquí se contrasta el orden entre los tres.
+  const PK = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'val_pk.json'), 'utf8'));
+  const R = {}; PK.ddi.forEach(x => { const m = /^(\w+) .*→ desipramina/.exec(x.label); if (m) R[m[1]] = x.ratio; });
+  const fl = R.Fluoxetina, es = R.Escitalopram, se = R.Sertralina;
+  n++;
+  const ok = fl > es && es > se && se > 1;
+  if (ok) console.log(`OK    orden de inhibición de CYP2D6: fluoxetina ×${fl.toFixed(2)} > escitalopram ×${es.toFixed(2)} > sertralina ×${se.toFixed(2)}`);
+  else { bad++; console.log(`FALLA orden de inhibición de CYP2D6: fluoxetina ×${fl}, escitalopram ×${es}, sertralina ×${se}`); }
+  filas.push({ tipo: 'criterio', nombre: 'orden de potencia inhibitoria de CYP2D6 con desipramina como sustrato',
+    resultado: ok ? 'conforme' : 'no conforme', obs: `fluoxetina ×${fl.toFixed(2)}, escitalopram ×${es.toFixed(2)}, sertralina ×${se.toFixed(2)}`,
+    esperado: 'fluoxetina > escitalopram > sertralina > 1, que es el orden que describen las tres fichas FDA y el estudio cruzado de Alderman 1997',
+    fuente: 'Fichas FDA de fluoxetina (7.7), escitalopram (tabla 6) y sertralina (12.3); Alderman et al., J Clin Psychopharmacol 1997, doi 10.1097/00004714-199708000-00008' }); }
+
+// v1.0.0-rc.1: fenotipo de CYP2D6, contrastado con lo que informan las propias fichas de los dos sustratos nuevos
+{ const aucOf = (id, dose, pt, H) => { const sim = E.simulate([{ id, dose, mode: 'unica', tau: 24, start: 0, bolus: false }], pt, H, true);
+    const c = sim.comps.find(x => x.kind === 'p'); let z = 0; for (let i2 = 1; i2 < c.C.length; i2++) z += (c.C[i2] + c.C[i2 - 1]) / 2 * E.DT; return z; };
+  const thOf = (id, dose, pt, H) => { const sim = E.simulate([{ id, dose, mode: 'unica', tau: 24, start: 0, bolus: false }], pt, H, true);
+    const c = sim.comps.find(x => x.kind === 'p'); let mx = 0, im = 0; c.C.forEach((v, i2) => { if (v > mx) { mx = v; im = i2; } });
+    const i1 = im + Math.round(H * 0.25 / E.DT), i2 = Math.min(c.C.length - 1, im + Math.round(H * 0.6 / E.DT));
+    return 0.693 / (Math.log(c.C[i1] / c.C[i2]) / ((i2 - i1) * E.DT)); };
+  const nm = P(), pm = P({ CYP2D6: 'PM' });
+  const thNM = thOf('metoprolol', 50, nm, 24), thPM = thOf('metoprolol', 50, pm, 36);
+  crit('CYP2D6 metabolizador lento → metoprolol (prolongación del t½)', thPM / thNM, 2.2,
+    'Ficha FDA metoprolol tartrato 12.3: t½ 3–4 h en el metabolizador extenso y 7–9 h en el lento, es decir unas 2,2 veces (' + `simulado ${thNM.toFixed(1)} h → ${thPM.toFixed(1)} h` + ')', false);
+  const aNM = aucOf('desipramina', 100, nm, 120), aPM = aucOf('desipramina', 100, pm, 400);
+  crit('CYP2D6 metabolizador lento → desipramina (cociente de AUC)', aPM / aNM, 8,
+    'Ficha FDA de desipramina, sección de interacciones: el metabolizador lento llega a 8 veces el AUC del tricíclico', false); }
 
 const out = { version: '1.0.0-rc.1', fecha: new Date().toISOString().slice(0, 10), inhibidores: inh, inductores: ind, criterios: n, noConformes: bad, filas };
 fs.writeFileSync(path.join(__dirname, 'interacciones_contraste.json'), JSON.stringify(out, null, 1));

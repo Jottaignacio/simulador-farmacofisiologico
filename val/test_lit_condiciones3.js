@@ -14,6 +14,8 @@ const V = (c, st) => E.baselineV(c ? P({ conds: { [c]: { st } } }) : P());
 const M = (c, st) => E.patientModel(c ? P({ conds: { [c]: { st } } }) : P());
 const v0 = V(), M0 = M(), filas = []; let n = 0, bad = 0;
 const SRC = {
+  scai: 'Baran et al., «SCAI clinical expert consensus statement on the classification of cardiogenic shock», Catheter Cardiovasc Interv 2019;94:29–37 (etapa C: índice cardíaco < 2,2 L/min/m², PAS < 90 o PAM < 65 mmHg, lactato > 2 mmol/L)',
+  vpa: 'Ficha FDA del ácido valproico, secciones 5.1 y 5.6 y 12.3 (β-oxidación mitocondrial > 40 % de la dosis; hiperamonemia con encefalopatía, también sin elevación de transaminasas y en presencia de trastornos del ciclo de la urea o mitocondriales; carnitina en el manejo)',
   accaha: 'Grundy et al., 2018 AHA/ACC/Multisociety Cholesterol Guideline: un LDL ≥ 190 mg/dL define hipercolesterolemia grave e indica estatina de alta intensidad sin calcular riesgo',
   acog: 'ACOG, criterios de preeclampsia con signos de gravedad: presión ≥ 160/110 mmHg, plaquetas < 100 000/µL y transaminasas al menos al doble del límite normal',
   burch: 'Burch y Wartofsky, Endocrinol Metab Clin North Am 1993;22:263-77 (PMID 8325286), escala de referencia de la tormenta tiroidea. Sus umbrales de puntaje no se verificaron contra el texto original en esta sesión',
@@ -51,8 +53,20 @@ const f0 = x => (+x).toFixed(0), f1 = x => (+x).toFixed(1), f2 = x => (+x).toFix
 // ── Infarto agudo
 { const r = V('iam', 'rec'), a = V('iam', 'agudo');
   crit('Infarto agudo', 'reciente y en curso', 'índice de arritmia', `${f0(r.arr)} y ${f0(a.arr)} frente a ${f0(v0.arr)} basal`, 'creciente con la agudeza', r.arr > v0.arr && a.arr > r.arr, SRC.motor);
-  pend('Infarto agudo', 'en curso', 'gasto cardíaco y presión', `gasto ×${f2(a.co / v0.co)}, PAS ${f0(a.sbp)} frente a ${f0(v0.sbp)}`, 'una caída de contractilidad a 0,75 debería bajar el gasto', 'leve',
-    'la respuesta simpática del propio modelo (frecuencia y resistencia) compensa la caída de contractilidad y deja el gasto casi igual y la presión más alta que la basal. No es incoherente —el infarto no complicado cursa con gasto conservado y respuesta adrenérgica al dolor— pero el estado no ofrece un infarto con falla de bomba, que es el escenario docente interesante', SRC.motor); }
+  // El infarto no complicado cursa con gasto conservado: la respuesta simpática compensa la caída de contractilidad.
+  // Eso no es un defecto del modelo, es la fisiología, y por eso la caída de gasto necesita su propio estado.
+  crit('Infarto agudo', 'en curso', 'gasto cardíaco conservado', `gasto ×${f2(a.co / v0.co)}, PAS ${f0(a.sbp)} frente a ${f0(v0.sbp)} basal`,
+    'gasto dentro de ±20 % del basal: el infarto sin falla de bomba no cursa con shock', a.co / v0.co > 0.8 && a.co / v0.co < 1.2, SRC.scai);
+  // v1.0.0-rc.1: estado nuevo de falla de bomba, contrastado contra la definición de shock cardiogénico de SCAI etapa C
+  const sh = V('iam', 'falla'), bsa = Math.sqrt(172 * 70 / 3600), ic = sh.co / bsa;
+  crit('Infarto agudo', 'con falla de bomba', 'índice cardíaco (L/min/m²)', f2(ic),
+    'menor que 2,2 L/min/m², que es el umbral hemodinámico de la etapa C de SCAI', ic < 2.2, SRC.scai);
+  crit('Infarto agudo', 'con falla de bomba', 'presión y lactato', `PAS ${f0(sh.sbp)} mmHg, PAM ${f0(sh.map)} mmHg, lactato ${f1(sh.lact)} mmol/L`,
+    'PAS < 90 mmHg o PAM < 65 mmHg, con lactato > 2 mmol/L (etapa C de SCAI)', (sh.sbp < 90 || sh.map < 65) && sh.lact > 2, SRC.scai);
+  crit('Infarto agudo', 'con falla de bomba', 'congestión y taquicardia', `FR ${f0(sh.rr)}/min, SpO₂ ${f1(sh.spo2)} %, FC ${f0(sh.hr)}/min`,
+    'taquipnea con hipoxemia por congestión pulmonar y taquicardia compensadora', sh.rr > 22 && sh.spo2 < 95 && sh.hr > 100, SRC.scai);
+  crit('Infarto agudo', 'tres estados', 'gradiente de gravedad', `gasto ×${f2(r.co / v0.co)}, ×${f2(a.co / v0.co)} y ×${f2(sh.co / v0.co)}`,
+    'el gasto cae solo en el estado con falla de bomba', sh.co < a.co * 0.75 && sh.co < r.co * 0.75, SRC.scai); }
 
 // ── Tiroides
 { const hc = V('hiper', 'comp'), ht = V('hiper', 'tox'), oc = V('hipo', 'comp'), om = V('hipo', 'mix');
@@ -139,8 +153,33 @@ const f0 = x => (+x).toFixed(0), f1 = x => (+x).toFixed(1), f2 = x => (+x).toFix
   const ohM = M('oh', 'cron');
   crit('Alcohol crónico', 'presente', 'CYP2E1 y glutatión', `CYP2E1 ×${f1((ohM.cyp || {}).CYP2E1 || 1)}, glutatión ×${f2(ohM.gsh / M0.gsh)}`,
     'inducción del CYP2E1 con depleción de glutatión, que es lo que adelanta el daño por paracetamol', ((ohM.cyp || {}).CYP2E1 || 1) > 1.5 && ohM.gsh < M0.gsh, SRC.oh);
-  pend('Defecto de β-oxidación', 'presente', 'no tiene salida en el monitor', 'solo habilita la alerta fármaco-enfermedad con propofol y la indicación de carnitina', 'hiperamonemia y acumulación de ácidos grasos con el valproato', 'leve',
-    'el valproato, que es el fármaco con el que esta condición importa de verdad (hiperamonemia), no está en el vademécum, así que la condición queda reducida a una alerta. No hay magnitud que contrastar', SRC.motor); }
+  // v1.0.0-rc.1: el valproato ya está en el vademécum, con la β-oxidación mitocondrial como vía propia (> 40 % de la
+  // dosis según su ficha FDA), así que la condición deja de ser una alerta suelta y tiene magnitud que contrastar.
+  const NH3 = (conds, dose, extra) => {
+    const p = Object.assign(E.healthyPt(70), { conds });
+    const reg = [{ id: 'valproato', dose, mode: 'cronica', tau: 12, start: 0, rt: 'oral' }].concat(extra || []);
+    const sim = E.simulate(reg, p, 120, true), st = E.pdAt(sim, sim.N - 1);
+    const c = sim.comps.find(x => x.kind === 'p');
+    return { nh3: st.v.nh3, rass: st.v.rass, conc: c.C[sim.N - 1] * (c.D.cf || 1) };
+  };
+  const vs = NH3({}, 500), vd = NH3({ betaox: { st: 'def' } }, 500), vt = NH3({ betaox: { st: 'def' } }, 1500);
+  crit('Defecto de β-oxidación', 'presente', 'amonio con valproato en rango terapéutico (µmol/L)', `${f0(vd.nh3)} con el defecto frente a ${f0(vs.nh3)} sin él (valproato ${f0(vd.conc)} y ${f0(vs.conc)} mg/L)`,
+    'hiperamonemia franca (> 80) con dosis terapéutica, que es lo descrito: no hace falta sobredosis', vd.nh3 > 80 && vs.nh3 < 50, SRC.vpa);
+  crit('Defecto de β-oxidación', 'presente', 'encefalopatía', `RASS ${f1(vd.rass)} con el defecto y ${f1(vt.rass)} con dosis alta`,
+    'depresión de conciencia que acompaña a la hiperamonemia y empeora con la dosis', vd.rass < -1 && vt.rass < vd.rass, SRC.vpa);
+  crit('Valproato', 'con carnitina', 'amonio (µmol/L)', (() => {
+      const sinC = NH3({ betaox: { st: 'def' } }, 1500).nh3;
+      const conC = NH3({ betaox: { st: 'def' } }, 1500, [{ id: 'carnitina', dose: 7000, mode: 'cronica', tau: 8, start: 60 }]).nh3;
+      return `${f0(sinC)} sin carnitina y ${f0(conC)} con carnitina`;
+    })(),
+    'la carnitina baja el amonio, que es la razón por la que está indicada', (() => {
+      const sinC = NH3({ betaox: { st: 'def' } }, 1500).nh3;
+      const conC = NH3({ betaox: { st: 'def' } }, 1500, [{ id: 'carnitina', dose: 7000, mode: 'cronica', tau: 8, start: 60 }]).nh3;
+      return conC < sinC * 0.9;
+    })(), SRC.vpa);
+  crit('Defecto de β-oxidación', 'presente', 'concentración de valproato con la misma dosis (mg/L)', `${f0(vd.conc)} con el defecto frente a ${f0(vs.conc)} sin él`,
+    'la concentración sube porque la vía que elimina más del 40 % de la dosis queda en un tercio, sin llegar a duplicarse',
+    vd.conc > vs.conc * 1.2 && vd.conc < vs.conc * 2, SRC.vpa); }
 
 const out = { version: '1.0.0-rc.1', fecha: new Date().toISOString().slice(0, 10), criterios: n, noConformes: bad, filas };
 fs.writeFileSync(path.join(__dirname, 'condiciones_contraste3.json'), JSON.stringify(out, null, 1));

@@ -64,6 +64,7 @@ const GROUPS = {
    Claves "frac" (hr, contr, svr, pre, rr, vt, motil, hgp, gfr, diur, gluF) = fracción de cambio; resto = unidades del parámetro. */
 const TG = {
   MOR: { n: 'μ-opioide (MOR)', f: 'GPCR Gi/o', up: { rr: -0.5, vt: -0.08, rass: -2.6, analg: 95, pupil: -2.0, motil: -0.55, nausea: 40, hr: -0.1, temp: -0.3, diur: -0.15, rigid: 10 }, dn: { analg: -5 } },
+  VPAUREA: { n: 'Inhibición del ciclo de la urea (metabolitos del valproato)', f: 'Mitocondria', up: { nh3: 60, rass: -0.6, lact: 0.5, nausea: 20 } },
   HIST: { n: 'Liberación de histamina', f: 'Mastocito', up: { histR: 85, svr: -0.18, bronch: -12, hr: 0.06, nausea: 5 } },
   SERT: { n: 'SERT (recaptación 5-HT)', f: 'Transportador', dn: { anx: -10, sero: 45, nausea: 18, plt: -25, na: -2.5, tremor: 10, motil: 0.1, rass: 0.3, pupil: 0.4, seiz: -8 } },
   NET: { n: 'NET (recaptación NA)', f: 'Transportador', dn: { hr: 0.08, svr: 0.07, analg: 12, pupil: 0.6, tremor: 6, seiz: -5, rass: 0.4, diur: -0.05 } },
@@ -377,6 +378,14 @@ const DRUGS = [
   { id: 'bisoprolol', mw: 325.4, n: 'Bisoprolol', g: 'cv', route: 'oral', u: 'mg', d: 5, r: [1.25, 200], tau: 24, mode: 'cronica', F: 0.9, ka: 0.47, vd: 2.9, th: 11, path: { renal: 0.5, CYP3A4: 0.4, hep: 0.1 }, cu: 'ng/mL', cf: 1000, ref: [10, 40], pb: 30,
     tg: [['B1', -1, 0.35], ['B2', -1, 8]],
     note: 'Bloqueador β1 cardioselectivo (selectividad que se pierde a dosis altas). Reduce FC y contractilidad y atenúa la respuesta adrenérgica refleja.' },
+  { id: 'metoprolol', mw: 267.4, n: 'Metoprolol', g: 'cv', route: 'oral', alt: { iv: { dur: 0.17, F: 1, d: 5, r: [1, 15] } }, u: 'mg', d: 50, r: [12.5, 400], tau: 12, mode: 'cronica',
+    /* Ficha FDA metoprolol tartrato 12.3: biodisponibilidad oral ≈ 50 % por primer paso saturable; volumen de distribución
+       3,2–5,6 L/kg; unión a albúmina ≈ 10 %; t½ 3–4 h (7–9 h en metabolizador lento de CYP2D6); metabolismo
+       predominante por CYP2D6 y menos del 5 % de la dosis oral sin cambios en la orina. El rango de referencia sale del
+       mismo texto: el bloqueo β1 del 30–80 % corresponde a 30–540 nmol/L, que con masa molar 267 son 8–144 ng/mL. */
+    F: 0.36 /* la ficha informa ≈ 50 %, pero con el aclaramiento que ella misma publica (Vd 4 L/kg y t½ 3,5 h dan 55 L/h, dos tercios del flujo hepático) el modelo de hígado bien agitado no puede pasar de 0,36: el 50 % de la ficha corresponde al primer paso saturado a dosis terapéuticas, una no linealidad que el motor no modela */, ka: 0.35, vd: 4, th: 3.5, path: { CYP2D6: 0.85, hep: 0.1, renal: 0.05 }, cu: 'ng/mL', cf: 1000, ref: [30, 150], pb: 10,
+    tg: [['B1', -1, 0.35], ['B2', -1, 4]],
+    note: 'Bloqueador β1 cardioselectivo, con selectividad que se pierde al subir la concentración. Sustrato sensible de CYP2D6: el metabolizador lento y los inhibidores de CYP2D6 multiplican varias veces su concentración y le quitan la cardioselectividad.' },
   { id: 'noradrenalina', mw: 169.2, n: 'Noradrenalina', g: 'va', route: 'inf', ru: 'ugkgmin', u: 'μg/kg/min', d: 0.1, r: [0.01, 2], mode: 'continua', vd: 0.15, th: 0.04, path: { NET: 0.6, hep: 0.4 }, cu: 'pg/mL', cf: 1000, ref: [1000, 10000], pb: 25,
     tg: [['A1', 1, 6], ['B1', 0.7, 7.2], ['B2', 0.1, 30]],
     note: 'Agonista α1 > β1. Eleva la RVS y la PAM; la FC suele no subir o bajar por barorreflejo. Su aclaramiento depende en gran parte de la recaptación neuronal (NET).' },
@@ -405,7 +414,7 @@ const DRUGS = [
   { id: 'metformina', mw: 129.2, n: 'Metformina', g: 'en', route: 'oral', u: 'mg', d: 850, r: [250, 20000], tau: 12, mode: 'cronica', F: 0.55, ka: 0.6, vd: 3.3, th: 5, path: { renal: 0.3, OCT2: 0.7 }, cu: 'mg/L', cf: 1, ref: [0.5, 2], tox: 5, toxL: 'riesgo de acidosis láctica', pb: 0,
     tg: [['AMPK', 1, 0.6], ['LACTOX', 1, 4, 3]],
     note: 'Inhibe el complejo I mitocondrial y activa AMPK: ↓ gluconeogénesis hepática. No se metaboliza; se excreta por filtración y secreción tubular (OCT2/MATE1). Acumula en insuficiencia renal.' },
-  { id: 'insulina', mw: 5808, n: 'Insulina regular', g: 'en', route: 'sc', alt: { inf: { ru: 'uih', u: 'UI/h', d: 5, r: [0.5, 20] } }, u: 'UI', d: 10, r: [1, 150], tau: 6, mode: 'unica', F: 0.8, ka: 0.45, vd: 0.15, th: 0.1, path: { renal: 0.4, hep: 0.6 }, cu: 'μUI/mL', cf: 1000, ref: [20, 100], refL: 'sobre basal', pb: 0,
+  { id: 'insulina', mw: 5808, n: 'Insulina regular', g: 'en', route: 'sc', alt: { inf: { ru: 'uih', u: 'UI/h', d: 5, r: [0.5, 20] } }, u: 'UI', d: 10, r: [1, 150], ntr: 2 /* absorción distribuida del depósito subcutáneo: con ktr 0,45 el peak queda en 2,2 h (ficha 1,5–2,5) y la caída aparente en 1,5 h (ficha 2–5) */, tau: 6, mode: 'unica', F: 0.8, ka: 0.45, vd: 0.15, th: 0.1, path: { renal: 0.4, hep: 0.6 }, cu: 'μUI/mL', cf: 1000, ref: [20, 100], refL: 'sobre basal', pb: 0,
     tg: [['INSR', 1, 0.7]], keo: [1.2, 0.8],
     note: 'Por vía SC la absorción limita la cinética (flip-flop): inicio 30 min, pico 2–3 h. Desplaza K⁺ al intracelular. El efecto hipoglucemiante depende de la glucemia basal del paciente.' },
   { id: 'levotiroxina', mw: 776.9, n: 'Levotiroxina', g: 'en', route: 'oral', u: 'μg', d: 100, r: [25, 2000], tau: 24, mode: 'cronica', F: 0.7, ka: 0.8, vd: 0.15, th: 168, path: { hep: 0.6, UGT1A1: 0.15, SULT1A1: 0.05, renal: 0.2 }, cu: 'μg/dL', cf: 0.1, ref: [5, 12], refL: 'T4 total (aporte)', pb: 99.9,
@@ -460,7 +469,7 @@ const DRUGS = [
     inh: { CYP2C19: [0.9, 1.5, 36] },   // inhibidor dependiente del tiempo de CYP2C19: el efecto persiste ~1,5 días tras cada dosis
     tg: [['HKATP', -1, 0.4]], keo: [0.6, 0.03],
     note: 'Inhibidor irreversible de la H⁺/K⁺-ATPasa: la supresión ácida dura más que su t½ plasmática (~1 h). Metabolizado por CYP2C19 (los metabolizadores lentos tienen mayor efecto) e inhibidor moderado de CYP2C19.' },
-  { id: 'ondansetron', mw: 293.4, qtd: [20, 264, 'ficha FDA: 32 mg EV, ΔQTcF ≈ 20 ms con Cmax ≈ 264 ng/mL (motivo del retiro de esa dosis)'], n: 'Ondansetrón', g: 'rd', route: 'iv', u: 'mg', d: 4, r: [2, 64], tau: 8, mode: 'unica', F: 1, vd: 2, th: 4, path: { CYP3A4: 0.5, CYP2D6: 0.1, hep: 0.35, renal: 0.05 }, cu: 'ng/mL', cf: 1000, ref: [20, 60], pb: 73,
+  { id: 'ondansetron', mw: 293.4, qtd: [20, 264, 'ficha FDA: 32 mg EV, ΔQTcF ≈ 20 ms con Cmax ≈ 264 ng/mL (motivo del retiro de esa dosis)'], n: 'Ondansetrón', g: 'rd', route: 'iv', u: 'mg', d: 4, r: [2, 64], tau: 8, mode: 'unica', F: 1, vd: 2, th: 4, path: { CYP3A4: 0.5, CYP2D6: 0.1, CYP1A2: 0.15, hep: 0.2, renal: 0.05 } /* v1.0.0-rc.1: la ficha FDA de ondansetrón nombra CYP1A2 entre las enzimas que lo metabolizan, junto a CYP3A4 y CYP2D6; antes esa fracción estaba en el cajón genérico «hep» */, cu: 'ng/mL', cf: 1000, ref: [20, 60], pb: 73,
     tg: [['HT3', -1, 0.3], ['HERG', -1, 8]],
     note: 'Antagonista 5-HT3 (vagal y zona gatillo). Prolonga el QT de forma dosis-dependiente. El bloqueo 5-HT3 espinal puede reducir la analgesia del tramadol.' },
   { id: 'midazolam', n: 'Midazolam', mw: 325.8, ki: { GABAA: 2.3 }, g: 'se', route: 'iv', alt: { inf: { ru: 'mgh', u: 'mg/h', d: 3, r: [0.5, 20] }, oral: { F: 0.32, fg: 0.57, ka: 3, tlag: 0.15, d: 7.5, u: 'mg', r: [1, 30] } }, u: 'mg', d: 3, r: [0.5, 50], tau: 4, mode: 'unica', F: 1, vd: 1.1, th: 2.5, path: { CYP3A4: 0.95, renal: 0.05 }, cu: 'ng/mL', cf: 1000, ref: [40, 100], refL: 'sedación consciente', pb: 97,
@@ -561,12 +570,21 @@ const DRUGS = [
     met: [{ n: 'Norfluoxetina', via: 'CYP2D6', y: 1, vd: 12, th: 220, pb: 94, path: { hep: 0.9, renal: 0.1 }, tg: [['SERT', -1, 0.6]],
       inh: { CYP2D6: [0.99, 0.1375], CYP2C19: [0.97, 0.1938] } }],
     note: 'ISRS con metabolito activo de t½ muy larga (norfluoxetina, 7–15 días): tras suspender, el efecto y la inhibición enzimática persisten semanas, porque la norfluoxetina inhibe CYP2D6 y CYP2C19 casi con la misma potencia que el fármaco original. Inhibidor potente de CYP2D6: convierte a metabolizadores normales en fenotipo lento (tramadol, amitriptilina, haloperidol). La ficha estadounidense pide esperar 5 semanas tras suspenderlo antes de iniciar un IMAO, que es el tiempo de lavado del metabolito.' },
-  { id: 'amitriptilina', mw: 277.4, qtd: [8, 150, 'ΔQTc a concentración terapéutica; en sobredosis domina el bloqueo de Nav'], n: 'Amitriptilina', g: 'ps', route: 'oral', u: 'mg', d: 25, r: [10, 3000], tau: 24, mode: 'cronica', F: 0.5, ka: 0.3, vd: 15, th: 20, path: { CYP2D6: 0.35, CYP2C19: 0.35, CYP3A4: 0.2, renal: 0.1 }, cu: 'ng/mL', cf: 1000, ref: [80, 200], refL: 'suma con nortriptilina; rango antidepresivo (100–150 mg/día): la dosis por defecto, 25 mg/día, es analgésica y queda por debajo', meta: { m: 'trough', tgt: [80, 200], sumMet: true, n: 'amitriptilina + nortriptilina', grado: 1, alertLab: 300, src: 'AGNP 2026 (Hart 2026, doi 10.1055/a-2860-7861): valle en estado estacionario de la suma con el metabolito activo, muestra 12 h tras la dosis. Estado estacionario en 4–9 d. Nivel de alerta de laboratorio 300 ng/mL. Monitorización obligatoria para titular la dosis (grado 1): la relación concentración–efecto y concentración–toxicidad está bien establecida' }, tox: 500, pb: 95,
+  { id: 'amitriptilina', mw: 277.4, qtd: [8, 150, 'ΔQTc a concentración terapéutica; en sobredosis domina el bloqueo de Nav'], n: 'Amitriptilina', g: 'ps', route: 'oral', u: 'mg', d: 25, r: [10, 3000], tau: 24, mode: 'cronica', F: 0.5, ka: 0.3, vd: 15, th: 20, path: { CYP2D6: 0.35, CYP2C19: 0.35, CYP3A4: 0.13, CYP1A2: 0.07, renal: 0.1 } /* v1.0.0-rc.1: la desmetilación a nortriptilina ocurre por CYP2C19, CYP1A2 y CYP3A4; la fracción de CYP1A2 sale de la de CYP3A4 (procedencia clásica, no de ficha técnica) */, cu: 'ng/mL', cf: 1000, ref: [80, 200], refL: 'suma con nortriptilina; rango antidepresivo (100–150 mg/día): la dosis por defecto, 25 mg/día, es analgésica y queda por debajo', meta: { m: 'trough', tgt: [80, 200], sumMet: true, n: 'amitriptilina + nortriptilina', grado: 1, alertLab: 300, src: 'AGNP 2026 (Hart 2026, doi 10.1055/a-2860-7861): valle en estado estacionario de la suma con el metabolito activo, muestra 12 h tras la dosis. Estado estacionario en 4–9 d. Nivel de alerta de laboratorio 300 ng/mL. Monitorización obligatoria para titular la dosis (grado 1): la relación concentración–efecto y concentración–toxicidad está bien establecida' }, tox: 500, pb: 95,
     tg: [['H1', -1, 0.2], ['M', -1, 1], ['A1', -1, 1.5], ['SERT', -1, 2.5], ['NET', -1, 1.5], ['HERG', -1, 8], ['NAV', -1, 20, 3]],
     // Nortriptilina: desmetilación por CYP2C19 (razón nortriptilina/amitriptilina en el valle ≈ 1,1; AGNP 0,2–1,8); se elimina por hidroxilación CYP2D6. t½ ≈ 30 h, Vd ≈ 18 L/kg.
     // Más selectiva por NET y menos anticolinérgica y sedante que la amitriptilina; en sobredosis bloquea Nav igual.
     met: [{ n: 'Nortriptilina', via: 'CYP2C19', y: 1, vd: 18, th: 30, pb: 92, path: { CYP2D6: 0.85, hep: 0.1, renal: 0.05 }, tg: [['NET', -1, 0.8], ['SERT', -1, 8], ['M', -1, 4], ['H1', -1, 2], ['A1', -1, 4], ['NAV', -1, 20, 3]] }],
     note: 'Antidepresivo tricíclico: inhibe SERT/NET y bloquea H1, M y α1. En sobredosis bloquea canales Na⁺ cardíacos (QRS ancho, arritmias, convulsiones); tratamiento con bicarbonato de sodio.' },
+  { id: 'desipramina', mw: 266.4, n: 'Desipramina', g: 'ps', route: 'oral', u: 'mg', d: 100, r: [25, 300], tau: 24, mode: 'cronica',
+    /* t½ 21,2 h medido en varones jóvenes con 50 mg orales (Abernethy, Greenblatt y Shader, J Pharmacol Exp Ther 1985,
+       PMID 3965690; 30,8 h en el adulto mayor). Volumen 24 L/kg, aclaramiento 0,70 L/h/kg, biodisponibilidad 0,38 y
+       unión 82 % son los valores clásicos de consenso del apéndice farmacocinético, coherentes con ese t½ medido
+       (0,693·24/0,70 = 23,8 h). La fracción metabolizada por CYP2D6 se fija en 0,87 porque la ficha FDA de desipramina
+       informa un aumento de 8 veces del AUC en el metabolizador lento, y 1 − 1/8 = 0,875. */
+    F: 0.38, ka: 0.15, vd: 24, th: 22, path: { CYP2D6: 0.87, hep: 0.1, renal: 0.03 }, cu: 'ng/mL', cf: 1000, ref: [100, 300], pb: 82,
+    tg: [['NET', -1, 0.8], ['H1', -1, 2.5], ['M', -1, 3], ['A1', -1, 3], ['SERT', -1, 40], ['HERG', -1, 8], ['NAV', -1, 20, 3]],
+    note: 'Antidepresivo tricíclico de amina secundaria: inhibidor del transportador de noradrenalina con poca acción serotoninérgica. Sustrato casi exclusivo de CYP2D6, lo que lo vuelve el sustrato de referencia para medir la inhibición de esa enzima.' },
   { id: 'quetiapina', mw: 383.5, qtd: [6, 500, 'ΔQTc ≈ 5–7 ms a dosis terapéutica'], n: 'Quetiapina', g: 'ps', route: 'oral', u: 'mg', d: 100, r: [25, 6000], tau: 12, mode: 'cronica', F: 0.43, ka: 0.34, vd: 6.1, vss: 2.8, cl: 0.707, th: 6, path: { CYP3A4: 0.9, renal: 0.05, hep: 0.05 }, cu: 'ng/mL', cf: 1000, ref: [100, 500], meta: { m: 'trough', tgt: [100, 500], n: 'rango terapéutico', grado: 2, alertLab: 1000, src: 'AGNP 2026 (Hart 2026, doi 10.1055/a-2860-7861): valle en estado estacionario, muestra 24 h tras la dosis. Estado estacionario en 3 d. Nivel de alerta de laboratorio 1000 ng/mL. Monitorización recomendada (grado 2). En la forma de liberación prolongada la dosis se toma de noche y la muestra se saca en la mañana' }, pb: 83,
     tg: [['H1', -1, 0.03], ['A1', -1, 0.3], ['HT2A', -1, 0.2], ['D2', -0.6, 1.2], ['M', -1, 3], ['NET', -0.5, 2], ['HERG', -1, 4]],
     note: 'Antipsicótico atípico: bloqueo H1 muy potente (sedación a dosis bajas), α1 (hipotensión ortostática), 5-HT2A > D2 con disociación rápida de D2 (pocos síntomas extrapiramidales). Sustrato de CYP3A4. La biodisponibilidad absoluta no está medida en humanos: F, clearance y volumen sistémicos están calibrados para reproducir el clearance oral aparente publicado (CL/F ≈ 115 L/h) con una extracción hepática coherente.' },
@@ -576,7 +594,7 @@ const DRUGS = [
      (fa·Fg = 1): CL = 0,707 L/h/kg y F = 0,43, que conservan CL/F y por tanto el AUC oral (869 frente a 866 ng·h/mL con 100 mg).
      Vss = 2,8 L/kg, ajustado para conservar la semivida (4,6 h entre las 12 y las 24 h; antes 4,0; publicada ≈ 6).
      El Tmax pasa de 1,0 a 1,5 h (ficha: 1,5 h) y la Cmax baja 18 % (de 126 a 102 ng/mL). La masa en el intestino es la dosis. */
-  { id: 'haloperidol', mw: 375.9, qtd: [15, 17, 'ΔQTc ≈ 15 ms con Cmax ≈ 17 ng/mL tras 10 mg EV'], n: 'Haloperidol', g: 'ps', route: 'im', u: 'mg', d: 5, r: [1, 100], tau: 8, mode: 'unica', F: 0.9, ka: 1.06, vd: 18, th: 20, path: { CYP3A4: 0.5, CYP2D6: 0.2, UGT2B7: 0.3 }, cu: 'ng/mL', cf: 1000, ref: [1, 5], meta: { m: 'trough', tgt: [1, 5], n: 'rango terapéutico', grado: 1, alertLab: 12, src: 'AGNP 2026 (Hart 2026, doi 10.1055/a-2860-7861): valle en estado estacionario, muestra 12 h tras la dosis. Estado estacionario en 3–8 d. Nivel de alerta de laboratorio 12 ng/mL. Monitorización obligatoria para titular la dosis (grado 1). El rango viene de estudios clínicos y de tomografía por emisión de positrones; el paciente crónico tratado años con dosis altas puede necesitar más, por regulación al alza de los receptores D2' }, pb: 90,
+  { id: 'haloperidol', mw: 375.9, qtd: [15, 17, 'ΔQTc ≈ 15 ms con Cmax ≈ 17 ng/mL tras 10 mg EV'], n: 'Haloperidol', g: 'ps', route: 'im', u: 'mg', d: 5, r: [1, 100], tau: 8, mode: 'unica', F: 0.9, ka: 1.06, vd: 18, th: 20, path: { CYP3A4: 0.42, CYP2D6: 0.2, CYP1A2: 0.08, UGT2B7: 0.3 } /* v1.0.0-rc.1: CYP1A2 es una vía menor descrita del haloperidol (procedencia clásica) */, cu: 'ng/mL', cf: 1000, ref: [1, 5], meta: { m: 'trough', tgt: [1, 5], n: 'rango terapéutico', grado: 1, alertLab: 12, src: 'AGNP 2026 (Hart 2026, doi 10.1055/a-2860-7861): valle en estado estacionario, muestra 12 h tras la dosis. Estado estacionario en 3–8 d. Nivel de alerta de laboratorio 12 ng/mL. Monitorización obligatoria para titular la dosis (grado 1). El rango viene de estudios clínicos y de tomografía por emisión de positrones; el paciente crónico tratado años con dosis altas puede necesitar más, por regulación al alza de los receptores D2' }, pb: 90,
     tg: [['D2', -1, 0.25], ['A1', -1, 3], ['HT2A', -1, 4], ['H1', -1, 20], ['HERG', -1, 3]],
     note: 'Butirofenona: antagonista D2 potente. Ocupación D2 > 78 % se asocia a síntomas extrapiramidales. Prolonga el QT (mayor riesgo por vía EV y con hipokalemia).' },
   { id: 'psilocibina', mw: 284.3, n: 'Psilocibina', g: 'ps', route: 'oral', u: 'mg', d: 25, r: [1, 80], tau: 24, mode: 'unica', amt: 0.72, F: 0.44, ka: 0.45, vd: 3.33, cl: 0.771, th: 3,   /* v58: igual criterio que la quetiapina. F medido 0,53 ± 0,20 (Hasler 1997); se usa 0,44, dentro de ese intervalo, que es el valor coherente con la extracción hepática y conserva CL/F y V/F */ path: { UGT1A9: 0.6, hep: 0.25, renal: 0.05, plasma: 0.1 }, cu: 'ng/mL (psilocina)', cf: 1000, ref: [10, 30], refL: 'efecto psicodélico', pb: 66,
@@ -590,7 +608,7 @@ const DRUGS = [
      propio fármaco, los parámetros anteriores (1 · 2,1 · 4), ajustados sin lazo, daban una respuesta de todo o nada: 0 % de
      pérdida con 1,5 g c/12 h y 92 % con 2 g c/12 h. Con 0,4 · 1,6 · 2 la respuesta es gradual a los 10 días:
      1 g c/12 h 0 % · 1,5 g c/12 h 2 % · 2 g c/12 h 25 % (valle 35 mg/L; objetivo de calibración 28 %) · 1,5 g c/8 h 57 %. Calibrado. */
-  { id: 'vancomicina', scm: 0.85 /* coeficiente de cribado medido: 0,73–0,86 in vitro con filtros PAN y 0,88–0,89 en pacientes críticos (Boereboom, Intensive Care Med 1999, doi 10.1007/s001340051018). La estimación por paso y fracción libre daba 0,39 */, mw: 1449.3, n: 'Vancomicina', g: 'ai', route: 'ivc', dur: 1, alt: { inf: { ru: 'mgkgh', u: 'mg/kg/h', d: 1.3, r: [0.3, 4] } }, u: 'mg', d: 1000, r: [250, 4000], tau: 12, mode: 'repetida', F: 1, vd: 0.4, th: 5, path: { renal: 0.9, plasma: 0.1 }, cu: 'mg/L', cf: 1, ref: [10, 20], refL: 'meta AUC24 400–600 (CIM 1); el valle ya no es meta (Rybak 2020)', tox: 30, toxL: 'nefrotoxicidad', pb: 50,
+  { id: 'vancomicina', vdCritK: 1.67 /* en sépticos con TRRC el volumen medido es 0,8 L/kg frente a 0,4 del sano (Udy 2013): el doble, no el ×1,6 genérico */, scm: 0.85 /* coeficiente de cribado medido: 0,73–0,86 in vitro con filtros PAN y 0,88–0,89 en pacientes críticos (Boereboom, Intensive Care Med 1999, doi 10.1007/s001340051018). La estimación por paso y fracción libre daba 0,39 */, mw: 1449.3, n: 'Vancomicina', g: 'ai', route: 'ivc', dur: 1, alt: { inf: { ru: 'mgkgh', u: 'mg/kg/h', d: 1.3, r: [0.3, 4] } }, u: 'mg', d: 1000, r: [250, 4000], tau: 12, mode: 'repetida', F: 1, vd: 0.4, th: 5, path: { renal: 0.9, plasma: 0.1 }, cu: 'mg/L', cf: 1, ref: [10, 20], refL: 'meta AUC24 400–600 (CIM 1); el valle ya no es meta (Rybak 2020)', tox: 30, toxL: 'nefrotoxicidad', pb: 50,
     tg: [['PGW', -1, 0.3, 2], ['NEPHTOX', 0.4, 1.6, 2], ['OTOTOX', 1, 3, 4], ['HIST', 1, 2.44, 3]],   // v64: la reacción de infusión no es alérgica sino degranulación directa del mastocito (MRGPRX2) y depende de la velocidad (Zhu 2022, doi 10.1007/s12016-021-08919-5)
     iiv: { cl: 0.27, v: 0.25, src: 'Staatz 2006 (CL 27 %); V aproximado' },
     pkpd: { idx: 'auc', tgt: 400, fu: 1, bp: [['S. aureus (CIM por microdilución)', 1], ['S. aureus, CIM 2 (límite EUCAST)', 2]] },
@@ -619,14 +637,24 @@ const DRUGS = [
   // como dicen las fichas FDA («renal clearance of gentamicin is similar to that of endogenous creatinine»,
   // DailyMed 977180b3; amikacina eliminada por filtración glomerular, 94 % sin cambios en orina, DailyMed
   // 499ab990). Antes vd 0,28/0,33 y t½ 3,2/3 h: un paciente de hospital, no el adulto sano del modelo.
-  { id: 'gentamicina', mw: 477.6, n: 'Gentamicina', g: 'ai', route: 'ivc', dur: 0.5, u: 'mg', d: 350, r: [40, 1000], tau: 24, mode: 'repetida', F: 1, vd: 0.25, th: 2.0, path: { renal: 1 }, cu: 'mg/L', cf: 1, ref: [16, 24], refL: 'pico 16–24 en intervalo extendido (C/CIM ≥ 8–10) · valle < 1', pb: 10,
+  { id: 'valproato', mw: 144.2, n: 'Ácido valproico', g: 'ne', route: 'oral', alt: { iv: { dur: 1, F: 1 } }, u: 'mg', d: 500, r: [100, 3000], tau: 12, mode: 'cronica',
+    /* Ficha FDA ácido valproico 12.3: aclaramiento plasmático total 0,56 L/h/1,73 m² y volumen 11 L/1,73 m² (en 70 kg con
+       1,73 m²: 0,157 L/kg); t½ terminal 9–16 h en monoterapia; unión concentración-dependiente (fracción libre 10 % a
+       40 µg/mL y 18,5 % a 130 µg/mL), que el motor representa con una unión fija de 90 %; rango terapéutico 50–100 µg/mL.
+       Vías: glucurónido 30–50 %, β-oxidación mitocondrial más del 40 %, otras oxidaciones 15–20 % y menos del 3 % sin
+       cambios en la orina. La acción anticonvulsivante es multifactorial y aquí se representa, como calibración declarada,
+       con un bloqueo débil del canal de sodio dependiente de uso y un refuerzo débil del GABA-A. */
+    F: 1, ka: 1.1, vd: 0.157, th: 12, path: { box: 0.42, UGT2B7: 0.4, CYP2C9: 0.1, hep: 0.05, renal: 0.03 }, cu: 'mg/L', cf: 1, ref: [50, 100], pb: 90,
+    tg: [['NAVN', -1, 3], ['GABAA', 1, 3], ['VPAUREA', 1, 2.2]],
+    note: 'Anticonvulsivante de amplio espectro. Más del 40 % de su eliminación es β-oxidación mitocondrial: con un defecto de esa vía, o con depleción de carnitina, sus metabolitos inhiben el ciclo de la urea y aparece hiperamonemia con encefalopatía incluso en rango terapéutico. Antídoto: carnitina.' },
+  { id: 'gentamicina', vdCritK: 0.5 /* en el crítico el volumen de los aminoglucósidos sube alrededor de un 30 %, no un 60 %: calibración declarada */, mw: 477.6, n: 'Gentamicina', g: 'ai', route: 'ivc', dur: 0.5, u: 'mg', d: 350, r: [40, 1000], tau: 24, mode: 'repetida', F: 1, vd: 0.25, th: 2.0, path: { renal: 1 }, cu: 'mg/L', cf: 1, ref: [16, 24], refL: 'pico 16–24 en intervalo extendido (C/CIM ≥ 8–10) · valle < 1', pb: 10,
     tg: [['RIB30S', -1, 0.25], ['NEPHTOX', 0.21, 0.1, 1], ['OTOTOX', 0.5, 0.2, 1], ['NMJ', -0.35, 3.27, 2]],   // v64: bloqueo neuromuscular presináptico, ajeno al ribosoma; se suma al del magnesio
     iiv: { cl: 0.30, v: 0.12, src: 'Xuan 2004 (CL 29,6 %, V 5,8 %; 939 adultos con dosis diaria única) y Marsot 2020 (UCI)' },
     pkpd: { idx: 'cmax', tgt: 8, fu: 1, bp: [['Enterobacterales', 2]] },
     tdm: { m: 'peak', tgt: [16, 24], goal: 20, sec: { m: 'trough', max: 1, n: 'valle < 1 mg/L' }, taus: [24, 36, 48, 72], step: 20, err: [0.2, 0.15], n: 'pico 30 min tras el fin de la infusión' },
     note: 'Aminoglucósido: se une a la subunidad 30S y produce lectura errónea del ARNm; bactericida dependiente de la concentración y con efecto postantibiótico, por eso se da en intervalo extendido (5–7 mg/kg c/24 h). Eliminación renal por filtración. La captación tubular y coclear es saturable: el pico alto no aumenta la toxicidad, la exposición sostenida (valle alto, dosis fraccionadas, ERC) sí. Monitorizar pico y valle, o dos niveles con estimación bayesiana.' },
   // dosis por defecto 15 mg/kg/día (ficha), no 20: con el volumen corregido, 20 mg/kg dejaba el pico sobre el rango
-  { id: 'amikacina', mw: 585.6, n: 'Amikacina', g: 'ai', route: 'ivc', dur: 0.5, u: 'mg', d: 1050, r: [100, 3000], tau: 24, mode: 'repetida', F: 1, vd: 0.25, th: 2.0, path: { renal: 1 }, cu: 'mg/L', cf: 1, ref: [50, 70], refL: 'pico 50–70 (C/CIM ≥ 8 para CIM 8) · valle < 2,5', pb: 5,
+  { id: 'amikacina', vdCritK: 0.5, mw: 585.6, n: 'Amikacina', g: 'ai', route: 'ivc', dur: 0.5, u: 'mg', d: 1050, r: [100, 3000], tau: 24, mode: 'repetida', F: 1, vd: 0.25, th: 2.0, path: { renal: 1 }, cu: 'mg/L', cf: 1, ref: [50, 70], refL: 'pico 50–70 (C/CIM ≥ 8 para CIM 8) · valle < 2,5', pb: 5,
     tg: [['RIB30S', -1, 0.25], ['NEPHTOX', 0.21, 0.1, 1], ['OTOTOX', 0.5, 0.2, 1], ['NMJ', -0.35, 3.27, 2]],   // v64: bloqueo neuromuscular presináptico, ajeno al ribosoma; se suma al del magnesio
     iiv: { cl: 0.58, v: 0.22, src: 'Marsot 2020 (ω CL 0,539, ω V 0,215; pacientes críticos)' },
     pkpd: { idx: 'cmax', tgt: 8, fu: 1, bp: [['Enterobacterales', 8], ['P. aeruginosa', 16]] },
@@ -800,6 +828,13 @@ function scaleP(path, pt, M) {
   const mt = M.mat ? (M.mat[path] != null ? M.mat[path] : 1) : 1;
   if (path === 'renal' || path === 'OCT2') return clamp(M.clcr / 100, 0.03, 2) * mt;
   if (path === 'plasma' || path === 'NET' || path === 'pulmon') return 1;
+  // v1.0.0-rc.1: β-oxidación mitocondrial, la vía que elimina más del 40 % del valproato (ficha FDA ácido valproico 12.3).
+  // Un defecto de la β-oxidación o de la cadena respiratoria la deja en un tercio; el hígado enfermo la arrastra como a
+  // cualquier vía mitocondrial, pero menos que a los CYP, porque no depende de la inducción enzimática.
+  if (path === 'box') {
+    const st = pt.conds && pt.conds.betaox && pt.conds.betaox.st;
+    return (st ? 0.35 : 1) * clamp(1 - 0.6 * (1 - M.hep), 0.3, 1) * mt;
+  }
   if (path === 'BChE') {   // v65: butirilcolinesterasa plasmática: el déficit genético y la hepatopatía la bajan
     const st = pt.conds && pt.conds.bche && pt.conds.bche.st;
     return (st === 'sev' ? 0.05 : st === 'par' ? 0.4 : 1) * clamp(Math.sqrt(M.hep), 0.4, 1);
@@ -1050,7 +1085,14 @@ function femK() {
 const renAge = yrs => yrs == null ? 1 : clamp((1 - 0.0112 * Math.max(0, yrs - 30)) / (1 - 0.0112 * 5), 0.4, 1 / (1 - 0.0112 * 5));
 function bodyComp(pt) {
   pt.age = ageGrp(pt);
-  const w = pt.w, h = pt.h || 172, sex = pt.age === 'emb' ? 'F' : (pt.sex === 'F' ? 'F' : 'M'), build = BUILD[pt.build] ? pt.build : 'prom';
+  // v1.0.0-rc.1: el antecedente de obesidad fija el índice de masa corporal, que es lo que su propio nombre declara.
+  // Antes el estado no cambiaba el peso: se podía elegir «tipo 3 (IMC ≥ 40)» en un paciente de 70 kg y 172 cm, que
+  // tiene 23,7. Ahora el peso se recalcula desde la talla con el punto medio de cada clase de la OMS (32,5 y 37,5) y
+  // con 45 kg/m² para la clase 3, que no tiene techo. En pediatría el estado no toca el peso: ahí el índice se lee
+  // contra las curvas por edad y el usuario carga el peso real.
+  const _ob = pt.age !== 'ped' && pt.conds && pt.conds.obes && pt.conds.obes.st;
+  const _h0 = pt.h || 172;
+  const w = _ob ? ({ o1: 32.5, o2: 37.5, o3: 45 }[_ob] || pt.w) * Math.pow(_h0 / 100, 2) : pt.w, h = _h0, sex = pt.age === 'emb' ? 'F' : (pt.sex === 'F' ? 'F' : 'M'), build = BUILD[pt.build] ? pt.build : 'prom';
   const bmi = w / Math.pow(h / 100, 2), bsa = Math.sqrt(h * w / 3600);
   const vol = {}, Q = {};
   if (pt.age === 'ped') {
@@ -1108,7 +1150,15 @@ function pbpkOf(D, w, M, mode, bc, ev, ecmo) {
   // bc: composición corporal del paciente (bodyComp); sin ella, cuerpo de referencia escalado al peso
   if (!bc) bc = bodyComp({ w, age: 'ped' });
   const qco = M ? M.qco : 1, co = bc.co * qco;
+  // qper: qué fracción del cambio del gasto cardíaco llega a los tejidos genéricos y al hígado. Vale 1 salvo que una
+  // condición redistribuya el gasto (embarazo: útero, riñón y piel; cirrosis: lecho esplácnico y cortocircuito).
+  const qper = M && M.qper != null ? M.qper : 1, qcoT = 1 + (qco - 1) * qper;
   let vmod = 1; if (M) vmod = D.vd < 0.6 ? M.vdHyd : D.vd >= 2 ? M.vdLip : 1 + (M.vdHyd - 1) * 0.5 + (M.vdLip - 1) * 0.5;
+  // v1.0.0-rc.1: la expansión del volumen del paciente crítico no es igual para todos los hidrofílicos. La ficha puede
+  // declarar vdCritK, que escala cuánto del exceso le toca: la vancomicina medida en sépticos con TRRC da 0,8 L/kg
+  // frente a 0,4 del sano (Udy, Int J Antimicrob Agents 2013), o sea el doble, mientras los aminoglucósidos suben
+  // alrededor de un 30 %. Con un factor único no se le puede acertar a los dos a la vez.
+  if (M && D.vdCritK != null && vmod > 1) vmod = 1 + (vmod - 1) * D.vdCritK;
   // Vss observado (por kg) aplicado al cuerpo de referencia escalado al peso; los Kp se calibran ahí y luego se aplican
   // a los volúmenes de tejido de ESTE paciente, de modo que obesidad, sarcopenia o contextura atlética cambian el Vss.
   if (ev) vmod *= ev;   // variabilidad interindividual del volumen (pt.eta)
@@ -1137,7 +1187,7 @@ function pbpkOf(D, w, M, mode, bc, ev, ecmo) {
     const a = affinity(D); let den = 0; TIS.forEach(t => (den += t.V * w * a[t.id]));
     const sK = Math.max(0, (Vss - fixedRef) / den); TIS.forEach(t => (kp[t.id] = sK * a[t.id]));
   }
-  const tis = TIS.map(t => { const V = bc.vol[t.id], Q = bc.Q[t.id] * qco * qGas, Kp = Math.max(1e-4, kp[t.id]); return { id: t.id, V, Q, Kp, fast: Q / (V * Kp) > (D.kpb ? 40 : 4), A: 0 }; });
+  const tis = TIS.map(t => { const V = bc.vol[t.id], Q = bc.Q[t.id] * qcoT * qGas, Kp = Math.max(1e-4, kp[t.id]); return { id: t.id, V, Q, Kp, fast: Q / (V * Kp) > (D.kpb ? 40 : 4), A: 0 }; });
   // v70. Sobre el intestino y la porta. En la red de distribución el intestino aparece con su propio flujo y, además,
   // su sangre va dentro del flujo hepático total, que ya incluye la porta. Parece un doble conteo, pero no lo es en
   // los 86 fármacos no gaseosos: para ellos el intestino y el hígado equilibran dentro de un paso de integración, el
@@ -1155,7 +1205,7 @@ function pbpkOf(D, w, M, mode, bc, ev, ecmo) {
   let Vc = fixed; tis.forEach(t => { if (t.fast) Vc += t.V * t.Kp; });
   let vssModel = fixed; tis.forEach(t => (vssModel += t.V * t.Kp));
   let vssW = fixedRef; TIS.forEach(t => (vssW += t.V * w * Math.max(1e-4, kp[t.id])));   // Vss si el cuerpo fuera proporcional al peso
-  const Qh = bc.Q.higado * qco * (M ? M.qh : 1) * qGas;
+  const Qh = bc.Q.higado * qcoT * (M ? M.qh : 1) * qGas;
   return { tis, Vc, Vss: vssModel, vssW, vssObs: Vss, vssRR: rr ? rr.vss : null, kpMeth: rr ? rr.method : null, src, Qh, co, fixed, Kmax: Math.max(1, ...tis.map(t => t.Kp)) };
 }
 function buildComps(reg, pt, M) {
@@ -1352,7 +1402,7 @@ function simulate1(reg, pt, H, interact, fb) {
     pre = Math.max(pre, Math.min(720, 6 * th));
   });
   const preSteps = Math.round(pre / DT), hSteps = Math.round(H / DT), total = preSteps + hSteps, N = hSteps + 1, t0 = -preSteps * DT;
-  comps.forEach(c => { c.bol = []; c.rates = []; c.G = 0; c.A = 0; c.Ce = 0; c.C = new Float32Array(N); c.CE = new Float32Array(N); c.Gr = new Float32Array(N); c.auc = 0; c.bp = 0;
+  comps.forEach(c => { c.bol = []; c.rates = []; c.G = 0; c.G1 = 0; c.A = 0; c.Ce = 0; c.C = new Float32Array(N); c.CE = new Float32Array(N); c.Gr = new Float32Array(N); c.auc = 0; c.bp = 0;
     if (c.pb) { c.TC = {}; c.pb.tis.forEach(t => { t.A = 0; c.TC[t.id] = new Float32Array(N); }); } });
   const times = [];
   reg.forEach((it, di) => {
@@ -1446,7 +1496,7 @@ function simulate1(reg, pt, H, interact, fb) {
     if (fb) { const j = Math.min(fb.q.length - 1, Math.max(0, Math.floor(t / fb.dt + 1e-9))); fq = fb.q[j]; frn = clamp(M.clcr * fb.r[j] / 100, 0.03, 2) / fbRen0; fva = fb.a ? fb.a[j] : 1; }
     // lesión renal por nefrotóxicos: las nefronas perdidas dejan de depurar al propio fármaco en el mismo paso
     if (interact && og.loss > 0 && !pt.noFb) frn *= Math.max(0.02, 1 - og.loss);
-    for (const c of comps) { while (c.bp < c.bol.length && c.bol[c.bp].t <= t + 1e-9) { const b = c.bol[c.bp++]; if (b.gut) c.G += b.amt; else c.A += b.amt; } }
+    for (const c of comps) { while (c.bp < c.bol.length && c.bol[c.bp].t <= t + 1e-9) { const b = c.bol[c.bp++]; if (b.gut) { if (c.D.ntr >= 2) c.G1 += b.amt; else c.G += b.amt; } else c.A += b.amt; } }
     for (let i = 0; i < comps.length; i++) conc[i] = comps[i].A / comps[i].V;
     let pInh = null;
     if (inhibitors.length) {
@@ -1573,6 +1623,13 @@ function simulate1(reg, pt, H, interact, fb) {
         const lo = Math.max(t, r.a), hi = Math.min(t + DT, r.b);
         if (hi > lo) Rin += r.r * (hi - lo) / DT * (r.va ? fva : 1);   // el gas inspirado entra con la ventilación alveolar
       }
+      // v1.0.0-rc.1: absorción distribuida para la vía subcutánea. Con un solo compartimento de primer orden, un
+      // fármaco cuya eliminación plasmática es mucho más rápida que su absorción (insulina: t½ de minutos frente a
+      // horas de absorción) llega al peak demasiado pronto: el modelo daba 0,43 h y la ficha técnica describe 1,5–2,5 h.
+      // Con una cadena de tránsito de n pasos a la misma velocidad, la entrada deja de ser exponencial decreciente y pasa
+      // a tener forma de campana, que es lo que mide el depósito subcutáneo: el peak se corre a (n−1)/ktr y la caída
+      // aparente la gobierna ktr. La ficha declara ntr (número de pasos); sin ntr nada cambia.
+      if (c.G1 > 0) { const g = c.G1 * Math.exp(-c.ka * DT); c.G += c.G1 - g; c.G1 = g; }
       if (c.G > 0) {
         const G2 = c.G * Math.exp(-c.ka * DT); let ab = (c.G - G2) / DT; c.G = G2;
         if (c.fg) { const I = c._k3a || 1; ab *= (1 / (1 + I * (1 / c.fg - 1))) / c.fg; }   // Fg' = 1/(1 + I·(1/Fg − 1))
@@ -2537,7 +2594,7 @@ const CONDS = [
   { id: 'fa', g: 'cv', n: 'Fibrilación auricular', o: ['corazon'], st: { ctrl: 'Frecuencia controlada', rvr: 'Respuesta ventricular rápida' } },
   { id: 'qtl', g: 'cv', n: 'QT largo / arritmia ventricular', o: ['corazon'], st: { act: 'Presente' } },
   { id: 'bradi', g: 'cv', n: 'Bradiarritmia / bloqueo AV', o: ['corazon'], st: { leve: 'Leve', sev: 'Severa' } },
-  { id: 'iam', g: 'cv', n: 'Infarto agudo al miocardio', o: ['corazon'], st: { rec: 'Reciente, estable', agudo: 'Agudo en curso' } },
+  { id: 'iam', g: 'cv', n: 'Infarto agudo al miocardio', o: ['corazon'], st: { rec: 'Reciente, estable', agudo: 'Agudo en curso', falla: 'Agudo con falla de bomba (shock cardiogénico)' } },
   { id: 'dislip', g: 'cv', n: 'Dislipidemia', o: ['higado'], st: { ctrl: 'Controlada', noc: 'No controlada' } },
   { id: 'dm1', g: 'me', n: 'Diabetes mellitus tipo 1', o: ['pancreas'], st: { comp: 'Compensada', desc: 'Descompensada (hiperglucemia)', cad: 'Cetoacidosis diabética' } },
   { id: 'dm2', g: 'me', n: 'Diabetes mellitus tipo 2', o: ['pancreas'], st: { comp: 'Compensada', desc: 'Descompensada (hiperglucemia)', ehh: 'Estado hiperosmolar' } },
@@ -2568,7 +2625,7 @@ const CONDS = [
   { id: 'constip', g: 'gi', n: 'Constipación', o: ['intestino'], st: { leve: 'Leve', sev: 'Severa (impactación)' } },
   { id: 'embarazo', g: 'ot', n: 'Complicación obstétrica', o: ['utero'], st: { parto: 'Trabajo de parto', pe: 'Preeclampsia severa', hpp: 'Hemorragia posparto' }, preg: 1 },
   { id: 'hm', g: 'ot', n: 'Susceptibilidad a hipertermia maligna (variante RYR1)', o: ['musculo'], st: { sus: 'Variante patogénica de RYR1 (susceptible)' } },
-  { id: 'hipoterm', g: 'ot', n: 'Hipotermia (terapéutica o accidental)', o: ['snc', 'corazon', 'higado'], st: { leve: 'Leve, 35 °C (control dirigido de temperatura)', mod: 'Moderada, 33 °C (hipotermia terapéutica tras paro cardíaco)' } },
+  { id: 'hipoterm', g: 'ot', n: 'Hipotermia (terapéutica o accidental)', o: ['snc', 'corazon', 'higado'], st: { leve: 'Leve, 35 °C (control dirigido de temperatura)', mod: 'Moderada, 33 °C (hipotermia terapéutica tras paro cardíaco)', sev: 'Profunda, 30 °C (hipotermia accidental)' } },
   { id: 'bche', g: 'ot', n: 'Déficit de butirilcolinesterasa (pseudocolinesterasa)', o: ['musculo'], st: { par: 'Parcial (heterocigoto, ≈ 45 % de actividad)', sev: 'Grave (homocigoto atípico, ≈ 4 %)' } },
   { id: 'g6pd', g: 'ot', n: 'Déficit de G6PD', o: ['linfa', 'vasos'], st: { def: 'Déficit (variante A⁻ o mediterránea)' } },
   { id: 'atdef', g: 'ot', n: 'Déficit de antitrombina', o: ['vasos'], st: { par: 'Parcial (≈ 50 %)', sev: 'Grave (≈ 25 %)' } },
@@ -2679,7 +2736,14 @@ function patientModel0(pt) {
       add('hr', 0.65); add('arr', 25); add('anx', 20); } }
   if (s('qtl')) { add('qt', 45); add('arr', 22); }
   if ((x = s('bradi'))) { if (x === 'leve') { add('hr', -0.25); M.reflexHR *= 0.7; } else { add('hr', -0.45); M.reflexHR *= 0.35; add('arr', 10); } }
-  if ((x = s('iam'))) { if (x === 'rec') { add('contr', -0.12); add('arr', 12); mul(M.sensP, 'arr+', 1.5); } else { add('contr', -0.25); add('arr', 30); add('hr', 0.15); add('svr', 0.1); add('anx', 40); add('lact', 0.8); mul(M.sensP, 'arr+', 2); M.pain.push({ loc: 'torax', eva: 8, type: 'agudo' }); } }
+  if ((x = s('iam'))) { if (x === 'rec') { add('contr', -0.12); add('arr', 12); mul(M.sensP, 'arr+', 1.5); }
+    // v1.0.0-rc.1: estado nuevo de falla de bomba. El infarto en curso cursa con gasto conservado y respuesta
+    // adrenérgica, que es lo que el modelo ya daba; el escenario docente que faltaba es el shock cardiogénico, con
+    // caída de contractilidad que la taquicardia no alcanza a compensar, congestión, hipoperfusión y lactato alto.
+    else if (x === 'falla') { add('contr', -0.7); add('arr', 36); add('hr', 0.4); add('svr', 0.05); add('lact', 3.0); add('gfr', -0.5); add('rass', -1); add('anx', 55);
+      M.pc += 0.8; add('rr', 0.7); add('vt', -0.3); M.svF *= 0.7;   // congestión pulmonar, con los mismos resortes que el edema pulmonar agudo
+      M.qh *= 0.6; mul(M.sensP, 'arr+', 2.5); M.pain.push({ loc: 'torax', eva: 8, type: 'agudo' }); }
+    else { add('contr', -0.25); add('arr', 30); add('hr', 0.15); add('svr', 0.1); add('anx', 40); add('lact', 0.8); mul(M.sensP, 'arr+', 2); M.pain.push({ loc: 'torax', eva: 8, type: 'agudo' }); } }
   if ((x = s('dislip'))) add('ldl', x === 'ctrl' ? 20 : 80);
   if ((x = s('dm1'))) { if (x === 'comp') M.glu0 = Math.max(M.glu0, 140); else if (x === 'desc') { M.glu0 = Math.max(M.glu0, 270); add('diur', 0.3); add('na', -2); add('k', 0.2); } else { M.glu0 = Math.max(M.glu0, 460); add('rr', 0.9); add('hr', 0.3); add('pre', -0.25); add('k', 0.8); add('na', -5); add('gfr', -0.3); add('nausea', 55); add('rass', -1); add('ag', 13); M.pain.push({ loc: 'abdomen', eva: 5, type: 'agudo' }); } }
   if ((x = s('dm2'))) { if (x === 'comp') M.glu0 = Math.max(M.glu0, 135); else if (x === 'desc') { M.glu0 = Math.max(M.glu0, 250); add('diur', 0.25); } else { M.glu0 = Math.max(M.glu0, 650); add('pre', -0.35); add('gfr', -0.45); add('na', 7); add('rass', -2); add('hr', 0.25); } }
@@ -2705,7 +2769,7 @@ function patientModel0(pt) {
   }
   if ((x = s('hepa'))) { if (x === 'leve') { add('alt', 250); M.hep *= 0.7; add('inr', 0.2); add('alp', 70); add('bd', 1.2); add('bi', 0.5); } else { add('alt', 2500); M.hep *= 0.3; add('inr', 1.8); add('nh3', 70); add('alp', 120); add('bd', 6); add('bi', 3); add('glu', -25); add('rass', -1.5); add('lact', 1.5); mul(M.sens, 'GABAA', 1.8); mul(M.sens, 'MOR', 1.6); mul(M.sens, 'NAPQI', 2); } }
   // amonio venoso por clase de Child-Pugh: medianas 45, 66 y 108 μmol/L (Tarantino 2009, n = 153, doi 10.1186/1471-230X-9-21)
-  if ((x = s('cirr'))) { M.shunt = Math.max(M.shunt || 0, SHUNT[x] || 0); if (x === 'A') { M.hep *= 0.85; add('alt', 15); add('alp', 30); add('bd', 0.25); add('bi', 0.3); add('inr', 0.1); add('plt', -5); add('pltc', -60) /* hipertensión portal y secuestro esplénico */; add('nh3', 15); M.alb = Math.min(M.alb, 3.5); } else if (x === 'B') { M.hep *= 0.6; M.qh *= 0.8; add('inr', 0.4); add('alp', 60); add('bd', 1.2); add('bi', 0.9); add('plt', -20); add('pltc', -120) /* hipertensión portal y secuestro esplénico */; add('svr', -0.22); add('hr', 0.12) /* circulación hiperdinámica: vasodilatación esplácnica con gasto alto */; add('na', -3); add('nh3', 36); M.alb = Math.min(M.alb, 2.9); M.vdHyd *= 1.2; add('rass', -0.2); mul(M.sens, 'GABAA', 1.4); mul(M.sens, 'MOR', 1.3); mul(M.sens, 'NAPQI', 1.4); } else { M.hep *= 0.4; M.qh *= 0.65; add('inr', 0.9); add('alp', 90); add('bd', 3); add('bi', 2); add('plt', -35); add('pltc', -170); add('svr', -0.42); add('hr', 0.25); add('na', -6); add('nh3', 78); M.alb = Math.min(M.alb, 2.3); M.vdHyd *= 1.5; add('rass', -0.8); clMul *= 0.8; add('glu', -10); mul(M.sens, 'GABAA', 2); mul(M.sens, 'MOR', 1.6); mul(M.sens, 'NAPQI', 1.8); } }
+  if ((x = s('cirr'))) { M.shunt = Math.max(M.shunt || 0, SHUNT[x] || 0); if (x === 'A') { M.hep *= 0.85; add('alt', 15); add('alp', 30); add('bd', 0.25); add('bi', 0.3); add('inr', 0.1); add('plt', -5); add('pltc', -60) /* hipertensión portal y secuestro esplénico */; add('nh3', 15); M.alb = Math.min(M.alb, 3.5); } else if (x === 'B') { M.hep *= 0.6; M.qh *= 0.8; add('inr', 0.4); add('alp', 60); add('bd', 1.2); add('bi', 0.9); add('plt', -20); add('pltc', -120) /* hipertensión portal y secuestro esplénico */; add('svr', -0.22); add('hr', 0.12); M.qper = 0.15 /* circulación hiperdinámica: la vasodilatación es esplácnica y el exceso de gasto se va por el lecho mesentérico y el cortocircuito, no a músculo y grasa */; add('na', -3); add('nh3', 36); M.alb = Math.min(M.alb, 2.9); M.vdHyd *= 1.2; add('rass', -0.2); mul(M.sens, 'GABAA', 1.4); mul(M.sens, 'MOR', 1.3); mul(M.sens, 'NAPQI', 1.4); } else { M.hep *= 0.4; M.qh *= 0.65; add('inr', 0.9); add('alp', 90); add('bd', 3); add('bi', 2); add('plt', -35); add('pltc', -170); add('svr', -0.42); add('hr', 0.25); M.qper = 0.15; add('na', -6); add('nh3', 78); M.alb = Math.min(M.alb, 2.3); M.vdHyd *= 1.5; add('rass', -0.8); clMul *= 0.8; add('glu', -10); mul(M.sens, 'GABAA', 2); mul(M.sens, 'MOR', 1.6); mul(M.sens, 'NAPQI', 1.8); } }
   if ((x = s('epoc'))) { if (x === 'est') { add('bronch', -20); add('vt', -0.08); M.chemo *= 0.7; M.aa += 10; } else { add('bronch', -40); add('rr', 0.15); add('vt', -0.4) /* respiración rápida y superficial: la ventilación alveolar cae y el CO₂ sube */; M.chemo *= 0.4; M.aa += 10; add('hr', 0.2); add('anx', 30); mul(M.sens, 'MOR', 1.4); mul(M.sens, 'GABAA', 1.4); } }
   if ((x = s('neumonia'))) {
     const g = x === 'leve' ? 0.4 : x === 'grave' ? 0.8 : 1;
@@ -2722,6 +2786,10 @@ function patientModel0(pt) {
   if ((x = s('ansiedad'))) { if (x === 'leve') { add('anx', 35); add('rass', 0.4); add('hr', 0.06); add('tremor', 8); } else { add('anx', 80); add('rass', 1.6); add('hr', 0.35); add('rr', 0.55); add('svr', 0.1); add('tremor', 30); add('pupil', 0.6); } }
   if ((x = s('depre'))) { add('mood', x === 'mod' ? 45 : 80); if (x === 'sev') { add('rass', -0.3); add('metab', -5); } }
   if ((x = s('atdef'))) { const f = x === 'sev' ? 0.25 : 0.5; mul(M.sens, 'XAAT', f); mul(M.sens, 'IIAAT', f); }   // v65: la heparina actúa a través de la antitrombina
+  // v1.0.0-rc.1: con la β-oxidación defectuosa, los metabolitos del valproato inhiben el ciclo de la urea a
+  // concentraciones mucho más bajas: la hiperamonemia aparece en rango terapéutico y no solo en sobredosis. El factor 4
+  // es calibración declarada; lo publicado es la dirección y el hecho de que basta el rango terapéutico.
+  if (s('betaox')) mul(M.sens, 'VPAUREA', 4);
   if (s('g6pd')) mul(M.sens, 'METHBR', 0.15);       // v65: sin NADPH suficiente el azul de metileno no reduce la metahemoglobina
   if ((x = s('epi'))) { mul(M.sens, 'GABAI', 1.5); if (x === 'ctrl') add('seiz', -30); else { add('seiz', -60); add('rass', -3.5); add('hr', 0.3); add('svr', 0.2); add('lact', 4); add('temp', 0.8); add('tone', 60); add('rigid', 30); } }
   ['dolorA', 'dolorC'].forEach(id => { if (C[id]) M.pain.push({ loc: C[id].loc || 'lumbar', eva: C[id].eva != null ? +C[id].eva : 6, type: CB[id].pain }); });
@@ -2784,22 +2852,43 @@ function patientModel0(pt) {
   if ((x = s('hiper')) && x !== 'comp') ['UGT1A1', 'UGT2B7', 'UGT1A9'].forEach(k => m2(k, 1.2));
   if ((x = s('desnut'))) { add('bunUp', x === 'mod' ? 8 : 18); M.gsh *= x === 'mod' ? 0.7 : 0.45; m2('SULT1A1', x === 'mod' ? 0.85 : 0.6); M.alb = Math.min(M.alb, x === 'mod' ? 3.2 : 2.5); M.hep *= x === 'mod' ? 0.95 : 0.85; if (x !== 'mod') { add('glu', -10); add('k', -0.3); add('mg', -0.2); } }
   if ((x = s('hipoterm'))) {   // Tortorici 2007: −7 % a −22 % del aclaramiento por citocromo por grado bajo 37 °C; el motor usa el punto medio
-    const T = x === 'leve' ? 35 : 33, dT = 37 - T, fCyp = Math.pow(1 - 0.145, dT);
-    const cy = {}; ['CYP3A4', 'CYP2D6', 'CYP2C9', 'CYP2C19', 'CYP2E1', 'CYP2B6'].forEach(k => (cy[k] = fCyp * ((M.cyp && M.cyp[k]) || 1)));
+    const T = { leve: 35, mod: 33, sev: 30 }[x] || 33, dT = 37 - T, fCyp = Math.pow(1 - 0.145, dT);
+    const cy = {}; ['CYP3A4', 'CYP2D6', 'CYP2C9', 'CYP2C19', 'CYP2E1', 'CYP2B6', 'CYP1A2'].forEach(k => (cy[k] = fCyp * ((M.cyp && M.cyp[k]) || 1)));
     M.cyp = Object.assign(M.cyp || {}, cy);
     add('temp', T - 36.8); add('hr', -0.12 * dT);
+    // La filtración glomerular también baja con la temperatura, por menor gasto cardíaco y vasoconstricción renal. La
+    // revisión citada no da una magnitud para la vía renal, así que este factor es calibración declarada: −6 % por grado,
+    // que a 33 °C deja la filtración en 0,78 y a 30 °C en 0,61 de la normal.
+    clMul *= Math.pow(1 - 0.06, dT);
+    // A 30 °C aparecen la bradicardia marcada y el riesgo de fibrilación ventricular por frío, y la conciencia se deprime.
+    if (x === 'sev') { add('arr', 25); add('rass', -2); add('rr', -0.2); }
   }
   if ((x = s('oh'))) { if (x === 'cron') { M.gsh *= 0.6; M.cyp = Object.assign(M.cyp || {}, { CYP2E1: 2.2 * ((M.cyp && M.cyp.CYP2E1) || 1) }); add('alt', 25); add('alp', 20); mul(M.sens, 'NAPQI', 1.3); } }
   if (pt.age === 'mayor') ['UGT1A1', 'UGT2B7', 'UGT1A9', 'SULT1A1'].forEach(k => m2(k, 0.9));
   if (pt.age === 'emb') { const f = { 1: 0.3, 2: 0.7, 3: 1 }[pt.trim || 3] || 1; m2('UGT1A9', 1 + 1.0 * f); m2('UGT2B7', 1 + 0.4 * f); m2('UGT1A1', 1 + 0.3 * f); }
   if (pt.age === 'emb') { const f = { 1: 0.3, 2: 0.7, 3: 1 }[pt.trim || 3] || 1;
+    const tri = pt.trim || 3;
     add('alp', 110 * f); M.vdHyd *= 1 + 0.3 * f; M.vdLip *= 1 + 0.2 * f; clMul *= 1 + 0.4 * f; add('hr', 0.15 * f); add('svr', -0.2 * f); add('pre', 0.2 * f); add('vt', 0.3 * f);
+    // v1.0.0-rc.1: el aumento del gasto cardíaco del embarazo va al útero, al riñón y a la piel, no a músculo y grasa
+    // en proporción, y el flujo hepático sube poco (Abduljalil et al., Clin Pharmacokinet 2012). Sin esto, el motor
+    // escalaba todos los flujos con el gasto y la depuración del midazolam subía un 61 % cuando el dato enzimático
+    // publicado es del 35 % al 38 %.
+    M.qper = 0.2;
     // v1.0.0-rc.1: caída de la albúmina por hemodilución, que la procedencia del embarazo declaraba y el modelo no aplicaba.
     // La base de parámetros de Abduljalil et al., Clin Pharmacokinet 2012 (doi 10.2165/11597440-000000000-00000) recoge la
     // caída de la unión a proteínas con la edad gestacional; la magnitud (hasta 3,2 g/dL en el tercer trimestre) es
     // calibración coherente con la expansión del volumen plasmático que el propio modelo ya aplica.
     M.alb = Math.min(M.alb, 4.0 - 0.8 * f);
-    M.cyp = Object.assign(M.cyp || {}, { CYP3A4: 1 + 0.35 * f, CYP2D6: 1 + 0.5 * f, CYP2C9: 1 + 0.2 * f, CYP2C19: 1 - 0.3 * f }); }
+    // Actividad enzimática por trimestre, con los valores medidos por Tracy et al., Am J Obstet Gynecol 2005
+    // (doi 10.1016/j.ajog.2004.08.030) en 25 embarazadas a las 14–18, 24–28 y 36–40 semanas, con dextrometorfano y
+    // cafeína: CYP3A +35 %, +35 % y +38 %; CYP2D6 +25,6 %, +34,8 % y +47,8 %; CYP1A2 −32,8 %, −48,1 % y −65,2 %.
+    // La inducción del CYP3A ya está completa en el primer trimestre, no es gradual. El CYP2C9 (+20 %) y el CYP2C19
+    // (−30 %) siguen siendo calibración: no se encontró una magnitud medida que citar para ellos.
+    M.cyp = Object.assign(M.cyp || {}, {
+      CYP3A4: { 1: 1.35, 2: 1.35, 3: 1.38 }[tri],
+      CYP2D6: { 1: 1.256, 2: 1.348, 3: 1.478 }[tri],
+      CYP1A2: { 1: 0.672, 2: 0.519, 3: 0.348 }[tri],
+      CYP2C9: 1 + 0.2 * f, CYP2C19: 1 - 0.3 * f }); }
   if ((x = s('embarazo'))) {
     if (x === 'hpp') { add('pre', -0.4); add('hr', 0.45); add('svr', 0.15); add('lact', 1.5); add('plt', -25); add('inr', 0.4); add('anx', 50); add('uterus', -50); }
     if (x === 'parto') { add('uterus', 60); add('anx', 30); M.pain.push({ loc: 'abdomen', eva: 8, type: 'agudo' }); }
@@ -4283,7 +4372,7 @@ function physio(d, a, pt, M, dd) {
   v.sasDz = rassToSas(clamp(rass - ((dd && dd.rassSed) || 0), -5, 4));
   v.analg = clamp(d.analg, 0, 100);
   v.pupil = clamp(3.5 + d.pupil, 1, 8.5);
-  v.temp = clamp(36.8 + d.temp, 33, 42.5);
+  v.temp = clamp(36.8 + d.temp, 28, 42.5)   /* v1.0.0-rc.1: el piso baja de 33 a 28 °C para que quepa la hipotermia accidental profunda */;
   v.sero = clamp(d.sero, 0, 100);
   v.seiz = clamp(100 + d.seiz, 5, 300);
   v.eps = clamp(d.eps, 0, 100);
@@ -5745,7 +5834,7 @@ function pdSeries(sim, S) {
    B · mecanismo exploratorio: estructura y dirección fundamentadas, magnitud sin contraste independiente.
    C · ilustración docente: índice sintético del modelo (/100 o % relativo), sin equivalente medible directo.
    val/test_v67.js comprueba que EVID_PK coincide con el resultado de la batería de literatura. */
-const EVID_PK = {'paracetamol': 'A', 'ibuprofeno': 'A', 'aas': 'A', 'tramadol': 'A', 'morfina': 'A', 'buprenorfina': 'A', 'metadona': 'A', 'fentanilo': 'A', 'atorvastatina': 'A', 'enalapril': 'A', 'losartan': 'B', 'amlodipino': 'B', 'furosemida': 'A', 'bisoprolol': 'A', 'noradrenalina': 'A', 'adrenalina': 'B', 'enoxaparina': 'A', 'heparina': 'A', 'dabigatran': 'A', 'apixaban': 'A', 'rivaroxaban': 'A', 'acenocumarol': 'A', 'metformina': 'A', 'insulina': 'B', 'levotiroxina': 'A', 'prednisona': 'A', 'hidrocortisona': 'A', 'kcl': 'B', 'mgso4': 'B', 'cagluc': 'B', 'amoxicilina': 'A', 'amoxiclav': 'A', 'ceftriaxona': 'A', 'azitromicina': 'A', 'tld': 'A', 'salbutamol': 'A', 'budesonida': 'A', 'omeprazol': 'A', 'ondansetron': 'A', 'midazolam': 'A', 'diazepam': 'A', 'propofol': 'A', 'sevoflurano': 'B', 'desflurano': 'A', 'isoflurano': 'A', 'dexmedetomidina': 'A', 'ketamina': 'B', 'sertralina': 'B', 'escitalopram': 'A', 'fluoxetina': 'A', 'amitriptilina': 'A', 'quetiapina': 'B', 'haloperidol': 'B', 'psilocibina': 'B', 'oxitocina': 'B', 'vancomicina': 'A', 'fenitoina': 'A', 'lamotrigina': 'A', 'gentamicina': 'A', 'amikacina': 'A', 'claritromicina': 'A', 'rifampicina': 'A', 'meropenem': 'A', 'piptazo': 'A', 'cefepime': 'A', 'digoxina': 'A', 'naloxona': 'A', 'flumazenil': 'A', 'atropina': 'A', 'pralidoxima': 'A', 'fisostigmina': 'B', 'nac': 'A', 'bicarbonato': 'B', 'azulmet': 'A', 'glibenclamida': 'A', 'glimepirida': 'A', 'pioglitazona': 'A', 'amilorida': 'A', 'trimetoprim': 'A', 'octreotida': 'A', 'succinilcolina': 'B', 'dantroleno': 'A', 'glucagon': 'A', 'vitk': 'A', 'protamina': 'B', 'idaruci': 'A', 'carbon': 'B', 'hidroxocob': 'A', 'carnitina': 'A'};
+const EVID_PK = {'paracetamol': 'A', 'ibuprofeno': 'A', 'aas': 'A', 'tramadol': 'A', 'morfina': 'A', 'buprenorfina': 'A', 'metadona': 'A', 'fentanilo': 'A', 'atorvastatina': 'A', 'enalapril': 'A', 'losartan': 'B', 'amlodipino': 'B', 'furosemida': 'A', 'bisoprolol': 'A', 'metoprolol': 'A', 'desipramina': 'A', 'valproato': 'A', 'noradrenalina': 'A', 'adrenalina': 'B', 'enoxaparina': 'A', 'heparina': 'A', 'dabigatran': 'A', 'apixaban': 'A', 'rivaroxaban': 'A', 'acenocumarol': 'A', 'metformina': 'A', 'insulina': 'B', 'levotiroxina': 'A', 'prednisona': 'A', 'hidrocortisona': 'A', 'kcl': 'B', 'mgso4': 'B', 'cagluc': 'B', 'amoxicilina': 'A', 'amoxiclav': 'A', 'ceftriaxona': 'A', 'azitromicina': 'A', 'tld': 'A', 'salbutamol': 'A', 'budesonida': 'A', 'omeprazol': 'A', 'ondansetron': 'A', 'midazolam': 'A', 'diazepam': 'A', 'propofol': 'A', 'sevoflurano': 'B', 'desflurano': 'A', 'isoflurano': 'A', 'dexmedetomidina': 'A', 'ketamina': 'B', 'sertralina': 'B', 'escitalopram': 'A', 'fluoxetina': 'A', 'amitriptilina': 'A', 'quetiapina': 'B', 'haloperidol': 'B', 'psilocibina': 'B', 'oxitocina': 'B', 'vancomicina': 'A', 'fenitoina': 'A', 'lamotrigina': 'A', 'gentamicina': 'A', 'amikacina': 'A', 'claritromicina': 'A', 'rifampicina': 'A', 'meropenem': 'A', 'piptazo': 'A', 'cefepime': 'A', 'digoxina': 'A', 'naloxona': 'A', 'flumazenil': 'A', 'atropina': 'A', 'pralidoxima': 'A', 'fisostigmina': 'B', 'nac': 'A', 'bicarbonato': 'B', 'azulmet': 'A', 'glibenclamida': 'A', 'glimepirida': 'A', 'pioglitazona': 'A', 'amilorida': 'A', 'trimetoprim': 'A', 'octreotida': 'A', 'succinilcolina': 'B', 'dantroleno': 'A', 'glucagon': 'A', 'vitk': 'A', 'protamina': 'B', 'idaruci': 'A', 'carbon': 'B', 'hidroxocob': 'A', 'carnitina': 'A'};
 const EVID_C = new Set(['arr', 'anticoag', 'plt', 'bleed', 'cough', 'eva', 'anx', 'mood', 'analg', 'sero', 'seiz', 'atax', 'wd', 'oto', 'eps', 'percep', 'emerg', 'nausea', 'motil', 'mucosa', 'gsh', 'hgp', 'cort', 'metab', 'infl', 'lymph', 'histR', 'abx', 'antiv', 'tone', 'rigid', 'myo', 'tremor', 'uterus', 'sitepain', 'phleb', 'extrav', 'edema']);
 const EVIDN = { A: 'A · contrastada con valores publicados', B: 'B · mecanismo exploratorio, magnitud sin contraste independiente', C: 'C · ilustración docente (índice sintético)' };
 const evidPK = id => EVID_PK[id] || 'B';

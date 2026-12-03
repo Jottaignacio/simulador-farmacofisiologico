@@ -56,12 +56,19 @@ const CL = pt => { const s = E.simulate([{ id: 'midazolam', dose: 0.05 * pt.w, m
     crit('Embarazo', `CYP2D6 en el trimestre ${t}`, `+${pc(v)}`, `+${pc(o)} (Tracy 2005), dentro de 2 veces del exceso`, Math.max((v - 1) / (o - 1), (o - 1) / (v - 1)) <= 2, SRC.tracy); }
   for (const t of [2, 3]) { const v = cyp(t, 'CYP3A4'), o = obs3A4[t];
     crit('Embarazo', `CYP3A4 en el trimestre ${t}`, `+${pc(v)}`, `+${pc(o)} (Tracy 2005), dentro de 2 veces del exceso`, Math.max((v - 1) / (o - 1), (o - 1) / (v - 1)) <= 2, SRC.tracy); }
-  const v1 = cyp(1, 'CYP3A4');
-  pend('Embarazo', 'CYP3A4 en el trimestre 1', `+${pc(v1)}`, `+${pc(obs3A4[1])} (Tracy 2005)`, 'leve',
-    'el motor instala la inducción de forma gradual (×0,3 en el primer trimestre, ×0,7 en el segundo, plena en el tercero) mientras que Tracy la midió ya completa desde las 14 semanas: la dirección es correcta y el tercer trimestre coincide, pero el primero queda corto', SRC.tracy);
+  // v1.0.0-rc.1: la tabla por trimestre de Tracy se aplica tal cual, también en el primer trimestre
+  for (const t of [1]) { const v = cyp(t, 'CYP3A4'), o = obs3A4[t];
+    crit('Embarazo', `CYP3A4 en el trimestre ${t}`, `+${pc(v)}`, `+${pc(o)} (Tracy 2005), dentro de 2 veces del exceso`, Math.max((v - 1) / (o - 1), (o - 1) / (v - 1)) <= 2, SRC.tracy); }
   crit('Embarazo', 'CYP2C19 baja y CYP2C9 sube', `CYP2C19 ×${f2(cyp(3, 'CYP2C19'))}, CYP2C9 ×${f2(cyp(3, 'CYP2C9'))}`, 'CYP2C19 por debajo de 1 y CYP2C9 por encima', cyp(3, 'CYP2C19') < 1 && cyp(3, 'CYP2C9') > 1, SRC.tracy);
-  pend('Embarazo', 'magnitud de la caída del CYP2C19 y ausencia del CYP1A2', `CYP2C19 ×${f2(cyp(3, 'CYP2C19'))}; el motor no modela CYP1A2`, 'CYP1A2 −65 % en el tercer trimestre (Tracy 2005)', 'leve',
-    'la dirección del CYP2C19 es la descrita pero su magnitud es calibración sin fuente contrastada aquí; el CYP1A2 no está en el motor, lo que no afecta a este vademécum porque ninguna ficha se depura por esa vía', SRC.tracy);
+  // v1.0.0-rc.1: el CYP1A2 ya está en el modelo, con la magnitud por trimestre de Tracy, y hay fichas que lo usan
+  const obs1A2 = { 1: 0.67, 2: 0.52, 3: 0.35 };
+  for (const t of [1, 2, 3]) { const v = cyp(t, 'CYP1A2'), o = obs1A2[t];
+    crit('Embarazo', `CYP1A2 en el trimestre ${t}`, `×${f2(v)}`, `×${f2(o)} (Tracy 2005: −33 %, −48 % y −65 %)`, Math.abs(v - o) <= 0.06, SRC.tracy); }
+  const usan1A2 = Object.values(E.DB).filter(d => d.path && d.path.CYP1A2).map(d => d.id);
+  crit('Embarazo', 'el CYP1A2 tiene sustratos en el vademécum', usan1A2.join(', ') || 'ninguna ficha',
+    'al menos una ficha declara la vía, para que la caída del embarazo tenga consecuencia', usan1A2.length >= 1, SRC.motor);
+  pend('Embarazo', 'magnitud de la caída del CYP2C19', `CYP2C19 ×${f2(cyp(3, 'CYP2C19'))} en el tercer trimestre`, 'la revisión describe la dirección; la magnitud no se contrastó contra un número', 'leve',
+    'la dirección del CYP2C19 es la descrita, pero su magnitud (−30 % a término) es calibración del motor y no un valor medido de la fuente', SRC.tracy);
   // Fisiología
   const M3 = E.patientModel(emb(3)), M2 = E.patientModel(emb(2)), M1 = E.patientModel(emb(1));
   crit('Embarazo', 'aclaramiento de creatinina creciente por trimestre', `×${f2(M1.clcr / M0.clcr)} → ×${f2(M2.clcr / M0.clcr)} → ×${f2(M3.clcr / M0.clcr)}`, 'creciente y por sobre la no embarazada', M1.clcr > M0.clcr && M2.clcr > M1.clcr && M3.clcr > M2.clcr, SRC.davison);
@@ -83,8 +90,11 @@ const CL = pt => { const s = E.simulate([{ id: 'midazolam', dose: 0.05 * pt.w, m
   const m = CLo(base, 'midazolam'), m3 = CLo(emb(3), 'midazolam') / m;
   crit('Embarazo', 'depuración de midazolam en el tercer trimestre', `+${pc(m3)}`,
     'entre +30 % y +80 %: suma del aumento del CYP3A (+35 % a +38 %, Tracy 2005) y del de la fracción libre por la caída de albúmina', m3 > 1.3 && m3 < 1.8, SRC.tracy);
-  pend('Embarazo', 'depuración de los fármacos muy unidos a proteínas', `midazolam +${pc(m3)} en el tercer trimestre`, '+35 % a +38 % si solo se cuenta el cambio enzimático (Tracy 2005)', 'leve',
-    'desde que el modelo baja la albúmina, la depuración de un fármaco muy unido suma dos efectos: más enzima y más fracción libre. Es la dirección correcta para un fármaco de extracción baja, pero deja al midazolam en el borde alto de lo que predice el dato enzimático solo. Conviene contrastarlo contra depuraciones de midazolam medidas en embarazadas cuando se consigan', SRC.tracy); }
+  // v1.0.0-rc.1: con el reparto esplácnico del gasto (M.qper) el midazolam deja de sumar el exceso de flujo que antes
+  // se propagaba a todos los órganos, y la depuración queda en el rango que explican la enzima y la fracción libre.
+  crit('Embarazo', 'depuración de midazolam frente al cambio enzimático solo', `+${pc(m3)} frente a +${pc(1.38)} del CYP3A solo`,
+    'por encima del cambio enzimático pero sin duplicarlo: la diferencia es la fracción libre, no un exceso de flujo hepático',
+    m3 > 1.38 && m3 < 1.38 * 1.5, SRC.tracy); }
 
 const out = { version: '1.0.0-rc.1', fecha: new Date().toISOString().slice(0, 10), criterios: n, noConformes: bad, filas };
 fs.writeFileSync(path.join(__dirname, 'pediatria_embarazo_contraste.json'), JSON.stringify(out, null, 1));

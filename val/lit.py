@@ -3,7 +3,7 @@ Uso: python3 -I val/lit.py [etiqueta]  → val/lit_<etiqueta>.json. Error = simu
 import json, subprocess, sys, os, math
 here = os.path.dirname(os.path.abspath(__file__)); root = os.path.dirname(here)
 sys.path.insert(0, os.path.join(here, 'lit'))
-from ref import REF, DDI
+from ref import REF, DDI, VD_AP
 tag = sys.argv[1] if len(sys.argv) > 1 else 'actual'
 subprocess.run(['node', 'val_pk.js'], check=True, capture_output=True, cwd=root)
 d = json.load(open(os.path.join(root, 'val_pk.json'))); S = {r['id']: r for r in d['drugs']}; DD = {x['label']: x['ratio'] for x in d['ddi']}
@@ -19,7 +19,11 @@ for k, ref in REF.items():
     if 'auc' in ref: v, rd = ref['auc']; rows.append((k, 'AUC', e['auc'] * rd / dose, err(e['auc'] * rd / dose, v)))
     if 'tmax' in ref: rows.append((k, 'Tmax', e['tmax'], err(e['tmax'], ref['tmax'])))
     if 'th' in ref and e['th']: rows.append((k, 't½', e['th'], err(e['th'], ref['th'])))
-    if 'vss' in ref and s['esc'].get('vssModel'): rows.append((k, 'Vss', s['esc']['vssModel'], err(s['esc']['vssModel'], ref['vss'])))
+    if 'vss' in ref and s['esc'].get('vssModel'):
+        # Un volumen publicado aparente (Vd/F) se compara contra Vss/F del modelo: dividir por F es lo que hace
+        # comparables las dos cantidades. Ver VD_AP en ref.py.
+        vm = s['esc']['vssModel'] / (s.get('F') or 1) if k in VD_AP else s['esc']['vssModel']
+        rows.append((k, 'Vss', vm, err(vm, ref['vss'])))
 ddi = []
 for x in DDI:
     if x['key'] in DD: ddi.append((x['label'], DD[x['key']], x['obs'], DD[x['key']] / x['obs']))

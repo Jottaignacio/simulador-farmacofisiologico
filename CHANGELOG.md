@@ -40,8 +40,21 @@ Seis baterías nuevas, 138 criterios, 30 discrepancias declaradas (19 leves y 11
 ### Auditoría del 2 de diciembre: condiciones corregidas
 
 Se revisaron todas las discrepancias declaradas, se clasificaron por prioridad (`docs/AUDITORIA.md`) y se corrigieron
-las de nivel 1 y 2. El contraste pasó de 138 a **158 criterios** y de 30 a **18 discrepancias** (16 leves y 2
-moderadas, ninguna grave).
+los niveles 1, 2 y 3. El contraste pasó de 138 a **183 criterios** y de 30 a **8 discrepancias** (7 leves y 1
+moderada, ninguna grave), y el vademécum de 89 a **92 fichas**.
+
+#### Nivel 3: arquitectura, tres fichas nuevas y dos vías nuevas
+
+- **Reparto del gasto cardíaco** (`M.qper`): el exceso de gasto de la cirrosis y del embarazo ya no escala el flujo de todos los órganos. El lavado del sevoflurano en Child C vuelve de 48 % a 30,1 % de retraso y la depuración del midazolam en el tercer trimestre de +61 % a +54 %, que es lo que explican la enzima y la fracción libre.
+- **Volumen del paciente crítico por fármaco** (`vdCritK`): la vancomicina llega a 0,80 L/kg en shock séptico (Udy 2013: 0,8 frente a 0,4 del sano) y los aminoglucósidos suben 30 %, no 60 %.
+- **Absorción subcutánea distribuida** (`ntr`): cadena de tránsito de dos pasos disponible para cualquier ficha de esa vía. La insulina pasa de un pico a 0,43 h a uno a 2,38 h con t½ aparente de 2,05 h, los dos dentro de su ficha.
+- **β-oxidación mitocondrial** (`box`): vía propia del motor, con el defecto de la vía y la hepatopatía actuando sobre ella.
+- **Fichas nuevas**: **desipramina** (sustrato de referencia de CYP2D6), **metoprolol** y **valproato**. Con ellas, las interacciones contrastadas contra un cociente de AUC publicado pasan de 5 a 8: sertralina → desipramina ×1,20 frente a ×1,37 medido (Alderman 1997), escitalopram → desipramina ×1,92 frente a ×2,0 y fluoxetina → desipramina ×5,86 dentro del «más de 2 a 10 veces» de su ficha. El fenotipo lento de CYP2D6 reproduce además el t½ del metoprolol (×2,19 frente a ×2,2) y el AUC de la desipramina (×6,65 frente a 8).
+- **Obesidad**: el estado fija el índice de masa corporal (32,5, 37,5 y 45,0 kg/m²) y de ahí sale la composición corporal.
+- **Infarto con falla de bomba**: estado nuevo con índice cardíaco 1,71 L/min/m², PAS 82, lactato 4,0 y congestión pulmonar, contrastado contra la etapa C de SCAI. El infarto no complicado conserva el gasto, que es lo correcto.
+- **CYP1A2**: modelado con la tabla por trimestre de Tracy (×0,67, ×0,52 y ×0,35) y asignado a ondansetrón, amitriptilina y haloperidol.
+- **Hipotermia**: tercer estado a 30 °C (piso del monitor bajado a 28 °C) y efecto sobre la depuración renal.
+- **Valproato y carnitina**: con el defecto de β-oxidación, una dosis terapéutica da amonio de 100 µmol/L y RASS −1,6; la carnitina baja el amonio de 162 a 122.
 
 - **Trombocitopenia**, que faltaba en todas las condiciones que la tienen: sepsis 150 y shock séptico 90 ×10⁹/L (1 y 2 puntos del componente de coagulación del SOFA), cirrosis 190, 130 y 80 por clase de Child, preeclampsia grave 85 (criterio de gravedad de ACOG). El monitor ya tenía la variable; ninguna condición la usaba.
 - **Circulación hiperdinámica de la cirrosis**: Child B gasto ×1,17 con PAM 88 y FC 84, Child C ×1,38 con PAM 82 y FC 99, mientras el flujo hepático sigue cayendo. Esto cambió el lavado del sevoflurano en Child C, que ahora se enlentece por tres causas sumadas (hipoventilación, cortocircuito y gasto alto) y no por dos.

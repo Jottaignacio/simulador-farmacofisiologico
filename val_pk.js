@@ -28,6 +28,9 @@ const ddi=[
  ['fenitoina','midazolam','Fenitoína crónica → midazolam EV', [{id:'fenitoina',dose:300,mode:'cronica',tau:24,start:0,rt:'oral'}], {id:'midazolam',dose:3,mode:'unica',tau:24,start:240}, 264],
  ['omeprazol','diazepam','Omeprazol → diazepam', [{id:'omeprazol',dose:40,mode:'cronica',tau:24,start:0}], {id:'diazepam',dose:10,mode:'unica',tau:24,start:168}, 768],
  ['omeprazol','fenitoina','Omeprazol → fenitoína', [{id:'omeprazol',dose:40,mode:'cronica',tau:24,start:0}], {id:'fenitoina',dose:250,mode:'unica',tau:24,start:168,rt:'oral'}, 400],
+ ['escitalopram','desipramina','Escitalopram → desipramina', [{id:'escitalopram',dose:20,mode:'cronica',tau:24,start:0}], {id:'desipramina',dose:50,mode:'unica',tau:24,start:480,rt:'oral'}, 640],
+ ['fluoxetina','desipramina','Fluoxetina → desipramina', [{id:'fluoxetina',dose:20,mode:'cronica',tau:24,start:0}], {id:'desipramina',dose:50,mode:'unica',tau:24,start:480,rt:'oral'}, 640],
+ ['sertralina','desipramina','Sertralina → desipramina', [{id:'sertralina',dose:50,mode:'cronica',tau:24,start:0}], {id:'desipramina',dose:50,mode:'unica',tau:24,start:480,rt:'oral'}, 640],
  ['fenitoina','quetiapina','Fenitoína crónica → quetiapina', [{id:'fenitoina',dose:300,mode:'cronica',tau:24,start:0,rt:'oral'}], {id:'quetiapina',dose:250,mode:'unica',tau:24,start:240}, 300],
 ];
 const dd=ddi.map(([p,s,label,perp,sub,H])=>{ const a0=aucOf([sub],s,H), a1=aucOf([...perp,sub],s,H); return {label,ratio:a1/a0}; });

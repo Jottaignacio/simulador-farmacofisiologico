@@ -12,6 +12,7 @@ const pt = (c, st) => Object.assign(E.healthyPt(70), c ? { conds: { [c]: { st } 
 const V = (c, st) => E.baselineV(pt(c, st)), M = (c, st) => E.patientModel(pt(c, st));
 const v0 = V(), filas = []; let n = 0, bad = 0;
 const SRC = {
+  jan: 'Janmahasatian et al., «Quantification of lean bodyweight», Clin Pharmacokinet 2005;44:1051–1065 (masa libre de grasa a partir de peso, talla y sexo)',
   ada2024: 'Umpierrez et al., «Hyperglycaemic crises in adults with diabetes: a consensus report», Diabetologia 2024, doi 10.1007/s00125-024-06183-8 (ADA/EASD/AACE/DTS)',
   ccjm: 'Rodriguez Alvarez et al., Cleve Clin J Med 2025, doi 10.3949/ccjm.92a.24089 (tablas comparativas de los criterios de 2009 y 2024)',
   adaDx: 'ADA, Standards of Care in Diabetes, sección de diagnóstico (glucemia de ayuno ≥ 126 mg/dL)',
@@ -116,8 +117,15 @@ const f0 = x => (+x).toFixed(0), f1 = x => (+x).toFixed(1), f2 = x => (+x).toFix
 { const m = M('desnut', 'mod'), s = M('desnut', 'sev'), b = M(null);
   crit('Desnutrición', 'moderada y severa', 'albúmina (g/dL)', `${f1(m.alb)} y ${f1(s.alb)} frente a ${f1(b.alb)} basal`, 'hipoalbuminemia creciente con la gravedad', m.alb < b.alb && s.alb < m.alb, SRC.desnut);
   crit('Desnutrición', 'moderada y severa', 'glutatión hepático', `×${f2(m.gsh / b.gsh)} y ×${f2(s.gsh / b.gsh)}`, 'depleción creciente (es lo que adelanta la hepatotoxicidad del paracetamol)', m.gsh < b.gsh && s.gsh < m.gsh, SRC.desnut); }
-{ const p = pt('obes', 'o3'), bmi = p.w / Math.pow(p.h / 100, 2);
-  if (bmi < 40) pend('Obesidad', 'tipo 3', 'índice de masa corporal (kg/m²)', f1(bmi), '≥ 40 según el nombre del propio estado', 'moderada', 'el estado no cambia el peso ni la talla: el índice sigue siendo el del paciente que se cargó, y en el adulto el estado solo suma riesgo de apnea y sensibilidad a opioides y benzodiacepinas. La composición corporal viene del peso que ingresa el usuario (masa libre de grasa de Janmahasatian), no del estado', SRC.who); }
+{ // v1.0.0-rc.1: el estado de obesidad ahora fija el índice de masa corporal, en vez de dejarlo en el del peso cargado
+  const C = st => { const p = pt('obes', st); return E.bodyComp(p, E.patientModel(p)); };
+  const c1 = C('o1'), c2 = C('o2'), c3 = C('o3'), c0 = (() => { const p = pt(null); return E.bodyComp(p, E.patientModel(p)); })();
+  crit('Obesidad', 'tipos 1, 2 y 3', 'índice de masa corporal (kg/m²)', `${f1(c1.bmi)}, ${f1(c2.bmi)} y ${f1(c3.bmi)}`,
+    '30–35, 35–40 y ≥ 40 según la clasificación de la OMS que da nombre a cada estado',
+    c1.bmi >= 30 && c1.bmi < 35 && c2.bmi >= 35 && c2.bmi < 40 && c3.bmi >= 40, SRC.who);
+  crit('Obesidad', 'tipos 1 y 3', 'masa libre de grasa (kg)', `${f1(c1.ffm)} y ${f1(c3.ffm)} frente a ${f1(c0.ffm)} del paciente de 70 kg`,
+    'la masa libre de grasa sube con el peso, pero mucho menos que el peso total (Janmahasatian)',
+    c3.ffm > c1.ffm && c1.ffm > c0.ffm && (c3.ffm - c1.ffm) < 0.35 * (c3.w - c1.w), SRC.jan); }
 
 const out = { version: '1.0.0-rc.1', fecha: new Date().toISOString().slice(0, 10), criterios: n, noConformes: bad, filas };
 fs.writeFileSync(path.join(__dirname, 'condiciones_contraste2.json'), JSON.stringify(out, null, 1));

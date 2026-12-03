@@ -59,14 +59,15 @@ chk(w.desflurano[1] <= 15, 'despertar del desflurano tras 2 h', Math.round(w.des
   // Medido por descomposición: ~15 de los 25 puntos vienen de la hipoventilación (la sensibilidad GABA-A ×2 de la
   // cirrosis profundiza la anestesia a la misma dosis, el volumen minuto baja de 6,3 a 5,7 L/min y la PaCO₂ sube de 43 a
   // 47) y ~9 del cortocircuito portosistémico y la menor función hepática; el flujo hepático y el volumen, menos de 1.
-  // v1.0.0-rc.1: el umbral sube de 0,35 a 0,55 porque la cirrosis ya tiene circulación hiperdinámica. Ahora el lavado
-  // se enlentece por tres causas sumadas y no por dos: la hipoventilación por sensibilidad GABA-A, el cortocircuito, y el
-  // gasto cardíaco alto, que lleva más gas a los tejidos y retrasa su salida. Esto reemplaza la lectura de la v71, que
-  // atribuía el retraso solo a la ventilación porque el modelo todavía no tenía hiperdinamia.
-  chk(dC < 0.55, 'sevoflurano 2 h: la cirrosis Child C enlentece el lavado dentro de lo que explican la hipoventilación, el cortocircuito y el gasto alto', `${(100 * dC).toFixed(1)} %`, '< 35 %');
+  // v1.0.0-rc.1: el umbral vuelve a 0,35 después de corregir cómo se reparte el gasto. La cirrosis tiene circulación
+  // hiperdinámica (gasto ×1,39 en Child C), pero esa vasodilatación es esplácnica: el exceso de gasto se va por el lecho
+  // mesentérico y el cortocircuito, no a músculo y grasa. Mientras el motor escalaba todos los flujos con el gasto, el
+  // lavado se enlentecía un 48 % en vez de un 30 %, que es lo que explican la hipoventilación y el cortocircuito. La
+  // lectura del cierre de la v71 se sostiene: la causa dominante es ventilatoria.
+  chk(dC < 0.35, 'sevoflurano 2 h: la cirrosis Child C enlentece el lavado dentro de lo que explican la hipoventilación y el cortocircuito', `${(100 * dC).toFixed(1)} %`, '< 35 %');
   { const pc = (ptx, t) => { const pt = P(ptx), mac = E.macOf(E.DB.sevoflurano, pt); const s = E.simulate([it('sevoflurano', mac, 'continua', { end: 2 })], pt, 4, true); return E.pdAt(s, Math.round(t / E.DT)).v; };
     const a = pc({}, 2.25), c = pc({ conds: { cirr: { st: 'C' } } }, 2.25), co = c.co / a.co;
-    chk(c.paco2 > a.paco2 && c.mv < a.mv && co > 1.2, 'sevoflurano 2 h: en la cirrosis Child C las tres causas tiran en la misma dirección: hipoventilación y gasto alto', `PaCO₂ ${f2(a.paco2)} → ${f2(c.paco2)}, volumen minuto ${f2(a.mv)} → ${f2(c.mv)} L/min, gasto ×${f2(co)}`, 'PaCO₂ sube, volumen minuto baja y el gasto sube más de un 20 %'); }
+    chk(c.paco2 > a.paco2 && c.mv < a.mv && co > 1.2, 'sevoflurano 2 h: en la cirrosis Child C la causa es ventilatoria: el gasto sube pero su exceso es esplácnico y no llega a los tejidos que almacenan el gas', `PaCO₂ ${f2(a.paco2)} → ${f2(c.paco2)}, volumen minuto ${f2(a.mv)} → ${f2(c.mv)} L/min, gasto ×${f2(co)}`, 'PaCO₂ sube, volumen minuto baja y el gasto sube más de un 20 % sin arrastrar el lavado'); }
   const wb = wake('sevoflurano', 2), wc = wake('sevoflurano', 2, { conds: { cirr: { st: 'C' } } });
   chk(wc > wb, 'sevoflurano 2 h: el cirrótico Child C despierta más tarde (mayor sensibilidad, no menor eliminación)', `${Math.round(wb)} → ${Math.round(wc)} min`, 'más tarde'); }
 // ---- 7. firmas del EEG

@@ -6,16 +6,24 @@ de 2 veces. La batería 2b (`python3 -I val/test_evidencia.py`) deriva de ese mi
 que muestra la app: **A** = al menos una métrica publicada que no se usó para ajustar la ficha y todas dentro de 2 veces;
 **B** = mecanismo exploratorio.
 
-## Cobertura de las 89 fichas
+## Cobertura de las 92 fichas
 
 | Situación | N.º |
 |---|---|
-| Con al menos una métrica numérica contrastada (Cmax, Css, AUC, Tmax, t½ o Vss) | 75 |
+| Con al menos una métrica numérica contrastada (Cmax, Css, AUC, Tmax, t½ o Vss) | 78 |
 | Con referencia publicada que el motor no puede medir en su modo de uso | 3 |
 | Con criterio documentado que no es una concentración plasmática | 7 |
 | Validadas en otra batería o calibradas | 4 |
 
-Nivel de evidencia: **70 fichas en A**, 19 en B (eran 51 en A antes de esta tanda).
+Nivel de evidencia: **73 fichas en A**, 19 en B (eran 51 en A antes de esta tanda).
+
+Las tres fichas que se incorporaron el 2 de diciembre, con su procedencia:
+
+| Ficha | Para qué entró | Fuente de sus parámetros |
+|---|---|---|
+| Desipramina | Es el sustrato de CYP2D6 de los propios estudios de inhibición por ISRS, y el que permite reproducir el cociente de AUC publicado de sertralina, escitalopram y fluoxetina | t½ medido de 21,2 h en varones jóvenes con 50 mg orales (Abernethy, Greenblatt y Shader, J Pharmacol Exp Ther 1985, PMID 3965690). Volumen 24 L/kg, aclaramiento 0,70 L/h/kg, biodisponibilidad 0,38 y unión 82 % son valores clásicos de consenso, coherentes con ese t½ (procedencia clásica, no de ficha técnica). La fracción de CYP2D6 (0,87) sale del aumento de 8 veces del AUC en el metabolizador lento que informa su ficha FDA |
+| Metoprolol | Segundo sustrato de CYP2D6, con farmacocinética completa en su ficha y un fenotipo lento cuantificado | Ficha FDA del tartrato 12.3: Vd 3,2–5,6 L/kg, unión 10 %, t½ 3–4 h (7–9 h en el lento), CYP2D6 predominante y menos del 5 % sin cambios en orina. La biodisponibilidad de la ficha del motor es 0,36 y no el ≈ 50 % publicado, por la razón que explica el nivel 4 de la auditoría |
+| Valproato | Es el fármaco con el que el defecto de β-oxidación importa de verdad, y el que le da indicación a la carnitina | Ficha FDA del ácido valproico 12.3: aclaramiento 0,56 L/h/1,73 m², volumen 11 L/1,73 m², t½ 9–16 h, rango terapéutico 50–100 µg/mL y el reparto de vías (glucurónido 30–50 %, β-oxidación mitocondrial > 40 %, otras oxidaciones 15–20 %, < 3 % sin cambios). La acción anticonvulsivante es calibración declarada: bloqueo débil del canal de sodio dependiente de uso más refuerzo débil del GABA-A |
 
 Las 3 con referencia no medible son adrenalina, oxitocina (fichas en infusión: el motor no publica una t½ terminal para
 ese modo) y ketamina (infusión continua, sin fase terminal que medir; su t½ beta de la ficha FDA coincide con el
