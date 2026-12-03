@@ -14,6 +14,7 @@ const pt = (c, st) => Object.assign(E.healthyPt(70), c ? { conds: { [c]: { st } 
 const V = (c, st) => E.baselineV(pt(c, st)), M = (c, st) => E.patientModel(pt(c, st));
 const v0 = V(), filas = []; let n = 0, bad = 0;
 const SRC = {
+  regardh: 'Regårdh, Jordö, Ervik et al., «Pharmacokinetics of metoprolol in patients with hepatic cirrhosis», Clin Pharmacokinet 1981;6:375–388, doi 10.2165/00003088-198106050-00004 (10 cirróticos y 6 sanos, 20 mg EV y 50 mg orales)',
   kdigoCKD: 'KDIGO 2012 Clinical Practice Guideline for the Evaluation and Management of CKD, Kidney Int Suppl 2013;3:1-150 (categorías G1–G5)',
   kdigoAKI: 'KDIGO 2012 Clinical Practice Guideline for Acute Kidney Injury, Kidney Int Suppl 2012;2:1-138 (estadios por creatinina)',
   moranne: 'Moranne et al., J Am Soc Nephrol 2009, doi 10.1681/ASN.2008020159 (NephroTest, 1038 pacientes con TFG medida)',
@@ -90,6 +91,26 @@ for (const st in CH) { const v = V('cirr', st), m = M('cirr', st), albPts = m.al
 // ── Hipoalbuminemia: los estados caen en el rango de su rótulo
 { const l = M('hipoalb', 'leve').alb, s = M('hipoalb', 'sev').alb;
   crit('Hipoalbuminemia', 'leve y grave', 'albúmina (g/dL)', `${l} y ${s}`, '2,8–3,4 y < 2,5', l >= 2.8 && l <= 3.4 && s < 2.5, 'rótulos de los estados'); }
+
+// v1.0.0-rc.1: cirrosis contra una medición directa de farmacocinética, no solo contra la clasificación clínica.
+// Regårdh 1981 dio 20 mg EV y 50 mg orales a diez cirróticos y seis sanos: la biodisponibilidad del metoprolol subió
+// de 50 % a 84 % (×1,68) y el aclaramiento bajó de 0,80 a 0,61 L/min, de modo que la exposición oral se multiplica por
+// 1,68 · 0,80/0,61 = 2,2, con el t½ de 4,2 a 7,2 h (×1,7). Sus pacientes eran una serie mixta, comparable a Child B.
+{ const expo = conds => {
+    const pt2 = Object.assign(E.healthyPt(70), conds ? { conds } : {});
+    const sim = E.simulate([{ id: 'metoprolol', dose: 50, mode: 'unica', tau: 24, start: 0, bolus: false, rt: 'oral' }], pt2, 36, true);
+    const c = sim.comps.find(x => x.kind === 'p');
+    let a = 0; for (let i2 = 1; i2 < c.C.length; i2++) a += (c.C[i2] + c.C[i2 - 1]) / 2 * E.DT;
+    let mx = 0, im = 0; c.C.forEach((v, i2) => { if (v > mx) { mx = v; im = i2; } });
+    const i1 = im + Math.round(9 / E.DT), i3 = Math.min(c.C.length - 1, im + Math.round(21 / E.DT));
+    return { auc: a, th: 0.693 / (Math.log(c.C[i1] / c.C[i3]) / ((i3 - i1) * E.DT)) };
+  };
+  const sano = expo(null), cirB = expo({ cirr: { st: 'B' } });
+  const rAuc = cirB.auc / sano.auc, rTh = cirB.th / sano.th;
+  crit('Cirrosis', 'Child B', 'exposición oral al metoprolol', `AUC ×${f2(rAuc)}`, '×2,2 medido (biodisponibilidad 50 → 84 % y aclaramiento 0,80 → 0,61 L/min), dentro de 2 veces',
+    Math.max(rAuc / 2.2, 2.2 / rAuc) <= 2, SRC.regardh);
+  crit('Cirrosis', 'Child B', 't½ del metoprolol', `×${f2(rTh)} (${f1(cirB.th)} h frente a ${f1(sano.th)} h)`, '×1,7 medido (4,2 → 7,2 h), dentro de 2 veces',
+    Math.max(rTh / 1.7, 1.7 / rTh) <= 2, SRC.regardh); }
 
 fs.writeFileSync(path.join(__dirname, 'condiciones_contraste.json'), JSON.stringify({ fecha: new Date().toISOString().slice(0, 10), filas }, null, 1));
 const np = filas.filter(f => f.tipo === 'pendiente').length;

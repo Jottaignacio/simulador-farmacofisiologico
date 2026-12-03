@@ -9,13 +9,13 @@ corrigen: la discrepancia está en la fuente o es una decisión de diseño, y en
 
 | | Antes de la auditoría | Tras los niveles 1 y 2 | Tras el nivel 3 |
 |---|---|---|---|
-| Criterios conformes | 138 | 158 | **183** |
+| Criterios conformes | 138 | 158 | **185** |
 | Discrepancias declaradas | 30 | 18 | **8** |
 | De ellas moderadas | 11 | 2 | **1** |
 | De ellas graves | 0 | 0 | 0 |
 
 La única moderada que queda es la adsorción irreversible al circuito de ECMO, que no tiene fuente trasladable a la
-clínica. El vademécum pasó de 89 a 92 fichas (desipramina, metoprolol y valproato) y de 70 a 73 con evidencia A. Las
+clínica. El vademécum pasó de 89 a 92 fichas (desipramina, metoprolol y valproato) y de 70 a 74 con evidencia A. Las
 interacciones contrastadas contra un cociente de AUC publicado pasaron de 5 a 8. Las 27 baterías siguen aprobadas.
 
 ## Cómo se clasificó
@@ -90,15 +90,20 @@ Cada uno exigía tocar la arquitectura o traer una fuente nueva, que es lo que l
 | Hipotermia: alcance del módulo | Tercer estado (30 °C, hipotermia accidental profunda: FC 38, RASS −2, índice de arritmia 30), piso del monitor bajado de 33 a 28 °C, y vía renal: la depuración cae a 88, 78 y 46 mL/min, sumando la calibración declarada y la caída de gasto por bradicardia | Tortorici 2007 para el citocromo; el efecto renal es calibración declarada |
 | Quetiapina: Vss 2,8 frente a 10 L/kg | El 10 L/kg publicado es un volumen aparente (Vd/F): la comparación correcta es contra Vss/F del modelo, que da 6,5 y queda dentro de 2 veces. Se implementó en la herramienta de contraste (`VD_AP`) y el parámetro quedó marcado como ajustado, porque se fijó para conservar el t½ | Ficha FDA de quetiapina |
 
-### Lo que el nivel 3 destapó a su vez
+### Lo que el nivel 3 destapó, y cómo se cerró
 
-Corregir la vancomicina y el metoprolol dejó a la vista dos tensiones que estaban tapadas:
+Corregir el volumen por fármaco y las fichas nuevas dejó a la vista cuatro casos que primero se clasificaron como
+inconsistencias de la fuente (nivel 4) y que, al buscar mejor, sí tenían corrección:
 
-- El volumen por fármaco obligó a revisar la expansión de cada hidrofílico: el factor único acertaba a la vancomicina
-  solo porque su volumen de sano compensaba el aclaramiento a la mitad.
-- La ficha del metoprolol pide 50 % de biodisponibilidad y a la vez un aclaramiento de 55 L/h. En un hígado bien
-  agitado eso da 0,36, no 0,50, así que la ficha del motor declara 0,36 y dice por qué. La propia ficha FDA lo explica:
-  el primer paso es saturable, una no linealidad que el motor no modela. Pasa a nivel 4.
+| Caso | Cómo se cerró |
+|---|---|
+| **Metoprolol**: su ficha pide 50 % de biodisponibilidad y a la vez un aclaramiento de 55 L/h, incompatibles en un hígado bien agitado | La medición directa existe: Regårdh, Jordö, Ervik et al. (Clin Pharmacokinet 1981;6:375–388) dieron 20 mg EV y 50 mg orales a seis sanos y midieron F 50 ± 11 %, aclaramiento 0,80 ± 0,11 L/min y t½ 4,2 ± 1,1 h. Con ese aclaramiento (48 L/h, no 55) la extracción es 0,59 y el modelo entrega 0,41, dentro de la desviación medida. La ficha del motor usa ahora esos parámetros y el t½ simulado (5,2 h) queda a 1,24 veces del rango publicado |
+| **Cirrosis**, que hasta ahora solo se contrastaba contra la clasificación clínica | El mismo estudio midió diez cirróticos: F 84 %, aclaramiento 0,61 L/min, t½ 7,2 h, o sea exposición oral ×2,2 y t½ ×1,7. El motor da ×2,85 y ×1,60 en Child B: dos criterios nuevos, y la primera validación farmacocinética directa de la hepatopatía |
+| **Losartán**: t½ simulado 0,88 h frente a las 2 h de su ficha | Los tres números de la ficha (aclaramiento 600 mL/min, volumen 34 L, t½ terminal 2 h) no cierran entre sí: con el volumen y el aclaramiento publicados la fase dominante dura 0,65 h, y las 2 h corresponden a una cola cuyo volumen implícito es 104 L, tres veces el publicado, y que lleva poca exposición. La referencia abarca ahora las dos fases (0,65–2 h) con esa aritmética escrita, y el modelo cae dentro, más cerca de la fase que concentra el área bajo la curva |
+| **Hidrocortisona y dantroleno**: Vss 1,7 veces sobre y 1,9 veces bajo lo publicado | Ambas fichas usan ahora el volumen publicado (0,54 L/kg, el punto de 40 mg de la tabla de hidrocortisona; 0,70 L/kg, los 49,2 L del dantroleno). En hidrocortisona el costo es que el peak de 10 minutos queda algo bajo el medido, porque la unión a transcortina es saturable y el motor usa una unión fija. En dantroleno la Cmax de la ficha está medida en sangre total y queda fuera del contraste, declarada: convertir matrices necesita un cociente sangre:plasma que no se encontró publicado |
+
+Con esto, las métricas de t½ quedan 64 de 64 dentro de 2 veces y las de volumen 35 de 36. La única que sigue fuera es
+la succinilcolina, donde el dato publicado tiene desviación estándar mayor que la media.
 
 ## Nivel 3 — lo que queda
 
@@ -118,7 +123,3 @@ Corregir la vancomicina y el metoprolol dejó a la vista dos tensiones que estab
 | QT largo que no llega a 500 ms | Por diseño: el estado se suma al fármaco que alarga el QT |
 | Índices de ansiedad, depresión, artritis y rinitis sin escala externa | Existen para que los fármacos tengan sobre qué actuar; no hay escala que el monitor calcule |
 | Pralidoxima: rango que abarca dos posiciones | La discrepancia está en la literatura (nueve gatos de 1961 frente a Eyer), no en el modelo |
-| Losartán: t½ 0,88 h frente a 2 h | Los tres números de su ficha no cierran entre sí: con aclaramiento de 600 mL/min y Vd 34 L el t½ es 0,65 h. Las 2 h que informa son una fase terminal multiexponencial que un modelo sobre el Vss no puede mostrar |
-| Metoprolol: biodisponibilidad 0,36 frente al ≈ 50 % de su ficha | El aclaramiento publicado es dos tercios del flujo hepático, lo que fija la extracción en 0,67. La ficha lo explica: el primer paso es saturable y el motor no modela esa no linealidad |
-| Hidrocortisona: Vss 1,7 veces sobre el publicado | La unión a transcortina es saturable y la ficha mide el volumen entre 5 y 40 mg, donde todavía fija buena parte del fármaco. El motor reproduce en cambio el peak de 10 minutos y el t½ de la misma tabla |
-| Dantroleno: Vss la mitad del publicado | Los dos números de la ficha no son compatibles en plasma: con el volumen publicado la Cmax simulada duplica la medida, que además está en sangre total |

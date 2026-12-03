@@ -4,6 +4,11 @@ Simulador docente de farmacocinética fisiológica (PBPK) y farmacodinamia por s
 
 > **Uso docente, cualitativo/semicuantitativo.** No está destinado a diagnosticar, tratar ni ajustar dosis de pacientes reales.
 
+
+## Sello y verificación
+
+Cada compilación publicada se sella con su huella SHA-256 (`SELLO.json`): la página la recalcula al abrirse y avisa si el archivo fue alterado después de publicarse. `python3 -I val/sello.py` verifica las huellas, el archivo publicado y la marca invisible de los archivos exportados; `docs/SELLO.md` explica qué hace el sello y qué no. La licencia es Apache 2.0 y `NOTICE` lleva el aviso de atribución que esa licencia pide conservar.
+
 ## Descargar
 
 Los instaladores están en [Releases](../../releases): Windows (`.exe`), macOS (`.dmg`), Linux (`.AppImage`) y una versión web autocontenida (`-web.zip`, se abre `web/index.html` desde un servidor local). Mientras no estén firmados, el sistema advierte al abrirlos; ver [docs/FIRMA.md](docs/FIRMA.md).

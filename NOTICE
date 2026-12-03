@@ -1,0 +1,22 @@
+Simulador Farmacofisiológico
+Copyright 2026 José Ignacio Farías Meza
+
+Este producto incluye software desarrollado por José Ignacio Farías Meza
+(https://github.com/Jottaignacio/simulador-farmacofisiologico).
+
+Distribuido bajo la licencia Apache 2.0 (ver LICENSE). La licencia permite usar,
+modificar y redistribuir la obra, con dos obligaciones que este archivo hace
+explícitas: conservar los avisos de autoría y de licencia, y señalar los cambios
+cuando se redistribuye una versión modificada.
+
+Cada compilación publicada lleva un sello con su huella SHA-256 (SELLO.json y las
+etiquetas meta del archivo). Si usted redistribuye una versión modificada, la
+huella dejará de coincidir, que es lo esperado: en ese caso corresponde indicar
+que se trata de una versión derivada y no de la original. Cómo verificar el sello:
+docs/SELLO.md.
+
+Créditos de terceros incorporados a la distribución:
+  - Láminas anatómicas derivadas de BodyParts3D, © The Database Center for Life
+    Science, licencia CC BY 4.0.
+  - Tipografías IBM Plex e Instrument Serif, SIL Open Font License 1.1.
+  - Tabla de diluciones del Anexo 2 de preparaciones endovenosas, J. Santana.

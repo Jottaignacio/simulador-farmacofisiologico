@@ -7,8 +7,27 @@ const STORE = (typeof window !== 'undefined' && window.sfhDesktop && window.sfhD
 const stGet = k => { try { return STORE ? STORE.get(k) : localStorage.getItem(k); } catch (e) { return null; } };
 const stSet = (k, v) => { try { if (STORE) STORE.set(k, v); else localStorage.setItem(k, v); } catch (e) { } };
 const stDel = k => { try { if (STORE) STORE.del(k); else localStorage.removeItem(k); } catch (e) { } };
+/* ===== Sello de la obra =====
+   val/build.py inyecta SFH_SELLO al armar la página, con la autoría, la versión y la huella SHA-256 del contenido
+   publicado. Si la página se abre sin pasar por el build (desarrollo, o un fuente copiado a mano), el sello queda
+   declarado como «sin sellar» en vez de inventar una huella. Lo que el sello hace y lo que no, en docs/SELLO.md. */
+const SELLO = (typeof SFH_SELLO !== 'undefined' && SFH_SELLO) || {
+  obra: 'Simulador Farmacofisiológico', autor: 'José Ignacio Farías Meza', version: APP_VER,
+  huella: 'sin sellar', origen: 'https://github.com/Jottaignacio/simulador-farmacofisiologico', licencia: 'Apache-2.0'
+};
+// Marca invisible: la huella escrita en caracteres de ancho cero (U+200B = 0, U+200C = 1, entre dos U+2060). Viaja
+// pegada a la nota de uso en todo archivo exportado, así que una planilla copiada sin los créditos sigue diciendo de
+// qué compilación salió. No identifica a la persona que la exportó: solo a la compilación. Se lee con val/sello.py.
+function selloZW(hex) {
+  if (!/^[0-9a-f]+$/.test(hex || '')) return '';
+  let b = '';
+  for (const c of hex) b += parseInt(c, 16).toString(2).padStart(4, '0');
+  return '\u2060' + [...b].map(x => (x === '1' ? '\u200C' : '\u200B')).join('') + '\u2060';
+}
+const SELLO_LINEA = () => `${SELLO.obra} ${SELLO.version} · huella ${SELLO.huella} · ${SELLO.autor} · ${SELLO.origen} · licencia ${SELLO.licencia}`;
 // Nota que acompaña todo archivo exportado
-const USO_NOTA = 'Uso docente, cualitativo/semicuantitativo. No apto para decisiones clínicas sobre pacientes reales. Simulador Farmacofisiológico ' + APP_VER + '.';
+const USO_NOTA = 'Uso docente, cualitativo/semicuantitativo. No apto para decisiones clínicas sobre pacientes reales. '
+  + SELLO_LINEA() + '.' + selloZW(SELLO.huella);
 const COLORS = ['#E8590C', '#1C7ED6', '#2F9E44', '#AE3EC9', '#D6336C', '#0C8599', '#F59F00', '#5C7CFA'];
 const ORG = {
   snc: 'Sistema nervioso central', corazon: 'Corazón', vasos: 'Vasos y sangre', pulmones: 'Pulmones', estomago: 'Estómago',
@@ -1678,6 +1697,34 @@ const blobCap = { save: ({ filename, data }) => new Promise((res, rej) => { try 
 let dlCap; const dlReady = () => (dlCap !== undefined ? Promise.resolve(dlCap)
   : window.sfhDesktop && window.sfhDesktop.saveFile ? Promise.resolve(dlCap = { save: o => window.sfhDesktop.saveFile(o) })
   : (window.claude && window.claude.use ? window.claude.use('downloads') : Promise.resolve(null)).then(c => (dlCap = c || (window.claude ? null : blobCap))).catch(() => (dlCap = window.claude ? null : blobCap)));
+/* Verificación de la huella en el propio navegador: la página vuelve a calcular el SHA-256 del motor (el texto entre
+   las marcas que puso el build) y lo compara con el del sello. Si no coincide, el archivo se modificó después de
+   sellarlo y la página lo dice; si el entorno no ofrece WebCrypto (file:// sin contexto seguro), no afirma nada. */
+async function selloMotorEstado() {
+  try {
+    if (!SELLO.huellaMotor || !window.crypto || !crypto.subtle) return null;
+    const M0 = '/*SFH-MOTOR:inicio*/', M1 = '/*SFH-MOTOR:fin*/';
+    const sc = [...document.querySelectorAll('script')].map(x => x.textContent || '').find(t => t.includes(M0) && t.includes(M1));
+    if (!sc) return null;
+    const src = sc.slice(sc.indexOf(M0) + M0.length, sc.indexOf(M1)).replace(/^\n+|\n+$/g, '');
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(src));
+    const hex = [...new Uint8Array(buf)].map(x => x.toString(16).padStart(2, '0')).join('');
+    return hex === SELLO.huellaMotor ? 'ok' : 'alterado';
+  } catch (e) { return null; }
+}
+function selloPintar() {
+  const el = $('#sello');
+  if (el) el.textContent = SELLO_LINEA();
+  const st = $('#sello-estado');
+  if (!st) return;
+  if (SELLO.huella === 'sin sellar') { st.textContent = 'compilación sin sellar (no viene del build publicado)'; st.className = 'sellochk warn'; return; }
+  st.textContent = 'verificando la huella del motor…'; st.className = 'sellochk';
+  selloMotorEstado().then(r => {
+    if (r === 'ok') { st.textContent = 'huella del motor verificada en este navegador'; st.className = 'sellochk ok'; }
+    else if (r === 'alterado') { st.textContent = 'la huella del motor NO coincide con el sello: este archivo fue modificado después de publicarse'; st.className = 'sellochk bad'; }
+    else { st.textContent = 'la huella no se puede verificar en este entorno (hace falta un contexto seguro)'; st.className = 'sellochk'; }
+  });
+}
 function evalCSVText() {
   if (!S.evLog.length) return '';
   const crit = ['Fármaco indicado', 'Logro de la meta', 'Constancia en el horizonte', 'Seguridad', 'Preparación y administración'];
@@ -2287,6 +2334,7 @@ function init() {
   // uso previsto: se muestra al abrir por primera vez cada versión, y siempre desde el enlace del encabezado
   const dlg = $('#uso'), USOK = 'sfh.usoPrevisto.' + APP_VER;
   if ($('#appver')) $('#appver').textContent = 'v' + APP_VER;
+  selloPintar();
   if (dlg && dlg.showModal) {
     $('#usobtn').addEventListener('click', () => dlg.showModal());
     dlg.addEventListener('close', () => stSet(USOK, '1'));

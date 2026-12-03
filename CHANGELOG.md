@@ -40,8 +40,23 @@ Seis baterías nuevas, 138 criterios, 30 discrepancias declaradas (19 leves y 11
 ### Auditoría del 2 de diciembre: condiciones corregidas
 
 Se revisaron todas las discrepancias declaradas, se clasificaron por prioridad (`docs/AUDITORIA.md`) y se corrigieron
-los niveles 1, 2 y 3. El contraste pasó de 138 a **183 criterios** y de 30 a **8 discrepancias** (7 leves y 1
-moderada, ninguna grave), y el vademécum de 89 a **92 fichas**.
+los niveles 1, 2 y 3. El contraste pasó de 138 a **185 criterios** y de 30 a **8 discrepancias** (7 leves y 1
+moderada, ninguna grave), y el vademécum de 89 a **92 fichas** (74 con evidencia A).
+
+#### Sello de la obra
+
+- Cada compilación se sella con su huella SHA-256 (`SELLO.json`, generado por `val/build.py`). El sello va en un comentario en la primera línea del archivo publicado, en etiquetas `meta` del encabezado, en el pie de la interfaz, en la nota de todo archivo exportado y, en caracteres de ancho cero, dentro de esa misma nota.
+- **Verificación en el propio navegador**: la página recalcula el SHA-256 del motor y lo compara con el del sello; si el archivo fue alterado después de publicarse, lo dice en el pie. Una copia con el motor modificado queda delatada, y la batería lo comprueba.
+- **Marca de agua al imprimir**: toda copia impresa o exportada a PDF queda cruzada por obra, versión, autoría, huella y el recordatorio de uso docente, con el texto armado desde el propio sello.
+- Herramientas y documentación: `val/sello.py` (verifica huellas, archivo publicado y marca invisible), `val/test_sello.js` (batería de 12 criterios), `docs/SELLO.md` (qué hace y qué no) y `NOTICE`, el aviso de atribución que la licencia Apache 2.0 pide conservar.
+- Las baterías pasan de 27 a **29**.
+
+#### Nivel 4 reabierto: cuatro casos que sí tenían corrección
+
+- **Metoprolol**: los parámetros vienen ahora de la medición directa de Regårdh 1981 (F 50 ± 11 %, aclaramiento 0,80 L/min, t½ 4,2 h en seis sanos), con lo que la biodisponibilidad del modelo (0,41) cae dentro de la desviación medida sin invocar la saturación del primer paso.
+- **Cirrosis**: el mismo estudio midió diez cirróticos, y de ahí salen dos criterios nuevos que son la primera validación farmacocinética directa de la hepatopatía (exposición oral al metoprolol ×2,85 simulado frente a ×2,2 medido; t½ ×1,60 frente a ×1,7).
+- **Losartán**: la referencia de t½ abarca la fase dominante y la terminal (0,65–2 h), con la aritmética de la propia ficha escrita: sus tres números no cierran entre sí y el modelo reproduce la fase que concentra el área bajo la curva.
+- **Hidrocortisona y dantroleno**: ambas fichas usan ahora el volumen publicado (0,54 y 0,70 L/kg). Las métricas de t½ quedan 64 de 64 dentro de 2 veces y las de volumen 35 de 36.
 
 #### Nivel 3: arquitectura, tres fichas nuevas y dos vías nuevas
 

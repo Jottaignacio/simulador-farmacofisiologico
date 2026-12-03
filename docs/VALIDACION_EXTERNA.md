@@ -38,7 +38,7 @@ publicadas que el motor tiene que cumplir; si una falla, la batería falla. Para
 grep -h '"severidad"' val/*_contraste*.json | sort | uniq -c
 ```
 
-En total: **183 criterios y 8 discrepancias documentadas** (7 leves y 1 moderada, ninguna grave). La auditoría del 2 de diciembre, con su clasificación por prioridad y lo que se corrigió en cada nivel, está en [AUDITORIA.md](AUDITORIA.md).
+En total: **185 criterios y 8 discrepancias documentadas** (7 leves y 1 moderada, ninguna grave). La auditoría del 2 de diciembre, con su clasificación por prioridad y lo que se corrigió en cada nivel, está en [AUDITORIA.md](AUDITORIA.md).
 
 ### Discrepancias moderadas abiertas (resumen)
 

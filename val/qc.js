@@ -261,9 +261,16 @@ function massBalance(En, D, rt, Hh) {
   const v0 = E.baselineV(pt0()); const rows = []; let bad = 0;
   E.CONDS.forEach(cd => Object.keys(cd.st).forEach(st => {
     const pt = Object.assign(pt0(), { conds: { [cd.id]: { st } } }); const M = E.patientModel(pt), v = E.baselineV(pt);
-    const co = v.co / v0.co, r = { cond: cd.id + ':' + st, qcoPK: +M.qco.toFixed(2), coMonitor: +co.toFixed(2), clcrPK: +M.clcr.toFixed(0), gfrMonitor: +v.gfr.toFixed(0) };
+    // v1.0.0-rc.1: el gasto que usa la farmacocinética tiene dos factores, y hay que comparar los dos. M.qco es el
+    // cambio patológico (sepsis, cirrosis, falla de bomba), y la composición corporal aporta el cambio estructural:
+    // un paciente más grande tiene más gasto y flujos de órgano mayores sin que ninguna condición multiplique nada.
+    // Desde que el estado de obesidad fija el índice de masa corporal, ese segundo factor dejó de ser 1 y hay que
+    // incluirlo o la comprobación acusa una discrepancia que no existe.
+    const bcCo = E.bodyComp(pt, M).co / E.bodyComp(pt0(), E.patientModel(pt0())).co;
+    const pkCo = M.qco * bcCo;
+    const co = v.co / v0.co, r = { cond: cd.id + ':' + st, qcoPK: +M.qco.toFixed(2), cuerpoPK: +bcCo.toFixed(2), coPK: +pkCo.toFixed(2), coMonitor: +co.toFixed(2), clcrPK: +M.clcr.toFixed(0), gfrMonitor: +v.gfr.toFixed(0) };
     rows.push(r);
-    if (Math.abs(M.qco - co) > 0.2) { bad++; H('I', 'medio', r.cond, `gasto cardíaco: la farmacocinética usa ×${r.qcoPK} y el monitor muestra ×${r.coMonitor} del normal`); }
+    if (Math.abs(pkCo - co) > 0.2) { bad++; H('I', 'medio', r.cond, `gasto cardíaco: la farmacocinética usa ×${r.coPK} (patológico ×${r.qcoPK} por cuerpo ×${r.cuerpoPK}) y el monitor muestra ×${r.coMonitor} del normal`); }
     if (v.gfr / M.clcr < 0.8 || v.gfr / M.clcr > 1.25) { bad++; H('I', 'medio', r.cond, `filtración: la farmacocinética depura con ClCr ${r.clcrPK} mL/min y el monitor muestra ${r.gfrMonitor}`); }
   }));
   out.baterias.I = { estados: rows.length, desacoples: bad, filas: rows };

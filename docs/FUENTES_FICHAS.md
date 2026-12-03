@@ -15,7 +15,7 @@ que muestra la app: **A** = al menos una métrica publicada que no se usó para 
 | Con criterio documentado que no es una concentración plasmática | 7 |
 | Validadas en otra batería o calibradas | 4 |
 
-Nivel de evidencia: **73 fichas en A**, 19 en B (eran 51 en A antes de esta tanda).
+Nivel de evidencia: **74 fichas en A**, 18 en B (eran 51 en A antes de esta tanda).
 
 Las tres fichas que se incorporaron el 2 de diciembre, con su procedencia:
 

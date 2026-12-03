@@ -1,0 +1,20 @@
+{
+ "obra": "Simulador Farmacofisiológico",
+ "autor": "José Ignacio Farías Meza",
+ "version": "1.0.0-rc.1",
+ "fecha": "2026-12-03",
+ "huella": "69afe2ff835c",
+ "huellaObra": "69afe2ff835ce9caa451c845176dbff4be4673f46e222431f35659387ad86085",
+ "huellaMotor": "8a2252be82ae09c909ed848bb5bae9e8d15b97fe130e6aa14a8333e8013c073f",
+ "huellaInterfaz": "0b3012617882c173b9869832abc6b6521d34f9dc31e6798eecf74f60593dc5a1",
+ "huellaPlantilla": "ff1708ffbab54773b9d9a2da0cd325a2c06477bf130aea090a46a1c5fb3b29f0",
+ "archivos": {
+  "anat.js": "6193661b5d6172aaf8274e9bfb2ada4afbf8fa4deb9b9e8c54cde4742c0b6403",
+  "atlas.js": "0371bf40c635aca824346f89fb8188e945b3a039d5d4d6a271067d22d4b49d03",
+  "atlas_corporal.js": "7b1b2226a629ef57a97baa8343b96c4fe51678d112002891c64bbe9dab42d39e",
+  "atlas_corporal.css": "f5c45c7d38621d321df10a994dcff140fca9c2c509231f935edc81d0aa848e64"
+ },
+ "origen": "https://github.com/Jottaignacio/simulador-farmacofisiologico",
+ "doi": null,
+ "licencia": "Apache-2.0"
+}
