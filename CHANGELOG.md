@@ -43,13 +43,22 @@ Se revisaron todas las discrepancias declaradas, se clasificaron por prioridad (
 los niveles 1, 2 y 3. El contraste pasó de 138 a **185 criterios** y de 30 a **8 discrepancias** (7 leves y 1
 moderada, ninguna grave), y el vademécum de 89 a **92 fichas** (74 con evidencia A).
 
+#### Estadística de uso, opcional y con consentimiento
+
+- Módulo nuevo (`uso.js`): cuenta en el navegador sesiones, días, minutos, y cuántas veces se usó cada fármaco, condición, vista, acción y tipo de escenario. El identificador es un número al azar por navegador, generado con `crypto.getRandomValues`: no es una huella de dispositivo.
+- **La copia publicada no envía nada**: se compila sin destino y ni siquiera pregunta. Con un destino configurado (`SFH_USO_ENDPOINT` o `uso.config.json`), la página pide permiso antes del primer envío y ofrece «permitir», «solo contar aquí» y «no contar nada»; a lo más un resumen por día y por navegador.
+- El panel «Mi uso del simulador» deja ver el contenido exacto que se enviaría, descargarlo, cambiar de opinión y borrar lo guardado.
+- Destinos de ejemplo, los dos gratis y sin registrar direcciones IP: `servidor/worker.js` (Cloudflare Workers con KV, informe agregado en `/informe`) y `servidor/apps-script.gs` (hoja de cálculo de Google). Sin servidor: `val/uso_informe.py` agrega los informes que las propias copias exportan.
+- `docs/USO.md` detalla qué se cuenta, qué no, lo que el operador de red ve de todas formas y el marco legal chileno (Ley 19.628 hoy; Ley 21.719 desde el 15 de octubre de 2027, postergada por la Ley 21.855).
+- `val/test_uso.js` comprueba con 15 criterios que sin permiso no sale nada, que el resumen no lleva campos fuera de la lista declarada ni texto libre ni IP, y que ver, apagar y borrar funcionan.
+
 #### Sello de la obra
 
 - Cada compilación se sella con su huella SHA-256 (`SELLO.json`, generado por `val/build.py`). El sello va en un comentario en la primera línea del archivo publicado, en etiquetas `meta` del encabezado, en el pie de la interfaz, en la nota de todo archivo exportado y, en caracteres de ancho cero, dentro de esa misma nota.
 - **Verificación en el propio navegador**: la página recalcula el SHA-256 del motor y lo compara con el del sello; si el archivo fue alterado después de publicarse, lo dice en el pie. Una copia con el motor modificado queda delatada, y la batería lo comprueba.
 - **Marca de agua al imprimir**: toda copia impresa o exportada a PDF queda cruzada por obra, versión, autoría, huella y el recordatorio de uso docente, con el texto armado desde el propio sello.
 - Herramientas y documentación: `val/sello.py` (verifica huellas, archivo publicado y marca invisible), `val/test_sello.js` (batería de 12 criterios), `docs/SELLO.md` (qué hace y qué no) y `NOTICE`, el aviso de atribución que la licencia Apache 2.0 pide conservar.
-- Las baterías pasan de 27 a **29**.
+- Las baterías pasan de 27 a **31** contando las del sello y la de uso.
 
 #### Nivel 4 reabierto: cuatro casos que sí tenían corrección
 

@@ -55,8 +55,10 @@ ofrece WebCrypto.
   licencia lo permite. Ningún sello cambia eso.
 - **No cifra ni ofusca.** Ofuscar el motor volvería imposible auditarlo, que es justamente lo que este proyecto pide
   de un revisor externo.
-- **No rastrea a nadie.** No hay identificadores de usuario, ni llamadas a servidores, ni telemetría. La marca
-  invisible señala la compilación, no a quien la usa.
+- **El sello no rastrea a nadie.** La marca invisible señala la compilación, no a quien la usa: no hay en ella
+  identificador de usuario, llamada a servidor ni telemetría. Cosa distinta es el módulo de estadística de uso, que
+  es opcional, se compila sin destino por omisión y, cuando lo tiene, no envía nada sin que la persona lo autorice.
+  Qué cuenta, qué no y cómo se despliega: [USO.md](USO.md).
 - **No reemplaza la vía legal.** Lo que da respaldo frente a un uso sin atribución es la licencia (`LICENSE`), el aviso
   (`NOTICE`), el registro público del repositorio y el DOI del archivo en Zenodo. El sello es la evidencia técnica que
   acompaña a esa vía: permite mostrar que una copia determinada salió de una compilación determinada.

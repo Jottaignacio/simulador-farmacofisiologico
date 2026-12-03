@@ -798,6 +798,7 @@ function renderLib() {
 }
 function addDrug(id) {
   if (S.reg.length >= 8) return;
+  USO.marcar('farmaco', id);
   const D = DB[id]; const used = S.reg.map(x => x.color);
   S.reg.push({ uid: S.uid++, id, dose: D.d, tau: D.tau || 24, mode: D.mode, start: 0, bolus: false, color: COLORS.find(c => !used.includes(c)) || COLORS[0] });
   renderLib(); recompute();
@@ -1693,10 +1694,54 @@ function evalCursoCSV() {
 // El visor de artefactos no deja que la página inicie una descarga por su cuenta: se pide al entorno que
 // ofrezca el archivo y, si no está disponible, se cae al portapapeles y a mostrar el texto para copiarlo a mano.
 // En la app de escritorio el archivo se guarda con el diálogo nativo; en un navegador común, con una descarga normal.
-const blobCap = { save: ({ filename, data }) => new Promise((res, rej) => { try { const u = URL.createObjectURL(new Blob([data], { type: 'text/csv;charset=utf-8' })); const a = document.createElement('a'); a.href = u; a.download = filename; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); res(); } catch (e) { rej(e); } }) };
+const blobCap = { save: ({ filename, data }) => new Promise((res, rej) => { USO.marcar('accion', 'exporte'); try { const u = URL.createObjectURL(new Blob([data], { type: 'text/csv;charset=utf-8' })); const a = document.createElement('a'); a.href = u; a.download = filename; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); res(); } catch (e) { rej(e); } }) };
 let dlCap; const dlReady = () => (dlCap !== undefined ? Promise.resolve(dlCap)
   : window.sfhDesktop && window.sfhDesktop.saveFile ? Promise.resolve(dlCap = { save: o => window.sfhDesktop.saveFile(o) })
   : (window.claude && window.claude.use ? window.claude.use('downloads') : Promise.resolve(null)).then(c => (dlCap = c || (window.claude ? null : blobCap))).catch(() => (dlCap = window.claude ? null : blobCap)));
+/* ===== Interfaz del módulo de uso =====
+   USO cuenta en el navegador; esta parte es lo que la persona ve y decide. Mientras no responda, no se envía nada; si
+   no hay endpoint configurado en el build, la pregunta no aparece y el conteo queda solo local. docs/USO.md. */
+let _usoEsc = '';
+function usoEscenario() {
+  try {
+    const p = S.pt, band = p.age === 'ped' ? 'pediatrico' : (p.age === 'mayor' ? 'adulto-mayor' : 'adulto');
+    const e = band + '/' + (p.sex === 'f' ? 'mujer' : 'hombre');
+    if (e !== _usoEsc) { _usoEsc = e; USO.marcar('escenario', e); }
+  } catch (err) {}
+}
+function usoIniciar() {
+  USO.inicio();
+  usoPintar();
+  if (USO.config.endpoint && USO.estado === null) usoPreguntar();
+}
+function usoPreguntar() {
+  const d = $('#uso-aviso'); if (!d) return;
+  d.hidden = false;
+}
+function usoPintar() {
+  const r = $('#uso-resumen'); if (r) r.textContent = USO.resumen();
+  const e = $('#uso-estado');
+  if (e) {
+    const st = USO.estado, ep = USO.config.endpoint;
+    e.textContent = !ep ? 'esta copia no envía nada: no tiene un destino configurado, el conteo es solo local'
+      : st === 'si' ? 'envías un resumen anónimo al autor, a lo más uno por día'
+      : st === 'nada' ? 'no se cuenta nada en este navegador'
+      : st === 'solo-local' ? 'se cuenta solo en este navegador, no se envía nada'
+      : 'sin responder todavía: no se ha enviado nada';
+  }
+  const pre = $('#uso-paquete');
+  if (pre && !pre.hidden) pre.textContent = JSON.stringify(USO.paquete(), null, 1);
+}
+function usoAccion(a) {
+  if (a === 'ver') { const pre = $('#uso-paquete'); if (pre) { pre.hidden = !pre.hidden; usoPintar(); } return; }
+  if (a === 'bajar') { blobCap.save({ filename: 'uso-simulador-' + (USO.datos().id || 'local') + '.json', data: JSON.stringify(USO.datos(), null, 1) }); return; }
+  if (a === 'borrar') { USO.borrar(); usoPintar(); return; }
+  if (a === 'si' || a === 'solo-local' || a === 'nada') {
+    USO.consentir(a);
+    const d = $('#uso-aviso'); if (d) d.hidden = true;
+    usoPintar();
+  }
+}
 /* Verificación de la huella en el propio navegador: la página vuelve a calcular el SHA-256 del motor (el texto entre
    las marcas que puso el build) y lo compara con el del sello. Si no coincide, el archivo se modificó después de
    sellarlo y la página lo dice; si el entorno no ofrece WebCrypto (file:// sin contexto seguro), no afirma nada. */
@@ -1808,7 +1853,7 @@ function evalLogHtml() {
 }
 function evalClick(e) {
   const b = e.target.closest('button'); if (!b) return;
-  if (b.id === 'ev-run') { S.evWho = $('#ev-who') ? $('#ev-who').value : ''; evalRun(); }
+  if (b.id === 'ev-run') { S.evWho = $('#ev-who') ? $('#ev-who').value : ''; USO.marcar('accion', 'evaluacion'); USO.marcar('vista', 'evaluacion'); evalRun(); }
   else if (b.id === 'ev-new') { S.evWho = $('#ev-who') ? $('#ev-who').value : ''; evalNew($('#ev-type') ? $('#ev-type').value : ''); }
   else if (b.id === 'ev-abrir') {
     const v = $('#ev-cod') ? $('#ev-cod').value : '';
@@ -2202,7 +2247,7 @@ function obesSync(src) {
   }
   $('#pt-build').value = S.pt.build;
 }
-function patientChanged() { obesSync('cond'); renderConds(); renderBodyComp(); recompute(); }
+function patientChanged() { usoEscenario(); obesSync('cond'); renderConds(); renderBodyComp(); recompute(); }
 function init() {
   // La página se inserta en un documento que no declara idioma: sin esto el lector de pantalla leería el español
   // con fonética inglesa. Se fija desde aquí porque la plantilla es un fragmento y no incluye la etiqueta html.
@@ -2241,7 +2286,7 @@ function init() {
   const cg = $('#conds');
   cg.addEventListener('click', e => {
     const t = e.target.closest('[data-tog]'); const off = e.target.closest('[data-off]');
-    if (t) { const id = t.dataset.tog; S.openG = CB[id].g; if (S.pt.conds[id]) delete S.pt.conds[id]; else { const c = CB[id]; S.pt.conds[id] = { st: Object.keys(c.st)[0] }; if (c.pain) { S.pt.conds[id].loc = 'lumbar'; S.pt.conds[id].eva = 6; } if (c.allergen) S.pt.conds[id].allergen = 'blac'; if (c.preg && S.pt.age !== 'emb') { S.pt.age = 'emb'; S.pt.trim = 3; syncPatient(); } } patientChanged(); }
+    if (t) { const id = t.dataset.tog; S.openG = CB[id].g; if (S.pt.conds[id]) delete S.pt.conds[id]; else { USO.marcar('condicion', id); const c = CB[id]; S.pt.conds[id] = { st: Object.keys(c.st)[0] }; if (c.pain) { S.pt.conds[id].loc = 'lumbar'; S.pt.conds[id].eva = 6; } if (c.allergen) S.pt.conds[id].allergen = 'blac'; if (c.preg && S.pt.age !== 'emb') { S.pt.age = 'emb'; S.pt.trim = 3; syncPatient(); } } patientChanged(); }
     else if (off) { delete S.pt.conds[off.dataset.off]; patientChanged(); }
   });
   cg.addEventListener('toggle', e => { const d = e.target; if (d.tagName === 'DETAILS' && d.open) S.openG = d.dataset.g; }, true);
@@ -2335,6 +2380,8 @@ function init() {
   const dlg = $('#uso'), USOK = 'sfh.usoPrevisto.' + APP_VER;
   if ($('#appver')) $('#appver').textContent = 'v' + APP_VER;
   selloPintar();
+  usoIniciar();
+  document.addEventListener('click', ev => { const b = ev.target.closest('[data-uso]'); if (b) { ev.preventDefault(); usoAccion(b.dataset.uso); } });
   if (dlg && dlg.showModal) {
     $('#usobtn').addEventListener('click', () => dlg.showModal());
     dlg.addEventListener('close', () => stSet(USOK, '1'));

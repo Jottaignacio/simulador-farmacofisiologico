@@ -7,7 +7,7 @@ Simulador docente de farmacocinética fisiológica (PBPK) y farmacodinamia por s
 
 ## Sello y verificación
 
-Cada compilación publicada se sella con su huella SHA-256 (`SELLO.json`): la página la recalcula al abrirse y avisa si el archivo fue alterado después de publicarse. `python3 -I val/sello.py` verifica las huellas, el archivo publicado y la marca invisible de los archivos exportados; `docs/SELLO.md` explica qué hace el sello y qué no. La licencia es Apache 2.0 y `NOTICE` lleva el aviso de atribución que esa licencia pide conservar.
+Cada compilación publicada se sella con su huella SHA-256 (`SELLO.json`): la página la recalcula al abrirse y avisa si el archivo fue alterado después de publicarse. `python3 -I val/sello.py` verifica las huellas, el archivo publicado y la marca invisible de los archivos exportados; `docs/SELLO.md` explica qué hace el sello y qué no. La estadística de uso es un módulo aparte y opcional: la copia publicada no envía nada, y con un destino configurado pide permiso antes del primer envío (`docs/USO.md`). La licencia es Apache 2.0 y `NOTICE` lleva el aviso de atribución que esa licencia pide conservar.
 
 ## Descargar
 

@@ -28,6 +28,7 @@ run "19. Cableado de dianas a variables monitorizadas" node val/test_cableado.js
 if [ -z "$SIN_ESCRITORIO" ]; then run "13. Interfaz en navegador" node val/test_interfaz.js; fi
 run "20. Sello de la obra: huellas y procedencia" python3 -I val/sello.py
 if [ -z "$SIN_ESCRITORIO" ]; then run "21. Sello de la obra en la página publicada" node val/test_sello.js; fi
+if [ -z "$SIN_ESCRITORIO" ]; then run "22. Estadística de uso: consentimiento, contenido y borrado" node val/test_uso.js; fi
 for f in val/test_lit_*.js; do [ -e "$f" ] || continue; run "Literatura · $(head -1 "$f" | sed 's#^// ##; s#^/\* ##')" node "$f"; done
 if [ -z "$SIN_ESCRITORIO" ] && [ -d desktop/node_modules ]; then
   (cd desktop && npm run web > /dev/null 2>&1)

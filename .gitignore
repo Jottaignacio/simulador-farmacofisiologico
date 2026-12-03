@@ -9,3 +9,5 @@ val/*.json
 !val/huella.json
 __pycache__/
 *.pyc
+# Destino del resumen de uso: es específico de cada despliegue
+uso.config.json
