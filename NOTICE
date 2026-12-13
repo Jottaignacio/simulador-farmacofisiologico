@@ -20,3 +20,7 @@ Créditos de terceros incorporados a la distribución:
     Science, licencia CC BY 4.0.
   - Tipografías IBM Plex e Instrument Serif, SIL Open Font License 1.1.
   - Tabla de diluciones del Anexo 2 de preparaciones endovenosas, J. Santana.
+  - val/osp100.json (solo carpeta de validación; no forma parte de la aplicación): volúmenes y flujos de órganos de
+    100 adultos virtuales, salidas numéricas generadas con PK-Sim / Open Systems Pharmacology Suite 12.4.5
+    (https://github.com/Open-Systems-Pharmacology/Suite, GPL-2.0). Es una referencia de modelo a modelo para vigilar
+    regresiones de la composición corporal, no una medición en personas.

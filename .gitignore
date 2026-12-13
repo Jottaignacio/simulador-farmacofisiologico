@@ -7,6 +7,8 @@ simulador.html
 val_pk.json
 val/*.json
 !val/huella.json
+# Referencia de PK-Sim que lee la batería 15 (composición corporal); sin ella la batería falla en un clon limpio
+!val/osp100.json
 __pycache__/
 *.pyc
 # Destino del resumen de uso: es específico de cada despliegue

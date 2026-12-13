@@ -4,7 +4,7 @@
 #      SIN_ESCRITORIO=1 bash val/test_todo.sh   (omite la que arranca la app Electron)
 cd "$(dirname "$0")/.." || exit 1
 r=0
-run() { local t="$1"; shift; echo; echo "=== $t ==="; "$@" 2>&1 | grep -E "^(FALLA|OK  |INFO)|RESULTADO|^=== |hallazgos|fuera de 2|interacción" | grep -v "^OK  " ; [ "${PIPESTATUS[0]}" -eq 0 ] || r=1; }
+run() { local t="$1"; shift; echo; echo "=== $t ==="; local out c; out=$("$@" 2>&1); c=$?; printf '%s\n' "$out" | grep -E "^(FALLA|OK  |INFO)|RESULTADO|^=== |hallazgos|fuera de 2|interacción" | grep -v "^OK  "; if [ $c -ne 0 ]; then r=1; if ! printf '%s\n' "$out" | grep -q "RESULTADO"; then echo "FALLA  la batería terminó con error (código $c) sin imprimir resultado:"; printf '%s\n' "$out" | tail -5 | sed 's/^/    /'; fi; fi; }
 python3 -I val/build.py > /dev/null || r=1
 run "1. Control de calidad (masa, flujo, estabilidad, robustez, monotonía, escenarios, huella, acople, retroalimentación)" node val/qc.js
 run "2. Farmacocinética contra la literatura" python3 -I val/lit.py actual
