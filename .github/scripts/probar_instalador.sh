@@ -40,7 +40,8 @@ case "$(uname -s)" in
     DATOS_ESPERADOS="Simulador Farmacofisiológico" ;;
   MINGW*|MSYS*|CYGWIN*)
     INST=$(ls "$DIST"/*"$VER"*.exe | head -1); [ -f "$INST" ] || fallo "no hay instalador .exe"
-    "$INST" /S || fallo "el instalador terminó con error"
+    # MSYS_NO_PATHCONV: sin esto, Git Bash convierte «/S» en la ruta «S:/» y el instalador abre su ventana y espera
+    MSYS_NO_PATHCONV=1 timeout 300 "$INST" /S || fallo "el instalador terminó con error o no terminó en 5 min (código $?)"
     sleep 5
     EXE=$(find "$LOCALAPPDATA/Programs" -iname 'Simulador*.exe' ! -iname '*desinstal*' ! -iname 'Uninstall*' 2>/dev/null | head -1)
     [ -n "$EXE" ] || fallo "no encontré el programa instalado en $LOCALAPPDATA/Programs"
