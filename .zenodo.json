@@ -1,7 +1,7 @@
 {
   "title": "Simulador Farmacofisiológico",
   "upload_type": "software",
-  "description": "<p>Simulador docente de farmacocinética fisiológica (PBPK) y farmacodinamia por sistemas: 89 fármacos con fuente y nivel de evidencia declarados, 53 condiciones clínicas configurables con procedencia, monitor clínico, atlas anatómico, escenarios docentes y modo evaluación.</p><p><b>Uso previsto:</b> uso docente, cualitativo/semicuantitativo. No está destinado a diagnosticar, tratar ni ajustar dosis de pacientes reales.</p><p>Incluye las baterías de validación, el conducto de calibración del índice de riesgo (probado con la demo abierta de MIMIC-IV) y los instaladores de escritorio.</p>",
+  "description": "<p>Simulador docente de farmacocinética fisiológica (PBPK) y farmacodinamia por sistemas: 92 fármacos con fuente y nivel de evidencia declarados, 54 condiciones clínicas configurables con procedencia, monitor clínico, atlas anatómico, escenarios docentes y modo evaluación.</p><p><b>Uso previsto:</b> uso docente, cualitativo/semicuantitativo. No está destinado a diagnosticar, tratar ni ajustar dosis de pacientes reales.</p><p>Incluye las baterías de validación, el conducto de calibración del índice de riesgo (probado con la demo abierta de MIMIC-IV) y los instaladores de escritorio.</p>",
   "creators": [
     { "name": "Farías Meza, José Ignacio" }
   ],
