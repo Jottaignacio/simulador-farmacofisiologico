@@ -1,4 +1,4 @@
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25159445.svg)](https://doi.org/10.5281/zenodo.25159445)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25159444.svg)](https://doi.org/10.5281/zenodo.25159444)
 
 # Simulador Farmacofisiológico
 
@@ -38,7 +38,7 @@ Una etiqueta `v*` en GitHub corre las baterías, construye los tres instaladores
 
 ## Citar
 
-Ver [CITATION.cff](CITATION.cff). Cada versión publicada tiene su DOI en Zenodo.
+Ver [CITATION.cff](CITATION.cff). La insignia lleva al DOI que agrupa todas las versiones en Zenodo; cada versión publicada tiene además el suyo.
 
 ## Licencia
 

@@ -1,7 +1,8 @@
 name: Validación e instaladores
 
-# Cada cambio corre las baterías. Una etiqueta v* construye los instaladores de Windows, macOS y Linux
-# y los deja en un borrador de versión (GitHub Releases) para revisarlos antes de publicar.
+# Cada cambio corre las baterías. Una etiqueta v* o una solicitud de cambios (pull request) construye además los
+# instaladores de Windows, macOS y Linux, los instala y los abre de verdad (.github/scripts/probar_instalador.sh).
+# Solo la etiqueta los deja en un borrador de versión (GitHub Releases) para revisarlos antes de publicar.
 on:
   push:
     branches: [main]
@@ -30,8 +31,9 @@ jobs:
 
   instaladores:
     needs: validar
-    if: startsWith(github.ref, 'refs/tags/v')
+    if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'pull_request'
     strategy:
+      fail-fast: false
       matrix:
         os: [windows-latest, macos-latest, ubuntu-latest]
     runs-on: ${{ matrix.os }}
@@ -45,13 +47,21 @@ jobs:
         shell: bash
         working-directory: desktop
         env:
-          # Sin certificados la app sale sin firmar: Windows muestra SmartScreen y macOS pide abrirla con clic derecho.
+          # Sin certificados la app sale sin firmar: Windows muestra SmartScreen y macOS pide «Abrir igualmente» en
+          # Ajustes del Sistema → Privacidad y seguridad (docs/FIRMA.md).
           # Para firmar, definir en los secretos del repositorio CSC_LINK / CSC_KEY_PASSWORD (Windows y macOS) y
           # APPLE_ID / APPLE_APP_SPECIFIC_PASSWORD / APPLE_TEAM_ID (notarización de macOS). Ver docs/FIRMA.md.
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
         run: |
           npm ci
           npm run dist
+      - name: Pantalla virtual (Linux)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y xvfb
+      - name: Instalar y abrir la app
+        shell: bash
+        timeout-minutes: 15
+        run: bash .github/scripts/probar_instalador.sh
       - uses: actions/upload-artifact@v4
         with:
           name: instalador-${{ matrix.os }}
@@ -63,6 +73,7 @@ jobs:
 
   borrador:
     needs: instaladores
+    if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     permissions: { contents: write }
     steps:
@@ -77,9 +88,11 @@ jobs:
         # instaladores a esa versión en vez de fallar. Zenodo archiva el código fuente de la etiqueta, no estos
         # archivos, así que el orden entre publicar y subir instaladores no afecta al DOI.
         run: |
+          # Notas: solo la sección de esta versión (la primera del CHANGELOG), no el historial completo.
+          awk '/^## /{n++} n==1' CHANGELOG.md > notas.md
           if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
             gh release upload "$GITHUB_REF_NAME" instaladores/* --clobber
           else
-            gh release create "$GITHUB_REF_NAME" instaladores/* --draft \
-              --title "Simulador Farmacofisiológico $GITHUB_REF_NAME" --notes-file CHANGELOG.md
+            gh release create "$GITHUB_REF_NAME" instaladores/* --draft --prerelease \
+              --title "Simulador Farmacofisiológico $GITHUB_REF_NAME" --notes-file notas.md
           fi

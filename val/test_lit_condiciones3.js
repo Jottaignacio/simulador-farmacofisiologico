@@ -181,7 +181,7 @@ const f0 = x => (+x).toFixed(0), f1 = x => (+x).toFixed(1), f2 = x => (+x).toFix
     'la concentración sube porque la vía que elimina más del 40 % de la dosis queda en un tercio, sin llegar a duplicarse',
     vd.conc > vs.conc * 1.2 && vd.conc < vs.conc * 2, SRC.vpa); }
 
-const out = { version: '1.0.0-rc.1', fecha: new Date().toISOString().slice(0, 10), criterios: n, noConformes: bad, filas };
+const out = { version: '1.0.0-rc.2', fecha: new Date().toISOString().slice(0, 10), criterios: n, noConformes: bad, filas };
 fs.writeFileSync(path.join(__dirname, 'condiciones_contraste3.json'), JSON.stringify(out, null, 1));
 console.log(`${n - bad}/${n} dentro de lo esperado · ${filas.filter(f => f.tipo === 'pendiente').length} pendientes documentados · RESULTADO: ${bad ? 'FALLA' : 'aprobada'}`);
 process.exit(bad ? 1 : 0);

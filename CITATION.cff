@@ -6,9 +6,18 @@ type: software
 authors:
   - family-names: "Farías Meza"
     given-names: "José Ignacio"
-version: "1.0.0-rc.1"
-doi: "10.5281/zenodo.25159445"
+version: "1.0.0-rc.2"
+# DOI que agrupa todas las versiones en Zenodo; apunta siempre a la más reciente. El de cada versión está en
+# «identifiers» (el de esta versión se agrega después de publicarla, porque Zenodo lo acuña al archivarla).
+doi: "10.5281/zenodo.25159444"
 date-released: "2026-12-13"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25159444"
+    description: "Todas las versiones (concept DOI)"
+  - type: doi
+    value: "10.5281/zenodo.25159445"
+    description: "Versión 1.0.0-rc.1"
 license: Apache-2.0
 keywords:
   - farmacocinética

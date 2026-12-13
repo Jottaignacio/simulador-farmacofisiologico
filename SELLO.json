@@ -1,12 +1,12 @@
 {
  "obra": "Simulador Farmacofisiológico",
  "autor": "José Ignacio Farías Meza",
- "version": "1.0.0-rc.1",
- "fecha": "2026-12-03",
- "huella": "98ae5628eff3",
- "huellaObra": "98ae5628eff32ad7de7575ccab70b504edc01852bb2c2b0b6fff63db8df43011",
+ "version": "1.0.0-rc.2",
+ "fecha": "2026-12-13",
+ "huella": "b7c6afa3b2d6",
+ "huellaObra": "b7c6afa3b2d6ddd3a0b0661e4bf1004683c3ebb28b6f2d08027d2329a25765b9",
  "huellaMotor": "8a2252be82ae09c909ed848bb5bae9e8d15b97fe130e6aa14a8333e8013c073f",
- "huellaInterfaz": "7d53bdf9e37133dd7d7c8824b9a2b43cfa136d7a24c702afa9a4f6f16ad506cc",
+ "huellaInterfaz": "433e6714575d3f77601582b1df3b37a458df0c0af23283ae6d1ea5815e09d9a0",
  "huellaPlantilla": "703cea12298f1e2e95342c7d881f9979302369584a15dca0f9030e31874e328b",
  "huellaUso": "9fbe93bb96416b461ed567cedda1302f45765aafdc24d41c4e51aefef9f32f0f",
  "archivos": {

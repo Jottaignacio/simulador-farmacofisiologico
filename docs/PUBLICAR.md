@@ -14,8 +14,8 @@ un árbol ya sellado. Antes de etiquetar:
 ```
 python3 -I val/build.py          # recompila simulador.html y dist/web, y escribe SELLO.json
 python3 -I val/sello.py          # verifica las huellas y que el archivo publicado las lleve
-bash val/test_todo.sh            # las 29 baterías
-git add -A && git commit -m "Sello de la versión 1.0.0-rc.1"
+bash val/test_todo.sh            # las 31 baterías
+git add -A && git commit -m "Sello de la versión X.Y.Z"
 ```
 
 Anota la huella corta que imprime el build (la misma que queda en `SELLO.json`): es el identificador de esta
@@ -45,20 +45,22 @@ Desde tu Mac, en la carpeta del repositorio (si no lo tienes clonado, `git clone
 
 ```
 git pull
-git tag -a v1.0.0-rc.1 -m "Simulador Farmacofisiológico 1.0.0-rc.1"
-git push origin v1.0.0-rc.1
+git tag -a vX.Y.Z -m "Simulador Farmacofisiológico X.Y.Z"
+git push origin vX.Y.Z
 ```
 
-Eso dispara la integración continua, que corre las 27 baterías, construye los instaladores de Windows, macOS y Linux,
-arma la versión web autocontenida y deja una **versión en borrador** con todo adjunto.
+Eso dispara la integración continua, que corre las 31 baterías, construye los instaladores de Windows, macOS y Linux,
+los instala y los abre de verdad en cada sistema (`.github/scripts/probar_instalador.sh`), arma la versión web
+autocontenida y deja una **versión en borrador**, ya marcada como pre-release, con todo adjunto. Las notas son la primera
+sección del `CHANGELOG.md`.
 
 Si prefieres no usar la terminal: GitHub → **Releases** → **Draft a new release** → en **Choose a tag** escribe
-`v1.0.0-rc.1` → **Create new tag on publish** → **Save draft**. La integración continua sube los instaladores a esa
+`vX.Y.Z` → **Create new tag on publish** → **Save draft**. La integración continua sube los instaladores a esa
 versión cuando la etiqueta exista.
 
 ## 4. Revisar y publicar la versión
 
-GitHub → **Releases** → el borrador `v1.0.0-rc.1`. Revisa que estén los cuatro archivos (`.exe`, `.dmg`, `.AppImage`,
+GitHub → **Releases** → el borrador `vX.Y.Z`. Revisa que estén los cuatro archivos (`.exe`, `.dmg`, `.AppImage`,
 `-web.zip`) y las notas (salen del `CHANGELOG.md`). Marca **Set as a pre-release** (es una candidata) y **Publish
 release**.
 
@@ -68,24 +70,14 @@ menos de un minuto.
 
 ## 5. Poner el DOI en el repositorio
 
-Zenodo registra dos DOI al archivar: el de la **versión** y el del **conjunto de versiones** (*Concept DOI*). Según su
-propia guía, para citar se usa normalmente el de la versión, porque apunta al artefacto exacto que se usó; el del
-conjunto sirve cuando se quiere citar la obra como algo que evoluciona. Aquí conviene el de la versión: el sello y la
-huella describen una compilación concreta.
+Zenodo registra dos DOI: el de la **versión** y el del **conjunto de versiones** (*concept DOI*), que apunta siempre a la
+más reciente. Según su propia guía, para citar se usa normalmente el de la versión, porque identifica el artefacto exacto;
+el del conjunto sirve para citar la obra como algo que evoluciona.
 
-- `CITATION.cff`: `doi: "10.5281/zenodo.XXXXXXX"` con el DOI de la versión archivada.
-- `README.md`: la insignia, arriba del título:
-  `[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.XXXXXXX.svg)](https://doi.org/10.5281/zenodo.XXXXXXX)`
-- Cada versión nueva recibe su propio DOI: hay que actualizar los dos archivos de arriba después de publicar cada
-  release. El DOI de una versión no puede ir dentro de su propia etiqueta, porque se acuña al publicarla.
-- `val/build.py`: el campo `'doi'` del sello se deja en `None` mientras no exista un DOI que valga para todas las
-  compilaciones. Si se quiere uno, es el del conjunto de versiones, que no cambia entre versiones.
-
-Escribir el DOI en `CITATION.cff` o en el README no altera la huella (no forman parte de lo que se sella). Si se toca
-`val/build.py`, sí hay que recompilar y verificar el sello, y eso va en la versión siguiente: la copia archivada
-conserva la huella de su etiqueta.
-
-## Firma de los instaladores
-
-Sin firmar, Windows muestra la advertencia de SmartScreen y macOS pide abrir con clic derecho la primera vez. Está
-explicado en [FIRMA.md](FIRMA.md) y anotado en el README para que nadie lo lea como un problema del software.
+- DOI del conjunto: **10.5281/zenodo.25159444**. Es el de la insignia del `README.md` y el campo `doi` de
+  `CITATION.cff`, así que no cambia entre versiones.
+- DOI de cada versión: 1.0.0-rc.1 → 10.5281/zenodo.25159445. El de una versión no puede ir dentro de su propia
+  etiqueta, porque Zenodo lo acuña al publicarla: después de publicar, se agrega en `identifiers` de `CITATION.cff`
+  con un commit en `main`.
+- La descripción del registro en Zenodo sale de `.zenodo.json` de la etiqueta. Si las cifras cambiaron, se corrigen en
+  Zenodo con **Edit** → **Publish** (cambiar la descripción no cambia el DOI).

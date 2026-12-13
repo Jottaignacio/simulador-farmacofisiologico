@@ -1,5 +1,41 @@
 # Cambios
 
+## 1.0.0-rc.2 (candidata, 2026-12-13)
+
+**Huella del sello: `b7c6afa3b2d6`** (`SELLO.json`). Para comprobar una copia: `python3 -I val/sello.py`, o mira el pie de
+la interfaz, que recalcula la huella del motor en el propio navegador.
+
+Corrige la app de escritorio para macOS. **El motor de simulación es el mismo de la 1.0.0-rc.1** (su huella,
+`8a2252be82ae`, no cambia): ningún resultado numérico es distinto. Cambian la huella de la obra porque cambia el número
+de versión que muestra la interfaz.
+
+### Corregido
+
+- **macOS: la app se cerraba al abrirse.** En macOS 26 (y también en macOS 15) la app de la rc.1 terminaba a los
+  0,5 s con `EXC_BREAKPOINT (SIGTRAP)`, antes de mostrar la ventana. La causa era la «ó» del nombre interno del
+  programa, que electron-builder usa para el ejecutable y sus procesos auxiliares. Se reprodujo en un Mac virtual con
+  macOS 26.7.3: con tilde se cerraba siempre (con o sin firma, con o sin GPU) y sin tilde abría siempre. El nombre
+  interno ahora va sin tilde; el título de la ventana sigue siendo «Simulador Farmacofisiológico».
+- **Los registros del modo evaluación no se pierden** al pasar de la rc.1 a la rc.2 en Windows y Linux: la app sigue
+  usando la misma carpeta de datos de antes (la que lleva tilde en el nombre).
+
+### Validación
+
+- **Prueba de apertura de los instaladores** en la integración continua (`.github/scripts/probar_instalador.sh`): en
+  Windows, macOS y Linux instala lo que se acaba de construir como lo haría una persona, abre la app y comprueba que
+  carga la página con su versión, la huella del sello y la carpeta de datos correcta. En macOS la abre además como con
+  doble clic en el Finder. Hasta la rc.1 solo se probaba la app en Linux y sin instalar, y por eso la falla de macOS
+  no se vio antes de publicar.
+- Estado del contraste sin cambios: 31 baterías, 185 criterios con 8 discrepancias declaradas (7 leves, 1 moderada,
+  ninguna grave), 92 fichas (78 contrastadas con su ficha técnica, 74 con evidencia A) y 54 condiciones.
+
+### Documentación
+
+- `docs/FIRMA.md`: cómo abrir la app sin firmar en macOS 15 y 26 («Abrir igualmente» en Privacidad y seguridad) y la
+  causa de la falla de la rc.1.
+- `CITATION.cff` y la insignia del `README.md` usan el DOI que agrupa todas las versiones en Zenodo
+  (10.5281/zenodo.25159444); cada versión mantiene además su propio DOI.
+
 ## 1.0.0-rc.1 (candidata, 2026-12-02)
 
 Primera distribución fuera de Claude. Parte del motor v71 publicado como artefacto.
