@@ -68,20 +68,22 @@ menos de un minuto.
 
 ## 5. Poner el DOI en el repositorio
 
-Cuando tengas el DOI, hay que agregarlo en dos lugares para que la cita sea correcta:
+Zenodo registra dos DOI al archivar: el de la **versión** y el del **conjunto de versiones** (*Concept DOI*). Según su
+propia guía, para citar se usa normalmente el de la versión, porque apunta al artefacto exacto que se usó; el del
+conjunto sirve cuando se quiere citar la obra como algo que evoluciona. Aquí conviene el de la versión: el sello y la
+huella describen una compilación concreta.
 
-- `CITATION.cff`: añadir `doi: "10.5281/zenodo.XXXXXXX"` (el DOI «de todas las versiones», el que Zenodo llama
-  *Concept DOI*, es el que conviene citar).
+- `CITATION.cff`: `doi: "10.5281/zenodo.XXXXXXX"` con el DOI de la versión archivada.
 - `README.md`: la insignia, arriba del título:
   `[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.XXXXXXX.svg)](https://doi.org/10.5281/zenodo.XXXXXXX)`
+- Cada versión nueva recibe su propio DOI: hay que actualizar los dos archivos de arriba después de publicar cada
+  release. El DOI de una versión no puede ir dentro de su propia etiqueta, porque se acuña al publicarla.
+- `val/build.py`: el campo `'doi'` del sello se deja en `None` mientras no exista un DOI que valga para todas las
+  compilaciones. Si se quiere uno, es el del conjunto de versiones, que no cambia entre versiones.
 
-- `val/build.py`: el campo `'doi': None` del sello pasa a llevar el DOI, de modo que toda copia posterior lo cargue
-  en sus etiquetas `meta`, en el pie y en los archivos que exporte.
-
-Pásame el DOI y lo dejo escrito, o hazlo directo si prefieres. Ojo con el orden: escribir el DOI cambia el contenido y
-por lo tanto la huella, así que después hay que volver a compilar, verificar el sello y commitear. Esa recompilación va
-**después** de publicar la versión etiquetada: la huella de la copia archivada en Zenodo es la de la etiqueta, y la
-nueva queda para la versión siguiente.
+Escribir el DOI en `CITATION.cff` o en el README no altera la huella (no forman parte de lo que se sella). Si se toca
+`val/build.py`, sí hay que recompilar y verificar el sello, y eso va en la versión siguiente: la copia archivada
+conserva la huella de su etiqueta.
 
 ## Firma de los instaladores
 

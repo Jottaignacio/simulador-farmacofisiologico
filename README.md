@@ -1,3 +1,5 @@
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25159445.svg)](https://doi.org/10.5281/zenodo.25159445)
+
 # Simulador Farmacofisiológico
 
 Simulador docente de farmacocinética fisiológica (PBPK) y farmacodinamia por sistemas. Cada fármaco recorre dosis → concentración plasmática → tejidos → ocupación de dianas → respuesta de órganos, sobre un paciente configurable (edad, peso, composición corporal, genotipo CYP y 54 condiciones clínicas).
