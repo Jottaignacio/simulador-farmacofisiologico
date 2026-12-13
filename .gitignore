@@ -13,3 +13,4 @@ __pycache__/
 *.pyc
 # Destino del resumen de uso: es específico de cada despliegue
 uso.config.json
+prueba-instalador/

@@ -1,7 +1,7 @@
 {
   "name": "simulador-farmacofisiologico",
-  "productName": "Simulador Farmacofisiológico",
-  "version": "1.0.0-rc.1",
+  "productName": "Simulador Farmacofisiologico",
+  "version": "1.0.0-rc.2",
   "description": "Simulador docente de farmacocinética y farmacodinamia por sistemas. Uso docente, cualitativo/semicuantitativo.",
   "author": "José Ignacio Farías Meza",
   "license": "SEE LICENSE IN LICENSE",
@@ -21,7 +21,7 @@
   },
   "build": {
     "appId": "cl.farias.simuladorfarmacofisiologico",
-    "productName": "Simulador Farmacofisiológico",
+    "productName": "Simulador Farmacofisiologico",
     "artifactName": "Simulador-Farmacofisiologico-${version}-${os}-${arch}.${ext}",
     "files": [
       "main.js",
@@ -35,6 +35,7 @@
       "output": "../dist/desktop",
       "buildResources": "build"
     },
+    "afterPack": "./firma-adhoc.js",
     "win": {
       "target": [
         "nsis"

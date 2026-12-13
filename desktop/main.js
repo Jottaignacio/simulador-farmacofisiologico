@@ -12,6 +12,10 @@ const path = require('path'), fs = require('fs'), url = require('url');
 const WEB = path.join(__dirname, 'web');
 // carpeta de datos alternativa (las pruebas automáticas arrancan siempre con una limpia)
 if (process.env.SFH_USER_DATA) app.setPath('userData', process.env.SFH_USER_DATA);
+// Desde 1.0.0-rc.2 el nombre interno del programa va sin tilde: en macOS 26 el ejecutable con «ó» se cerraba al
+// abrirse (docs/FIRMA.md). Windows y Linux siguen usando la carpeta de datos de la rc.1, la que lleva tilde, para que
+// nadie pierda los registros del modo evaluación. En macOS la rc.1 nunca llegó a abrir, así que no hay nada que conservar.
+else if (process.platform !== 'darwin') app.setPath('userData', path.join(app.getPath('appData'), 'Simulador Farmacofisiológico'));
 protocol.registerSchemesAsPrivileged([{ scheme: 'sfh', privileges: { standard: true, secure: true, supportFetchAPI: true } }]);
 
 // --- almacenamiento en archivo ---
@@ -71,6 +75,12 @@ app.whenReady().then(() => {
   win.webContents.setWindowOpenHandler(({ url: u }) => { if (/^https?:/.test(u)) shell.openExternal(u); return { action: 'deny' }; });
   win.webContents.on('will-navigate', (e, u) => { if (!u.startsWith('sfh://')) { e.preventDefault(); if (/^https?:/.test(u)) shell.openExternal(u); } });
   menu(win);
+  // Prueba de apertura de los instaladores (.github/scripts/probar_instalador.sh): con SFH_PRUEBA definida, al terminar
+  // de cargar la página deja en ese archivo lo que la página muestra, para comprobar que abrió de verdad.
+  if (process.env.SFH_PRUEBA) win.webContents.once('did-finish-load', async () => {
+    let huella = null; try { huella = await win.webContents.executeJavaScript("(document.querySelector('meta[name=sfh-huella]')||{}).content||null"); } catch (e) {}
+    fs.writeFileSync(process.env.SFH_PRUEBA, JSON.stringify({ url: win.webContents.getURL(), titulo: win.getTitle(), version: app.getVersion(), huella, datos: app.getPath('userData'), plataforma: process.platform }));
+  });
   win.loadURL('sfh://app/index.html');
 });
 app.on('window-all-closed', () => app.quit());

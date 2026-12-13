@@ -1,6 +1,6 @@
 /* ===================== INTERFAZ ===================== */
 // Versión de la distribución. La app de escritorio la entrega desde package.json; la página publicada usa esta.
-const APP_VER = (typeof window !== 'undefined' && window.sfhDesktop && window.sfhDesktop.version) || '1.0.0-rc.1';
+const APP_VER = (typeof window !== 'undefined' && window.sfhDesktop && window.sfhDesktop.version) || '1.0.0-rc.2';
 // Almacenamiento de los registros del modo evaluación. En la app de escritorio van a un archivo JSON en la carpeta de
 // datos del usuario (sobrevive a reinstalar y se puede respaldar desde el menú); en el navegador, a localStorage.
 const STORE = (typeof window !== 'undefined' && window.sfhDesktop && window.sfhDesktop.store) || null;
