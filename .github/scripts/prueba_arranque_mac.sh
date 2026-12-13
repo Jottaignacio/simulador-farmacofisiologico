@@ -7,7 +7,7 @@ sw_vers | tee "$OUT/sistema.txt"; uname -m | tee -a "$OUT/sistema.txt"
 MNT=$(hdiutil attach -nobrowse -readonly "$DMG" | awk -F'\t' '/\/Volumes\//{print $NF}' | tail -1)
 SRC=$(ls -d "$MNT"/*.app | head -1); NAME=$(basename "$SRC")
 rm -rf "/Applications/$NAME"; ditto "$SRC" "/Applications/$NAME"; hdiutil detach -quiet "$MNT"
-APP="/Applications/$NAME"; EXE="$APP/Contents/MacOS/$(defaults read "$APP/Contents/Info" CFBundleExecutable)"
+APP="/Applications/$NAME"; EXE=$(ls -d "$APP"/Contents/MacOS/* | head -1)
 echo "app: $APP"; ls "$APP/Contents/Frameworks" | tee "$OUT/frameworks.txt"
 codesign -dvv "$APP" 2>&1 | tee "$OUT/firma_original.txt"
 codesign --verify --deep --strict "$APP" 2>&1 | tee -a "$OUT/firma_original.txt"
