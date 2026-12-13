@@ -17,7 +17,7 @@ prueba() { # nombre, args...
   "$EXE" --enable-logging=stderr "$@" > "$OUT/$n.log" 2>&1 & local pid=$!
   sleep 20
   if kill -0 $pid 2>/dev/null; then echo "VIVE   $n"; pgrep -fl "$NAME" | sed 's/^/    /' | head -8; kill $pid; sleep 2; pkill -f "$APP" 2>/dev/null
-  else wait $pid; echo "MUERE  $n (código $?)"; RES=1; tail -15 "$OUT/$n.log" | sed 's/^/    /'; fi
+  else wait $pid; echo "MUERE  $n (código $?)"; RES=1; grep -vE "^\s*$" "$OUT/$n.log" | tail -25 | sed "s/^/    | /"; fi
   sleep 3
   for r in $(comm -13 <(echo "$antes") <(ls ~/Library/Logs/DiagnosticReports 2>/dev/null | sort)); do
     cp ~/Library/Logs/DiagnosticReports/"$r" "$OUT/$n-$r"; echo "    informe de fallo: $r"; done
