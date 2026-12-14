@@ -29,7 +29,7 @@ for f in ['anat.js','atlas.js','atlas_corporal.js','atlas_corporal.css']:
     extra[f] = sha(open(os.path.join(root,f),encoding='utf-8').read())
 obra = sha(motor_txt + ui_txt + tpl_txt + uso_txt + ''.join(extra[k] for k in sorted(extra)))
 SELLO = {
-  'obra': 'Simulador Farmacofisiológico', 'autor': AUTOR, 'version': VER,
+  'obra': 'CHARLIE · Simulador farmacofisiológico', 'autor': AUTOR, 'version': VER,
   'fecha': datetime.date.today().isoformat(), 'huella': obra[:12], 'huellaObra': obra,
   'huellaMotor': sha(motor_txt), 'huellaInterfaz': sha(ui_txt), 'huellaPlantilla': sha(tpl_txt), 'huellaUso': sha(uso_txt),
   'archivos': extra, 'origen': ORIGEN, 'doi': None, 'licencia': 'Apache-2.0',

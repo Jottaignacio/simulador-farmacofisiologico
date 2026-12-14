@@ -1,6 +1,13 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25159444.svg)](https://doi.org/10.5281/zenodo.25159444)
 
-# Simulador Farmacofisiológico
+<p align="center"><img src="marca/charlie-logo.svg" width="110" alt="Logo de CHARLIE"></p>
+
+# CHARLIE · Simulador farmacofisiológico
+
+**C**uerpo **H**umano, **A**DME y **R**espuesta: **L**aboratorio **I**nteractivo de **E**xperimentación
+(*Computational Human ADME & Response Laboratory for In-silico Experiments*). Lleva el nombre de Charlie, el gato del autor.
+
+<p align="center"><img src="marca/charlie-estirado.svg" width="460" alt="Charlie estirándose"></p>
 
 Simulador docente de farmacocinética fisiológica (PBPK) y farmacodinamia por sistemas. Cada fármaco recorre dosis → concentración plasmática → tejidos → ocupación de dianas → respuesta de órganos, sobre un paciente configurable (edad, peso, composición corporal, genotipo CYP y 54 condiciones clínicas).
 
@@ -24,6 +31,7 @@ Los instaladores están en [Releases](../../releases): Windows (`.exe`), macOS (
 | `desktop/` | App de escritorio (Electron) |
 | `val/` | Baterías de validación; `bash val/test_todo.sh` las corre todas |
 | `calibracion/` | Conducto de calibración del índice de riesgo con MIMIC-IV |
+| `marca/` | Logos e ilustración de CHARLIE; `marca/iconos.py` genera el ícono de la app de escritorio |
 | `docs/` | Publicación y archivo en Zenodo, firma de instaladores, validación externa y fuentes de las fichas |
 
 ## Desarrollo

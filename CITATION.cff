@@ -1,12 +1,12 @@
 cff-version: 1.2.0
 message: "Si usas este software en docencia o investigación, cítalo así."
-title: "Simulador Farmacofisiológico"
-abstract: "Simulador docente de farmacocinética fisiológica (PBPK) y farmacodinamia por sistemas, con 92 fármacos, 54 condiciones clínicas configurables, escenarios docentes y modo evaluación. Uso docente, cualitativo/semicuantitativo; no destinado a decisiones clínicas."
+title: "CHARLIE: simulador farmacofisiológico docente"
+abstract: "CHARLIE (Computational Human ADME & Response Laboratory for In-silico Experiments; en español, Cuerpo Humano, ADME y Respuesta: Laboratorio Interactivo de Experimentación) es un simulador docente de farmacocinética fisiológica (PBPK) y farmacodinamia por sistemas, con 92 fármacos, 54 condiciones clínicas configurables, escenarios docentes y modo evaluación. Uso docente, cualitativo/semicuantitativo; no destinado a decisiones clínicas."
 type: software
 authors:
   - family-names: "Farías Meza"
     given-names: "José Ignacio"
-version: "1.0.0-rc.2"
+version: "1.0.0-rc.3"
 # DOI que agrupa todas las versiones en Zenodo; apunta siempre a la más reciente. El de cada versión está en
 # «identifiers» (el de esta versión se agrega después de publicarla, porque Zenodo lo acuña al archivarla).
 doi: "10.5281/zenodo.25159444"

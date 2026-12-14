@@ -1,5 +1,32 @@
 # Cambios
 
+## 1.0.0-rc.3 (candidata, 2026-12-14)
+
+**Huella del sello: `1f161cdf1b1a`** (`SELLO.json`). **El motor de simulación es el mismo de la 1.0.0-rc.1** (su huella,
+`8a2252be82ae`, no cambia): ningún resultado numérico es distinto. Cambia solo la identidad de la obra.
+
+### Nuevo nombre: CHARLIE
+
+- El simulador se llama ahora **CHARLIE**, en honor a Charlie, el gato del autor: *Cuerpo Humano, ADME y Respuesta:
+  Laboratorio Interactivo de Experimentación* (en inglés, *Computational Human ADME & Response Laboratory for
+  In-silico Experiments*). «Simulador farmacofisiológico» queda como descriptor, y el repositorio y el DOI del
+  conjunto de versiones no cambian.
+- **Logo:** Charlie de frente; la curva concentración-tiempo cierra la cabeza por abajo y los bigotes marcan la
+  ventana terapéutica. Sigue el tema claro u oscuro de la interfaz. Es también el ícono de la app de escritorio y de
+  la pestaña del navegador.
+- **Portada de inicio, tipo carátula:** al abrir, Charlie estirado arriba al centro y debajo el nombre, la sigla, el
+  lema, los accesos a escenarios docentes, paciente libre y modo evaluación, y la autoría. Es parte de la página y no
+  un diálogo, así que no bloquea la estación de trabajo; se puede dejar de mostrar al abrir y el logo del encabezado
+  la vuelve a abrir.
+- Archivos de marca en `marca/`; `marca/iconos.py` regenera el ícono. `NOTICE` y `NOTICE.md` acreditan la ilustración
+  y aclaran que la licencia no concede el uso del nombre ni de los logos para una versión modificada (sección 6 de la
+  licencia Apache 2.0).
+
+### App de escritorio
+
+- Se instala como **CHARLIE** y los instaladores se llaman `CHARLIE-<versión>-…`. Los datos siguen en la carpeta de
+  siempre de cada sistema, así que el cambio de nombre no hace perder ningún registro del modo evaluación.
+
 ## 1.0.0-rc.2 (candidata, 2026-12-13)
 
 **Huella del sello: `b7c6afa3b2d6`** (`SELLO.json`). Para comprobar una copia: `python3 -I val/sello.py`, o mira el pie de

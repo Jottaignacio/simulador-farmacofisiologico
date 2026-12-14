@@ -50,7 +50,7 @@ function doGet(e) {
     v.forEach(function (f) { try { var o = JSON.parse(f[c] || '{}'); for (var k in o) r[k] = (r[k] || 0) + o[k]; } catch (x) {} });
     return Object.keys(r).sort(function (a, b) { return r[b] - r[a]; }).slice(0, 15).map(function (k) { return '  ' + k + ': ' + r[k]; }).join('\n');
   };
-  var txt = 'Uso del Simulador Farmacofisiológico · ' + new Date().toISOString().slice(0, 16) + 'Z\n\n'
+  var txt = 'Uso de CHARLIE · ' + new Date().toISOString().slice(0, 16) + 'Z\n\n'
     + 'Navegadores distintos: ' + n + '\nSesiones: ' + suma(6) + '\nMinutos: ' + suma(7) + '\n'
     + 'Vuelven otro día: ' + v.filter(function (r) { return Number(r[8]) > 1; }).length + '\n\n'
     + 'Fármacos más usados:\n' + acum(9) + '\n\nCondiciones más usadas:\n' + acum(10)

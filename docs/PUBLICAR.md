@@ -45,7 +45,7 @@ Desde tu Mac, en la carpeta del repositorio (si no lo tienes clonado, `git clone
 
 ```
 git pull
-git tag -a vX.Y.Z -m "Simulador Farmacofisiológico X.Y.Z"
+git tag -a vX.Y.Z -m "CHARLIE X.Y.Z"
 git push origin vX.Y.Z
 ```
 

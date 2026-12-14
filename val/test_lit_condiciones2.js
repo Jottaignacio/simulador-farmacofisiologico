@@ -127,7 +127,7 @@ const f0 = x => (+x).toFixed(0), f1 = x => (+x).toFixed(1), f2 = x => (+x).toFix
     'la masa libre de grasa sube con el peso, pero mucho menos que el peso total (Janmahasatian)',
     c3.ffm > c1.ffm && c1.ffm > c0.ffm && (c3.ffm - c1.ffm) < 0.35 * (c3.w - c1.w), SRC.jan); }
 
-const out = { version: '1.0.0-rc.2', fecha: new Date().toISOString().slice(0, 10), criterios: n, noConformes: bad, filas };
+const out = { version: '1.0.0-rc.3', fecha: new Date().toISOString().slice(0, 10), criterios: n, noConformes: bad, filas };
 fs.writeFileSync(path.join(__dirname, 'condiciones_contraste2.json'), JSON.stringify(out, null, 1));
 const np = filas.filter(f => f.tipo === 'pendiente').length;
 console.log(`${n - bad}/${n} dentro de lo esperado · ${np} discrepancias pendientes documentadas · RESULTADO: ${bad ? 'FALLA' : 'aprobada'}`);

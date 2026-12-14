@@ -1,12 +1,12 @@
 {
-  "title": "Simulador Farmacofisiológico",
+  "title": "CHARLIE: simulador farmacofisiológico docente",
   "upload_type": "software",
-  "description": "<p>Simulador docente de farmacocinética fisiológica (PBPK) y farmacodinamia por sistemas: 92 fármacos con fuente y nivel de evidencia declarados, 54 condiciones clínicas configurables con procedencia, monitor clínico, atlas anatómico, escenarios docentes y modo evaluación.</p><p><b>Uso previsto:</b> uso docente, cualitativo/semicuantitativo. No está destinado a diagnosticar, tratar ni ajustar dosis de pacientes reales.</p><p>Incluye las baterías de validación, el conducto de calibración del índice de riesgo (probado con la demo abierta de MIMIC-IV) y los instaladores de escritorio.</p>",
+  "description": "<p><b>CHARLIE</b> (Computational Human ADME &amp; Response Laboratory for In-silico Experiments; en español, Cuerpo Humano, ADME y Respuesta: Laboratorio Interactivo de Experimentación) es un simulador docente de farmacocinética fisiológica (PBPK) y farmacodinamia por sistemas: 92 fármacos con fuente y nivel de evidencia declarados, 54 condiciones clínicas configurables con procedencia, monitor clínico, atlas anatómico, escenarios docentes y modo evaluación.</p><p><b>Uso previsto:</b> uso docente, cualitativo/semicuantitativo. No está destinado a diagnosticar, tratar ni ajustar dosis de pacientes reales.</p><p>Incluye las baterías de validación, el conducto de calibración del índice de riesgo (probado con la demo abierta de MIMIC-IV) y los instaladores de escritorio.</p>",
   "creators": [
     { "name": "Farías Meza, José Ignacio" }
   ],
   "license": "Apache-2.0",
   "keywords": ["farmacocinética", "farmacodinamia", "PBPK", "simulación", "docencia", "farmacia clínica"],
   "language": "spa",
-  "notes": "Componentes de terceros y sus licencias en NOTICE.md (BodyParts3D CC BY 4.0; tipografías SIL OFL 1.1; MIMIC-IV Demo 2.2 ODbL v1.0)."
+  "notes": "Componentes de terceros y sus licencias en NOTICE.md (BodyParts3D CC BY 4.0; tipografías SIL OFL 1.1; MIMIC-IV Demo 2.2 ODbL v1.0) y crédito de la ilustración de la portada."
 }
