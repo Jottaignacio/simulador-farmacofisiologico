@@ -82,7 +82,8 @@ el del conjunto sirve para citar la obra como algo que evoluciona.
 
 - DOI del conjunto: **10.5281/zenodo.25159444**. Es el de la insignia del `README.md` y el campo `doi` de
   `CITATION.cff`, así que no cambia entre versiones.
-- DOI de cada versión: 1.0.0-rc.1 → 10.5281/zenodo.25159445; 1.0.0-rc.3 → 10.5281/zenodo.25194451; 1.0.0-rc.4 →
+- DOI de cada versión: 1.0.0-rc.1 → 10.5281/zenodo.25159445; 1.0.0-rc.2 → 10.5281/zenodo.25172431;
+  1.0.0-rc.3 → 10.5281/zenodo.25194451; 1.0.0-rc.4 →
   10.5281/zenodo.25200376. El de una versión no puede ir dentro de su propia
   etiqueta, porque Zenodo lo acuña al publicarla: después de publicar, se agrega en `identifiers` de `CITATION.cff`
   con un commit en `main`.

@@ -19,6 +19,9 @@ identifiers:
     value: "10.5281/zenodo.25159445"
     description: "Versión 1.0.0-rc.1"
   - type: doi
+    value: "10.5281/zenodo.25172431"
+    description: "Versión 1.0.0-rc.2"
+  - type: doi
     value: "10.5281/zenodo.25194451"
     description: "Versión 1.0.0-rc.3 (primera con el nombre CHARLIE)"
   - type: doi
