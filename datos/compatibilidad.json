@@ -219,6 +219,276 @@
    "nota": "micropartículas a las 4 h"
   },
   {
+   "a": "fentanilo",
+   "b": "meropenem",
+   "modo": "Y",
+   "solvente": "no_informado",
+   "concA": [
+    0.01,
+    0.05
+   ],
+   "concB": null,
+   "unidadB": "mg/mL",
+   "resultado": "compatible",
+   "metodo": "Y simulado, dos proporciones de mezcla, 6 h; inspección visual, partículas subvisibles, pH y UHPLC",
+   "fuente": "Tu 2026 (estudio FUSION), Eur J Hosp Pharm 33(2):126, doi 10.1136/ejhpharm-2024-004450 (PMID 40204361)",
+   "nivel": "B",
+   "revisado": "2026-12",
+   "nota": "fentanilo 10 a 50 µg/mL; UCI pediátrica; concentración del antibiótico no informada en el resumen"
+  },
+  {
+   "a": "fentanilo",
+   "b": "piptazo",
+   "modo": "Y",
+   "solvente": "no_informado",
+   "concA": [
+    0.01,
+    0.05
+   ],
+   "concB": null,
+   "unidadB": "mg/mL",
+   "resultado": "compatible",
+   "metodo": "Y simulado, dos proporciones de mezcla, 6 h; inspección visual, partículas subvisibles, pH y UHPLC",
+   "fuente": "Tu 2026 (estudio FUSION), Eur J Hosp Pharm 33(2):126, doi 10.1136/ejhpharm-2024-004450 (PMID 40204361)",
+   "nivel": "B",
+   "revisado": "2026-12",
+   "nota": "fentanilo 10 a 50 µg/mL; UCI pediátrica; concentración del antibiótico no informada en el resumen"
+  },
+  {
+   "a": "fentanilo",
+   "b": "vancomicina",
+   "modo": "Y",
+   "solvente": "no_informado",
+   "concA": [
+    0.01,
+    0.05
+   ],
+   "concB": null,
+   "unidadB": "mg/mL",
+   "resultado": "compatible",
+   "metodo": "Y simulado, dos proporciones de mezcla, 6 h; inspección visual, partículas subvisibles, pH y UHPLC",
+   "fuente": "Tu 2026 (estudio FUSION), Eur J Hosp Pharm 33(2):126, doi 10.1136/ejhpharm-2024-004450 (PMID 40204361)",
+   "nivel": "B",
+   "revisado": "2026-12",
+   "nota": "fentanilo 10 a 50 µg/mL; UCI pediátrica; concentración del antibiótico no informada en el resumen"
+  },
+  {
+   "a": "morfina",
+   "b": "meropenem",
+   "modo": "Y",
+   "solvente": "no_informado",
+   "concA": [
+    0.1,
+    1
+   ],
+   "concB": null,
+   "unidadB": "mg/mL",
+   "resultado": "compatible",
+   "metodo": "Y simulado, dos proporciones de mezcla, 6 h; inspección visual, partículas subvisibles, pH y UHPLC",
+   "fuente": "Tu 2026 (estudio FUSION), Eur J Hosp Pharm 33(2):126, doi 10.1136/ejhpharm-2024-004450 (PMID 40204361)",
+   "nivel": "B",
+   "revisado": "2026-12",
+   "nota": "morfina 0,1 a 1 mg/mL; UCI pediátrica; concentración del antibiótico no informada en el resumen"
+  },
+  {
+   "a": "morfina",
+   "b": "piptazo",
+   "modo": "Y",
+   "solvente": "no_informado",
+   "concA": [
+    0.1,
+    1
+   ],
+   "concB": null,
+   "unidadB": "mg/mL",
+   "resultado": "compatible",
+   "metodo": "Y simulado, dos proporciones de mezcla, 6 h; inspección visual, partículas subvisibles, pH y UHPLC",
+   "fuente": "Tu 2026 (estudio FUSION), Eur J Hosp Pharm 33(2):126, doi 10.1136/ejhpharm-2024-004450 (PMID 40204361)",
+   "nivel": "B",
+   "revisado": "2026-12",
+   "nota": "morfina 0,1 a 1 mg/mL; UCI pediátrica; concentración del antibiótico no informada en el resumen"
+  },
+  {
+   "a": "morfina",
+   "b": "vancomicina",
+   "modo": "Y",
+   "solvente": "no_informado",
+   "concA": [
+    0.1,
+    1
+   ],
+   "concB": null,
+   "unidadB": "mg/mL",
+   "resultado": "compatible",
+   "metodo": "Y simulado, dos proporciones de mezcla, 6 h; inspección visual, partículas subvisibles, pH y UHPLC",
+   "fuente": "Tu 2026 (estudio FUSION), Eur J Hosp Pharm 33(2):126, doi 10.1136/ejhpharm-2024-004450 (PMID 40204361)",
+   "nivel": "B",
+   "revisado": "2026-12",
+   "nota": "morfina 0,1 a 1 mg/mL; UCI pediátrica; concentración del antibiótico no informada en el resumen"
+  },
+  {
+   "a": "midazolam",
+   "b": "meropenem",
+   "modo": "Y",
+   "solvente": "no_informado",
+   "concA": [
+    0.2,
+    0.2
+   ],
+   "concB": null,
+   "unidadB": "mg/mL",
+   "resultado": "compatible",
+   "metodo": "Y simulado, dos proporciones de mezcla, 6 h; inspección visual, partículas subvisibles, pH y UHPLC",
+   "fuente": "Tu 2026 (estudio FUSION), Eur J Hosp Pharm 33(2):126, doi 10.1136/ejhpharm-2024-004450 (PMID 40204361)",
+   "nivel": "B",
+   "revisado": "2026-12",
+   "nota": "compatible solo con midazolam 0,2 mg/mL; UCI pediátrica; concentración del antibiótico no informada en el resumen"
+  },
+  {
+   "a": "midazolam",
+   "b": "meropenem",
+   "modo": "Y",
+   "solvente": "no_informado",
+   "concA": [
+    1,
+    2.5
+   ],
+   "concB": null,
+   "unidadB": "mg/mL",
+   "resultado": "incompatible",
+   "metodo": "Y simulado, dos proporciones de mezcla, 6 h; inspección visual, partículas subvisibles, pH y UHPLC",
+   "fuente": "Tu 2026 (estudio FUSION), Eur J Hosp Pharm 33(2):126, doi 10.1136/ejhpharm-2024-004450 (PMID 40204361)",
+   "nivel": "B",
+   "revisado": "2026-12",
+   "nota": "incompatible con midazolam 1 y 2,5 mg/mL; UCI pediátrica; concentración del antibiótico no informada en el resumen"
+  },
+  {
+   "a": "midazolam",
+   "b": "piptazo",
+   "modo": "Y",
+   "solvente": "no_informado",
+   "concA": [
+    0.2,
+    0.2
+   ],
+   "concB": null,
+   "unidadB": "mg/mL",
+   "resultado": "compatible",
+   "metodo": "Y simulado, dos proporciones de mezcla, 6 h; inspección visual, partículas subvisibles, pH y UHPLC",
+   "fuente": "Tu 2026 (estudio FUSION), Eur J Hosp Pharm 33(2):126, doi 10.1136/ejhpharm-2024-004450 (PMID 40204361)",
+   "nivel": "B",
+   "revisado": "2026-12",
+   "nota": "compatible solo con midazolam 0,2 mg/mL; UCI pediátrica; concentración del antibiótico no informada en el resumen"
+  },
+  {
+   "a": "midazolam",
+   "b": "piptazo",
+   "modo": "Y",
+   "solvente": "no_informado",
+   "concA": [
+    1,
+    2.5
+   ],
+   "concB": null,
+   "unidadB": "mg/mL",
+   "resultado": "incompatible",
+   "metodo": "Y simulado, dos proporciones de mezcla, 6 h; inspección visual, partículas subvisibles, pH y UHPLC",
+   "fuente": "Tu 2026 (estudio FUSION), Eur J Hosp Pharm 33(2):126, doi 10.1136/ejhpharm-2024-004450 (PMID 40204361)",
+   "nivel": "B",
+   "revisado": "2026-12",
+   "nota": "incompatible con midazolam 1 y 2,5 mg/mL; UCI pediátrica; concentración del antibiótico no informada en el resumen"
+  },
+  {
+   "a": "midazolam",
+   "b": "vancomicina",
+   "modo": "Y",
+   "solvente": "no_informado",
+   "concA": [
+    0.2,
+    2.5
+   ],
+   "concB": null,
+   "unidadB": "mg/mL",
+   "resultado": "compatible",
+   "metodo": "Y simulado, dos proporciones de mezcla, 6 h; inspección visual, partículas subvisibles, pH y UHPLC",
+   "fuente": "Tu 2026 (estudio FUSION), Eur J Hosp Pharm 33(2):126, doi 10.1136/ejhpharm-2024-004450 (PMID 40204361)",
+   "nivel": "B",
+   "revisado": "2026-12",
+   "nota": "compatible en todo el rango de midazolam probado; UCI pediátrica; concentración del antibiótico no informada en el resumen"
+  },
+  {
+   "a": "ketamina",
+   "b": "mgso4",
+   "modo": "Y",
+   "solvente": "SF",
+   "concA": [
+    4,
+    8
+   ],
+   "concB": null,
+   "unidadB": "mg/mL",
+   "resultado": "compatible",
+   "metodo": "mezcla 1:1, 2 h; inspección visual, pH y HPLC de ketamina",
+   "fuente": "Varonen 2026, Explor Res Clin Soc Pharm 22:100728, doi 10.1016/j.rcsop.2026.100728 (PMID 41847463)",
+   "nivel": "B",
+   "revisado": "2026-12",
+   "nota": "sulfato de magnesio 0,4 y 0,8 M; ketamina 4 u 8 mg/mL antes de mezclar (2 o 4 mg/mL en la mezcla); solo se midió la ketamina por HPLC"
+  },
+  {
+   "a": "ketamina",
+   "b": "mgso4",
+   "modo": "Y",
+   "solvente": "SG5",
+   "concA": [
+    4,
+    8
+   ],
+   "concB": null,
+   "unidadB": "mg/mL",
+   "resultado": "compatible",
+   "metodo": "mezcla 1:1, 2 h; inspección visual, pH y HPLC de ketamina",
+   "fuente": "Varonen 2026, Explor Res Clin Soc Pharm 22:100728, doi 10.1016/j.rcsop.2026.100728 (PMID 41847463)",
+   "nivel": "B",
+   "revisado": "2026-12",
+   "nota": "sulfato de magnesio 0,4 y 0,8 M; ketamina 4 u 8 mg/mL antes de mezclar (2 o 4 mg/mL en la mezcla); solo se midió la ketamina por HPLC"
+  },
+  {
+   "a": "ketamina",
+   "b": "vancomicina",
+   "modo": "Y",
+   "solvente": "SF",
+   "concA": [
+    4,
+    8
+   ],
+   "concB": null,
+   "unidadB": "mg/mL",
+   "resultado": "compatible",
+   "metodo": "mezcla 1:1, 2 h; inspección visual, pH y HPLC de ketamina",
+   "fuente": "Varonen 2026, Explor Res Clin Soc Pharm 22:100728, doi 10.1016/j.rcsop.2026.100728 (PMID 41847463)",
+   "nivel": "B",
+   "revisado": "2026-12",
+   "nota": "ketamina 4 u 8 mg/mL antes de mezclar (2 o 4 mg/mL en la mezcla); solo se midió la ketamina por HPLC"
+  },
+  {
+   "a": "ketamina",
+   "b": "vancomicina",
+   "modo": "Y",
+   "solvente": "SG5",
+   "concA": [
+    4,
+    8
+   ],
+   "concB": null,
+   "unidadB": "mg/mL",
+   "resultado": "compatible",
+   "metodo": "mezcla 1:1, 2 h; inspección visual, pH y HPLC de ketamina",
+   "fuente": "Varonen 2026, Explor Res Clin Soc Pharm 22:100728, doi 10.1016/j.rcsop.2026.100728 (PMID 41847463)",
+   "nivel": "B",
+   "revisado": "2026-12",
+   "nota": "ketamina 4 u 8 mg/mL antes de mezclar (2 o 4 mg/mL en la mezcla); solo se midió la ketamina por HPLC"
+  },
+  {
    "a": "ceftriaxona",
    "b": "cagluc",
    "modo": "Y",
@@ -507,6 +777,83 @@
    "modo": "Y",
    "veredicto": "variable",
    "recomendacion": "Depende de la concentración: no infundir al mismo tiempo por la misma vía."
+  },
+  {
+   "a": "fentanilo",
+   "b": "meropenem",
+   "modo": "Y",
+   "veredicto": "compatible",
+   "recomendacion": "Compatible en Y con fentanilo de 10 a 50 µg/mL."
+  },
+  {
+   "a": "fentanilo",
+   "b": "piptazo",
+   "modo": "Y",
+   "veredicto": "compatible",
+   "recomendacion": "Compatible en Y con fentanilo de 10 a 50 µg/mL."
+  },
+  {
+   "a": "fentanilo",
+   "b": "vancomicina",
+   "modo": "Y",
+   "veredicto": "compatible",
+   "recomendacion": "Compatible en Y con fentanilo de 10 a 50 µg/mL."
+  },
+  {
+   "a": "morfina",
+   "b": "meropenem",
+   "modo": "Y",
+   "veredicto": "compatible",
+   "recomendacion": "Compatible en Y con morfina de 0,1 a 1 mg/mL."
+  },
+  {
+   "a": "morfina",
+   "b": "piptazo",
+   "modo": "Y",
+   "veredicto": "compatible",
+   "recomendacion": "Compatible en Y con morfina de 0,1 a 1 mg/mL."
+  },
+  {
+   "a": "morfina",
+   "b": "vancomicina",
+   "modo": "Y",
+   "veredicto": "compatible",
+   "recomendacion": "Compatible en Y con morfina de 0,1 a 1 mg/mL."
+  },
+  {
+   "a": "midazolam",
+   "b": "meropenem",
+   "modo": "Y",
+   "veredicto": "variable",
+   "recomendacion": "Depende de la concentración: incompatible con midazolam de 1 mg/mL o más."
+  },
+  {
+   "a": "midazolam",
+   "b": "piptazo",
+   "modo": "Y",
+   "veredicto": "variable",
+   "recomendacion": "Depende de la concentración: incompatible con midazolam de 1 mg/mL o más."
+  },
+  {
+   "a": "midazolam",
+   "b": "vancomicina",
+   "modo": "Y",
+   "veredicto": "compatible",
+   "recomendacion": "Compatible en Y con midazolam de 0,2 a 2,5 mg/mL."
+  },
+  {
+   "a": "ketamina",
+   "b": "mgso4",
+   "modo": "Y",
+   "veredicto": "compatible",
+   "recomendacion": "Compatible en Y durante 2 h, en SF o SG 5 %."
+  },
+  {
+   "a": "ketamina",
+   "b": "vancomicina",
+   "modo": "Y",
+   "veredicto": "compatible",
+   "recomendacion": "Compatible en Y durante 2 h, en SF o SG 5 %."
   },
   {
    "a": "ceftriaxona",
