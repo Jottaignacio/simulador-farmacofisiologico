@@ -1,5 +1,5 @@
 'use strict';
-/* Simulador Farmacofisiológico · app de escritorio (Electron).
+/* CHARLIE · Simulador farmacofisiológico · app de escritorio (Electron).
    - Sirve la página desde un protocolo propio (sfh://app/) para que las láminas y el índice del atlas se puedan leer
      con fetch, cosa que file:// no permite.
    - Sin red: la página no carga nada de internet y la ventana bloquea toda navegación fuera de sfh://.
@@ -15,7 +15,9 @@ if (process.env.SFH_USER_DATA) app.setPath('userData', process.env.SFH_USER_DATA
 // Desde 1.0.0-rc.2 el nombre interno del programa va sin tilde: en macOS 26 el ejecutable con «ó» se cerraba al
 // abrirse (docs/FIRMA.md). Windows y Linux siguen usando la carpeta de datos de la rc.1, la que lleva tilde, para que
 // nadie pierda los registros del modo evaluación. En macOS la rc.1 nunca llegó a abrir, así que no hay nada que conservar.
-else if (process.platform !== 'darwin') app.setPath('userData', path.join(app.getPath('appData'), 'Simulador Farmacofisiológico'));
+// Desde 1.0.0-rc.3 la app se llama CHARLIE, pero los datos siguen en la carpeta de siempre de cada sistema, para que el
+// cambio de nombre no haga perder ningún registro: con tilde en Windows y Linux, sin tilde en macOS (la de la rc.2).
+else app.setPath('userData', path.join(app.getPath('appData'), process.platform === 'darwin' ? 'Simulador Farmacofisiologico' : 'Simulador Farmacofisiológico'));
 protocol.registerSchemesAsPrivileged([{ scheme: 'sfh', privileges: { standard: true, secure: true, supportFetchAPI: true } }]);
 
 // --- almacenamiento en archivo ---
@@ -69,7 +71,7 @@ app.whenReady().then(() => {
     if (!f.startsWith(WEB)) return new Response('no', { status: 403 });
     return net.fetch(url.pathToFileURL(f).toString());
   });
-  const win = new BrowserWindow({ width: 1440, height: 920, minWidth: 900, minHeight: 600, title: 'Simulador Farmacofisiológico', backgroundColor: '#EDF1F0',
+  const win = new BrowserWindow({ width: 1440, height: 920, minWidth: 900, minHeight: 600, title: 'CHARLIE · Simulador farmacofisiológico', backgroundColor: '#EDF1F0',
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, sandbox: true, nodeIntegration: false, spellcheck: false } });
   // nada fuera de la app: los enlaces a DOI y fuentes se abren en el navegador del sistema
   win.webContents.setWindowOpenHandler(({ url: u }) => { if (/^https?:/.test(u)) shell.openExternal(u); return { action: 'deny' }; });

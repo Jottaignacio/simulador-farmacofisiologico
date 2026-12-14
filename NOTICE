@@ -1,4 +1,4 @@
-Simulador Farmacofisiológico
+CHARLIE · Simulador farmacofisiológico
 Copyright 2026 José Ignacio Farías Meza
 
 Este producto incluye software desarrollado por José Ignacio Farías Meza
@@ -24,3 +24,9 @@ Créditos de terceros incorporados a la distribución:
     100 adultos virtuales, salidas numéricas generadas con PK-Sim / Open Systems Pharmacology Suite 12.4.5
     (https://github.com/Open-Systems-Pharmacology/Suite, GPL-2.0). Es una referencia de modelo a modelo para vigilar
     regresiones de la composición corporal, no una medición en personas.
+
+El nombre CHARLIE y sus logos (carpeta marca/) identifican esta obra. Como dice la
+sección 6 de la licencia Apache 2.0, la licencia no concede permiso para usar el
+nombre ni los logos para identificar una versión modificada. La ilustración «Charlie
+estirado» se generó con Gemini (Google) a partir de indicaciones del autor y se
+vectorizó para esta obra.

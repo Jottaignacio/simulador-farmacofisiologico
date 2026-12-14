@@ -1,8 +1,8 @@
 {
   "name": "simulador-farmacofisiologico",
-  "productName": "Simulador Farmacofisiologico",
-  "version": "1.0.0-rc.2",
-  "description": "Simulador docente de farmacocinética y farmacodinamia por sistemas. Uso docente, cualitativo/semicuantitativo.",
+  "productName": "CHARLIE",
+  "version": "1.0.0-rc.3",
+  "description": "CHARLIE · Simulador docente de farmacocinética y farmacodinamia por sistemas. Uso docente, cualitativo/semicuantitativo.",
   "author": "José Ignacio Farías Meza",
   "license": "SEE LICENSE IN LICENSE",
   "main": "main.js",
@@ -21,8 +21,8 @@
   },
   "build": {
     "appId": "cl.farias.simuladorfarmacofisiologico",
-    "productName": "Simulador Farmacofisiologico",
-    "artifactName": "Simulador-Farmacofisiologico-${version}-${os}-${arch}.${ext}",
+    "productName": "CHARLIE",
+    "artifactName": "CHARLIE-${version}-${os}-${arch}.${ext}",
     "files": [
       "main.js",
       "preload.js",

@@ -45,7 +45,7 @@ inf['porGrupo'] = g
 if '--json' in sys.argv:
     print(json.dumps(inf, ensure_ascii=False, indent=1)); sys.exit(0)
 top = lambda o, n=15: '\n'.join(f'  {k}: {v}' for k, v in list(o.items())[:n]) or '  (sin datos)'
-print(f"""Uso del Simulador Farmacofisiológico · {len(filas)} informes
+print(f"""Uso de CHARLIE · {len(filas)} informes
 
 Navegadores distintos: {inf['navegadores']}   ·   vuelven otro día: {inf['vuelven']}
 Sesiones: {inf['sesiones']}   ·   minutos: {inf['minutos']}

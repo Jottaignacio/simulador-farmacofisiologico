@@ -1,5 +1,5 @@
 /* ====================================================================================================================
-   Destino del resumen de uso del Simulador Farmacofisiológico, para Cloudflare Workers (plan gratuito suficiente).
+   Destino del resumen de uso de CHARLIE (Simulador farmacofisiológico), para Cloudflare Workers (plan gratuito suficiente).
 
    Qué hace: recibe el resumen anónimo que manda una copia cuando su usuario lo autorizó, lo valida, lo limita y lo
    guarda en KV con el identificador del navegador como llave, de modo que cada navegador ocupa una sola fila y
@@ -81,7 +81,7 @@ export default {
       if (fmt === 'json') return new Response(JSON.stringify(inf, null, 1), { headers: { 'content-type': 'application/json; charset=utf-8' } });
       const top = o => Object.entries(o).slice(0, 15).map(([k, v]) => `  ${k}: ${v}`).join('\n') || '  (sin datos)';
       return new Response(
-`Uso del Simulador Farmacofisiológico · informe del ${inf.generado}
+`Uso de CHARLIE · informe del ${inf.generado}
 
 Navegadores distintos: ${inf.navegadores}   ·   activos en los últimos 30 días: ${inf.activos30d}
 Vuelven otro día: ${inf.vuelven} de ${inf.navegadores}

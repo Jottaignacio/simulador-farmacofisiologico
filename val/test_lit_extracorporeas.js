@@ -132,7 +132,7 @@ const sc = id => E.eccPass(E.DB[id]) * (1 - (E.DB[id].pb || 0) / 100);
       'cae de forma creciente con la temperatura, sin llegar a la mitad a 33 °C: a la calibración declarada (−6 % por grado) se suma la caída de gasto cardíaco por bradicardia, que es la otra vía por la que el frío baja la filtración',
       clL < cl0 && clM < clL && clS < clM && clM / cl0 > 0.5 && clS / cl0 > 0.35, SRC.motor); } }
 
-const out = { version: '1.0.0-rc.2', fecha: new Date().toISOString().slice(0, 10), criterios: n, noConformes: bad, filas };
+const out = { version: '1.0.0-rc.3', fecha: new Date().toISOString().slice(0, 10), criterios: n, noConformes: bad, filas };
 fs.writeFileSync(path.join(__dirname, 'extracorporeas_contraste.json'), JSON.stringify(out, null, 1));
 console.log(`${n - bad}/${n} dentro de lo esperado · ${filas.filter(f => f.tipo === 'pendiente').length} pendientes documentados · RESULTADO: ${bad ? 'FALLA' : 'aprobada'}`);
 process.exit(bad ? 1 : 0);

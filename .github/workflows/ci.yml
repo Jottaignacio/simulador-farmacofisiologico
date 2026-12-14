@@ -81,7 +81,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { path: instaladores, merge-multiple: true }
       - name: Web autocontenida
-        run: python3 -I val/build.py && (cd dist && zip -qr ../instaladores/Simulador-Farmacofisiologico-${GITHUB_REF_NAME#v}-web.zip web)
+        run: python3 -I val/build.py && (cd dist && zip -qr ../instaladores/CHARLIE-${GITHUB_REF_NAME#v}-web.zip web)
       - name: Borrador de versión
         env: { GH_TOKEN: '${{ github.token }}' }
         # Si la versión ya existe (por ejemplo porque la etiqueta se creó desde la interfaz de GitHub), sube los
@@ -94,5 +94,5 @@ jobs:
             gh release upload "$GITHUB_REF_NAME" instaladores/* --clobber
           else
             gh release create "$GITHUB_REF_NAME" instaladores/* --draft --prerelease \
-              --title "Simulador Farmacofisiológico $GITHUB_REF_NAME" --notes-file notas.md
+              --title "CHARLIE $GITHUB_REF_NAME" --notes-file notas.md
           fi

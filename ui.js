@@ -1,6 +1,6 @@
 /* ===================== INTERFAZ ===================== */
 // Versión de la distribución. La app de escritorio la entrega desde package.json; la página publicada usa esta.
-const APP_VER = (typeof window !== 'undefined' && window.sfhDesktop && window.sfhDesktop.version) || '1.0.0-rc.2';
+const APP_VER = (typeof window !== 'undefined' && window.sfhDesktop && window.sfhDesktop.version) || '1.0.0-rc.3';
 // Almacenamiento de los registros del modo evaluación. En la app de escritorio van a un archivo JSON en la carpeta de
 // datos del usuario (sobrevive a reinstalar y se puede respaldar desde el menú); en el navegador, a localStorage.
 const STORE = (typeof window !== 'undefined' && window.sfhDesktop && window.sfhDesktop.store) || null;
@@ -12,7 +12,7 @@ const stDel = k => { try { if (STORE) STORE.del(k); else localStorage.removeItem
    publicado. Si la página se abre sin pasar por el build (desarrollo, o un fuente copiado a mano), el sello queda
    declarado como «sin sellar» en vez de inventar una huella. Lo que el sello hace y lo que no, en docs/SELLO.md. */
 const SELLO = (typeof SFH_SELLO !== 'undefined' && SFH_SELLO) || {
-  obra: 'Simulador Farmacofisiológico', autor: 'José Ignacio Farías Meza', version: APP_VER,
+  obra: 'CHARLIE · Simulador farmacofisiológico', autor: 'José Ignacio Farías Meza', version: APP_VER,
   huella: 'sin sellar', origen: 'https://github.com/Jottaignacio/simulador-farmacofisiologico', licencia: 'Apache-2.0'
 };
 // Marca invisible: la huella escrita en caracteres de ancho cero (U+200B = 0, U+200C = 1, entre dos U+2060). Viaja
@@ -2379,6 +2379,23 @@ function init() {
   // uso previsto: se muestra al abrir por primera vez cada versión, y siempre desde el enlace del encabezado
   const dlg = $('#uso'), USOK = 'sfh.usoPrevisto.' + APP_VER;
   if ($('#appver')) $('#appver').textContent = 'v' + APP_VER;
+  // portada de inicio (marca CHARLIE): se muestra al abrir salvo que se haya pedido no hacerlo; el logo del encabezado la
+  // vuelve a abrir. Es una franja de la página y no un diálogo, así que nunca bloquea la estación de trabajo.
+  const PORTK = 'sfh.portada.oculta', pt = $('#portada');
+  if (pt) {
+    const portada = on => { pt.hidden = !on; document.body.classList.toggle('con-portada', on); };
+    if ($('#portada-ver')) $('#portada-ver').textContent = 'v' + APP_VER;
+    const no = $('#portada-no'); no.checked = !!stGet(PORTK);
+    no.addEventListener('change', () => no.checked ? stSet(PORTK, '1') : stDel(PORTK));
+    $('#portada-abrir').addEventListener('click', () => { portada(true); pt.scrollIntoView({ block: 'start' }); });
+    pt.addEventListener('click', ev => {
+      const b = ev.target.closest('[data-portada]'); if (!b) return;
+      portada(false);
+      if (b.dataset.portada === 'escenarios') $('#preset').focus();
+      else if (b.dataset.portada === 'evaluacion' && $('#evalbtn').getAttribute('aria-pressed') !== 'true') $('#evalbtn').click();
+    });
+    portada(!stGet(PORTK));
+  }
   selloPintar();
   usoIniciar();
   document.addEventListener('click', ev => { const b = ev.target.closest('[data-uso]'); if (b) { ev.preventDefault(); usoAccion(b.dataset.uso); } });

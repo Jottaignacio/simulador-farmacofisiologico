@@ -43,7 +43,7 @@ case "$(uname -s)" in
     # MSYS_NO_PATHCONV: sin esto, Git Bash convierte «/S» en la ruta «S:/» y el instalador abre su ventana y espera
     MSYS_NO_PATHCONV=1 timeout 300 "$INST" /S || fallo "el instalador terminó con error o no terminó en 5 min (código $?)"
     sleep 5
-    EXE=$(find "$LOCALAPPDATA/Programs" -iname 'Simulador*.exe' ! -iname '*desinstal*' ! -iname 'Uninstall*' 2>/dev/null | head -1)
+    EXE=$(find "$LOCALAPPDATA/Programs" -iname 'CHARLIE*.exe' ! -iname '*desinstal*' ! -iname 'Uninstall*' 2>/dev/null | head -1)
     [ -n "$EXE" ] || fallo "no encontré el programa instalado en $LOCALAPPDATA/Programs"
     echo "    instalado en: $EXE"
     "$EXE" > "$OUT/salida.log" 2>&1 & PID=$!

@@ -71,7 +71,7 @@ const USO = (() => {
   function paquete() {
     const top = (o, n) => Object.fromEntries(Object.entries(o).sort((a, b) => b[1] - a[1]).slice(0, n));
     return {
-      obra: (typeof SELLO !== 'undefined' && SELLO.obra) || 'Simulador Farmacofisiológico',
+      obra: (typeof SELLO !== 'undefined' && SELLO.obra) || 'CHARLIE · Simulador farmacofisiológico',
       version: (typeof SELLO !== 'undefined' && SELLO.version) || '', huella: (typeof SELLO !== 'undefined' && SELLO.huella) || '',
       id: D.id, grupo: D.grupo, creado: D.creado, dia: hoy(),
       sesiones: D.sesiones, minutos: D.minutos, dias: D.dias.length,

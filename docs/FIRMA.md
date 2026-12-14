@@ -5,7 +5,7 @@ Sin firma, los instaladores funcionan pero el sistema advierte al abrirlos:
 - **Windows:** SmartScreen muestra «Windows protegió su PC». Se abre con «Más información → Ejecutar de todas formas».
 - **macOS:** Gatekeeper bloquea la app descargada y avisa que no puede comprobar que esté libre de software malicioso.
   En macOS 15 y 26 ya no basta con clic derecho → Abrir: hay que intentar abrirla una vez, cerrar el aviso, ir a
-  **Ajustes del Sistema → Privacidad y seguridad**, bajar hasta el mensaje sobre «Simulador Farmacofisiologico» y pulsar
+  **Ajustes del Sistema → Privacidad y seguridad**, bajar hasta el mensaje sobre «CHARLIE» y pulsar
   **Abrir igualmente** (pide la contraseña del Mac). Solo hay que hacerlo la primera vez.
 - **Linux (AppImage):** no requiere firma; hay que darle permiso de ejecución (`chmod +x`).
 
