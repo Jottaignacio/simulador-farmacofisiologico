@@ -10,7 +10,7 @@ version: "1.0.0-rc.4"
 # DOI que agrupa todas las versiones en Zenodo; apunta siempre a la más reciente. El de cada versión está en
 # «identifiers» (el de esta versión se agrega después de publicarla, porque Zenodo lo acuña al archivarla).
 doi: "10.5281/zenodo.25159444"
-date-released: "2026-12-13"
+date-released: "2026-12-14"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.25159444"
@@ -18,6 +18,12 @@ identifiers:
   - type: doi
     value: "10.5281/zenodo.25159445"
     description: "Versión 1.0.0-rc.1"
+  - type: doi
+    value: "10.5281/zenodo.25194451"
+    description: "Versión 1.0.0-rc.3 (primera con el nombre CHARLIE)"
+  - type: doi
+    value: "10.5281/zenodo.25200376"
+    description: "Versión 1.0.0-rc.4"
 license: Apache-2.0
 keywords:
   - farmacocinética
