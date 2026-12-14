@@ -1,0 +1,614 @@
+{
+ "version": "2026-12-14",
+ "descripcion": "Tabla de compatibilidad física EV de CHARLIE. Cada registro viene de una fuente citada; el veredicto de cada par aplica la regla del resultado más conservador. No se reproducen datos de Stabilis.",
+ "niveles": {
+  "A": "ficha técnica o alerta regulatoria",
+  "B": "estudio primario de compatibilidad",
+  "C": "solo fuente terciaria, resumen de congreso o un estudio antiguo"
+ },
+ "solventes_validos": [
+  "SF",
+  "SG5",
+  "RL",
+  "premezcla",
+  "cualquiera",
+  "no_informado"
+ ],
+ "modos_validos": [
+  "Y",
+  "matraz",
+  "linea"
+ ],
+ "registros": [
+  {
+   "a": "vancomicina",
+   "b": "piptazo",
+   "modo": "Y",
+   "solvente": "SF",
+   "concA": [
+    2,
+    5
+   ],
+   "concB": null,
+   "unidadB": "mg/mL",
+   "resultado": "compatible",
+   "metodo": "Y simulado",
+   "fuente": "Wade 2015, Hosp Pharm 50:376, doi 10.1310/hpj5005-376",
+   "nivel": "B",
+   "revisado": "2026-12",
+   "nota": "pip-tazo a todas las concentraciones probadas"
+  },
+  {
+   "a": "vancomicina",
+   "b": "piptazo",
+   "modo": "Y",
+   "solvente": "SG5",
+   "concA": [
+    4,
+    4
+   ],
+   "concB": [
+    16,
+    40
+   ],
+   "unidadB": "mg/mL",
+   "resultado": "compatible",
+   "metodo": "Y simulado",
+   "fuente": "Wade 2015, Hosp Pharm 50:376, doi 10.1310/hpj5005-376",
+   "nivel": "B",
+   "revisado": "2026-12",
+   "nota": ""
+  },
+  {
+   "a": "vancomicina",
+   "b": "piptazo",
+   "modo": "Y",
+   "solvente": "SG5",
+   "concA": [
+    4,
+    4
+   ],
+   "concB": [
+    80,
+    100
+   ],
+   "unidadB": "mg/mL",
+   "resultado": "incompatible",
+   "metodo": "Y simulado",
+   "fuente": "Wade 2015, Hosp Pharm 50:376, doi 10.1310/hpj5005-376",
+   "nivel": "B",
+   "revisado": "2026-12",
+   "nota": "precipitado blanco inmediato"
+  },
+  {
+   "a": "vancomicina",
+   "b": "piptazo",
+   "modo": "Y",
+   "solvente": "SG5",
+   "concA": [
+    8,
+    8
+   ],
+   "concB": null,
+   "unidadB": "mg/mL",
+   "resultado": "incompatible",
+   "metodo": "Y simulado",
+   "fuente": "Wade 2015, Hosp Pharm 50:376, doi 10.1310/hpj5005-376",
+   "nivel": "B",
+   "revisado": "2026-12",
+   "nota": ""
+  },
+  {
+   "a": "vancomicina",
+   "b": "piptazo",
+   "modo": "Y",
+   "solvente": "premezcla",
+   "concA": [
+    5,
+    5
+   ],
+   "concB": [
+    67.5,
+    67.5
+   ],
+   "unidadB": "mg/mL",
+   "resultado": "variable",
+   "metodo": "Y simulado y real",
+   "fuente": "Hosp Pharm 2017, 52:132, doi 10.1310/hpj5202-132",
+   "nivel": "B",
+   "revisado": "2026-12",
+   "nota": "compatible en Y simulado; precipitado en menos de 2 min en infusión real"
+  },
+  {
+   "a": "vancomicina",
+   "b": "piptazo",
+   "modo": "Y",
+   "solvente": "SG5",
+   "concA": [
+    10,
+    10
+   ],
+   "concB": [
+    112.5,
+    112.5
+   ],
+   "unidadB": "mg/mL",
+   "resultado": "incompatible",
+   "metodo": "Y simulado",
+   "fuente": "Nichols 2013, Hosp Pharm 48:44, doi 10.1310/hpj4801-44",
+   "nivel": "B",
+   "revisado": "2026-12",
+   "nota": "concentraciones pediátricas"
+  },
+  {
+   "a": "vancomicina",
+   "b": "piptazo",
+   "modo": "Y",
+   "solvente": "SF",
+   "concA": [
+    4,
+    8
+   ],
+   "concB": [
+    33.75,
+    33.75
+   ],
+   "unidadB": "mg/mL",
+   "resultado": "compatible",
+   "metodo": "revisión sistemática",
+   "fuente": "Revisión sistemática 2024, PMID 38560538",
+   "nivel": "B",
+   "revisado": "2026-12",
+   "nota": ""
+  },
+  {
+   "a": "vancomicina",
+   "b": "meropenem",
+   "modo": "Y",
+   "solvente": "no_informado",
+   "concA": [
+    5,
+    5
+   ],
+   "concB": [
+    1,
+    50
+   ],
+   "unidadB": "mg/mL",
+   "resultado": "compatible",
+   "metodo": "Y simulado (visual, 4 h)",
+   "fuente": "Trissel, Handbook on Injectable Drugs (ASHP), referencia de 1994",
+   "nivel": "C",
+   "revisado": "2026-12",
+   "nota": ""
+  },
+  {
+   "a": "vancomicina",
+   "b": "cefepime",
+   "modo": "Y",
+   "solvente": "no_informado",
+   "concA": null,
+   "concB": null,
+   "unidadB": "mg/mL",
+   "resultado": "compatible",
+   "metodo": "Y simulado, cefepime en infusión prolongada",
+   "fuente": "Rose 2015, Am J Health-Syst Pharm 72:390, doi 10.2146/ajhp140369",
+   "nivel": "B",
+   "revisado": "2026-12",
+   "nota": "compatible física y químicamente"
+  },
+  {
+   "a": "vancomicina",
+   "b": "cefepime",
+   "modo": "Y",
+   "solvente": "no_informado",
+   "concA": [
+    5,
+    5
+   ],
+   "concB": [
+    40,
+    40
+   ],
+   "unidadB": "mg/mL",
+   "resultado": "incompatible",
+   "metodo": "Y simulado",
+   "fuente": "Trissel, Handbook on Injectable Drugs (ASHP), referencia 3976",
+   "nivel": "C",
+   "revisado": "2026-12",
+   "nota": "micropartículas a las 4 h"
+  },
+  {
+   "a": "ceftriaxona",
+   "b": "cagluc",
+   "modo": "Y",
+   "solvente": "cualquiera",
+   "concA": null,
+   "concB": null,
+   "unidadB": "mg/mL",
+   "resultado": "incompatible",
+   "metodo": "in vitro y reportes fatales",
+   "fuente": "FDA, Information for Healthcare Professionals: ceftriaxone and calcium, abril de 2009",
+   "nivel": "A",
+   "revisado": "2026-12",
+   "nota": "contraindicado en neonatos (< 28 días); en mayores, lavar la vía entre infusiones"
+  },
+  {
+   "a": "piptazo",
+   "b": "gentamicina",
+   "modo": "linea",
+   "solvente": "cualquiera",
+   "concA": null,
+   "concB": null,
+   "unidadB": "mg/mL",
+   "resultado": "incompatible",
+   "metodo": "ficha técnica",
+   "fuente": "Ficha técnica Tazocin/Zosyn (Pfizer), sección 4.2; MHRA Drug Safety Update, enero de 2009",
+   "nivel": "A",
+   "revisado": "2026-12",
+   "nota": "inactivación in vitro del aminoglucósido; reconstituir, diluir y administrar por separado"
+  },
+  {
+   "a": "piptazo",
+   "b": "amikacina",
+   "modo": "linea",
+   "solvente": "cualquiera",
+   "concA": null,
+   "concB": null,
+   "unidadB": "mg/mL",
+   "resultado": "incompatible",
+   "metodo": "ficha técnica",
+   "fuente": "Ficha técnica Tazocin/Zosyn (Pfizer), sección 4.2; MHRA Drug Safety Update, enero de 2009",
+   "nivel": "A",
+   "revisado": "2026-12",
+   "nota": "inactivación in vitro del aminoglucósido; reconstituir, diluir y administrar por separado"
+  },
+  {
+   "a": "furosemida",
+   "b": "midazolam",
+   "modo": "Y",
+   "solvente": "no_informado",
+   "concA": [
+    10,
+    10
+   ],
+   "concB": [
+    1,
+    2
+   ],
+   "unidadB": "mg/mL",
+   "resultado": "incompatible",
+   "metodo": "Y simulado e infusión simulada",
+   "fuente": "Eur J Hosp Pharm 2015, 22:56; Ann Intensive Care 2012, 2:28, doi 10.1186/2110-5820-2-28",
+   "nivel": "B",
+   "revisado": "2026-12",
+   "nota": "precipitado inmediato; solubilidad de la furosemida dependiente del pH"
+  },
+  {
+   "a": "furosemida",
+   "b": "morfina",
+   "modo": "Y",
+   "solvente": "no_informado",
+   "concA": null,
+   "concB": null,
+   "unidadB": "mg/mL",
+   "resultado": "incompatible",
+   "metodo": "factorial químico y físico",
+   "fuente": "Cole 2013, Crit Care 17(Supl 2):P383, doi 10.1186/cc12321 (resumen de congreso)",
+   "nivel": "C",
+   "revisado": "2026-12",
+   "nota": ""
+  },
+  {
+   "a": "furosemida",
+   "b": "ketamina",
+   "modo": "Y",
+   "solvente": "no_informado",
+   "concA": null,
+   "concB": null,
+   "unidadB": "mg/mL",
+   "resultado": "incompatible",
+   "metodo": "factorial químico y físico",
+   "fuente": "Cole 2013, Crit Care 17(Supl 2):P383, doi 10.1186/cc12321 (resumen de congreso)",
+   "nivel": "C",
+   "revisado": "2026-12",
+   "nota": ""
+  },
+  {
+   "a": "morfina",
+   "b": "midazolam",
+   "modo": "Y",
+   "solvente": "no_informado",
+   "concA": null,
+   "concB": null,
+   "unidadB": "mg/mL",
+   "resultado": "compatible",
+   "metodo": "factorial químico y físico",
+   "fuente": "Cole 2013, Crit Care 17(Supl 2):P383, doi 10.1186/cc12321 (resumen de congreso)",
+   "nivel": "C",
+   "revisado": "2026-12",
+   "nota": ""
+  },
+  {
+   "a": "morfina",
+   "b": "ketamina",
+   "modo": "Y",
+   "solvente": "no_informado",
+   "concA": null,
+   "concB": null,
+   "unidadB": "mg/mL",
+   "resultado": "compatible",
+   "metodo": "factorial químico y físico",
+   "fuente": "Cole 2013, Crit Care 17(Supl 2):P383, doi 10.1186/cc12321 (resumen de congreso)",
+   "nivel": "C",
+   "revisado": "2026-12",
+   "nota": ""
+  },
+  {
+   "a": "midazolam",
+   "b": "ketamina",
+   "modo": "Y",
+   "solvente": "no_informado",
+   "concA": null,
+   "concB": null,
+   "unidadB": "mg/mL",
+   "resultado": "compatible",
+   "metodo": "factorial químico y físico",
+   "fuente": "Cole 2013, Crit Care 17(Supl 2):P383, doi 10.1186/cc12321 (resumen de congreso)",
+   "nivel": "C",
+   "revisado": "2026-12",
+   "nota": ""
+  },
+  {
+   "a": "bicarbonato",
+   "b": "noradrenalina",
+   "modo": "linea",
+   "solvente": "cualquiera",
+   "concA": null,
+   "concB": null,
+   "unidadB": "mg/mL",
+   "resultado": "incompatible",
+   "metodo": "ficha técnica",
+   "fuente": "Ficha técnica bicarbonato de sodio (Hospira/Pfizer), Precauciones",
+   "nivel": "A",
+   "revisado": "2026-12",
+   "nota": "la catecolamina se inactiva en medio alcalino"
+  },
+  {
+   "a": "bicarbonato",
+   "b": "cagluc",
+   "modo": "matraz",
+   "solvente": "cualquiera",
+   "concA": null,
+   "concB": null,
+   "unidadB": "mg/mL",
+   "resultado": "incompatible",
+   "metodo": "ficha técnica",
+   "fuente": "Ficha técnica bicarbonato de sodio (Hospira/Pfizer), Precauciones",
+   "nivel": "A",
+   "revisado": "2026-12",
+   "nota": "precipitado o turbidez"
+  },
+  {
+   "a": "noradrenalina",
+   "b": "insulina",
+   "modo": "Y",
+   "solvente": "SG5",
+   "concA": [
+    0.05,
+    999
+   ],
+   "concB": null,
+   "unidadB": "UI/mL",
+   "resultado": "incompatible",
+   "metodo": "Y simulado, 24 h",
+   "fuente": "Yamashita 1996, Am J Health-Syst Pharm (Y simulado en SG 5 %, 24 h)",
+   "nivel": "B",
+   "revisado": "2026-12",
+   "nota": "precipita con noradrenalina sobre 0,05 mg/mL"
+  },
+  {
+   "a": "noradrenalina",
+   "b": "insulina",
+   "modo": "Y",
+   "solvente": "SG5",
+   "concA": [
+    0,
+    0.05
+   ],
+   "concB": null,
+   "unidadB": "UI/mL",
+   "resultado": "compatible",
+   "metodo": "Y simulado, 24 h",
+   "fuente": "Yamashita 1996, Am J Health-Syst Pharm (Y simulado en SG 5 %, 24 h)",
+   "nivel": "B",
+   "revisado": "2026-12",
+   "nota": ""
+  },
+  {
+   "a": "vancomicina",
+   "b": "heparina",
+   "modo": "Y",
+   "solvente": "no_informado",
+   "concA": [
+    5,
+    5
+   ],
+   "concB": [
+    100,
+    100
+   ],
+   "unidadB": "UI/mL",
+   "resultado": "incompatible",
+   "metodo": "estudio experimental",
+   "fuente": "Rev Lat Am Enfermagem 2022, PMC9342908",
+   "nivel": "B",
+   "revisado": "2026-12",
+   "nota": "precipitado a las 3 h"
+  },
+  {
+   "a": "vancomicina",
+   "b": "heparina",
+   "modo": "Y",
+   "solvente": "no_informado",
+   "concA": [
+    2,
+    2.5
+   ],
+   "concB": [
+    10,
+    5000
+   ],
+   "unidadB": "UI/mL",
+   "resultado": "compatible",
+   "metodo": "sellos de catéter",
+   "fuente": "Mermel 2009, guía IDSA de infección asociada a catéter, Clin Infect Dis 49:1 (PMC4039170)",
+   "nivel": "B",
+   "revisado": "2026-12",
+   "nota": ""
+  },
+  {
+   "a": "vancomicina",
+   "b": "heparina",
+   "modo": "Y",
+   "solvente": "no_informado",
+   "concA": [
+    10,
+    10
+   ],
+   "concB": null,
+   "unidadB": "UI/mL",
+   "resultado": "incompatible",
+   "metodo": "sellos de catéter",
+   "fuente": "Mermel 2009, guía IDSA de infección asociada a catéter, Clin Infect Dis 49:1 (PMC4039170)",
+   "nivel": "B",
+   "revisado": "2026-12",
+   "nota": "precipitado a 10 mg/mL"
+  }
+ ],
+ "veredictos": [
+  {
+   "a": "vancomicina",
+   "b": "piptazo",
+   "modo": "Y",
+   "veredicto": "variable",
+   "recomendacion": "No infundir al mismo tiempo por la misma vía: lúmenes separados. No mezclar en el mismo matraz."
+  },
+  {
+   "a": "vancomicina",
+   "b": "meropenem",
+   "modo": "Y",
+   "veredicto": "provisorio",
+   "recomendacion": "Compatible según una sola referencia antigua; preferir lúmenes separados hasta confirmar con un estudio primario."
+  },
+  {
+   "a": "vancomicina",
+   "b": "cefepime",
+   "modo": "Y",
+   "veredicto": "variable",
+   "recomendacion": "Depende de la concentración: no infundir al mismo tiempo por la misma vía."
+  },
+  {
+   "a": "ceftriaxona",
+   "b": "cagluc",
+   "modo": "Y",
+   "veredicto": "incompatible",
+   "recomendacion": "Nunca por la misma vía en Y. Contraindicado en neonatos; en mayores, lavar la vía entre infusiones."
+  },
+  {
+   "a": "piptazo",
+   "b": "gentamicina",
+   "modo": "linea",
+   "veredicto": "incompatible",
+   "recomendacion": "Administrar por separado: inactivación del aminoglucósido."
+  },
+  {
+   "a": "piptazo",
+   "b": "amikacina",
+   "modo": "linea",
+   "veredicto": "incompatible",
+   "recomendacion": "Administrar por separado: inactivación del aminoglucósido."
+  },
+  {
+   "a": "furosemida",
+   "b": "midazolam",
+   "modo": "Y",
+   "veredicto": "incompatible",
+   "recomendacion": "Vías separadas: precipitado inmediato."
+  },
+  {
+   "a": "furosemida",
+   "b": "morfina",
+   "modo": "Y",
+   "veredicto": "incompatible",
+   "recomendacion": "Vías separadas."
+  },
+  {
+   "a": "furosemida",
+   "b": "ketamina",
+   "modo": "Y",
+   "veredicto": "incompatible",
+   "recomendacion": "Vías separadas."
+  },
+  {
+   "a": "morfina",
+   "b": "midazolam",
+   "modo": "Y",
+   "veredicto": "provisorio",
+   "recomendacion": "Compatibles según un resumen de congreso; confirmar con estudio primario."
+  },
+  {
+   "a": "morfina",
+   "b": "ketamina",
+   "modo": "Y",
+   "veredicto": "provisorio",
+   "recomendacion": "Compatibles según un resumen de congreso; confirmar con estudio primario."
+  },
+  {
+   "a": "midazolam",
+   "b": "ketamina",
+   "modo": "Y",
+   "veredicto": "provisorio",
+   "recomendacion": "Compatibles según un resumen de congreso; confirmar con estudio primario."
+  },
+  {
+   "a": "bicarbonato",
+   "b": "noradrenalina",
+   "modo": "linea",
+   "veredicto": "incompatible",
+   "recomendacion": "Vías separadas y lavado: el bicarbonato inactiva la noradrenalina."
+  },
+  {
+   "a": "bicarbonato",
+   "b": "cagluc",
+   "modo": "matraz",
+   "veredicto": "incompatible",
+   "recomendacion": "No mezclar en el mismo matraz."
+  },
+  {
+   "a": "noradrenalina",
+   "b": "insulina",
+   "modo": "Y",
+   "veredicto": "variable",
+   "recomendacion": "Precipita con noradrenalina sobre 0,05 mg/mL."
+  },
+  {
+   "a": "vancomicina",
+   "b": "heparina",
+   "modo": "Y",
+   "veredicto": "variable",
+   "recomendacion": "Depende de la concentración: precipita a 5 mg/mL con 100 UI/mL de heparina."
+  }
+ ],
+ "solventes": [
+  {
+   "farmaco": "fenitoina",
+   "incompatibles": [
+    "SG5"
+   ],
+   "fuente": "Ficha técnica Dilantin (Pfizer); monografías hospitalarias de administración parenteral",
+   "nivel": "A",
+   "nota": "solo SF 0,9 %, con lavado de SF antes y después"
+  }
+ ]
+}

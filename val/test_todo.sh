@@ -25,6 +25,7 @@ run "16. Unidades y dimensiones" node val/test_unidades.js
 run "17. Potencia farmacodinámica contra anclajes externos" node val/test_potencia.js
 run "18. Procedencia de las condiciones clínicas y rango de referencia de las fichas" node val/test_procedencia.js
 run "19. Cableado de dianas a variables monitorizadas" node val/test_cableado.js
+run "23. Tabla de compatibilidad EV: fuentes, regla conservadora y consulta" node val/test_compatibilidad.js
 if [ -z "$SIN_ESCRITORIO" ]; then run "13. Interfaz en navegador" node val/test_interfaz.js; fi
 if [ -z "$SIN_ESCRITORIO" ]; then run "13b. Portada: cada botón deja el simulador en el estado que anuncia" node val/test_portada.js; fi
 run "20. Sello de la obra: huellas y procedencia" python3 -I val/sello.py
