@@ -96,7 +96,7 @@ const CL = pt => { const s = E.simulate([{ id: 'midazolam', dose: 0.05 * pt.w, m
     'por encima del cambio enzimático pero sin duplicarlo: la diferencia es la fracción libre, no un exceso de flujo hepático',
     m3 > 1.38 && m3 < 1.38 * 1.5, SRC.tracy); }
 
-const out = { version: '1.0.0-rc.3', fecha: new Date().toISOString().slice(0, 10), criterios: n, noConformes: bad, filas };
+const out = { version: '1.0.0-rc.4', fecha: new Date().toISOString().slice(0, 10), criterios: n, noConformes: bad, filas };
 fs.writeFileSync(path.join(__dirname, 'pediatria_embarazo_contraste.json'), JSON.stringify(out, null, 1));
 console.log(`${n - bad}/${n} dentro de lo esperado · ${filas.filter(f => f.tipo === 'pendiente').length} pendientes documentados · RESULTADO: ${bad ? 'FALLA' : 'aprobada'}`);
 process.exit(bad ? 1 : 0);

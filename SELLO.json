@@ -1,13 +1,13 @@
 {
  "obra": "CHARLIE · Simulador farmacofisiológico",
  "autor": "José Ignacio Farías Meza",
- "version": "1.0.0-rc.3",
+ "version": "1.0.0-rc.4",
  "fecha": "2026-12-14",
- "huella": "1f161cdf1b1a",
- "huellaObra": "1f161cdf1b1a9a2ce9c5e448ecbde65d5c6210101ee6445b1bbb20fddaa158ad",
+ "huella": "2beec62fc8bd",
+ "huellaObra": "2beec62fc8bd26f05b5316d66684e49beb070e91cb0ec4e4d12b25aef6b1f557",
  "huellaMotor": "8a2252be82ae09c909ed848bb5bae9e8d15b97fe130e6aa14a8333e8013c073f",
- "huellaInterfaz": "208d6a6ec0098e3db5fea610f750433805bdde5d80a8654c8dd8fd7298ce2078",
- "huellaPlantilla": "f56d43f6b83f4b8ea5aa6f0e86cde266ce3ad924e2549d6ca6088885110fe319",
+ "huellaInterfaz": "024b938451def31ab14364d3b2d247d0a89b9ddd0e2d95b55855cc3e0580779a",
+ "huellaPlantilla": "3be425f549132e490ed3ddbe4e428dc78228be9e96a7290abf304cde3cc7448a",
  "huellaUso": "e65ad587b5fb38a73ec902a2637f8ba37cc39807b814e879f33fc848a64cbe36",
  "archivos": {
   "anat.js": "6193661b5d6172aaf8274e9bfb2ada4afbf8fa4deb9b9e8c54cde4742c0b6403",
