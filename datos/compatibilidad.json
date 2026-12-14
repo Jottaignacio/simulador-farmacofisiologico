@@ -484,6 +484,147 @@
    "nivel": "B",
    "revisado": "2026-12",
    "nota": "precipitado a 10 mg/mL"
+  },
+  {
+   "a": "propofol",
+   "b": "midazolam",
+   "modo": "Y",
+   "solvente": "SF",
+   "concA": [
+    10,
+    10
+   ],
+   "concB": [
+    1,
+    1
+   ],
+   "unidadB": "mg/mL",
+   "resultado": "compatible",
+   "metodo": "Y simulado, propofol 1 % sin diluir; aspecto, pH, osmolalidad, tamaño de gota, potencial zeta, microscopía y HPLC, 24 h",
+   "fuente": "Zhang 2026, Drug Des Devel Ther 20:648351, doi 10.2147/DDDT.S648351 (PMID 42997588)",
+   "nivel": "B",
+   "revisado": "2026-12",
+   "nota": "midazolam 1 mg/mL en SF, proporción 5:5; la mezcla binaria no agregó en 24 h y conservó más del 90 % de ambos fármacos, pero el potencial zeta de la emulsión bajó; con tres o más fármacos hubo agregación"
+  },
+  {
+   "a": "propofol",
+   "b": "dexmedetomidina",
+   "modo": "Y",
+   "solvente": "SF",
+   "concA": [
+    10,
+    10
+   ],
+   "concB": [
+    0.008,
+    0.008
+   ],
+   "unidadB": "mg/mL",
+   "resultado": "compatible",
+   "metodo": "Y simulado, propofol 1 % sin diluir; aspecto, pH, osmolalidad, tamaño de gota, potencial zeta, microscopía y HPLC, 24 h",
+   "fuente": "Zhang 2026, Drug Des Devel Ther 20:648351, doi 10.2147/DDDT.S648351 (PMID 42997588)",
+   "nivel": "B",
+   "revisado": "2026-12",
+   "nota": "dexmedetomidina 8 µg/mL en SF, proporción 5:5; la mezcla binaria no agregó en 24 h y conservó más del 90 % de ambos fármacos, pero el potencial zeta de la emulsión bajó; con tres o más fármacos hubo agregación"
+  },
+  {
+   "a": "propofol",
+   "b": "morfina",
+   "modo": "Y",
+   "solvente": "SF",
+   "concA": [
+    10,
+    10
+   ],
+   "concB": [
+    1,
+    1
+   ],
+   "unidadB": "mg/mL",
+   "resultado": "compatible",
+   "metodo": "Y simulado, propofol 1 % sin diluir; aspecto, pH, osmolalidad, tamaño de gota, potencial zeta, microscopía y HPLC, 24 h",
+   "fuente": "Zhang 2026, Drug Des Devel Ther 20:648351, doi 10.2147/DDDT.S648351 (PMID 42997588)",
+   "nivel": "B",
+   "revisado": "2026-12",
+   "nota": "morfina 1 mg/mL en SF, proporción 5:2; la mezcla binaria no agregó en 24 h y conservó más del 90 % de ambos fármacos, pero el potencial zeta de la emulsión bajó; con tres o más fármacos hubo agregación"
+  },
+  {
+   "a": "propofol",
+   "b": "insulina",
+   "modo": "Y",
+   "solvente": "SF",
+   "concA": [
+    10,
+    10
+   ],
+   "concB": [
+    1,
+    1
+   ],
+   "unidadB": "UI/mL",
+   "resultado": "compatible",
+   "metodo": "Y simulado, propofol 1 % sin diluir; aspecto, pH, osmolalidad, tamaño de gota, potencial zeta, microscopía y HPLC, 24 h",
+   "fuente": "Zhang 2026, Drug Des Devel Ther 20:648351, doi 10.2147/DDDT.S648351 (PMID 42997588)",
+   "nivel": "B",
+   "revisado": "2026-12",
+   "nota": "insulina 1 UI/mL; la mezcla binaria no agregó en 24 h y conservó más del 90 % de ambos fármacos, pero el potencial zeta de la emulsión bajó; con tres o más fármacos hubo agregación"
+  },
+  {
+   "a": "propofol",
+   "b": "fentanilo",
+   "modo": "matraz",
+   "solvente": "no_informado",
+   "concA": null,
+   "concB": null,
+   "unidadB": "mg/mL",
+   "resultado": "compatible",
+   "metodo": "mezcla en jeringa, HPLC, potencial zeta y tamaño de gota durante 90 min de infusión y en almacenamiento",
+   "fuente": "Isert 1996, J Clin Anesth 8(4):329, doi 10.1016/0952-8180(96)00043-8 (PMID 8695138)",
+   "nivel": "B",
+   "revisado": "2026-12",
+   "nota": "mezcla de tres fármacos (propofol, fentanilo y vecuronio); el fentanilo se degradó con pH de 5,6 o más; concentraciones no informadas en el resumen"
+  },
+  {
+   "a": "propofol",
+   "b": "kcl",
+   "modo": "Y",
+   "solvente": "no_informado",
+   "concA": [
+    20,
+    20
+   ],
+   "concB": [
+    100,
+    100
+   ],
+   "unidadB": "mg/mL",
+   "resultado": "compatible",
+   "metodo": "Y simulado 1:1, propofol 2 % MCT/LCT; aspecto, pH y tamaño de gota, 2 h",
+   "fuente": "Szalai 2018, Eur J Hosp Pharm 25(e2):e139, doi 10.1136/ejhpharm-2017-001374 (PMID 31157085)",
+   "nivel": "B",
+   "revisado": "2026-12",
+   "nota": "KCl 10 %; sin rotura de la emulsión ni cambio relevante del tamaño de gota"
+  },
+  {
+   "a": "propofol",
+   "b": "mgso4",
+   "modo": "Y",
+   "solvente": "no_informado",
+   "concA": [
+    20,
+    20
+   ],
+   "concB": [
+    100,
+    100
+   ],
+   "unidadB": "mg/mL",
+   "resultado": "compatible",
+   "metodo": "Y simulado 1:1, propofol 2 % MCT/LCT; aspecto, pH y tamaño de gota, 2 h",
+   "fuente": "Szalai 2018, Eur J Hosp Pharm 25(e2):e139, doi 10.1136/ejhpharm-2017-001374 (PMID 31157085)",
+   "nivel": "B",
+   "revisado": "2026-12",
+   "nota": "sulfato de magnesio 10 %; sin rotura de la emulsión ni cambio relevante del tamaño de gota"
   }
  ],
  "veredictos": [
@@ -598,6 +739,55 @@
    "modo": "Y",
    "veredicto": "variable",
    "recomendacion": "Depende de la concentración: precipita a 5 mg/mL con 100 UI/mL de heparina."
+  },
+  {
+   "a": "propofol",
+   "b": "midazolam",
+   "modo": "Y",
+   "veredicto": "compatible",
+   "recomendacion": "Compatible en Y hasta 24 h; vigilar la emulsión si se suman más fármacos a la misma vía."
+  },
+  {
+   "a": "propofol",
+   "b": "dexmedetomidina",
+   "modo": "Y",
+   "veredicto": "compatible",
+   "recomendacion": "Compatible en Y hasta 24 h; vigilar la emulsión si se suman más fármacos a la misma vía."
+  },
+  {
+   "a": "propofol",
+   "b": "morfina",
+   "modo": "Y",
+   "veredicto": "compatible",
+   "recomendacion": "Compatible en Y hasta 24 h; vigilar la emulsión si se suman más fármacos a la misma vía."
+  },
+  {
+   "a": "propofol",
+   "b": "insulina",
+   "modo": "Y",
+   "veredicto": "compatible",
+   "recomendacion": "Compatible en Y hasta 24 h; vigilar la emulsión si se suman más fármacos a la misma vía."
+  },
+  {
+   "a": "propofol",
+   "b": "fentanilo",
+   "modo": "matraz",
+   "veredicto": "compatible",
+   "recomendacion": "Mezcla estable durante la infusión en el estudio; no hay estudio de solo dos fármacos."
+  },
+  {
+   "a": "propofol",
+   "b": "kcl",
+   "modo": "Y",
+   "veredicto": "compatible",
+   "recomendacion": "Compatible en Y durante 2 h con KCl 10 %."
+  },
+  {
+   "a": "propofol",
+   "b": "mgso4",
+   "modo": "Y",
+   "veredicto": "compatible",
+   "recomendacion": "Compatible en Y durante 2 h con sulfato de magnesio 10 %."
   }
  ],
  "solventes": [
