@@ -61,8 +61,14 @@ versión cuando la etiqueta exista.
 ## 4. Revisar y publicar la versión
 
 GitHub → **Releases** → el borrador `vX.Y.Z`. Revisa que estén los cuatro archivos (`.exe`, `.dmg`, `.AppImage`,
-`-web.zip`) y las notas (salen del `CHANGELOG.md`). Marca **Set as a pre-release** (es una candidata) y **Publish
-release**.
+`-web.zip`) y las notas (salen del `CHANGELOG.md`). Abre ese borrador con el lápiz (**Edit**), marca **Set as a
+pre-release** (es una candidata) y pulsa **Publish release**.
+
+> **No uses «Draft a new release».** Ese botón crea una versión aparte con la misma etiqueta, sin instaladores ni notas;
+> si se publica, GitHub ya no deja publicar el borrador con los instaladores («tag name has already been taken»). Así
+> quedaron la rc.3 y la rc.4: se corrigió subiendo los instaladores a la versión publicada, marcándola pre-release y
+> borrando el borrador. Espera a que la integración continua termine (unos 15 minutos después del `git push` de la
+> etiqueta) y publica el borrador que ella crea.
 
 Al publicar, Zenodo recibe el aviso, archiva el código fuente de la etiqueta y acuña el DOI. Aparece en
 [zenodo.org/account/settings/github](https://zenodo.org/account/settings/github) junto al repositorio, normalmente en
@@ -76,7 +82,8 @@ el del conjunto sirve para citar la obra como algo que evoluciona.
 
 - DOI del conjunto: **10.5281/zenodo.25159444**. Es el de la insignia del `README.md` y el campo `doi` de
   `CITATION.cff`, así que no cambia entre versiones.
-- DOI de cada versión: 1.0.0-rc.1 → 10.5281/zenodo.25159445. El de una versión no puede ir dentro de su propia
+- DOI de cada versión: 1.0.0-rc.1 → 10.5281/zenodo.25159445; 1.0.0-rc.3 → 10.5281/zenodo.25194451; 1.0.0-rc.4 →
+  10.5281/zenodo.25200376. El de una versión no puede ir dentro de su propia
   etiqueta, porque Zenodo lo acuña al publicarla: después de publicar, se agrega en `identifiers` de `CITATION.cff`
   con un commit en `main`.
 - La descripción del registro en Zenodo sale de `.zenodo.json` de la etiqueta. Si las cifras cambiaron, se corrigen en
