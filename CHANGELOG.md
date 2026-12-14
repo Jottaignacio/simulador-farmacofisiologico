@@ -1,5 +1,28 @@
 # Cambios
 
+## 1.0.0-rc.4 (candidata, 2026-12-14)
+
+**Huella del sello: `2beec62fc8bd`** (`SELLO.json`). **El motor de simulación no cambia** (su huella sigue siendo
+`8a2252be82ae`): ningún resultado numérico es distinto. Corrige los botones de la portada.
+
+### Portada: cada botón hace lo que anuncia
+
+En la rc.3 los tres botones de la portada cerraban la portada, pero dos de ellos no dejaban el simulador en el modo que
+nombraban: «Paciente libre» seguía mostrando el escenario de metadona, «Escenarios docentes» solo enfocaba la lista sin
+que se notara, y «Modo evaluación» sí lo activaba pero bajando hasta el final de la página, sin señal arriba.
+
+- **Paciente libre** ahora existe en el simulador: carga un adulto sano de referencia, sin fármacos ni antecedentes,
+  para armar un caso propio. Es también la primera opción de la lista de escenarios («Comenzar»), así que se puede
+  volver a él desde ahí.
+- **Escenarios docentes** lleva a la lista de escenarios, la resalta y la despliega.
+- **Modo evaluación** activa el modo y resalta su panel; pulsarlo con el modo ya activo no lo apaga.
+- **Jerarquía visual:** «Escenarios docentes» y «Paciente libre» son los dos accesos principales, grandes y con una línea
+  que dice qué hacen; «Modo evaluación» queda como un enlace pequeño debajo.
+- La lista de escenarios muestra siempre el escenario cargado.
+- **Batería nueva** `val/test_portada.js` (13 criterios): comprueba en un navegador que cada botón deja el simulador en el
+  estado que anuncia, la jerarquía de tamaños, que el logo reabre la portada, que «No mostrar la portada al abrir» se
+  recuerda y que en teléfono no hay barra horizontal.
+
 ## 1.0.0-rc.3 (candidata, 2026-12-14)
 
 **Huella del sello: `1f161cdf1b1a`** (`SELLO.json`). **El motor de simulación es el mismo de la 1.0.0-rc.1** (su huella,

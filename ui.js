@@ -1,6 +1,6 @@
 /* ===================== INTERFAZ ===================== */
 // Versión de la distribución. La app de escritorio la entrega desde package.json; la página publicada usa esta.
-const APP_VER = (typeof window !== 'undefined' && window.sfhDesktop && window.sfhDesktop.version) || '1.0.0-rc.3';
+const APP_VER = (typeof window !== 'undefined' && window.sfhDesktop && window.sfhDesktop.version) || '1.0.0-rc.4';
 // Almacenamiento de los registros del modo evaluación. En la app de escritorio van a un archivo JSON en la carpeta de
 // datos del usuario (sobrevive a reinstalar y se puede respaldar desde el menú); en el navegador, a localStorage.
 const STORE = (typeof window !== 'undefined' && window.sfhDesktop && window.sfhDesktop.store) || null;
@@ -2123,6 +2123,17 @@ function loadPreset(i) {
   if (p.pkpd) S.pkpd = { id: p.pkpd.id, mic: p.pkpd.mic, tgt: DB[p.pkpd.id].pkpd.tgt, pta: null };
   if (p.tdm) { S.tdm.id = p.tdm.id; S.tdm.by[p.tdm.id] = { obs: p.tdm.obs.map(([t, c]) => ({ t, c })), fit: null, hid: null, rec: null }; }
   S.H = p.H; S.t = p.t; S.sel = null; S.dist = 'all';
+  $('#preset').value = String(i);   // la lista muestra siempre el escenario cargado (su primera opción es «Paciente libre»)
+  obesSync('cond'); syncPatient(); renderLib(); recompute();
+}
+// «Paciente libre»: un adulto sano de referencia, sin fármacos ni antecedentes, para que el estudiante arme su propio caso.
+// Deja todo como lo deja loadPreset al cargar un escenario, pero vacío; la lista de escenarios muestra esta opción.
+function loadLibre() {
+  S.reg = []; S.uid = 1; S.pt = DEFPT(); S.pt.ecc = DEFECC();
+  S.tdm = { id: null, by: {} }; S.pop = null; S.pkpd = null;
+  if (S.ev) { S.ev = null; if (S.evalOn) { S.evalOn = false; $('#evalbtn').setAttribute('aria-pressed', false); $('#evalp').hidden = true; } }
+  S.H = 24; S.t = 0; S.sel = null; S.dist = 'all';
+  $('#preset').value = '-1';
   obesSync('cond'); syncPatient(); renderLib(); recompute();
 }
 /* ---------- paciente ---------- */
@@ -2264,7 +2275,7 @@ function init() {
     if (!porTema[g]) { porTema[g] = { g, items: [] }; grupos.push(porTema[g]); }
     porTema[g].items.push([i, p.n]);
   });
-  $('#preset').innerHTML = grupos.map(o =>
+  $('#preset').innerHTML = '<optgroup label="Comenzar"><option value="-1">Paciente libre: adulto sano, sin fármacos</option></optgroup>' + grupos.map(o =>
     `<optgroup label="${esc(o.g)}">${o.items.map(([i, n]) => `<option value="${i}">${esc(n)}</option>`).join('')}</optgroup>`).join('');
   $('#layers').innerHTML = LAYERS.map(([k, n]) => `<button type="button" class="chip" data-l="${k}" aria-pressed="${!!S.layers[k]}">${n}</button>`).join('');
   renderAnatBar();
@@ -2352,7 +2363,7 @@ function init() {
     catch (err) { $('#calmode').value = CAL ? (CAL === CAL_DEMO ? 'demo' : 'file') : 'lit'; const cn = $('#calnote'); cn.hidden = false; cn.textContent = 'No se pudo leer el archivo de coeficientes: ' + err.message; }
     e.target.value = '';
   });
-  $('#preset').addEventListener('change', e => loadPreset(+e.target.value));
+  $('#preset').addEventListener('change', e => { const v = +e.target.value; if (v < 0) loadLibre(); else loadPreset(v); });
   $('#q').addEventListener('input', e => { S.q = e.target.value; renderLib(); });
   $('#grp').addEventListener('click', e => { const b = e.target.closest('[data-g]'); if (b) { S.grp = b.dataset.g; renderLib(); } });
   $('#lib').addEventListener('click', e => { const b = e.target.closest('.drug'); if (b && b.getAttribute('aria-disabled') !== 'true') addDrug(b.dataset.id); });
@@ -2391,8 +2402,17 @@ function init() {
     pt.addEventListener('click', ev => {
       const b = ev.target.closest('[data-portada]'); if (!b) return;
       portada(false);
-      if (b.dataset.portada === 'escenarios') $('#preset').focus();
-      else if (b.dataset.portada === 'evaluacion' && $('#evalbtn').getAttribute('aria-pressed') !== 'true') $('#evalbtn').click();
+      const resalta = el => { el.classList.remove('resalta'); void el.offsetWidth; el.classList.add('resalta'); setTimeout(() => el.classList.remove('resalta'), 1700); };
+      if (b.dataset.portada === 'escenarios') {
+        // lleva a la lista de escenarios y la despliega (showPicker existe en Chromium y Electron; si no, queda enfocada y resaltada)
+        const sel = $('#preset'); sel.scrollIntoView({ block: 'center' }); sel.focus(); resalta(sel);
+        try { sel.showPicker(); } catch (e) { /* sin showPicker: basta el foco y el resalte */ }
+      } else if (b.dataset.portada === 'libre') {
+        loadLibre(); window.scrollTo(0, 0); resalta($('#preset'));
+      } else if (b.dataset.portada === 'evaluacion') {
+        if ($('#evalbtn').getAttribute('aria-pressed') !== 'true') $('#evalbtn').click();
+        resalta($('#evalp'));
+      }
     });
     portada(!stGet(PORTK));
   }

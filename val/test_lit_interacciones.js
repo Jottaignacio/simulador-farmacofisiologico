@@ -111,7 +111,7 @@ for (const k of [...inh, ...ind]) {
   crit('CYP2D6 metabolizador lento → desipramina (cociente de AUC)', aPM / aNM, 8,
     'Ficha FDA de desipramina, sección de interacciones: el metabolizador lento llega a 8 veces el AUC del tricíclico', false); }
 
-const out = { version: '1.0.0-rc.3', fecha: new Date().toISOString().slice(0, 10), inhibidores: inh, inductores: ind, criterios: n, noConformes: bad, filas };
+const out = { version: '1.0.0-rc.4', fecha: new Date().toISOString().slice(0, 10), inhibidores: inh, inductores: ind, criterios: n, noConformes: bad, filas };
 fs.writeFileSync(path.join(__dirname, 'interacciones_contraste.json'), JSON.stringify(out, null, 1));
 console.log(`${n - bad}/${n} dentro de lo esperado · ${filas.filter(f => f.tipo === 'pendiente').length} pendientes documentados · RESULTADO: ${bad ? 'FALLA' : 'aprobada'}`);
 process.exit(bad ? 1 : 0);
