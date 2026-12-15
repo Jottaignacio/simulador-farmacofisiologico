@@ -6,10 +6,27 @@
   "B": "metaanálisis o estudio primario",
   "C": "fuente terciaria, serie de casos o estudio antiguo"
  },
- "tipos_validos": ["PK", "PD", "PK+PD"],
- "conductas_validas": ["separar", "ajustar", "evitar", "vigilar"],
- "gravedades_validas": ["mayor", "moderada", "menor"],
- "vias_validas": ["enteral", "EV", "cualquiera"],
+ "tipos_validos": [
+  "PK",
+  "PD",
+  "PK+PD"
+ ],
+ "conductas_validas": [
+  "separar",
+  "ajustar",
+  "evitar",
+  "vigilar"
+ ],
+ "gravedades_validas": [
+  "mayor",
+  "moderada",
+  "menor"
+ ],
+ "vias_validas": [
+  "enteral",
+  "EV",
+  "cualquiera"
+ ],
  "externos": [
   {
    "id": "cacarb",
@@ -26,7 +43,10 @@
    "mecanismo": "el carbonato de calcio forma un quelato insoluble con la levotiroxina en el intestino",
    "efecto": "menor absorción de levotiroxina: riesgo de hipotiroidismo",
    "conducta": "separar",
-   "separar_h": { "antes": 4, "despues": 4 },
+   "separar_h": {
+    "antes": 4,
+    "despues": 4
+   },
    "gravedad": "moderada",
    "recomendacion": "Separar la levotiroxina al menos 4 h del carbonato de calcio.",
    "fuente": "Ficha FDA de levotiroxina (Tirosint), sección 7.1, tabla 2; DailyMed setid 7a7ade79-0165-4e31-b84e-667416c00c7e",
@@ -264,9 +284,9 @@
    "via": "cualquiera",
    "mecanismo": "efecto antiagregante o antitrombótico aditivo",
    "efecto": "más riesgo de sangrado",
-   "conducta": "evitar",
+   "conducta": "vigilar",
    "gravedad": "mayor",
-   "recomendacion": "Siempre que sea posible, suspender el otro fármaco antes de iniciar la enoxaparina; si la combinación es imprescindible, hacer un seguimiento clínico y de laboratorio estrecho.",
+   "recomendacion": "Vigilar sangrado con seguimiento clínico y de laboratorio estrecho. Excepción: en angina inestable e IAM sin onda Q la ficha indica enoxaparina junto con aspirina. Fuera de esa indicación, suspender la aspirina antes de iniciar la enoxaparina siempre que sea posible.",
    "fuente": "Ficha FDA de enoxaparina (Lovenox), sección 7; DailyMed setid 5017a927-2a24-4f27-89f9-27c805bf7d59",
    "nivel": "A",
    "revisado": "2026-12"
