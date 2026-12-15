@@ -5497,6 +5497,1736 @@
    "nivel": "A",
    "verificado": true,
    "nota": "Medias ± DE: Cmax 0,30 ± 0,09; Tmax 1,0 ± 0,4 h; AUC 2,29 ± 0,69. Dosis de tenofovir disoproxilo fumarato; la biodisponibilidad en ayunas es 25 % y con 3 mg/kg ev el Vss fue 1,2 ± 0,4 L/kg."
+  },
+  {
+   "id": "midazolam",
+   "dosis": 7.5,
+   "unidad_dosis": "mg",
+   "via": "im",
+   "regimen": "dosis única",
+   "poblacion": "adultos sanos",
+   "n": 17,
+   "metricas": {
+    "cmax": {
+     "valor": 90,
+     "unidad": "ng/mL"
+    },
+    "tmax": {
+     "valor": 0.5,
+     "unidad": "h"
+    },
+    "t12": {
+     "valor": 3,
+     "unidad": "h"
+    },
+    "vd": {
+     "valor": [
+      1.0,
+      3.1
+     ],
+     "unidad": "L/kg",
+     "tipo": "Vd"
+    },
+    "cl": {
+     "valor": [
+      0.25,
+      0.54
+     ],
+     "unidad": "L/h/kg"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Midazolam Injection",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "3c2fd6ee-4ede-4ee4-8c05-34c93598f381",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3c2fd6ee-4ede-4ee4-8c05-34c93598f381",
+    "seccion": "CLINICAL PHARMACOLOGY"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Cmax 90 ng/mL (CV 20 %) y Tmax 0,5 h (CV 50 %); biodisponibilidad im mayor del 90 %. La t½ media de unas 3 h, el volumen y el aclaramiento vienen de seis estudios de dosis única en adultos sanos (t½ 1,8–6,4 h), no de esta dosis. El metabolito 1-hidroxi llega a 8 ng/mL a la hora."
+  },
+  {
+   "id": "midazolam",
+   "dosis": 7.5,
+   "unidad_dosis": "mg",
+   "via": "ev",
+   "regimen": "dosis única",
+   "poblacion": "adultos sanos",
+   "n": 17,
+   "metricas": {
+    "t12": {
+     "valor": 3,
+     "unidad": "h"
+    },
+    "vd": {
+     "valor": [
+      1.0,
+      3.1
+     ],
+     "unidad": "L/kg",
+     "tipo": "Vd"
+    },
+    "cl": {
+     "valor": [
+      0.25,
+      0.54
+     ],
+     "unidad": "L/h/kg"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Midazolam Injection",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "3c2fd6ee-4ede-4ee4-8c05-34c93598f381",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3c2fd6ee-4ede-4ee4-8c05-34c93598f381",
+    "seccion": "CLINICAL PHARMACOLOGY"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Por vía ev el Cmax del midazolam y de su metabolito 1-hidroxi es alrededor del doble que por vía im, pero la ficha no da su valor. Las cinéticas son lineales entre 0,15 y 0,30 mg/kg y el aclaramiento baja un 30 % con 0,45 y 0,6 mg/kg."
+  },
+  {
+   "id": "diazepam",
+   "dosis": null,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "dosis única en ayunas",
+   "poblacion": "varones jóvenes sanos",
+   "n": null,
+   "metricas": {
+    "tmax": {
+     "valor": 1.25,
+     "unidad": "h"
+    },
+    "t12": {
+     "valor": 48,
+     "unidad": "h"
+    },
+    "vd": {
+     "valor": [
+      0.8,
+      1.0
+     ],
+     "unidad": "L/kg",
+     "tipo": "Vss"
+    },
+    "cl": {
+     "valor": 0.0018,
+     "unidad": "L/min"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Valium (diazepam)",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "554baee5-b171-4452-a50a-41a0946f956c",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=554baee5-b171-4452-a50a-41a0946f956c",
+    "seccion": "CLINICAL PHARMACOLOGY"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Se absorbe más del 90 %. El pico medio llega a 1–1,5 h (rango 0,25–2,5 h); aquí va 1,25 h, el valor que la ficha da en ayunas. La t½ terminal es «de hasta 48 h» y el aclaramiento 20–30 mL/min en adultos jóvenes; aquí va como 0,0018 L/min, el punto medio de ese rango. La fase inicial de distribución dura cerca de 1 h."
+  },
+  {
+   "id": "diazepam",
+   "dosis": null,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "dosis única con comida grasa",
+   "poblacion": "varones jóvenes sanos",
+   "n": null,
+   "metricas": {
+    "tmax": {
+     "valor": 2.5,
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Valium (diazepam)",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "554baee5-b171-4452-a50a-41a0946f956c",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=554baee5-b171-4452-a50a-41a0946f956c",
+    "seccion": "CLINICAL PHARMACOLOGY"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Con comida el Cmax baja un 20 % y el AUC un 27 % (rango 15–50 %), y la demora hasta empezar a absorberse pasa de 15 a 45 min. La ficha no da el valor absoluto del Cmax."
+  },
+  {
+   "id": "diazepam",
+   "analito": "N-desmetildiazepam",
+   "dosis": null,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "dosis única",
+   "poblacion": "adultos (sin detalle)",
+   "n": null,
+   "metricas": {
+    "t12": {
+     "valor": 100,
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Valium (diazepam)",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "554baee5-b171-4452-a50a-41a0946f956c",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=554baee5-b171-4452-a50a-41a0946f956c",
+    "seccion": "CLINICAL PHARMACOLOGY"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "La ficha da una t½ terminal «de hasta 100 h» para este metabolito activo."
+  },
+  {
+   "id": "diazepam",
+   "dosis": null,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "dosis única",
+   "poblacion": "niños de 3 a 8 años",
+   "n": null,
+   "metricas": {
+    "t12": {
+     "valor": 18,
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Valium (diazepam)",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "554baee5-b171-4452-a50a-41a0946f956c",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=554baee5-b171-4452-a50a-41a0946f956c",
+    "seccion": "CLINICAL PHARMACOLOGY"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Media publicada que la ficha cita."
+  },
+  {
+   "id": "diazepam",
+   "dosis": null,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "dosis única",
+   "poblacion": "recién nacidos a término",
+   "n": null,
+   "metricas": {
+    "t12": {
+     "valor": 30,
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Valium (diazepam)",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "554baee5-b171-4452-a50a-41a0946f956c",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=554baee5-b171-4452-a50a-41a0946f956c",
+    "seccion": "CLINICAL PHARMACOLOGY"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "La ficha da t½ «en torno a 30 h»."
+  },
+  {
+   "id": "diazepam",
+   "dosis": null,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "dosis única",
+   "poblacion": "prematuros de 28 a 34 semanas, 8 a 81 días de vida",
+   "n": null,
+   "metricas": {
+    "t12": {
+     "valor": 54,
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Valium (diazepam)",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "554baee5-b171-4452-a50a-41a0946f956c",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=554baee5-b171-4452-a50a-41a0946f956c",
+    "seccion": "CLINICAL PHARMACOLOGY"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Media más larga que la de los nacidos a término."
+  },
+  {
+   "id": "diazepam",
+   "dosis": null,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "dosis única",
+   "poblacion": "adultos de 20 años",
+   "n": null,
+   "metricas": {
+    "t12": {
+     "valor": 20,
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Valium (diazepam)",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "554baee5-b171-4452-a50a-41a0946f956c",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=554baee5-b171-4452-a50a-41a0946f956c",
+    "seccion": "CLINICAL PHARMACOLOGY"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "La t½ sube alrededor de 1 h por año de edad desde las 20 h a los 20 años, por aumento del volumen de distribución y caída del aclaramiento."
+  },
+  {
+   "id": "diazepam",
+   "dosis": null,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "dosis única",
+   "poblacion": "fibrosis hepática",
+   "n": null,
+   "metricas": {
+    "t12": {
+     "valor": 90,
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Valium (diazepam)",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "554baee5-b171-4452-a50a-41a0946f956c",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=554baee5-b171-4452-a50a-41a0946f956c",
+    "seccion": "CLINICAL PHARMACOLOGY"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Media 90 h (rango 66–104)."
+  },
+  {
+   "id": "diazepam",
+   "dosis": null,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "dosis única",
+   "poblacion": "hepatitis crónica activa",
+   "n": null,
+   "metricas": {
+    "t12": {
+     "valor": 60,
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Valium (diazepam)",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "554baee5-b171-4452-a50a-41a0946f956c",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=554baee5-b171-4452-a50a-41a0946f956c",
+    "seccion": "CLINICAL PHARMACOLOGY"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Media 60 h (rango 26–76); el aclaramiento cae casi a la mitad."
+  },
+  {
+   "id": "diazepam",
+   "dosis": null,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "dosis única",
+   "poblacion": "hepatitis vírica aguda",
+   "n": null,
+   "metricas": {
+    "t12": {
+     "valor": 74,
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Valium (diazepam)",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "554baee5-b171-4452-a50a-41a0946f956c",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=554baee5-b171-4452-a50a-41a0946f956c",
+    "seccion": "CLINICAL PHARMACOLOGY"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Media 74 h (rango 49–129)."
+  },
+  {
+   "id": "propofol",
+   "dosis": null,
+   "unidad_dosis": "mg/kg",
+   "via": "infusión ev",
+   "regimen": "infusión de 10 días (sedación en UCI)",
+   "poblacion": "adultos sanos",
+   "n": null,
+   "metricas": {
+    "t12": {
+     "valor": [
+      24,
+      72
+     ],
+     "unidad": "h"
+    },
+    "vd": {
+     "valor": 60,
+     "unidad": "L/kg",
+     "tipo": "Vss"
+    },
+    "cl": {
+     "valor": [
+      1.6,
+      3.4
+     ],
+     "unidad": "L/min"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Propofol Injectable Emulsion",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "76ae0147-53ad-4192-a400-c5d1760123d0",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=76ae0147-53ad-4192-a400-c5d1760123d0",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "La ficha da una t½ terminal de 1 a 3 días tras una infusión de 10 días; aquí va en horas. El aclaramiento es 23–50 mL/kg/min (1,6–3,4 L/min en adultos de 70 kg) y el volumen en meseta «se acerca a 60 L/kg» con ese mismo régimen. En infusiones cortas la caída de la concentración se debe en torno a la mitad a la distribución, no al aclaramiento."
+  },
+  {
+   "id": "propofol",
+   "dosis": null,
+   "unidad_dosis": "mg/kg",
+   "via": "ev",
+   "regimen": "bolo o infusión de 1 a 2 h",
+   "poblacion": "niños de 3 a 12 años",
+   "n": null,
+   "metricas": {
+    "cl": {
+     "valor": [
+      1.6,
+      3.4
+     ],
+     "unidad": "L/min"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Propofol Injectable Emulsion",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "76ae0147-53ad-4192-a400-c5d1760123d0",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=76ae0147-53ad-4192-a400-c5d1760123d0",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "La ficha dice que la distribución y el aclaramiento observados en estos niños fueron parecidos a los del adulto, sin dar cifras propias; el aclaramiento de esta fila es el del adulto. En personas mayores el volumen de distribución baja y el pico plasmático sube para el mismo bolo, tampoco con cifras. La cirrosis crónica y la insuficiencia renal crónica no cambian la cinética."
+  },
+  {
+   "id": "dexmedetomidina",
+   "dosis": null,
+   "unidad_dosis": "µg/kg/h",
+   "via": "infusión ev",
+   "regimen": "de 0,2 a 0,7 µg/kg/h hasta 24 h",
+   "poblacion": "adultos (sin detalle)",
+   "n": null,
+   "metricas": {
+    "t12": {
+     "valor": 2,
+     "unidad": "h"
+    },
+    "vd": {
+     "valor": 118,
+     "unidad": "L",
+     "tipo": "Vss"
+    },
+    "cl": {
+     "valor": 39,
+     "unidad": "L/h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Dexmedetomidine Hydrochloride in Sodium Chloride Injection",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "f307de7e-a9ab-4734-abb7-66b4e112bc51",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f307de7e-a9ab-4734-abb7-66b4e112bc51",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Parámetros generales de la ficha: t½ de distribución de unos 6 min y t½ terminal de unas 2 h. El peso medio asociado a ese aclaramiento es 72 kg. La cinética es lineal en ese rango de dosis."
+  },
+  {
+   "id": "dexmedetomidina",
+   "dosis": 0.17,
+   "unidad_dosis": "µg/kg/h",
+   "via": "infusión ev",
+   "regimen": "carga de 10 min y 12 h de mantenimiento",
+   "poblacion": "adultos (sin detalle)",
+   "n": null,
+   "metricas": {
+    "t12": {
+     "valor": 1.78,
+     "unidad": "h"
+    },
+    "vd": {
+     "valor": 88.7,
+     "unidad": "L",
+     "tipo": "Vss"
+    },
+    "cl": {
+     "valor": 46.3,
+     "unidad": "L/h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Dexmedetomidine Hydrochloride in Sodium Chloride Injection",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "f307de7e-a9ab-4734-abb7-66b4e112bc51",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f307de7e-a9ab-4734-abb7-66b4e112bc51",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Tabla 10, medias ± DE. La concentración media en meseta fue 0,27 ± 0,05 ng/mL; la ficha da esa concentración y no un Cmax."
+  },
+  {
+   "id": "dexmedetomidina",
+   "dosis": 0.17,
+   "unidad_dosis": "µg/kg/h",
+   "via": "infusión ev",
+   "regimen": "carga de 10 min y 24 h de mantenimiento",
+   "poblacion": "adultos (sin detalle)",
+   "n": null,
+   "metricas": {
+    "t12": {
+     "valor": 2.22,
+     "unidad": "h"
+    },
+    "vd": {
+     "valor": 102.4,
+     "unidad": "L",
+     "tipo": "Vss"
+    },
+    "cl": {
+     "valor": 43.1,
+     "unidad": "L/h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Dexmedetomidine Hydrochloride in Sodium Chloride Injection",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "f307de7e-a9ab-4734-abb7-66b4e112bc51",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f307de7e-a9ab-4734-abb7-66b4e112bc51",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Tabla 10, medias ± DE. La concentración media en meseta fue 0,27 ± 0,05 ng/mL; la ficha da esa concentración y no un Cmax."
+  },
+  {
+   "id": "dexmedetomidina",
+   "dosis": 0.33,
+   "unidad_dosis": "µg/kg/h",
+   "via": "infusión ev",
+   "regimen": "carga de 10 min y 24 h de mantenimiento",
+   "poblacion": "adultos (sin detalle)",
+   "n": null,
+   "metricas": {
+    "t12": {
+     "valor": 2.23,
+     "unidad": "h"
+    },
+    "vd": {
+     "valor": 93.6,
+     "unidad": "L",
+     "tipo": "Vss"
+    },
+    "cl": {
+     "valor": 35.3,
+     "unidad": "L/h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Dexmedetomidine Hydrochloride in Sodium Chloride Injection",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "f307de7e-a9ab-4734-abb7-66b4e112bc51",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f307de7e-a9ab-4734-abb7-66b4e112bc51",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Tabla 10, medias ± DE. La concentración media en meseta fue 0,67 ± 0,10 ng/mL; la ficha da esa concentración y no un Cmax."
+  },
+  {
+   "id": "dexmedetomidina",
+   "dosis": 0.7,
+   "unidad_dosis": "µg/kg/h",
+   "via": "infusión ev",
+   "regimen": "carga de 35 min y 24 h de mantenimiento",
+   "poblacion": "adultos (sin detalle)",
+   "n": null,
+   "metricas": {
+    "t12": {
+     "valor": 2.5,
+     "unidad": "h"
+    },
+    "vd": {
+     "valor": 99.6,
+     "unidad": "L",
+     "tipo": "Vss"
+    },
+    "cl": {
+     "valor": 36.5,
+     "unidad": "L/h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Dexmedetomidine Hydrochloride in Sodium Chloride Injection",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "f307de7e-a9ab-4734-abb7-66b4e112bc51",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f307de7e-a9ab-4734-abb7-66b4e112bc51",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Tabla 10, medias ± DE. La concentración media en meseta fue 1,37 ± 0,20 ng/mL; la ficha da esa concentración y no un Cmax."
+  },
+  {
+   "id": "ketamina",
+   "dosis": null,
+   "unidad_dosis": "mg/kg",
+   "via": "ev",
+   "regimen": "dosis única",
+   "poblacion": "adultos (sin detalle)",
+   "n": null,
+   "metricas": {
+    "t12": {
+     "valor": 0.21,
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Ketamine Hydrochloride Injection",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "64a483f2-eb08-4993-84ce-9d8ddc757f2c",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=64a483f2-eb08-4993-84ce-9d8ddc757f2c",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Fase alfa: la ficha da una t½ de 10 a 15 min, que dura unos 45 min y coincide con el efecto anestésico; aquí va el punto medio en horas. La sección leída no da Cmax, volumen ni aclaramiento."
+  },
+  {
+   "id": "ketamina",
+   "dosis": null,
+   "unidad_dosis": "mg/kg",
+   "via": "ev",
+   "regimen": "dosis única",
+   "poblacion": "adultos (sin detalle)",
+   "n": null,
+   "metricas": {
+    "t12": {
+     "valor": 2.5,
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Ketamine Hydrochloride Injection",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "64a483f2-eb08-4993-84ce-9d8ddc757f2c",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=64a483f2-eb08-4993-84ce-9d8ddc757f2c",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Fase beta: t½ de redistribución desde el sistema nervioso central hacia los tejidos periféricos, 2,5 h según la ficha. El metabolito activo norketamina es un tercio tan activo como la ketamina en animales."
+  },
+  {
+   "id": "sertralina",
+   "dosis": null,
+   "unidad_dosis": "mg/día",
+   "via": "oral",
+   "regimen": "de 50 a 200 mg al día durante 14 días",
+   "poblacion": "adultos (sin detalle)",
+   "n": null,
+   "metricas": {
+    "tmax": {
+     "valor": [
+      4.5,
+      8.4
+     ],
+     "unidad": "h"
+    },
+    "t12": {
+     "valor": 26,
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Sertraline Hydrochloride Tablets",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "205ecf52-8138-44a7-ad9a-b3aa7f4fa11a",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=205ecf52-8138-44a7-ad9a-b3aa7f4fa11a",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "La ficha da el rango de Tmax del pico medio y una t½ terminal media de unas 26 h, con acumulación de unas dos veces hasta la meseta, que llega en una semana. El Cmax y el AUC son proporcionales a la dosis entre 50 y 200 mg, pero la ficha no da sus valores."
+  },
+  {
+   "id": "sertralina",
+   "analito": "N-desmetilsertralina",
+   "dosis": null,
+   "unidad_dosis": "mg/día",
+   "via": "oral",
+   "regimen": "de 50 a 200 mg al día durante 14 días",
+   "poblacion": "adultos (sin detalle)",
+   "n": null,
+   "metricas": {
+    "t12": {
+     "valor": [
+      62,
+      104
+     ],
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Sertraline Hydrochloride Tablets",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "205ecf52-8138-44a7-ad9a-b3aa7f4fa11a",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=205ecf52-8138-44a7-ad9a-b3aa7f4fa11a",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Metabolito mucho menos activo que la sertralina. Su AUC, Cmax y Cmin suben de 5 a 9 veces entre el día 1 y el día 14."
+  },
+  {
+   "id": "escitalopram",
+   "dosis": 20,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "dosis única",
+   "poblacion": "adultos sanos",
+   "n": null,
+   "metricas": {
+    "tmax": {
+     "valor": 5,
+     "unidad": "h"
+    },
+    "t12": {
+     "valor": [
+      27,
+      32
+     ],
+     "unidad": "h"
+    },
+    "vd": {
+     "valor": 12,
+     "unidad": "L/kg",
+     "tipo": "Vd"
+    },
+    "cl": {
+     "valor": 600,
+     "unidad": "mL/min"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Escitalopram Oxalate Tablets",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "4a1d5ca0-4098-4588-a45e-cddc81fcd840",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4a1d5ca0-4098-4588-a45e-cddc81fcd840",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "El pico llega a unas 5 h y la comida no afecta la absorción. Ojo: el volumen de 12 L/kg y la biodisponibilidad del 80 % son del citalopram, porque la ficha dice que no hay datos propios del escitalopram. El aclaramiento oral es 600 mL/min, con un 7 % renal. En meseta la acumulación es de 2,2 a 2,5 veces."
+  },
+  {
+   "id": "fluoxetina",
+   "dosis": 40,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "dosis única",
+   "poblacion": "adultos (sin detalle)",
+   "n": null,
+   "metricas": {
+    "cmax": {
+     "valor": [
+      15,
+      55
+     ],
+     "unidad": "ng/mL"
+    },
+    "tmax": {
+     "valor": [
+      6,
+      8
+     ],
+     "unidad": "h"
+    },
+    "t12": {
+     "valor": [
+      24,
+      72
+     ],
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Fluoxetine Capsules",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "d1c768b5-64bb-4036-aa92-797b3a5f92eb",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d1c768b5-64bb-4036-aa92-797b3a5f92eb",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "La ficha da el pico como un rango, no como una media. La t½ es de 1 a 3 días tras dosis aguda; aquí va en horas. La comida puede retrasar la absorción 1 o 2 h sin cambiar la biodisponibilidad. La sección leída no da volumen de distribución."
+  },
+  {
+   "id": "fluoxetina",
+   "dosis": 40,
+   "unidad_dosis": "mg/día",
+   "via": "oral",
+   "regimen": "30 días",
+   "poblacion": "adultos (sin detalle)",
+   "n": null,
+   "metricas": {
+    "cmax": {
+     "valor": [
+      91,
+      302
+     ],
+     "unidad": "ng/mL"
+    },
+    "t12": {
+     "valor": [
+      96,
+      144
+     ],
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Fluoxetine Capsules",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "d1c768b5-64bb-4036-aa92-797b3a5f92eb",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d1c768b5-64bb-4036-aa92-797b3a5f92eb",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Concentraciones plasmáticas observadas tras 30 días, dadas como rango. La t½ es de 4 a 6 días con uso crónico; aquí va en horas. El metabolismo de la fluoxetina no es proporcional a la dosis, así que las concentraciones salen más altas que las que predice la dosis única."
+  },
+  {
+   "id": "fluoxetina",
+   "analito": "norfluoxetina",
+   "dosis": 40,
+   "unidad_dosis": "mg/día",
+   "via": "oral",
+   "regimen": "30 días",
+   "poblacion": "adultos (sin detalle)",
+   "n": null,
+   "metricas": {
+    "cmax": {
+     "valor": [
+      72,
+      258
+     ],
+     "unidad": "ng/mL"
+    },
+    "t12": {
+     "valor": [
+      96,
+      384
+     ],
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Fluoxetine Capsules",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "d1c768b5-64bb-4036-aa92-797b3a5f92eb",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d1c768b5-64bb-4036-aa92-797b3a5f92eb",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Metabolito activo con cinética lineal: t½ de 4 a 16 días tras dosis aguda y crónica, aquí en horas; la media fue 8,6 días con dosis única y 9,3 días con dosis repetida. La meseta se parece a lo visto a las 4 o 5 semanas."
+  },
+  {
+   "id": "fluoxetina",
+   "dosis": null,
+   "unidad_dosis": "mg/día",
+   "via": "oral",
+   "regimen": "dosis única",
+   "poblacion": "cirrosis hepática",
+   "n": null,
+   "metricas": {
+    "t12": {
+     "valor": 182,
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Fluoxetine Capsules",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "d1c768b5-64bb-4036-aa92-797b3a5f92eb",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d1c768b5-64bb-4036-aa92-797b3a5f92eb",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "La ficha da una t½ media de 7,6 días en cirrosis frente a 2 o 3 días sin hepatopatía; aquí va en horas. La norfluoxetina pasa de 7–9 días a unos 12."
+  },
+  {
+   "id": "amitriptilina",
+   "dosis": 50,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "dosis única",
+   "poblacion": "adultos (sin detalle)",
+   "n": null,
+   "metricas": {
+    "cmax": {
+     "valor": 30.95,
+     "unidad": "ng/mL"
+    },
+    "tmax": {
+     "valor": 3.89,
+     "unidad": "h"
+    },
+    "t12": {
+     "valor": 24.65,
+     "unidad": "h"
+    },
+    "vd": {
+     "valor": 16,
+     "unidad": "L/kg",
+     "tipo": "Vdβ (ev)"
+    },
+    "cl": {
+     "valor": 39.24,
+     "unidad": "L/h"
+    }
+   },
+   "fuente": {
+    "cita": "SmPC Reino Unido Amitriptyline 10 mg Film-Coated Tablets",
+    "tipo": "ficha EMA/MHRA (eMC)",
+    "url": "https://www.medicines.org.uk/emc/product/10849/smpc",
+    "seccion": "5.2 Pharmacokinetic properties"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Medias ± DE: Cmax 30,95 ± 9,61 ng/mL (rango 10,85–45,70); Tmax 3,89 ± 1,87 h (rango 1,93–7,98); t½β 24,65 ± 6,31 h (rango 16,49–40,36); aclaramiento sistémico 39,24 ± 10,18 L/h. El volumen tras dosis ev fue 1221 ± 280 L, es decir 16 ± 3 L/kg. La biodisponibilidad oral absoluta media es 53 %."
+  },
+  {
+   "id": "desipramina",
+   "dosis": 100,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "dosis única",
+   "poblacion": "voluntarios sanos caucásicos",
+   "n": 16,
+   "metricas": {
+    "cl": {
+     "valor": 123,
+     "unidad": "L/h"
+    }
+   },
+   "fuente": {
+    "cita": "Rudorfer MV y cols., Desipramine pharmacokinetics in Chinese and Caucasian volunteers, Br J Clin Pharmacol 1984;17:433-40",
+    "tipo": "estudio primario",
+    "pmid": "6721989",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/6721989/",
+    "seccion": "resumen"
+   },
+   "nivel": "B",
+   "verificado": true,
+   "nota": "Media ± DE 123 ± 57 L/h. El estudio no publica en el resumen el Cmax, el Tmax, la t½ ni el volumen; dice que la t½ y la unión a proteínas no difirieron entre los dos grupos. La ficha FDA de desipramina no trae farmacocinética cuantitativa."
+  },
+  {
+   "id": "desipramina",
+   "dosis": 100,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "dosis única",
+   "poblacion": "voluntarios sanos chinos",
+   "n": 14,
+   "metricas": {
+    "cl": {
+     "valor": 73.5,
+     "unidad": "L/h"
+    }
+   },
+   "fuente": {
+    "cita": "Rudorfer MV y cols., Desipramine pharmacokinetics in Chinese and Caucasian volunteers, Br J Clin Pharmacol 1984;17:433-40",
+    "tipo": "estudio primario",
+    "pmid": "6721989",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/6721989/",
+    "seccion": "resumen"
+   },
+   "nivel": "B",
+   "verificado": true,
+   "nota": "Media ± DE 73,5 ± 38,8 L/h, menor que en los caucásicos (p < 0,05). El aclaramiento se repartió en tres modos: 4 de 14 chinos por debajo de 33 L/h y 4 de 16 caucásicos por encima de 195 L/h. No correlacionó con el peso."
+  },
+  {
+   "id": "quetiapina",
+   "dosis": null,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "dosis repetida, en meseta",
+   "poblacion": "adultos (sin detalle)",
+   "n": null,
+   "metricas": {
+    "tmax": {
+     "valor": 1.5,
+     "unidad": "h"
+    },
+    "t12": {
+     "valor": 6,
+     "unidad": "h"
+    },
+    "vd": {
+     "valor": 10,
+     "unidad": "L/kg",
+     "tipo": "Vd/F"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Quetiapine Fumarate Tablets",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "620eece3-c870-a5fb-e063-6294a90a3a1e",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=620eece3-c870-a5fb-e063-6294a90a3a1e",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Volumen aparente 10 ± 4 L/kg y t½ terminal media de unas 6 h; la meseta llega en dos días. El comprimido tiene el 100 % de la biodisponibilidad de la solución y con comida el Cmax sube un 25 % y el AUC un 15 %. La ficha no da el Cmax."
+  },
+  {
+   "id": "quetiapina",
+   "dosis": null,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "dosis repetida, en meseta",
+   "poblacion": "niños y adolescentes de 10 a 17 años",
+   "n": null,
+   "metricas": {
+    "tmax": {
+     "valor": 1.5,
+     "unidad": "h"
+    },
+    "t12": {
+     "valor": 6,
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Quetiapine Fumarate Tablets",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "620eece3-c870-a5fb-e063-6294a90a3a1e",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=620eece3-c870-a5fb-e063-6294a90a3a1e",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Ajustados por dosis y peso, el AUC y el Cmax del fármaco original fueron un 41 % y un 39 % menores que en adultos, y los de la norquetiapina un 45 % y un 31 % mayores. La ficha da esas razones y no valores absolutos."
+  },
+  {
+   "id": "haloperidol",
+   "dosis": null,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "dosis repetida",
+   "poblacion": "adultos (sin detalle)",
+   "n": null,
+   "metricas": {
+    "tmax": {
+     "valor": [
+      2,
+      6
+     ],
+     "unidad": "h"
+    },
+    "t12": {
+     "valor": 24,
+     "unidad": "h"
+    },
+    "vd": {
+     "valor": [
+      8,
+      21
+     ],
+     "unidad": "L/kg",
+     "tipo": "Vd (ev)"
+    },
+    "cl": {
+     "valor": [
+      0.9,
+      1.5
+     ],
+     "unidad": "L/h/kg"
+    }
+   },
+   "fuente": {
+    "cita": "SmPC Reino Unido HALDOL 2 mg/ml oral solution",
+    "tipo": "ficha EMA/MHRA (eMC)",
+    "url": "https://www.medicines.org.uk/emc/product/15252/smpc",
+    "seccion": "5.2 Pharmacokinetic properties"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Biodisponibilidad media 60–70 % y meseta en una semana. La t½ terminal media es 24 h (rango de medias 15–37). La variabilidad entre personas es alta: el 44 % en el aclaramiento según un análisis poblacional en esquizofrenia, y baja en los metabolizadores lentos de CYP2D6. La ficha no da el Cmax."
+  },
+  {
+   "id": "psilocibina",
+   "analito": "psilocina no conjugada",
+   "dosis": 15,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "dosis única",
+   "poblacion": "adultos sanos",
+   "n": 28,
+   "metricas": {
+    "cmax": {
+     "valor": 11,
+     "unidad": "ng/mL"
+    },
+    "tmax": {
+     "valor": 2,
+     "unidad": "h"
+    },
+    "t12": {
+     "valor": 1.8,
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "Holze F y cols., Pharmacokinetics and pharmacodynamics of oral psilocybin administration in healthy participants, Clin Pharmacol Ther 2023;113:822-31",
+    "tipo": "estudio primario",
+    "pmid": "36507738",
+    "doi": "10.1002/cpt.2821",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/36507738/",
+    "seccion": "resumen"
+   },
+   "nivel": "B",
+   "verificado": true,
+   "nota": "Medias con IC 95 %: Cmax 10–13 ng/mL y t½ 1,7–2,0 h. El pico llegó a las 2 h de media y la cinética fue proporcional a la dosis. El efecto subjetivo duró 5,5–6,4 h y el peso corporal no cambió la farmacocinética. Se mide psilocina, el metabolito activo, no psilocibina."
+  },
+  {
+   "id": "psilocibina",
+   "analito": "psilocina no conjugada",
+   "dosis": 25,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "dosis única",
+   "poblacion": "adultos sanos",
+   "n": 23,
+   "metricas": {
+    "cmax": {
+     "valor": 17,
+     "unidad": "ng/mL"
+    },
+    "tmax": {
+     "valor": 2,
+     "unidad": "h"
+    },
+    "t12": {
+     "valor": 1.4,
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "Holze F y cols., Pharmacokinetics and pharmacodynamics of oral psilocybin administration in healthy participants, Clin Pharmacol Ther 2023;113:822-31",
+    "tipo": "estudio primario",
+    "pmid": "36507738",
+    "doi": "10.1002/cpt.2821",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/36507738/",
+    "seccion": "resumen"
+   },
+   "nivel": "B",
+   "verificado": true,
+   "nota": "Medias con IC 95 %: Cmax 16–19 ng/mL y t½ 1,2–1,7 h. El pico llegó a las 2 h de media y la cinética fue proporcional a la dosis. El efecto subjetivo duró 5,5–6,4 h y el peso corporal no cambió la farmacocinética. Se mide psilocina, el metabolito activo, no psilocibina."
+  },
+  {
+   "id": "psilocibina",
+   "analito": "psilocina no conjugada",
+   "dosis": 30,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "dosis única",
+   "poblacion": "adultos sanos",
+   "n": 28,
+   "metricas": {
+    "cmax": {
+     "valor": 21,
+     "unidad": "ng/mL"
+    },
+    "tmax": {
+     "valor": 2,
+     "unidad": "h"
+    },
+    "t12": {
+     "valor": 1.8,
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "Holze F y cols., Pharmacokinetics and pharmacodynamics of oral psilocybin administration in healthy participants, Clin Pharmacol Ther 2023;113:822-31",
+    "tipo": "estudio primario",
+    "pmid": "36507738",
+    "doi": "10.1002/cpt.2821",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/36507738/",
+    "seccion": "resumen"
+   },
+   "nivel": "B",
+   "verificado": true,
+   "nota": "Medias con IC 95 %: Cmax 19–24 ng/mL y t½ 1,6–1,9 h. El pico llegó a las 2 h de media y la cinética fue proporcional a la dosis. El efecto subjetivo duró 5,5–6,4 h y el peso corporal no cambió la farmacocinética. Se mide psilocina, el metabolito activo, no psilocibina."
+  },
+  {
+   "id": "fenitoina",
+   "dosis": 300,
+   "unidad_dosis": "mg/día",
+   "via": "oral",
+   "regimen": "dosis repetida",
+   "poblacion": "adultos (sin detalle)",
+   "n": null,
+   "metricas": {
+    "tmax": {
+     "valor": [
+      4,
+      12
+     ],
+     "unidad": "h"
+    },
+    "t12": {
+     "valor": 22,
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Extended Phenytoin Sodium Capsules",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "618272bb-eda8-8f65-e063-6394a90a9beb",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=618272bb-eda8-8f65-e063-6394a90a9beb",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "t½ media 22 h, con rango de 7 a 42 h. La meseta tarda 7 a 10 días. La hidroxilación hepática se satura, así que subir la dosis un 10 % puede disparar la concentración; la ficha no da Cmax ni volumen de distribución."
+  },
+  {
+   "id": "fenitoina",
+   "dosis": 300,
+   "unidad_dosis": "mg/día",
+   "via": "oral",
+   "regimen": "dosis repetida",
+   "poblacion": "adultos mayores de 70 años",
+   "n": null,
+   "metricas": {
+    "tmax": {
+     "valor": [
+      4,
+      12
+     ],
+     "unidad": "h"
+    },
+    "t12": {
+     "valor": 22,
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Extended Phenytoin Sodium Capsules",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "618272bb-eda8-8f65-e063-6394a90a9beb",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=618272bb-eda8-8f65-e063-6394a90a9beb",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "El aclaramiento baja alrededor de un 20 % frente a los 20–30 años, sin que la ficha dé una t½ propia para este grupo; la de esta fila es la del adulto. En el embarazo el aclaramiento sube y llega a su máximo en el tercer trimestre."
+  },
+  {
+   "id": "lamotrigina",
+   "dosis": null,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "dosis única",
+   "poblacion": "adultos sanos sin otros fármacos",
+   "n": 179,
+   "metricas": {
+    "tmax": {
+     "valor": 2.2,
+     "unidad": "h"
+    },
+    "t12": {
+     "valor": 32.8,
+     "unidad": "h"
+    },
+    "vd": {
+     "valor": [
+      0.9,
+      1.3
+     ],
+     "unidad": "L/kg",
+     "tipo": "Vd/F"
+    },
+    "cl": {
+     "valor": 0.44,
+     "unidad": "mL/min/kg"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Lamotrigine Tablets",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "50fcf452-2d21-493e-a1dd-0c6ea9ac6184",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=50fcf452-2d21-493e-a1dd-0c6ea9ac6184",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Tabla 14, medias con el rango individual entre paréntesis en la ficha; los coeficientes de variación van del 20–40 % para la t½ y el aclaramiento y del 30–70 % para el Tmax. El volumen aparente, de 0,9 a 1,3 L/kg, es el mismo con dosis única y repetida y no depende de la dosis. La biodisponibilidad absoluta es 98 %. La ficha no da el Cmax."
+  },
+  {
+   "id": "lamotrigina",
+   "dosis": null,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "dosis repetida",
+   "poblacion": "adultos sanos sin otros fármacos",
+   "n": 36,
+   "metricas": {
+    "tmax": {
+     "valor": 1.7,
+     "unidad": "h"
+    },
+    "t12": {
+     "valor": 25.4,
+     "unidad": "h"
+    },
+    "vd": {
+     "valor": [
+      0.9,
+      1.3
+     ],
+     "unidad": "L/kg",
+     "tipo": "Vd/F"
+    },
+    "cl": {
+     "valor": 0.58,
+     "unidad": "mL/min/kg"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Lamotrigine Tablets",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "50fcf452-2d21-493e-a1dd-0c6ea9ac6184",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=50fcf452-2d21-493e-a1dd-0c6ea9ac6184",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Tabla 14, medias con el rango individual entre paréntesis en la ficha; los coeficientes de variación van del 20–40 % para la t½ y el aclaramiento y del 30–70 % para el Tmax. El volumen aparente, de 0,9 a 1,3 L/kg, es el mismo con dosis única y repetida y no depende de la dosis. La biodisponibilidad absoluta es 98 %. La ficha no da el Cmax."
+  },
+  {
+   "id": "lamotrigina",
+   "dosis": null,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "dosis única",
+   "poblacion": "adultos sanos con valproato",
+   "n": 6,
+   "metricas": {
+    "tmax": {
+     "valor": 1.8,
+     "unidad": "h"
+    },
+    "t12": {
+     "valor": 48.3,
+     "unidad": "h"
+    },
+    "vd": {
+     "valor": [
+      0.9,
+      1.3
+     ],
+     "unidad": "L/kg",
+     "tipo": "Vd/F"
+    },
+    "cl": {
+     "valor": 0.3,
+     "unidad": "mL/min/kg"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Lamotrigine Tablets",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "50fcf452-2d21-493e-a1dd-0c6ea9ac6184",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=50fcf452-2d21-493e-a1dd-0c6ea9ac6184",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Tabla 14, medias con el rango individual entre paréntesis en la ficha; los coeficientes de variación van del 20–40 % para la t½ y el aclaramiento y del 30–70 % para el Tmax. El volumen aparente, de 0,9 a 1,3 L/kg, es el mismo con dosis única y repetida y no depende de la dosis. La biodisponibilidad absoluta es 98 %. La ficha no da el Cmax."
+  },
+  {
+   "id": "lamotrigina",
+   "dosis": null,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "dosis repetida",
+   "poblacion": "adultos sanos con valproato",
+   "n": 18,
+   "metricas": {
+    "tmax": {
+     "valor": 1.9,
+     "unidad": "h"
+    },
+    "t12": {
+     "valor": 70.3,
+     "unidad": "h"
+    },
+    "vd": {
+     "valor": [
+      0.9,
+      1.3
+     ],
+     "unidad": "L/kg",
+     "tipo": "Vd/F"
+    },
+    "cl": {
+     "valor": 0.18,
+     "unidad": "mL/min/kg"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Lamotrigine Tablets",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "50fcf452-2d21-493e-a1dd-0c6ea9ac6184",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=50fcf452-2d21-493e-a1dd-0c6ea9ac6184",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Tabla 14, medias con el rango individual entre paréntesis en la ficha; los coeficientes de variación van del 20–40 % para la t½ y el aclaramiento y del 30–70 % para el Tmax. El volumen aparente, de 0,9 a 1,3 L/kg, es el mismo con dosis única y repetida y no depende de la dosis. La biodisponibilidad absoluta es 98 %. La ficha no da el Cmax."
+  },
+  {
+   "id": "lamotrigina",
+   "dosis": null,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "dosis única",
+   "poblacion": "epilepsia, solo con valproato",
+   "n": 4,
+   "metricas": {
+    "tmax": {
+     "valor": 4.8,
+     "unidad": "h"
+    },
+    "t12": {
+     "valor": 58.8,
+     "unidad": "h"
+    },
+    "vd": {
+     "valor": [
+      0.9,
+      1.3
+     ],
+     "unidad": "L/kg",
+     "tipo": "Vd/F"
+    },
+    "cl": {
+     "valor": 0.28,
+     "unidad": "mL/min/kg"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Lamotrigine Tablets",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "50fcf452-2d21-493e-a1dd-0c6ea9ac6184",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=50fcf452-2d21-493e-a1dd-0c6ea9ac6184",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Tabla 14, medias con el rango individual entre paréntesis en la ficha; los coeficientes de variación van del 20–40 % para la t½ y el aclaramiento y del 30–70 % para el Tmax. El volumen aparente, de 0,9 a 1,3 L/kg, es el mismo con dosis única y repetida y no depende de la dosis. La biodisponibilidad absoluta es 98 %. La ficha no da el Cmax."
+  },
+  {
+   "id": "lamotrigina",
+   "dosis": null,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "dosis única",
+   "poblacion": "epilepsia, con inductores y valproato",
+   "n": 25,
+   "metricas": {
+    "tmax": {
+     "valor": 3.8,
+     "unidad": "h"
+    },
+    "t12": {
+     "valor": 27.2,
+     "unidad": "h"
+    },
+    "vd": {
+     "valor": [
+      0.9,
+      1.3
+     ],
+     "unidad": "L/kg",
+     "tipo": "Vd/F"
+    },
+    "cl": {
+     "valor": 0.53,
+     "unidad": "mL/min/kg"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Lamotrigine Tablets",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "50fcf452-2d21-493e-a1dd-0c6ea9ac6184",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=50fcf452-2d21-493e-a1dd-0c6ea9ac6184",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Tabla 14, medias con el rango individual entre paréntesis en la ficha; los coeficientes de variación van del 20–40 % para la t½ y el aclaramiento y del 30–70 % para el Tmax. El volumen aparente, de 0,9 a 1,3 L/kg, es el mismo con dosis única y repetida y no depende de la dosis. La biodisponibilidad absoluta es 98 %. La ficha no da el Cmax."
+  },
+  {
+   "id": "lamotrigina",
+   "dosis": null,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "dosis única",
+   "poblacion": "epilepsia, con inductores (carbamazepina, fenitoína, fenobarbital o primidona)",
+   "n": 24,
+   "metricas": {
+    "tmax": {
+     "valor": 2.3,
+     "unidad": "h"
+    },
+    "t12": {
+     "valor": 14.4,
+     "unidad": "h"
+    },
+    "vd": {
+     "valor": [
+      0.9,
+      1.3
+     ],
+     "unidad": "L/kg",
+     "tipo": "Vd/F"
+    },
+    "cl": {
+     "valor": 1.1,
+     "unidad": "mL/min/kg"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Lamotrigine Tablets",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "50fcf452-2d21-493e-a1dd-0c6ea9ac6184",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=50fcf452-2d21-493e-a1dd-0c6ea9ac6184",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Tabla 14, medias con el rango individual entre paréntesis en la ficha; los coeficientes de variación van del 20–40 % para la t½ y el aclaramiento y del 30–70 % para el Tmax. El volumen aparente, de 0,9 a 1,3 L/kg, es el mismo con dosis única y repetida y no depende de la dosis. La biodisponibilidad absoluta es 98 %. La ficha no da el Cmax."
+  },
+  {
+   "id": "lamotrigina",
+   "dosis": null,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "dosis repetida",
+   "poblacion": "epilepsia, con inductores (carbamazepina, fenitoína, fenobarbital o primidona)",
+   "n": 17,
+   "metricas": {
+    "tmax": {
+     "valor": 2.0,
+     "unidad": "h"
+    },
+    "t12": {
+     "valor": 12.6,
+     "unidad": "h"
+    },
+    "vd": {
+     "valor": [
+      0.9,
+      1.3
+     ],
+     "unidad": "L/kg",
+     "tipo": "Vd/F"
+    },
+    "cl": {
+     "valor": 1.21,
+     "unidad": "mL/min/kg"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Lamotrigine Tablets",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "50fcf452-2d21-493e-a1dd-0c6ea9ac6184",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=50fcf452-2d21-493e-a1dd-0c6ea9ac6184",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Tabla 14, medias con el rango individual entre paréntesis en la ficha; los coeficientes de variación van del 20–40 % para la t½ y el aclaramiento y del 30–70 % para el Tmax. El volumen aparente, de 0,9 a 1,3 L/kg, es el mismo con dosis única y repetida y no depende de la dosis. La biodisponibilidad absoluta es 98 %. La ficha no da el Cmax."
+  },
+  {
+   "id": "valproato",
+   "dosis": null,
+   "unidad_dosis": "mg",
+   "via": "oral (comprimido) en ayunas",
+   "regimen": "de 250 a 1000 mg, monoterapia",
+   "poblacion": "adultos (sin detalle)",
+   "n": null,
+   "metricas": {
+    "tmax": {
+     "valor": 4,
+     "unidad": "h"
+    },
+    "t12": {
+     "valor": [
+      9,
+      16
+     ],
+     "unidad": "h"
+    },
+    "vd": {
+     "valor": 11,
+     "unidad": "L/1,73 m²",
+     "tipo": "Vd del valproato total"
+    },
+    "cl": {
+     "valor": 0.56,
+     "unidad": "L/h/1,73 m²"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Divalproex Sodium Delayed-Release Tablets",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "a999f402-be1d-4153-b743-cfdb95ed1562",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a999f402-be1d-4153-b743-cfdb95ed1562",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Con comida el Tmax del comprimido pasa de 4 a 8 h y el de las cápsulas de microgránulos de 3,3 a 4,8 h. Para el valproato libre la ficha da un aclaramiento de 4,6 L/h/1,73 m² y un volumen de 92 L/1,73 m². La unión a proteínas depende de la concentración, así que la relación entre dosis y concentración total no es lineal; la ficha no da Cmax."
+  },
+  {
+   "id": "valproato",
+   "dosis": null,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "dosis repetida",
+   "poblacion": "recién nacidos de menos de 10 días",
+   "n": null,
+   "metricas": {
+    "t12": {
+     "valor": [
+      10,
+      67
+     ],
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Divalproex Sodium Delayed-Release Tablets",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "a999f402-be1d-4153-b743-cfdb95ed1562",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a999f402-be1d-4153-b743-cfdb95ed1562",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Rango publicado frente a 7–13 h en mayores de 2 meses. El aclaramiento es menor y el volumen mayor, en parte por menor unión a proteínas."
+  },
+  {
+   "id": "valproato",
+   "dosis": null,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "dosis repetida",
+   "poblacion": "niños mayores de 2 meses",
+   "n": null,
+   "metricas": {
+    "t12": {
+     "valor": [
+      7,
+      13
+     ],
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Divalproex Sodium Delayed-Release Tablets",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "a999f402-be1d-4153-b743-cfdb95ed1562",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a999f402-be1d-4153-b743-cfdb95ed1562",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Entre 3 meses y 10 años el aclaramiento por kilo es un 50 % mayor que en el adulto; pasados los 10 años los parámetros se parecen a los del adulto."
+  },
+  {
+   "id": "valproato",
+   "dosis": null,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "dosis repetida",
+   "poblacion": "adultos mayores de 68 a 89 años",
+   "n": null,
+   "metricas": {
+    "t12": {
+     "valor": [
+      9,
+      16
+     ],
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Divalproex Sodium Delayed-Release Tablets",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "a999f402-be1d-4153-b743-cfdb95ed1562",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a999f402-be1d-4153-b743-cfdb95ed1562",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "El aclaramiento intrínseco baja un 39 % y la fracción libre sube un 44 % frente a adultos de 22 a 26 años. La ficha no da una t½ propia para este grupo; la de esta fila es la del adulto."
+  },
+  {
+   "id": "valproato",
+   "dosis": null,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "dosis repetida",
+   "poblacion": "cirrosis hepática",
+   "n": null,
+   "metricas": {
+    "t12": {
+     "valor": 18,
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Divalproex Sodium Delayed-Release Tablets",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "a999f402-be1d-4153-b743-cfdb95ed1562",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a999f402-be1d-4153-b743-cfdb95ed1562",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "En ese estudio el aclaramiento del valproato libre bajó un 50 % en 7 personas con cirrosis y un 16 % en 4 con hepatitis aguda, y la t½ pasó de 12 a 18 h."
   }
  ]
 }
