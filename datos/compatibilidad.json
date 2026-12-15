@@ -660,6 +660,189 @@
    "nota": "precipitado o turbidez"
   },
   {
+   "a": "hidroxocob",
+   "b": "diazepam",
+   "modo": "linea",
+   "solvente": "no_informado",
+   "concA": null,
+   "concB": null,
+   "unidadB": "mg/mL",
+   "resultado": "incompatible",
+   "metodo": "declaración del fabricante: mezcla con la solución reconstituida de hidroxocobalamina",
+   "fuente": "Ficha técnica Cyanokit 5 g (SmPC, Serb/Merck, eMC), sección 6.2 Incompatibilidades",
+   "nivel": "A",
+   "revisado": "2026-12",
+   "nota": "incompatibilidad física (formación de partículas); la ficha prohíbe administrarlos por la misma vía"
+  },
+  {
+   "a": "hidroxocob",
+   "b": "fentanilo",
+   "modo": "linea",
+   "solvente": "no_informado",
+   "concA": null,
+   "concB": null,
+   "unidadB": "mg/mL",
+   "resultado": "incompatible",
+   "metodo": "declaración del fabricante: mezcla con la solución reconstituida de hidroxocobalamina",
+   "fuente": "Ficha técnica Cyanokit 5 g (SmPC, Serb/Merck, eMC), sección 6.2 Incompatibilidades",
+   "nivel": "A",
+   "revisado": "2026-12",
+   "nota": "incompatibilidad física (formación de partículas); la ficha prohíbe administrarlos por la misma vía"
+  },
+  {
+   "a": "hidroxocob",
+   "b": "fenitoina",
+   "modo": "linea",
+   "solvente": "no_informado",
+   "concA": null,
+   "concB": null,
+   "unidadB": "mg/mL",
+   "resultado": "incompatible",
+   "metodo": "declaración del fabricante: mezcla con la solución reconstituida de hidroxocobalamina",
+   "fuente": "Ficha técnica Cyanokit 5 g (SmPC, Serb/Merck, eMC), sección 6.2 Incompatibilidades",
+   "nivel": "A",
+   "revisado": "2026-12",
+   "nota": "incompatibilidad física (formación de partículas); la ficha prohíbe administrarlos por la misma vía"
+  },
+  {
+   "a": "hidroxocob",
+   "b": "propofol",
+   "modo": "linea",
+   "solvente": "no_informado",
+   "concA": null,
+   "concB": null,
+   "unidadB": "mg/mL",
+   "resultado": "incompatible",
+   "metodo": "declaración del fabricante: mezcla con la solución reconstituida de hidroxocobalamina",
+   "fuente": "Ficha técnica Cyanokit 5 g (SmPC, Serb/Merck, eMC), sección 6.2 Incompatibilidades",
+   "nivel": "A",
+   "revisado": "2026-12",
+   "nota": "incompatibilidad física (formación de partículas); la ficha prohíbe administrarlos por la misma vía"
+  },
+  {
+   "a": "hidroxocob",
+   "b": "adrenalina",
+   "modo": "linea",
+   "solvente": "no_informado",
+   "concA": null,
+   "concB": null,
+   "unidadB": "mg/mL",
+   "resultado": "incompatible",
+   "metodo": "declaración del fabricante: mezcla con la solución reconstituida de hidroxocobalamina",
+   "fuente": "Ficha técnica Cyanokit 5 g (SmPC, Serb/Merck, eMC), sección 6.2 Incompatibilidades",
+   "nivel": "A",
+   "revisado": "2026-12",
+   "nota": "incompatibilidad química; la ficha prohíbe administrarlos por la misma vía"
+  },
+  {
+   "a": "hidroxocob",
+   "b": "atropina",
+   "modo": "linea",
+   "solvente": "no_informado",
+   "concA": null,
+   "concB": null,
+   "unidadB": "mg/mL",
+   "resultado": "incompatible",
+   "metodo": "declaración del fabricante: mezcla con la solución reconstituida de hidroxocobalamina",
+   "fuente": "Ficha técnica Cyanokit 5 g (SmPC, Serb/Merck, eMC), sección 6.2 Incompatibilidades",
+   "nivel": "A",
+   "revisado": "2026-12",
+   "nota": "incompatibilidad química; la ficha prohíbe administrarlos por la misma vía"
+  },
+  {
+   "a": "hidroxocob",
+   "b": "midazolam",
+   "modo": "linea",
+   "solvente": "no_informado",
+   "concA": null,
+   "concB": null,
+   "unidadB": "mg/mL",
+   "resultado": "incompatible",
+   "metodo": "declaración del fabricante: mezcla con la solución reconstituida de hidroxocobalamina",
+   "fuente": "Ficha técnica Cyanokit 5 g (SmPC, Serb/Merck, eMC), sección 6.2 Incompatibilidades",
+   "nivel": "A",
+   "revisado": "2026-12",
+   "nota": "incompatibilidad química; la ficha prohíbe administrarlos por la misma vía"
+  },
+  {
+   "a": "hidroxocob",
+   "b": "ketamina",
+   "modo": "linea",
+   "solvente": "no_informado",
+   "concA": null,
+   "concB": null,
+   "unidadB": "mg/mL",
+   "resultado": "incompatible",
+   "metodo": "declaración del fabricante: mezcla con la solución reconstituida de hidroxocobalamina",
+   "fuente": "Ficha técnica Cyanokit 5 g (SmPC, Serb/Merck, eMC), sección 6.2 Incompatibilidades",
+   "nivel": "A",
+   "revisado": "2026-12",
+   "nota": "incompatibilidad química; la ficha prohíbe administrarlos por la misma vía"
+  },
+  {
+   "a": "hidroxocob",
+   "b": "succinilcolina",
+   "modo": "linea",
+   "solvente": "no_informado",
+   "concA": null,
+   "concB": null,
+   "unidadB": "mg/mL",
+   "resultado": "incompatible",
+   "metodo": "declaración del fabricante: mezcla con la solución reconstituida de hidroxocobalamina",
+   "fuente": "Ficha técnica Cyanokit 5 g (SmPC, Serb/Merck, eMC), sección 6.2 Incompatibilidades",
+   "nivel": "A",
+   "revisado": "2026-12",
+   "nota": "incompatibilidad química; la ficha prohíbe administrarlos por la misma vía"
+  },
+  {
+   "a": "hidroxocob",
+   "b": "bicarbonato",
+   "modo": "linea",
+   "solvente": "no_informado",
+   "concA": null,
+   "concB": null,
+   "unidadB": "mg/mL",
+   "resultado": "incompatible",
+   "metodo": "declaración del fabricante: mezcla con la solución reconstituida de hidroxocobalamina",
+   "fuente": "Ficha técnica Cyanokit 5 g (SmPC, Serb/Merck, eMC), sección 6.2 Incompatibilidades",
+   "nivel": "A",
+   "revisado": "2026-12",
+   "nota": "incompatibilidad química; la ficha prohíbe administrarlos por la misma vía"
+  },
+  {
+   "a": "flumazenil",
+   "b": "heparina",
+   "modo": "matraz",
+   "solvente": "SG5",
+   "concA": [
+    0.02,
+    0.02
+   ],
+   "concB": null,
+   "unidadB": "mg/mL",
+   "resultado": "compatible",
+   "metodo": "minibolsa de PVC con 50 mL de SG 5 %, 24 h; color, pH, partículas y HPLC de flumazenil",
+   "fuente": "Olsen 1993, Am J Hosp Pharm 50(9):1907 (PMID 8135238)",
+   "nivel": "B",
+   "revisado": "2026-12",
+   "nota": "flumazenil 1 mg en 50 mL con heparina a concentración de infusión continua (valor no informado en el resumen); solo se midió el flumazenil por HPLC"
+  },
+  {
+   "a": "glucagon",
+   "b": "naloxona",
+   "modo": "Y",
+   "solvente": "no_informado",
+   "concA": null,
+   "concB": null,
+   "unidadB": "mg/mL",
+   "resultado": "compatible",
+   "metodo": "listado de compatibilidad de un formulario neonatal, sin método descrito",
+   "fuente": "Australasian Neonatal Medicines Formulary (ANMF), monografía Glucagón v2.0, 27/11/2025, que cita el BNF for Children",
+   "nivel": "C",
+   "revisado": "2026-12",
+   "nota": "NO VERIFICADA POR UNA PERSONA: fuente terciaria sin estudio primario identificado ni concentraciones; se registra solo como referencia citable"
+  },
+  {
    "a": "noradrenalina",
    "b": "insulina",
    "modo": "Y",
@@ -1383,6 +1566,92 @@
    "modo": "matraz",
    "veredicto": "incompatible",
    "recomendacion": "No mezclar en el mismo matraz."
+  },
+  {
+   "a": "hidroxocob",
+   "b": "diazepam",
+   "modo": "linea",
+   "veredicto": "incompatible",
+   "recomendacion": "No administrar por la misma vía: la ficha técnica de Cyanokit lo prohíbe; usar una vía exclusiva para la hidroxocobalamina."
+  },
+  {
+   "a": "hidroxocob",
+   "b": "fentanilo",
+   "modo": "linea",
+   "veredicto": "incompatible",
+   "recomendacion": "No administrar por la misma vía: la ficha técnica de Cyanokit lo prohíbe; usar una vía exclusiva para la hidroxocobalamina."
+  },
+  {
+   "a": "hidroxocob",
+   "b": "fenitoina",
+   "modo": "linea",
+   "veredicto": "incompatible",
+   "recomendacion": "No administrar por la misma vía: la ficha técnica de Cyanokit lo prohíbe; usar una vía exclusiva para la hidroxocobalamina."
+  },
+  {
+   "a": "hidroxocob",
+   "b": "propofol",
+   "modo": "linea",
+   "veredicto": "incompatible",
+   "recomendacion": "No administrar por la misma vía: la ficha técnica de Cyanokit lo prohíbe; usar una vía exclusiva para la hidroxocobalamina."
+  },
+  {
+   "a": "hidroxocob",
+   "b": "adrenalina",
+   "modo": "linea",
+   "veredicto": "incompatible",
+   "recomendacion": "No administrar por la misma vía: la ficha técnica de Cyanokit lo prohíbe; usar una vía exclusiva para la hidroxocobalamina."
+  },
+  {
+   "a": "hidroxocob",
+   "b": "atropina",
+   "modo": "linea",
+   "veredicto": "incompatible",
+   "recomendacion": "No administrar por la misma vía: la ficha técnica de Cyanokit lo prohíbe; usar una vía exclusiva para la hidroxocobalamina."
+  },
+  {
+   "a": "hidroxocob",
+   "b": "midazolam",
+   "modo": "linea",
+   "veredicto": "incompatible",
+   "recomendacion": "No administrar por la misma vía: la ficha técnica de Cyanokit lo prohíbe; usar una vía exclusiva para la hidroxocobalamina."
+  },
+  {
+   "a": "hidroxocob",
+   "b": "ketamina",
+   "modo": "linea",
+   "veredicto": "incompatible",
+   "recomendacion": "No administrar por la misma vía: la ficha técnica de Cyanokit lo prohíbe; usar una vía exclusiva para la hidroxocobalamina."
+  },
+  {
+   "a": "hidroxocob",
+   "b": "succinilcolina",
+   "modo": "linea",
+   "veredicto": "incompatible",
+   "recomendacion": "No administrar por la misma vía: la ficha técnica de Cyanokit lo prohíbe; usar una vía exclusiva para la hidroxocobalamina."
+  },
+  {
+   "a": "hidroxocob",
+   "b": "bicarbonato",
+   "modo": "linea",
+   "veredicto": "incompatible",
+   "recomendacion": "No administrar por la misma vía: la ficha técnica de Cyanokit lo prohíbe; usar una vía exclusiva para la hidroxocobalamina."
+  },
+  {
+   "a": "flumazenil",
+   "b": "heparina",
+   "modo": "matraz",
+   "veredicto": "compatible",
+   "recomendacion": "Estable 24 h mezclados en SG 5 %.",
+   "aviso": "Corroborar la estabilidad con el fabricante para casos reales."
+  },
+  {
+   "a": "glucagon",
+   "b": "naloxona",
+   "modo": "Y",
+   "veredicto": "provisorio",
+   "recomendacion": "Sin estudio primario: solo un formulario neonatal lo lista como compatible en Y. Preferir vías separadas o lavar la vía entre ambos.",
+   "aviso": "Información no verificada por una persona: viene de una fuente terciaria citada, sin estudio primario revisado."
   },
   {
    "a": "noradrenalina",
