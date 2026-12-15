@@ -4,6 +4,7 @@
    · cada entrada nombra dos fármacos distintos de la biblioteca (o declarados en «externos»), y un tipo, una vía,
      una conducta, una gravedad, una fuente, un nivel y una fecha válidos; no hay pares repetidos;
    · la conducta «separar» trae las horas de separación, y ninguna otra conducta las trae;
+   · la conducta alternativa («alternativa», p. ej. «evitar si hay alternativas; ajustar si se requiere») es válida y está explicada;
    · la consulta separa bien en el horario diario (también al cruzar la medianoche), respeta la vía enteral,
      no depende del orden de los fármacos y no alerta si falta uno de los dos. */
 const path = require('path');
@@ -37,6 +38,8 @@ chk(I.every(x => ['A', 'B', 'C'].includes(x.nivel) && /^\d{4}-\d{2}$/.test(x.rev
 const h = (s) => !!s && typeof s.antes === 'number' && typeof s.despues === 'number' && s.antes > 0 && s.despues > 0 && s.antes <= 12 && s.despues <= 12;
 const sep = I.filter(x => (x.conducta === 'separar') !== h(x.separar_h)).map(key);
 chk(!sep.length, '«separar» trae horas de separación (0 a 12 h) y ninguna otra conducta las trae', lista(sep), 'todas coherentes');
+const alt = I.filter(x => x.alternativa !== undefined && (!D.conductas_validas.includes(x.alternativa) || x.alternativa === x.conducta || !/requier/.test(x.recomendacion))).map(key);
+chk(!alt.length, 'la conducta alternativa, si existe, es válida, distinta de la principal y la recomendación dice cuándo aplica', lista(alt), 'todas coherentes');
 const cuenta = {};
 I.forEach(x => { cuenta[key(x)] = (cuenta[key(x)] || 0) + 1; });
 const dobles = Object.keys(cuenta).filter(k => cuenta[k] > 1);
