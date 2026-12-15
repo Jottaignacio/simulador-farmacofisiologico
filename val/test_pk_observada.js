@@ -6,7 +6,9 @@
    · trae al menos una métrica (cmax, tmax, auc, t12, vd, cl), cada una con valor numérico o rango [mín, máx]
      y unidad; el AUC trae su intervalo y el volumen su tipo;
    · cada fila trae fuente con cita y PMID, DOI, setid o URL, un nivel A/B/C y el campo «verificado»;
-   · una fila no verificada lleva la nota «no verificado por humanos». */
+   · una fila no verificada lleva la nota «no verificado por humanos»;
+   · cada fármaco de «farmacos_sin_datos» (fuente leída que no publica métricas) nombra un fármaco de la
+     biblioteca y trae vía, población, fuente con cita e identificador, y la nota que explica qué falta. */
 const path = require('path');
 const X = require('./ld.js')(['DRUGS']);
 const D = require(path.join(__dirname, '..', 'datos', 'pk_observada.json'));
@@ -43,7 +45,11 @@ const malN = F.map((r, i) => ['A', 'B', 'C'].includes(r.nivel) ? null : et(r, i)
 chk(!malN.length, 'cada fila trae nivel A, B o C', lista(malN), 'todas');
 const malVer = F.map((r, i) => typeof r.verificado !== 'boolean' ? et(r, i) : (!r.verificado && !/no verificado por humanos/i.test(r.nota || '') ? et(r, i) : null)).filter(Boolean);
 chk(!malVer.length, 'cada fila dice si se verificó, y las no verificadas lo advierten', lista(malVer), 'todas');
+const SD = D.farmacos_sin_datos || [];
+const malSD = SD.map((r, i) => ids.has(r.id) && r.via && r.poblacion && r.nota &&
+  r.fuente && r.fuente.cita && (r.fuente.pmid || r.fuente.doi || r.fuente.setid || r.fuente.url) ? null : `${i}:${r.id}`).filter(Boolean);
+chk(!malSD.length, 'cada fármaco sin métricas publicadas trae vía, población, fuente y nota', lista(malSD), 'todos');
 const farm = new Set(F.map(r => r.id));
-console.log(`INFO   ${F.length} filas, ${farm.size} fármacos de ${ids.size} en la biblioteca`);
+console.log(`INFO   ${F.length} filas, ${farm.size} fármacos de ${ids.size} en la biblioteca; ${SD.length} fármacos sin métricas publicadas`);
 console.log(`\nRESULTADO: ${n - bad}/${n} controles aprobados`);
 process.exit(bad ? 1 : 0);

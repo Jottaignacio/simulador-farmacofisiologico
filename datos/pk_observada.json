@@ -16,6 +16,7 @@
   "C": "fuente terciaria o secundaria"
  },
  "verificado": "true: el valor se leyó en la fuente citada (ficha o resumen). false: fuente citable que no se pudo leer; lleva nota «no verificado por humanos».",
+ "sin_datos": "Fármacos cuya fuente leída no publica ninguna métrica. Van aparte de «filas» para que la tabla solo tenga valores contrastables, y quedan anotados para no repetir la búsqueda.",
  "filas": [
   {
    "id": "paracetamol",
@@ -7227,6 +7228,726 @@
    "nivel": "A",
    "verificado": true,
    "nota": "En ese estudio el aclaramiento del valproato libre bajó un 50 % en 7 personas con cirrosis y un 16 % en 4 con hepatitis aguda, y la t½ pasó de 12 a 18 h."
+  },
+  {
+   "id": "naloxona",
+   "dosis": 2,
+   "unidad_dosis": "mg",
+   "via": "im",
+   "regimen": "dosis única en el muslo",
+   "poblacion": "adultos sanos",
+   "n": 24,
+   "metricas": {
+    "cmax": {
+     "valor": 6.95,
+     "unidad": "ng/mL"
+    },
+    "tmax": {
+     "valor": 0.17,
+     "unidad": "h"
+    },
+    "auc": {
+     "valor": 9.25,
+     "unidad": "ng·h/mL",
+     "intervalo": "0-inf"
+    },
+    "t12": {
+     "valor": 1.46,
+     "unidad": "h"
+    }
+   },
+   "dispersion": "CV: Cmax 44,8 %; t½ 11,1 %",
+   "fuente": {
+    "cita": "Ficha FDA Naloxone Hydrochloride Auto-Injector",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "b5463553-b775-47a3-8d10-31e01ca1ec72",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b5463553-b775-47a3-8d10-31e01ca1ec72",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Tabla 1 de la ficha. El Tmax es la mediana (rango 0,08-0,67 h); el AUC0-t es 9,22 ng·h/mL. La ficha añade que por vía ev el efecto empieza en menos de 2 min y que se elimina 25-40 % como metabolitos en 6 h."
+  },
+  {
+   "id": "naloxona",
+   "dosis": 10,
+   "unidad_dosis": "mg",
+   "via": "im",
+   "regimen": "dosis única en el muslo",
+   "poblacion": "adultos sanos",
+   "n": 24,
+   "metricas": {
+    "cmax": {
+     "valor": 42.0,
+     "unidad": "ng/mL"
+    },
+    "tmax": {
+     "valor": 0.26,
+     "unidad": "h"
+    },
+    "auc": {
+     "valor": 51.3,
+     "unidad": "ng·h/mL",
+     "intervalo": "0-inf"
+    },
+    "t12": {
+     "valor": 1.46,
+     "unidad": "h"
+    }
+   },
+   "dispersion": "CV: Cmax 49,9 %; t½ 14,1 %",
+   "fuente": {
+    "cita": "Ficha FDA Naloxone Hydrochloride Auto-Injector",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "b5463553-b775-47a3-8d10-31e01ca1ec72",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b5463553-b775-47a3-8d10-31e01ca1ec72",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Tabla 1 de la ficha. El Tmax es la mediana (rango 0,09-0,67 h); el AUC0-t es 51,1 ng·h/mL. La mediana global de Tmax de los dos grupos fue 15,6 min (rango 5,4-40,2 min)."
+  },
+  {
+   "id": "flumazenil",
+   "dosis": [
+    0.1,
+    0.2
+   ],
+   "unidad_dosis": "mg",
+   "via": "ev",
+   "regimen": "dosis única",
+   "poblacion": "adultos sanos",
+   "n": null,
+   "metricas": {
+    "cmax": {
+     "valor": [
+      3,
+      6
+     ],
+     "unidad": "ng/mL"
+    },
+    "t12": {
+     "valor": [
+      0.67,
+      1.33
+     ],
+     "unidad": "h"
+    },
+    "vd": {
+     "valor": [
+      0.9,
+      1.1
+     ],
+     "unidad": "L/kg",
+     "tipo": "Vss"
+    },
+    "cl": {
+     "valor": [
+      0.8,
+      1.0
+     ],
+     "unidad": "L/h/kg"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Flumazenil Injection",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "1855bb03-392f-4a0d-8361-24fc2a0e635e",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1855bb03-392f-4a0d-8361-24fc2a0e635e",
+    "seccion": "CLINICAL PHARMACOLOGY"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Con esta dosis la ficha sitúa el pico en 3-6 ng/mL, que da antagonismo parcial. La t½ terminal es de 40-80 min (aquí en horas) y la de distribución inicial de 4-11 min; el volumen inicial es 0,5 L/kg. Se metaboliza el 99 % y se une a proteínas cerca del 50 %."
+  },
+  {
+   "id": "flumazenil",
+   "dosis": [
+    0.4,
+    1
+   ],
+   "unidad_dosis": "mg",
+   "via": "ev",
+   "regimen": "dosis única",
+   "poblacion": "adultos sanos",
+   "n": null,
+   "metricas": {
+    "cmax": {
+     "valor": [
+      12,
+      28
+     ],
+     "unidad": "ng/mL"
+    },
+    "t12": {
+     "valor": [
+      0.67,
+      1.33
+     ],
+     "unidad": "h"
+    },
+    "vd": {
+     "valor": [
+      0.9,
+      1.1
+     ],
+     "unidad": "L/kg",
+     "tipo": "Vss"
+    },
+    "cl": {
+     "valor": [
+      0.8,
+      1.0
+     ],
+     "unidad": "L/h/kg"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Flumazenil Injection",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "1855bb03-392f-4a0d-8361-24fc2a0e635e",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1855bb03-392f-4a0d-8361-24fc2a0e635e",
+    "seccion": "CLINICAL PHARMACOLOGY"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Con esta dosis el pico de 12-28 ng/mL da antagonismo completo. La t½, el volumen y el aclaramiento son los mismos que la ficha da para adultos sanos. Comer durante la infusión sube el aclaramiento un 50 %."
+  },
+  {
+   "id": "flumazenil",
+   "dosis": 0.53,
+   "unidad_dosis": "mg",
+   "via": "ev",
+   "regimen": "dosis única tras cirugía menor",
+   "poblacion": "niños de 1 a 5 años",
+   "n": 29,
+   "metricas": {
+    "t12": {
+     "valor": 0.67,
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Flumazenil Injection",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "1855bb03-392f-4a0d-8361-24fc2a0e635e",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1855bb03-392f-4a0d-8361-24fc2a0e635e",
+    "seccion": "CLINICAL PHARMACOLOGY"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "La ficha estudió 29 pacientes de 1 a 17 años en conjunto: la t½ media fue de 40 min (rango 20-75 min) y más variable que en adultos, con aclaramiento y volumen por kilo dentro del rango adulto. La dosis media fue 0,53 mg (0,044 mg/kg) en los de 1 a 5 años, 0,63 mg (0,020 mg/kg) de 6 a 12 y 0,8 mg (0,014 mg/kg) de 13 a 17. El valor de n es el del grupo completo."
+  },
+  {
+   "id": "flumazenil",
+   "dosis": null,
+   "unidad_dosis": "mg",
+   "via": "ev",
+   "regimen": "dosis única",
+   "poblacion": "insuficiencia hepatica moderada",
+   "n": null,
+   "metricas": {
+    "t12": {
+     "valor": 1.3,
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Flumazenil Injection",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "1855bb03-392f-4a0d-8361-24fc2a0e635e",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1855bb03-392f-4a0d-8361-24fc2a0e635e",
+    "seccion": "CLINICAL PHARMACOLOGY"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "El aclaramiento baja al 40-60 % del normal y la t½ sube a 1,3 h. Con insuficiencia grave el aclaramiento queda en el 25 % y la t½ en 2,4 h. La edad, el sexo, la insuficiencia renal y la hemodialisis no cambian la cinética."
+  },
+  {
+   "id": "pralidoxima",
+   "dosis": [
+    10,
+    20
+   ],
+   "unidad_dosis": "mg/kg/h",
+   "via": "ev",
+   "regimen": "infusión continua tras carga",
+   "poblacion": "niños y adolescentes intoxicados por organofosforados o carbamatos",
+   "n": 11,
+   "metricas": {
+    "t12": {
+     "valor": 3.6,
+     "unidad": "h"
+    },
+    "vd": {
+     "valor": [
+      1.7,
+      13.8
+     ],
+     "unidad": "L/kg",
+     "tipo": "Vd"
+    },
+    "cl": {
+     "valor": 0.88,
+     "unidad": "L/h/kg"
+    }
+   },
+   "dispersion": "media ± DE: t½ 3,6 ± 0,8 h; aclaramiento 0,88 ± 0,55 L/h/kg",
+   "fuente": {
+    "cita": "Schexnayder S et al. The pharmacokinetics of continuous infusión pralidoxime in children with organophosphate poisoning. J Toxicol Clin Toxicol 1998;36(6):549-55",
+    "tipo": "estudio primario",
+    "pmid": "9776957",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/9776957/",
+    "seccion": "resumen"
+   },
+   "nivel": "B",
+   "verificado": true,
+   "nota": "La concentración en estado estacionario fue 22,2 ± 12,3 mg/L, con 12 a 43 h de tratamiento. El volumen fue mayor en los más graves. El estudio propone carga de 25-50 mg/kg y luego 10-20 mg/kg/h; la dosis anotada es la de mantenimiento."
+  },
+  {
+   "id": "pralidoxima",
+   "analito": "pralidoxima (metilsulfato)",
+   "dosis": 2.14,
+   "unidad_dosis": "mg/kg/h",
+   "via": "ev",
+   "regimen": "infusión continua tras carga de 4,42 mg/kg",
+   "poblacion": "adultos intoxicados por organofosforados",
+   "n": 9,
+   "metricas": {
+    "t12": {
+     "valor": 3.44,
+     "unidad": "h"
+    },
+    "vd": {
+     "valor": 2.77,
+     "unidad": "L/kg",
+     "tipo": "Vd"
+    },
+    "cl": {
+     "valor": 0.57,
+     "unidad": "L/kg/h"
+    }
+   },
+   "dispersion": "media ± DE: t½ 3,44 ± 0,90 h; Vd 2,77 ± 1,45 L/kg; aclaramiento 0,57 ± 0,27 L/kg/h",
+   "fuente": {
+    "cita": "Willems JL et al. Plasma concentrations of pralidoxime methylsulphate in organophosphorus poisoned patients. Arch Toxicol 1992;66(4):260-6",
+    "tipo": "estudio primario",
+    "pmid": "1514924",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/1514924/",
+    "seccion": "resumen"
+   },
+   "nivel": "B",
+   "verificado": true,
+   "nota": "Las concentraciónes medías por paciente fueron de 2,12 a 9 mg/L, con la concentración terapéutica asumida en 4 mg/L. La sal estudiada es el metilsulfato (Contrathion), no el cloruro."
+  },
+  {
+   "id": "nac",
+   "dosis": null,
+   "unidad_dosis": "mg/kg",
+   "via": "ev",
+   "regimen": "pauta estándar de 20 h",
+   "poblacion": "adultos",
+   "n": null,
+   "metricas": {
+    "cmax": {
+     "valor": [
+      300,
+      900
+     ],
+     "unidad": "mg/L"
+    },
+    "t12": {
+     "valor": [
+      2,
+      6
+     ],
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "SmPC Reino Unido acetilcisteina 200 mg/mL concentrado para solución para perfusión (producto eMC 1000)",
+    "tipo": "ficha EMA/MHRA (eMC)",
+    "url": "https://www.medicines.org.uk/emc/product/1000/smpc",
+    "seccion": "5.2 Pharmacokinetic properties"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "La ficha da niveles de 300 a 900 mg/L poco después de iniciar la perfusión, que bajan a 11-90 mg/L al terminarla: no es un Cmax medido con muestreo, sino el rango notificado al inicio. Se recupera sin cambios por orina entre el 20 y el 30 % de la dosis. La ficha no da volumen ni aclaramiento."
+  },
+  {
+   "id": "azulmet",
+   "dosis": 1,
+   "unidad_dosis": "mg/kg",
+   "via": "ev",
+   "regimen": "dosis única",
+   "poblacion": "adultos con función renal normal",
+   "n": null,
+   "metricas": {
+    "t12": {
+     "valor": 24.7,
+     "unidad": "h"
+    }
+   },
+   "dispersion": "media (DE) 24,7 (7,2) h",
+   "fuente": {
+    "cita": "SmPC Reino Unido Methylthioninium chloride Proveblue (producto eMC 6898)",
+    "tipo": "ficha EMA/MHRA (eMC)",
+    "url": "https://www.medicines.org.uk/emc/product/6898/smpc",
+    "seccion": "5.2 Pharmacokinetic properties"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "La ficha da la t½ terminal tras via ev. No da Cmax, Tmax, AUC, volumen ni aclaramiento en valor absoluto, solo los cambios relativos por insuficiencia renal. Se elimina sobre todo por orina como leucometiltioninio."
+  },
+  {
+   "id": "azulmet",
+   "dosis": 1,
+   "unidad_dosis": "mg/kg",
+   "via": "ev",
+   "regimen": "dosis única",
+   "poblacion": "insuficiencia renal grave (FGe 15-29 mL/min/1,73 m²)",
+   "n": null,
+   "metricas": {
+    "t12": {
+     "valor": 33,
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "SmPC Reino Unido Methylthioninium chloride Proveblue (producto eMC 6898)",
+    "tipo": "ficha EMA/MHRA (eMC)",
+    "url": "https://www.medicines.org.uk/emc/product/6898/smpc",
+    "seccion": "5.2 Pharmacokinetic properties"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "La t½ media sube a 33 h. Frente al sujeto sano, el AUC0-96h sube 52 %, 116 % y 192 % con insuficiencia leve, moderada y grave, y el Cmax 42 %, 34 % y 15 %; la ficha no da esos valores absolutos. Con insuficiencia leve o moderada la t½ no cambia."
+  },
+  {
+   "id": "idaruci",
+   "dosis": 5,
+   "unidad_dosis": "g",
+   "via": "ev",
+   "regimen": "dosis única en perfusión",
+   "poblacion": "adultos sanos de 45 a 64 años",
+   "n": 6,
+   "metricas": {
+    "t12": {
+     "valor": 10.3,
+     "unidad": "h"
+    },
+    "vd": {
+     "valor": 8.9,
+     "unidad": "L",
+     "tipo": "Vss"
+    },
+    "cl": {
+     "valor": 47.0,
+     "unidad": "mL/min"
+    }
+   },
+   "dispersion": "CV geometrico: Vss 24,8 %; aclaramiento 18,4 %; t½ terminal 18,9 %",
+   "fuente": {
+    "cita": "SmPC Reino Unido Praxbind (producto eMC 5073)",
+    "tipo": "ficha EMA/MHRA (eMC)",
+    "url": "https://www.medicines.org.uk/emc/product/5073/smpc",
+    "seccion": "5.2 Pharmacokinetic properties"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Subgrupo representativo de un programa de fase I con 224 sujetos. La t½ inicial es de 47 min (CV 11,4 %) y la terminal de 10,3 h. Se recupera en orina el 32,1 % de la dosis en 6 h. El AUC0-24h sube 38 %, 90 % y 146 % con insuficiencia renal leve, moderada y grave. La ficha no da Cmax ni Tmax."
+  },
+  {
+   "id": "hidroxocob",
+   "analito": "cobalaminas-(III) libres",
+   "dosis": 5,
+   "unidad_dosis": "g",
+   "via": "ev",
+   "regimen": "dosis única en perfusión",
+   "poblacion": "voluntarios sanos",
+   "n": null,
+   "metricas": {
+    "cmax": {
+     "valor": 113,
+     "unidad": "µg eq/mL"
+    },
+    "t12": {
+     "valor": [
+      26,
+      31
+     ],
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "SmPC Reino Unido Cyanokit (producto eMC 4786)",
+    "tipo": "ficha EMA/MHRA (eMC)",
+    "url": "https://www.medicines.org.uk/emc/product/4786/smpc",
+    "seccion": "5.2 Pharmacokinetic properties"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "La ficha mide cobalaminas-(III) y no hidroxocobalamina: la libre es la suma de cobalaminas de bajo peso molecular, incluida la hidroxocobalamina. La cinética es proporcional a la dosis entre 2,5 y 10 g. La t½ de 26-31 h es la predominante para las formas libre y total a 5 y 10 g. Se excreta por orina cerca del 60 % de esta dosis en 72 h."
+  },
+  {
+   "id": "hidroxocob",
+   "analito": "cobalaminas-(III) totales",
+   "dosis": 5,
+   "unidad_dosis": "g",
+   "via": "ev",
+   "regimen": "dosis única en perfusión",
+   "poblacion": "voluntarios sanos",
+   "n": null,
+   "metricas": {
+    "cmax": {
+     "valor": 579,
+     "unidad": "µg eq/mL"
+    },
+    "t12": {
+     "valor": [
+      26,
+      31
+     ],
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "SmPC Reino Unido Cyanokit (producto eMC 4786)",
+    "tipo": "ficha EMA/MHRA (eMC)",
+    "url": "https://www.medicines.org.uk/emc/product/4786/smpc",
+    "seccion": "5.2 Pharmacokinetic properties"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "La total es la suma de la libre y la unida a proteínas. En el intoxicado por cianuro parte se convierte en cianocobalamina, cuya t½ fue 2-3 veces menor en sanos, asi que la carga de cianuro cambia esta cinética."
+  },
+  {
+   "id": "hidroxocob",
+   "analito": "cobalaminas-(III) libres",
+   "dosis": 10,
+   "unidad_dosis": "g",
+   "via": "ev",
+   "regimen": "dosis única en perfusión",
+   "poblacion": "voluntarios sanos",
+   "n": null,
+   "metricas": {
+    "cmax": {
+     "valor": 197,
+     "unidad": "µg eq/mL"
+    },
+    "t12": {
+     "valor": [
+      26,
+      31
+     ],
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "SmPC Reino Unido Cyanokit (producto eMC 4786)",
+    "tipo": "ficha EMA/MHRA (eMC)",
+    "url": "https://www.medicines.org.uk/emc/product/4786/smpc",
+    "seccion": "5.2 Pharmacokinetic properties"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Con 10 g se excreta por orina cerca del 50 % de la dosis en 72 h; la excreción urinaria total se calcula en 60-70 % de lo administrado. Normalizado por peso, no hubo diferencias entre hombres y mujeres."
+  },
+  {
+   "id": "hidroxocob",
+   "analito": "cobalaminas-(III) totales",
+   "dosis": 10,
+   "unidad_dosis": "g",
+   "via": "ev",
+   "regimen": "dosis única en perfusión",
+   "poblacion": "voluntarios sanos",
+   "n": null,
+   "metricas": {
+    "cmax": {
+     "valor": 995,
+     "unidad": "µg eq/mL"
+    },
+    "t12": {
+     "valor": [
+      26,
+      31
+     ],
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "SmPC Reino Unido Cyanokit (producto eMC 4786)",
+    "tipo": "ficha EMA/MHRA (eMC)",
+    "url": "https://www.medicines.org.uk/emc/product/4786/smpc",
+    "seccion": "5.2 Pharmacokinetic properties"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "La mayor parte de la excreción urinaria ocurre en las primeras 24 h, aunque la orina sigue roja hasta 35 días después de la perfusión."
+  },
+  {
+   "id": "carnitina",
+   "dosis": 1980,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "1980 mg cada 12 h durante 4 días",
+   "poblacion": "varones adultos sanos",
+   "n": 15,
+   "metricas": {
+    "cmax": {
+     "valor": 80,
+     "unidad": "µmol/L"
+    },
+    "tmax": {
+     "valor": 3.3,
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Levocarnitine Tablets and Oral Solution",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "2685d8da-010e-40d7-914f-80546634888d",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2685d8da-010e-40d7-914f-80546634888d",
+    "seccion": "CLINICAL PHARMACOLOGY / PHARMACOKINETICS"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Seis comprimidos de 330 mg cada 12 h, bioequivalentes a 2 g de solución oral cada 12 h; el Cmax de 80 µmol/L es aproximado en la ficha. La biodisponibilidad absoluta, corregida por la carnitina endógena, fue 15,1 % ± 5,3 % para el comprimido y 15,9 % ± 4,9 % para la solución."
+  },
+  {
+   "id": "carnitina",
+   "dosis": 20,
+   "unidad_dosis": "mg/kg",
+   "via": "ev",
+   "regimen": "bolo lento de 3 min, dosis única",
+   "poblacion": "adultos sanos",
+   "n": null,
+   "metricas": {
+    "t12": {
+     "valor": 17.4,
+     "unidad": "h"
+    },
+    "cl": {
+     "valor": 4.0,
+     "unidad": "L/h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Levocarnitine Tablets and Oral Solution",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "2685d8da-010e-40d7-914f-80546634888d",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2685d8da-010e-40d7-914f-80546634888d",
+    "seccion": "CLINICAL PHARMACOLOGY / PHARMACOKINETICS"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Modelo bicompartimental con concentraciónes sin corregir por la carnitina endógena: t½ de distribución 0,585 h y t½ terminal aparente 17,4 h. El aclaramiento corporal total de 4,00 L/h se calculó con el AUC que incluye la concentración basal endógena. Se excreto por orina cerca del 76 % de la dosis en 24 h. No se une a proteínas plasmáticas."
+  },
+  {
+   "id": "carnitina",
+   "dosis": 20,
+   "unidad_dosis": "mg/kg",
+   "via": "ev",
+   "regimen": "3 veces por semana tras la dialisis, primera dosis",
+   "poblacion": "enfermedad renal terminal en hemodialisis",
+   "n": 12,
+   "metricas": {
+    "cmax": {
+     "valor": 1139,
+     "unidad": "µmol/L"
+    }
+   },
+   "dispersion": "media ± DE 1139 ± 240 µmol/L",
+   "fuente": {
+    "cita": "Ficha FDA Levocarnitine Tablets and Oral Solution",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "2685d8da-010e-40d7-914f-80546634888d",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2685d8da-010e-40d7-914f-80546634888d",
+    "seccion": "CLINICAL PHARMACOLOGY / PHARMACOKINETICS"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Antes de empezar, la carnitina plasmática media era de unos 20 µmol/L antes de la dialisis y 6 después; el valle previo a la dosis era 21,3 ± 7,7 µmol/L."
+  },
+  {
+   "id": "carnitina",
+   "dosis": 20,
+   "unidad_dosis": "mg/kg",
+   "via": "ev",
+   "regimen": "3 veces por semana tras la dialisis, 8 semanas",
+   "poblacion": "enfermedad renal terminal en hemodialisis",
+   "n": 12,
+   "metricas": {
+    "cmax": {
+     "valor": 1190,
+     "unidad": "µmol/L"
+    }
+   },
+   "dispersion": "media ± DE 1190 ± 270 µmol/L",
+   "fuente": {
+    "cita": "Ficha FDA Levocarnitine Tablets and Oral Solution",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "2685d8da-010e-40d7-914f-80546634888d",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2685d8da-010e-40d7-914f-80546634888d",
+    "seccion": "CLINICAL PHARMACOLOGY / PHARMACOKINETICS"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "El valle previo a la dosis subió a 190 ± 55 µmol/L a las 8 semanas (normal 40-50). En otro estudio con la misma pauta, los valles medios fueron 189 µmol/L a las 12 semanas (n=25) y 243 a las 24 (n=23)."
+  }
+ ],
+ "farmacos_sin_datos": [
+  {
+   "id": "atropina",
+   "via": "ev",
+   "poblacion": "adultos",
+   "fuente": {
+    "cita": "Ficha FDA Atropine Sulfate Injection",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "fbfdf718-befe-ad22-e053-6294a90a3715",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=fbfdf718-befe-ad22-e053-6294a90a3715",
+    "seccion": "CLINICAL PHARMACOLOGY"
+   },
+   "nota": "La ficha no da Cmax, Tmax, t½ ni volumen. Dice que la cinética no es lineal entre 0,5 y 4 mg ev, que la union a proteínas es de cerca del 44 % y se satura entre 2 y 20 µg/mL, y que se elimina sin cambios por orina entre el 13 y el 50 %. El efecto máximo sobre la frecuencia cardiaca llega 7-8 min después de una infusión de 3 min. La t½ se más que duplica en menores de dos años y en mayores de 65 frente a otras edades, sin cifra. Los organofosforados inhiben su metabolismo."
+  },
+  {
+   "id": "fisostigmina",
+   "via": "ev",
+   "poblacion": "adultos con síndrome anticolinérgico",
+   "fuente": {
+    "cita": "Ficha FDA Physostigmine Salicylate Injection",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "9a448a78-356c-50f7-e053-2995a90adefa",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9a448a78-356c-50f7-e053-2995a90adefa",
+    "seccion": "CLINICAL PHARMACOLOGY"
+   },
+   "nota": "La ficha no da Cmax, Tmax, t½ ni volumen. Solo dice que atraviesa la barrera hematoencefálica, que por vía ev el efecto anticolinérgico se revierte en minutos y que la duración de acción es corta, de unos 45 a 60 min."
+  },
+  {
+   "id": "vitk",
+   "via": "ev",
+   "poblacion": "adultos",
+   "fuente": {
+    "cita": "Ficha FDA Phytonadione Injectable Emulsion",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "0d971993-466c-46dd-bdd6-2e300173621e",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0d971993-466c-46dd-bdd6-2e300173621e",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nota": "La ficha no da Cmax, Tmax, AUC, t½ ni volumen: solo dice que se absorbe bien por vía im, que se concentra primero en el hígado y que su concentración baja rápido, con poca acumulación en tejidos y casi nada sin metabolizar en bilis ni orina. Por via ev el efecto se detecta en 1-2 h, la hemorragia se controla en 3-6 h y el INR puede normalizarse en 12-14 h."
+  },
+  {
+   "id": "protamina",
+   "via": "ev",
+   "poblacion": "adultos",
+   "fuente": {
+    "cita": "Ficha FDA Protamine Sulfate Injection",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "c76876da-b9a8-45d0-9278-7df3288d3a06",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c76876da-b9a8-45d0-9278-7df3288d3a06",
+    "seccion": "CLINICAL PHARMACOLOGY"
+   },
+   "nota": "La ficha no da Cmax, Tmax, t½ ni volumen: solo dice que el inicio de acción es rápido y que la neutralización de la heparina ocurre dentro de los 5 min de la administración ev. El destino metabólico del complejo heparina-protamina no está establecido."
   }
  ]
 }
