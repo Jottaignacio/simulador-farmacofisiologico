@@ -192,7 +192,7 @@
    "unidadB": "mg/mL",
    "resultado": "compatible",
    "metodo": "Y simulado, cefepime en infusión prolongada",
-   "fuente": "Rose 2015, Am J Health-Syst Pharm 72:390, doi 10.2146/ajhp140369",
+   "fuente": "Berti 2015, Am J Health-Syst Pharm 72(5):390, doi 10.2146/ajhp140369 (PMID 25694414)",
    "nivel": "B",
    "revisado": "2026-12",
    "nota": "compatible física y químicamente"
@@ -217,6 +217,27 @@
    "nivel": "C",
    "revisado": "2026-12",
    "nota": "micropartículas a las 4 h"
+  },
+  {
+   "a": "vancomicina",
+   "b": "cefepime",
+   "modo": "Y",
+   "solvente": "SF",
+   "concA": [
+    5,
+    5
+   ],
+   "concB": [
+    40,
+    40
+   ],
+   "unidadB": "mg/mL",
+   "resultado": "incompatible",
+   "metodo": "Y simulado 1:1, 4 h a temperatura ambiente; partículas por oscurecimiento de luz (USP <788>), microscopía de flujo e imagen de membrana",
+   "fuente": "Ross 2023, J Pediatr Pharmacol Ther 28(1):84, doi 10.5863/1551-6776-28.1.84 (PMID 36777987)",
+   "nivel": "B",
+   "revisado": "2026-12",
+   "nota": "incompatible por los tres métodos; estudio primario que respalda el registro de nivel C a 40 mg/mL"
   },
   {
    "a": "fentanilo",
@@ -1195,6 +1216,150 @@
    "nivel": "B",
    "revisado": "2026-12",
    "nota": "el resumen informa incompatibilidad de cefepime con N-acetilcisteína sin detallar el tipo ni las concentraciones"
+  },
+  {
+   "a": "azitromicina",
+   "b": "kcl",
+   "modo": "matraz",
+   "solvente": "no_informado",
+   "concA": [
+    1,
+    2
+   ],
+   "concB": null,
+   "unidadB": "mg/mL",
+   "resultado": "compatible",
+   "metodo": "declaración del fabricante: solución de dilución aprobada, estable 24 h a 30 °C o menos, o 7 días a 5 °C",
+   "fuente": "Ficha técnica Zithromax IV (Pfizer, prospecto FDA, rev. 09/2026), sección Dilución",
+   "nivel": "A",
+   "revisado": "2026-12",
+   "nota": "diluyente SG 5 % con NaCl 0,45 % y 20 mEq de KCl; la ficha pide no agregar otros medicamentos ni infundirlos por la misma vía"
+  },
+  {
+   "a": "azitromicina",
+   "b": "kcl",
+   "modo": "Y",
+   "solvente": "no_informado",
+   "concA": null,
+   "concB": null,
+   "unidadB": "mg/mL",
+   "resultado": "incompatible",
+   "metodo": "listado de incompatibilidad de un formulario neonatal, sin método descrito",
+   "fuente": "Australasian Neonatal Medicines Formulary (ANMF), monografía Cloruro de potasio intravenoso (versión abreviada) v1.0, 08/12/2020",
+   "nivel": "C",
+   "revisado": "2026-12",
+   "nota": "NO VERIFICADA POR UNA PERSONA: fuente terciaria sin estudio primario identificado ni concentraciones; contradice en parte la ficha técnica, que acepta KCl 20 mEq en el diluyente"
+  },
+  {
+   "a": "cefepime",
+   "b": "kcl",
+   "modo": "matraz",
+   "solvente": "no_informado",
+   "concA": [
+    4,
+    4
+   ],
+   "concB": [
+    0.75,
+    2.98
+   ],
+   "unidadB": "mg/mL",
+   "resultado": "compatible",
+   "metodo": "declaración del fabricante: tabla de estabilidad de mezclas, 24 h a 20 a 25 °C o 7 días refrigerado",
+   "fuente": "Ficha técnica cefepime para inyección (prospecto FDA en DailyMed, 08/2026), sección 2.6, tabla 4",
+   "nivel": "A",
+   "revisado": "2026-12",
+   "nota": "KCl 10 a 40 mEq/L (0,75 a 2,98 mg/mL) en SF o SG 5 %"
+  },
+  {
+   "a": "amikacina",
+   "b": "kcl",
+   "modo": "matraz",
+   "solvente": "no_informado",
+   "concA": null,
+   "concB": null,
+   "unidadB": "mg/mL",
+   "resultado": "variable",
+   "metodo": "declaración del fabricante",
+   "fuente": "Ficha técnica Amikacin 250 mg/ml Injection (SmPC, eMC), sección 6.2 Incompatibilidades",
+   "nivel": "A",
+   "revisado": "2026-12",
+   "nota": "la ficha la declara incompatible con cloruro de potasio según la composición y la concentración del vehículo"
+  },
+  {
+   "a": "ceftriaxona",
+   "b": "kcl",
+   "modo": "Y",
+   "solvente": "no_informado",
+   "concA": null,
+   "concB": null,
+   "unidadB": "mg/mL",
+   "resultado": "compatible",
+   "metodo": "listado de compatibilidad de un formulario neonatal, sin método descrito",
+   "fuente": "Australasian Neonatal Medicines Formulary (ANMF), monografía Cloruro de potasio intravenoso (versión abreviada) v1.0, 08/12/2020",
+   "nivel": "C",
+   "revisado": "2026-12",
+   "nota": "NO VERIFICADA POR UNA PERSONA: fuente terciaria sin estudio primario identificado ni concentraciones; se registra solo como referencia citable"
+  },
+  {
+   "a": "gentamicina",
+   "b": "kcl",
+   "modo": "Y",
+   "solvente": "no_informado",
+   "concA": null,
+   "concB": null,
+   "unidadB": "mg/mL",
+   "resultado": "compatible",
+   "metodo": "listado de compatibilidad de un formulario neonatal, sin método descrito",
+   "fuente": "Australasian Neonatal Medicines Formulary (ANMF), monografía Cloruro de potasio intravenoso (versión abreviada) v1.0, 08/12/2020",
+   "nivel": "C",
+   "revisado": "2026-12",
+   "nota": "NO VERIFICADA POR UNA PERSONA: fuente terciaria sin estudio primario identificado ni concentraciones; se registra solo como referencia citable"
+  },
+  {
+   "a": "piptazo",
+   "b": "kcl",
+   "modo": "Y",
+   "solvente": "no_informado",
+   "concA": null,
+   "concB": null,
+   "unidadB": "mg/mL",
+   "resultado": "compatible",
+   "metodo": "listado de compatibilidad de un formulario neonatal, sin método descrito",
+   "fuente": "Australasian Neonatal Medicines Formulary (ANMF), monografía Cloruro de potasio intravenoso (versión abreviada) v1.0, 08/12/2020",
+   "nivel": "C",
+   "revisado": "2026-12",
+   "nota": "NO VERIFICADA POR UNA PERSONA: fuente terciaria sin estudio primario identificado ni concentraciones; se registra solo como referencia citable"
+  },
+  {
+   "a": "vancomicina",
+   "b": "kcl",
+   "modo": "Y",
+   "solvente": "no_informado",
+   "concA": null,
+   "concB": null,
+   "unidadB": "mg/mL",
+   "resultado": "compatible",
+   "metodo": "listado de compatibilidad de un formulario neonatal, sin método descrito",
+   "fuente": "Australasian Neonatal Medicines Formulary (ANMF), monografía Cloruro de potasio intravenoso (versión abreviada) v1.0, 08/12/2020",
+   "nivel": "C",
+   "revisado": "2026-12",
+   "nota": "NO VERIFICADA POR UNA PERSONA: fuente terciaria sin estudio primario identificado ni concentraciones; se registra solo como referencia citable"
+  },
+  {
+   "a": "noradrenalina",
+   "b": "kcl",
+   "modo": "Y",
+   "solvente": "no_informado",
+   "concA": null,
+   "concB": null,
+   "unidadB": "mg/mL",
+   "resultado": "compatible",
+   "metodo": "listado de compatibilidad de un formulario neonatal, sin método descrito",
+   "fuente": "Australasian Neonatal Medicines Formulary (ANMF), monografía Cloruro de potasio intravenoso (versión abreviada) v1.0, 08/12/2020",
+   "nivel": "C",
+   "revisado": "2026-12",
+   "nota": "NO VERIFICADA POR UNA PERSONA: fuente terciaria sin estudio primario identificado ni concentraciones; se registra solo como referencia citable"
   }
  ],
  "veredictos": [
@@ -1558,6 +1723,77 @@
    "modo": "Y",
    "veredicto": "incompatible",
    "recomendacion": "No administrar por la misma vía: usar lumen separado o lavar la vía entre ambos."
+  },
+  {
+   "a": "azitromicina",
+   "b": "kcl",
+   "modo": "matraz",
+   "veredicto": "compatible",
+   "recomendacion": "Puede diluirse en SG 5 % con NaCl 0,45 % y 20 mEq de KCl, según la ficha técnica; estable 24 h.",
+   "aviso": "La ficha técnica de azitromicina pide no infundir otros medicamentos por la misma vía."
+  },
+  {
+   "a": "azitromicina",
+   "b": "kcl",
+   "modo": "Y",
+   "veredicto": "variable",
+   "recomendacion": "No infundir por la misma vía: un formulario neonatal lo informa incompatible en Y y la ficha de azitromicina pide una vía sin otros medicamentos.",
+   "aviso": "Información no verificada por una persona: viene de una fuente terciaria citada, sin estudio primario revisado."
+  },
+  {
+   "a": "cefepime",
+   "b": "kcl",
+   "modo": "matraz",
+   "veredicto": "compatible",
+   "recomendacion": "Compatible en el mismo matraz: cefepime 4 mg/mL con KCl 10 a 40 mEq/L en SF o SG 5 %, estable 24 h.",
+   "aviso": "Corroborar con el fabricante para otras concentraciones."
+  },
+  {
+   "a": "amikacina",
+   "b": "kcl",
+   "modo": "matraz",
+   "veredicto": "variable",
+   "recomendacion": "No mezclar en el mismo matraz: la ficha técnica de amikacina la declara incompatible con KCl según el vehículo y la concentración."
+  },
+  {
+   "a": "ceftriaxona",
+   "b": "kcl",
+   "modo": "Y",
+   "veredicto": "provisorio",
+   "recomendacion": "Sin estudio primario: solo un formulario neonatal lo lista como compatible en Y. Preferir vías separadas o lavar la vía entre ambos.",
+   "aviso": "Información no verificada por una persona: viene de una fuente terciaria citada, sin estudio primario revisado."
+  },
+  {
+   "a": "gentamicina",
+   "b": "kcl",
+   "modo": "Y",
+   "veredicto": "provisorio",
+   "recomendacion": "Sin estudio primario: solo un formulario neonatal lo lista como compatible en Y. Preferir vías separadas o lavar la vía entre ambos.",
+   "aviso": "Información no verificada por una persona: viene de una fuente terciaria citada, sin estudio primario revisado."
+  },
+  {
+   "a": "piptazo",
+   "b": "kcl",
+   "modo": "Y",
+   "veredicto": "provisorio",
+   "recomendacion": "Sin estudio primario: solo un formulario neonatal lo lista como compatible en Y. Preferir vías separadas o lavar la vía entre ambos.",
+   "aviso": "Información no verificada por una persona: viene de una fuente terciaria citada, sin estudio primario revisado."
+  },
+  {
+   "a": "vancomicina",
+   "b": "kcl",
+   "modo": "Y",
+   "veredicto": "provisorio",
+   "recomendacion": "Sin estudio primario: solo un formulario neonatal lo lista como compatible en Y. Preferir vías separadas o lavar la vía entre ambos.",
+   "aviso": "Información no verificada por una persona: viene de una fuente terciaria citada, sin estudio primario revisado."
+  },
+  {
+   "a": "noradrenalina",
+   "b": "kcl",
+   "modo": "Y",
+   "veredicto": "provisorio",
+   "recomendacion": "Sin estudio primario: solo un formulario neonatal lo lista como compatible en Y. Preferir una vía exclusiva para la noradrenalina.",
+   "aviso": "Información no verificada por una persona: viene de una fuente terciaria citada, sin estudio primario revisado."
   }
  ],
  "solventes": [
