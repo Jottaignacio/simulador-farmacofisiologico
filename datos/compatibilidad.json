@@ -580,9 +580,9 @@
    "resultado": "compatible",
    "metodo": "mezcla en jeringa, HPLC, potencial zeta y tamaño de gota durante 90 min de infusión y en almacenamiento",
    "fuente": "Isert 1996, J Clin Anesth 8(4):329, doi 10.1016/0952-8180(96)00043-8 (PMID 8695138)",
-   "nivel": "B",
+   "nivel": "C",
    "revisado": "2026-12",
-   "nota": "mezcla de tres fármacos (propofol, fentanilo y vecuronio); el fentanilo se degradó con pH de 5,6 o más; concentraciones no informadas en el resumen"
+   "nota": "dato indirecto: Isert estudió solo la mezcla de tres fármacos (propofol, fentanilo y vecuronio), no el par; estudio de 1996 sin concentraciones en el resumen; el fentanilo se degradó con pH de 5,6 o más"
   },
   {
    "a": "propofol",
@@ -772,8 +772,8 @@
    "a": "propofol",
    "b": "fentanilo",
    "modo": "matraz",
-   "veredicto": "compatible",
-   "recomendacion": "Mezcla estable durante la infusión en el estudio; no hay estudio de solo dos fármacos."
+   "veredicto": "provisorio",
+   "recomendacion": "Sin estudio del par solo: el único dato viene de una mezcla de tres fármacos de 1996. No mezclar en el mismo matraz o jeringa; preferir vías separadas."
   },
   {
    "a": "propofol",
@@ -799,6 +799,158 @@
    "fuente": "Ficha técnica Dilantin (Pfizer); monografías hospitalarias de administración parenteral",
    "nivel": "A",
    "nota": "solo SF 0,9 %, con lavado de SF antes y después"
+  }
+ ],
+ "mezclas": [
+  {
+   "farmacos": [
+    "propofol",
+    "fentanilo"
+   ],
+   "otros": [
+    "vecuronio"
+   ],
+   "modo": "matraz",
+   "solvente": "no_informado",
+   "resultado": "compatible",
+   "horas": 1.5,
+   "metodo": "mezcla en jeringa, HPLC, potencial zeta y tamaño de gota durante 90 min de infusión y en almacenamiento",
+   "fuente": "Isert 1996, J Clin Anesth 8(4):329, doi 10.1016/0952-8180(96)00043-8 (PMID 8695138)",
+   "nivel": "C",
+   "revisado": "2026-12",
+   "nota": "estable durante 90 min de infusión; el fentanilo y el vecuronio se degradaron con pH de 5,6 o más; concentraciones no informadas en el resumen"
+  },
+  {
+   "farmacos": [
+    "propofol",
+    "midazolam",
+    "dexmedetomidina",
+    "morfina"
+   ],
+   "otros": [],
+   "modo": "Y",
+   "solvente": "SF",
+   "resultado": "incompatible",
+   "horas": 4,
+   "metodo": "Y simulado, propofol 1 % sin diluir; microscopía, tamaño de gota, potencial zeta y HPLC, 24 h",
+   "fuente": "Zhang 2026, Drug Des Devel Ther 20:648351, doi 10.2147/DDDT.S648351 (PMID 42997588)",
+   "nivel": "B",
+   "revisado": "2026-12",
+   "nota": "agregación de la emulsión vista al microscopio desde las 4 h; todos los fármacos conservaron más del 90 % por HPLC"
+  },
+  {
+   "farmacos": [
+    "propofol",
+    "midazolam",
+    "insulina",
+    "dexmedetomidina",
+    "morfina"
+   ],
+   "otros": [],
+   "modo": "Y",
+   "solvente": "SF",
+   "resultado": "incompatible",
+   "horas": 8,
+   "metodo": "Y simulado, propofol 1 % sin diluir; microscopía, tamaño de gota, potencial zeta y HPLC, 24 h",
+   "fuente": "Zhang 2026, Drug Des Devel Ther 20:648351, doi 10.2147/DDDT.S648351 (PMID 42997588)",
+   "nivel": "B",
+   "revisado": "2026-12",
+   "nota": "agregación de la emulsión vista al microscopio desde las 8 h; todos los fármacos conservaron más del 90 % por HPLC"
+  },
+  {
+   "farmacos": [
+    "propofol",
+    "midazolam",
+    "insulina",
+    "dexmedetomidina"
+   ],
+   "otros": [],
+   "modo": "Y",
+   "solvente": "SF",
+   "resultado": "incompatible",
+   "horas": 8,
+   "metodo": "Y simulado, propofol 1 % sin diluir; microscopía, tamaño de gota, potencial zeta y HPLC, 24 h",
+   "fuente": "Zhang 2026, Drug Des Devel Ther 20:648351, doi 10.2147/DDDT.S648351 (PMID 42997588)",
+   "nivel": "B",
+   "revisado": "2026-12",
+   "nota": "agregación de la emulsión vista al microscopio desde las 8 h; todos los fármacos conservaron más del 90 % por HPLC"
+  },
+  {
+   "farmacos": [
+    "propofol",
+    "midazolam",
+    "insulina",
+    "morfina"
+   ],
+   "otros": [],
+   "modo": "Y",
+   "solvente": "SF",
+   "resultado": "incompatible",
+   "horas": 12,
+   "metodo": "Y simulado, propofol 1 % sin diluir; microscopía, tamaño de gota, potencial zeta y HPLC, 24 h",
+   "fuente": "Zhang 2026, Drug Des Devel Ther 20:648351, doi 10.2147/DDDT.S648351 (PMID 42997588)",
+   "nivel": "B",
+   "revisado": "2026-12",
+   "nota": "agregación de la emulsión vista al microscopio desde las 12 h; todos los fármacos conservaron más del 90 % por HPLC"
+  },
+  {
+   "farmacos": [
+    "propofol",
+    "midazolam",
+    "morfina"
+   ],
+   "otros": [],
+   "modo": "Y",
+   "solvente": "SF",
+   "resultado": "incompatible",
+   "horas": 12,
+   "metodo": "Y simulado, propofol 1 % sin diluir; microscopía, tamaño de gota, potencial zeta y HPLC, 24 h",
+   "fuente": "Zhang 2026, Drug Des Devel Ther 20:648351, doi 10.2147/DDDT.S648351 (PMID 42997588)",
+   "nivel": "B",
+   "revisado": "2026-12",
+   "nota": "agregación de la emulsión vista al microscopio desde las 12 h; todos los fármacos conservaron más del 90 % por HPLC"
+  },
+  {
+   "farmacos": [
+    "propofol",
+    "insulina",
+    "morfina"
+   ],
+   "otros": [],
+   "modo": "Y",
+   "solvente": "SF",
+   "resultado": "incompatible",
+   "horas": 12,
+   "metodo": "Y simulado, propofol 1 % sin diluir; microscopía, tamaño de gota, potencial zeta y HPLC, 24 h",
+   "fuente": "Zhang 2026, Drug Des Devel Ther 20:648351, doi 10.2147/DDDT.S648351 (PMID 42997588)",
+   "nivel": "B",
+   "revisado": "2026-12",
+   "nota": "agregación de la emulsión vista al microscopio desde las 12 h; todos los fármacos conservaron más del 90 % por HPLC"
+  },
+  {
+   "farmacos": [
+    "propofol",
+    "dexmedetomidina",
+    "morfina"
+   ],
+   "otros": [],
+   "modo": "Y",
+   "solvente": "SF",
+   "resultado": "incompatible",
+   "horas": 24,
+   "metodo": "Y simulado, propofol 1 % sin diluir; microscopía, tamaño de gota, potencial zeta y HPLC, 24 h",
+   "fuente": "Zhang 2026, Drug Des Devel Ther 20:648351, doi 10.2147/DDDT.S648351 (PMID 42997588)",
+   "nivel": "B",
+   "revisado": "2026-12",
+   "nota": "agregación de la emulsión vista al microscopio desde las 24 h; todos los fármacos conservaron más del 90 % por HPLC"
+  }
+ ],
+ "emulsiones": [
+  {
+   "farmaco": "propofol",
+   "fuente": "Zhang 2026, Drug Des Devel Ther 20:648351, doi 10.2147/DDDT.S648351 (PMID 42997588)",
+   "nivel": "B",
+   "nota": "emulsión lipídica: con 3 o más fármacos en la misma vía la compatibilidad por pares no basta; en Zhang 2026, 7 de 10 mezclas de propofol con 2 o más fármacos agregaron entre 4 y 24 h, aunque cada par por separado fue estable 24 h"
   }
  ]
 }
