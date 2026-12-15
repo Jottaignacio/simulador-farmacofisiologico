@@ -1,5 +1,41 @@
 # Cambios
 
+## Sin publicar (rama `fisicoquimica-verificada`)
+
+**Huella del motor: `4c6e5482f98b`** (antes `8a2252be82ae`). **Huella del sello: `b9b73b4a2a61`**. Cambian
+propiedades fisicoquímicas de la tabla `PHYS` que alimentan Rodgers y Rowland, tras verificarlas una por una contra
+fuentes primarias.
+
+### Valores fisicoquímicos verificados
+
+Se compararon los valores del motor con una tabla verificada contra la literatura. Difieren 13 valores en 12
+fármacos. Diez se cambian; los tres restantes se dejan como estaban, con un comentario, porque el valor medido
+empeora la predicción a priori del Vss (la misma regla que ya se aplicó a tenofovir/lamivudina/dolutegravir).
+
+| Fármaco | Propiedad | Antes | Ahora | Fuente |
+|---|---|---|---|---|
+| ibuprofeno | logP | 3.48 | 3.97 | Avdeef 1997 (vía HMDB) |
+| enalapril | logP | −0.74 | 0.07 | Hansch 1995 |
+| adrenalina | pKa | 9.69 | 8.6 | DrugBank 8.59 |
+| apixabán | logP | 2.2 | 1.2 | EMA 2014 / Fass (logD 1.2 = logP, neutro) |
+| acenocumarol | logP | 3.24 | 1.98 | Sengupta y Mondal 1986 |
+| prednisona | logP | 1.62 | 1.46 | Hansch 1995 (1.62 era el de prednisolona) |
+| amoxicilina y amoxiclav | logP | −1.99 | 0.87 | Sangster 1994 (zwitterión, confianza baja) |
+| salbutamol | logP | 0.64 | −0.39 | Gulyaeva 2002 (0.64 era una estimación de EPI Suite) |
+| fluoxetina | logP / pKa | 4.05 / 8.7 | 4.5 / 9.62 | Avdeef 2012 (vía Jankovsky 2022) |
+
+Se dejan como estaban, con el valor medido anotado:
+
+- **atorvastatina** logP 6.36: el medido 4.1 lleva el Vss a priori de 1.5× a 38× el observado.
+- **escitalopram** logP 4.22: 3.5 lo lleva de 1.9× a 2.9×.
+- **haloperidol** pKa 8.3: el medido 8.66 lo lleva de 1.5× a 2.2×.
+
+Con el conjunto final, el Vss a priori queda dentro de 2× del observado en 9 de las 13 entradas revisadas
+(antes 8) y el error geométrico medio baja de 2.13 a 2.04. Como cada Kp se escala al Vd clínico del fármaco, los
+perfiles casi no se mueven: la huella de regresión (`val/huella.json`) cambia solo en la Cmax de prednisona
+(0.4027 → 0.3975) y fluoxetina (0.01972 → 0.01946). `CREF_PRE` no se regenera: su huella no depende de `PHYS` y la
+diferencia con un cálculo nuevo es de 1.3 % como máximo (prednisona).
+
 ## 1.0.0-rc.4 (candidata, 2026-12-14)
 
 **Huella del sello: `2beec62fc8bd`** (`SELLO.json`). **El motor de simulación no cambia** (su huella sigue siendo
