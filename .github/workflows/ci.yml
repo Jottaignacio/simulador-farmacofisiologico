@@ -1,8 +1,21 @@
 name: Validación e instaladores
 
-# Cada cambio corre las baterías. Una etiqueta v* o una solicitud de cambios (pull request) construye además los
-# instaladores de Windows, macOS y Linux, los instala y los abre de verdad (.github/scripts/probar_instalador.sh).
-# Solo la etiqueta los deja en un borrador de versión (GitHub Releases) para revisarlos antes de publicar.
+# Cada cambio corre las baterías. Una etiqueta v* construye además los instaladores de Windows, macOS y Linux, los
+# instala y los abre de verdad (.github/scripts/probar_instalador.sh); solo la etiqueta los deja en un borrador de
+# versión (GitHub Releases) para revisarlos antes de publicar.
+#
+# Una solicitud de cambios (pull request) construye los instaladores solo si toca algo que pueda romperlos: la app de
+# escritorio, el motor, el guion de prueba del instalador o este mismo archivo. Un cambio que solo toca datos,
+# documentos o baterías no los construye, porque no puede cambiarlos y, cuando se abren varias solicitudes a la vez,
+# la cola de runners de macOS se satura y GitHub termina cancelando esos trabajos (así fallaron los PR #20, #24 y #26:
+# el trabajo de macOS esperó 15 minutos sin runner, se canceló sin ejecutar un solo paso y marcó la ejecución entera
+# como fallida, aunque las baterías habían aprobado).
+# Un empujón nuevo a la misma solicitud de cambios cancela la ejecución anterior, que ya no interesa. En main y en
+# las etiquetas no se cancela nada.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 on:
   push:
     branches: [main]
@@ -29,9 +42,50 @@ jobs:
         env: { PLAYWRIGHT: '${{ github.workspace }}/desktop/node_modules/playwright' }
         run: bash val/test_todo.sh
 
+  alcance:
+    # Decide si esta solicitud de cambios toca algo que pueda romper los instaladores.
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      instaladores: ${{ steps.decidir.outputs.instaladores }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - id: decidir
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          CABEZA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -eu
+          git diff --name-only "$BASE" "$CABEZA" > archivos.txt || : > archivos.txt
+          echo 'Archivos de esta solicitud:'; sed 's/^/  /' archivos.txt
+          # Conservador: se construye salvo que TODO lo tocado sea inerte para la app de escritorio.
+          # Si el diff queda vacío o ilegible, también se construye: mejor gastar minutos que dejar pasar una rotura.
+          necesita=true
+          if [ -s archivos.txt ]; then
+            necesita=false
+            while IFS= read -r f; do
+              [ -z "$f" ] && continue
+              case "$f" in
+                datos/*|docs/*|servidor/*|calibracion/*) ;;                       # tablas, guías y calibración
+                README.md|CHANGELOG.md|CITATION.cff|LICENSE|NOTICE|NOTICE.md) ;;  # textos del repositorio
+                val/build.py) necesita=true ;;                                    # arma la web que va dentro de la app
+                val/*) ;;                                                         # baterías y utilidades de validación
+                *) necesita=true ;;                                               # cualquier otra cosa toca la app
+              esac
+            done < archivos.txt
+          fi
+          echo "instaladores=$necesita" >> "$GITHUB_OUTPUT"
+          if [ "$necesita" = true ]; then echo 'Toca la app o su empaquetado: se construyen los instaladores.'
+          else echo 'Solo datos, documentos o baterías: no se construyen los instaladores.'; fi
+
   instaladores:
-    needs: validar
-    if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'pull_request'
+    needs: [validar, alcance]
+    if: |
+      always() && needs.validar.result == 'success' &&
+      (startsWith(github.ref, 'refs/tags/v') || needs.alcance.outputs.instaladores == 'true')
+    timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
