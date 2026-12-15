@@ -3056,6 +3056,2447 @@
    "nivel": "A",
    "verificado": true,
    "nota": "n = 15 para el clavulánico en los dos regímenes de dosis baja."
+  },
+  {
+   "id": "ceftriaxona",
+   "dosis": 0.5,
+   "unidad_dosis": "g",
+   "via": "infusión ev 30 min",
+   "regimen": "dosis única",
+   "poblacion": "adultos sanos",
+   "n": null,
+   "metricas": {
+    "cmax": {
+     "valor": 82,
+     "unidad": "µg/mL"
+    },
+    "tmax": {
+     "valor": 0.5,
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Ceftriaxone Sodium for Injection",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "36c07ebf-b091-483e-b2c4-f0fc0c2b4186",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=36c07ebf-b091-483e-b2c4-f0fc0c2b4186",
+    "seccion": "CLINICAL PHARMACOLOGY"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "La ficha no da un Cmax: publica concentraciones plasmáticas medias por tiempo. Para la vía ev se toma aquí el valor de 0,5 h, el primero tras la infusión de 30 min, así que el pico real puede ser algo mayor."
+  },
+  {
+   "id": "ceftriaxona",
+   "dosis": 1,
+   "unidad_dosis": "g",
+   "via": "infusión ev 30 min",
+   "regimen": "dosis única",
+   "poblacion": "adultos sanos",
+   "n": null,
+   "metricas": {
+    "cmax": {
+     "valor": 151,
+     "unidad": "µg/mL"
+    },
+    "tmax": {
+     "valor": 0.5,
+     "unidad": "h"
+    },
+    "t12": {
+     "valor": [
+      5.8,
+      8.7
+     ],
+     "unidad": "h"
+    },
+    "vd": {
+     "valor": [
+      5.78,
+      13.5
+     ],
+     "unidad": "L",
+     "tipo": "Vd aparente"
+    },
+    "cl": {
+     "valor": [
+      0.58,
+      1.45
+     ],
+     "unidad": "L/h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Ceftriaxone Sodium for Injection",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "36c07ebf-b091-483e-b2c4-f0fc0c2b4186",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=36c07ebf-b091-483e-b2c4-f0fc0c2b4186",
+    "seccion": "CLINICAL PHARMACOLOGY"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "La ficha no da un Cmax: publica concentraciones plasmáticas medias por tiempo. Para la vía ev se toma aquí el valor de 0,5 h, el primero tras la infusión de 30 min, así que el pico real puede ser algo mayor. La t½, el volumen y el aclaramiento son los rangos que la ficha da para dosis de 0,15 a 3 g en adultos sanos, no para esta dosis."
+  },
+  {
+   "id": "ceftriaxona",
+   "dosis": 2,
+   "unidad_dosis": "g",
+   "via": "infusión ev 30 min",
+   "regimen": "dosis única",
+   "poblacion": "adultos sanos",
+   "n": null,
+   "metricas": {
+    "cmax": {
+     "valor": 257,
+     "unidad": "µg/mL"
+    },
+    "tmax": {
+     "valor": 0.5,
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Ceftriaxone Sodium for Injection",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "36c07ebf-b091-483e-b2c4-f0fc0c2b4186",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=36c07ebf-b091-483e-b2c4-f0fc0c2b4186",
+    "seccion": "CLINICAL PHARMACOLOGY"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "La ficha no da un Cmax: publica concentraciones plasmáticas medias por tiempo. Para la vía ev se toma aquí el valor de 0,5 h, el primero tras la infusión de 30 min, así que el pico real puede ser algo mayor."
+  },
+  {
+   "id": "ceftriaxona",
+   "dosis": 0.5,
+   "unidad_dosis": "g",
+   "via": "im",
+   "regimen": "dosis única",
+   "poblacion": "adultos sanos",
+   "n": null,
+   "metricas": {
+    "cmax": {
+     "valor": 38,
+     "unidad": "µg/mL"
+    },
+    "tmax": {
+     "valor": [
+      2,
+      3
+     ],
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Ceftriaxone Sodium for Injection",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "36c07ebf-b091-483e-b2c4-f0fc0c2b4186",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=36c07ebf-b091-483e-b2c4-f0fc0c2b4186",
+    "seccion": "CLINICAL PHARMACOLOGY"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Concentración media a las 2 h con la presentación de 250 mg/mL (con 350 mg/mL también 38 µg/mL). La ficha sitúa el pico entre 2 y 3 h y da absorción completa por vía im."
+  },
+  {
+   "id": "ceftriaxona",
+   "dosis": 1,
+   "unidad_dosis": "g",
+   "via": "im",
+   "regimen": "dosis única",
+   "poblacion": "adultos sanos",
+   "n": null,
+   "metricas": {
+    "cmax": {
+     "valor": 76,
+     "unidad": "µg/mL"
+    },
+    "tmax": {
+     "valor": [
+      2,
+      3
+     ],
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Ceftriaxone Sodium for Injection",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "36c07ebf-b091-483e-b2c4-f0fc0c2b4186",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=36c07ebf-b091-483e-b2c4-f0fc0c2b4186",
+    "seccion": "CLINICAL PHARMACOLOGY"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Concentración media a las 2 h. La ficha sitúa el pico entre 2 y 3 h."
+  },
+  {
+   "id": "ceftriaxona",
+   "dosis": 50,
+   "unidad_dosis": "mg/kg",
+   "via": "ev",
+   "regimen": "dosis única",
+   "poblacion": "niños con meningitis bacteriana",
+   "n": null,
+   "metricas": {
+    "cmax": {
+     "valor": 216,
+     "unidad": "µg/mL"
+    },
+    "t12": {
+     "valor": 4.6,
+     "unidad": "h"
+    },
+    "vd": {
+     "valor": 338,
+     "unidad": "mL/kg",
+     "tipo": "Vd"
+    },
+    "cl": {
+     "valor": 49,
+     "unidad": "mL/h/kg"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Ceftriaxone Sodium for Injection",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "36c07ebf-b091-483e-b2c4-f0fc0c2b4186",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=36c07ebf-b091-483e-b2c4-f0fc0c2b4186",
+    "seccion": "CLINICAL PHARMACOLOGY"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Tabla 3. En LCR con meninges inflamadas la media fue 5,6 µg/mL (1,3–18,5) a las 3,7 h."
+  },
+  {
+   "id": "ceftriaxona",
+   "dosis": 75,
+   "unidad_dosis": "mg/kg",
+   "via": "ev",
+   "regimen": "dosis única",
+   "poblacion": "niños con meningitis bacteriana",
+   "n": null,
+   "metricas": {
+    "cmax": {
+     "valor": 275,
+     "unidad": "µg/mL"
+    },
+    "t12": {
+     "valor": 4.3,
+     "unidad": "h"
+    },
+    "vd": {
+     "valor": 373,
+     "unidad": "mL/kg",
+     "tipo": "Vd"
+    },
+    "cl": {
+     "valor": 60,
+     "unidad": "mL/h/kg"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Ceftriaxone Sodium for Injection",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "36c07ebf-b091-483e-b2c4-f0fc0c2b4186",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=36c07ebf-b091-483e-b2c4-f0fc0c2b4186",
+    "seccion": "CLINICAL PHARMACOLOGY"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Tabla 3. En LCR con meninges inflamadas la media fue 6,4 µg/mL (1,3–44) a las 3,3 h."
+  },
+  {
+   "id": "ceftriaxona",
+   "dosis": null,
+   "unidad_dosis": "g",
+   "via": "ev o im",
+   "regimen": "dosis única",
+   "poblacion": "adultos mayores (edad media 70,5 años)",
+   "n": null,
+   "metricas": {
+    "t12": {
+     "valor": 8.9,
+     "unidad": "h"
+    },
+    "vd": {
+     "valor": 10.7,
+     "unidad": "L",
+     "tipo": "Vd aparente"
+    },
+    "cl": {
+     "valor": 0.83,
+     "unidad": "L/h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Ceftriaxone Sodium for Injection",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "36c07ebf-b091-483e-b2c4-f0fc0c2b4186",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=36c07ebf-b091-483e-b2c4-f0fc0c2b4186",
+    "seccion": "CLINICAL PHARMACOLOGY"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Tabla 4, parámetros medios sin dosis única asociada. La ficha no ajusta la dosis hasta 2 g/día en estas poblaciones. El aclaramiento de creatinina va entre paréntesis."
+  },
+  {
+   "id": "ceftriaxona",
+   "dosis": null,
+   "unidad_dosis": "g",
+   "via": "ev o im",
+   "regimen": "dosis única",
+   "poblacion": "insuficiencia renal en hemodiálisis (0–5 mL/min)",
+   "n": null,
+   "metricas": {
+    "t12": {
+     "valor": 14.7,
+     "unidad": "h"
+    },
+    "vd": {
+     "valor": 13.7,
+     "unidad": "L",
+     "tipo": "Vd aparente"
+    },
+    "cl": {
+     "valor": 0.65,
+     "unidad": "L/h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Ceftriaxone Sodium for Injection",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "36c07ebf-b091-483e-b2c4-f0fc0c2b4186",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=36c07ebf-b091-483e-b2c4-f0fc0c2b4186",
+    "seccion": "CLINICAL PHARMACOLOGY"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Tabla 4, parámetros medios sin dosis única asociada. La ficha no ajusta la dosis hasta 2 g/día en estas poblaciones. El aclaramiento de creatinina va entre paréntesis."
+  },
+  {
+   "id": "ceftriaxona",
+   "dosis": null,
+   "unidad_dosis": "g",
+   "via": "ev o im",
+   "regimen": "dosis única",
+   "poblacion": "insuficiencia renal grave (5–15 mL/min)",
+   "n": null,
+   "metricas": {
+    "t12": {
+     "valor": 15.7,
+     "unidad": "h"
+    },
+    "vd": {
+     "valor": 12.5,
+     "unidad": "L",
+     "tipo": "Vd aparente"
+    },
+    "cl": {
+     "valor": 0.56,
+     "unidad": "L/h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Ceftriaxone Sodium for Injection",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "36c07ebf-b091-483e-b2c4-f0fc0c2b4186",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=36c07ebf-b091-483e-b2c4-f0fc0c2b4186",
+    "seccion": "CLINICAL PHARMACOLOGY"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Tabla 4, parámetros medios sin dosis única asociada. La ficha no ajusta la dosis hasta 2 g/día en estas poblaciones. El aclaramiento de creatinina va entre paréntesis."
+  },
+  {
+   "id": "ceftriaxona",
+   "dosis": null,
+   "unidad_dosis": "g",
+   "via": "ev o im",
+   "regimen": "dosis única",
+   "poblacion": "insuficiencia renal moderada (16–30 mL/min)",
+   "n": null,
+   "metricas": {
+    "t12": {
+     "valor": 11.4,
+     "unidad": "h"
+    },
+    "vd": {
+     "valor": 11.8,
+     "unidad": "L",
+     "tipo": "Vd aparente"
+    },
+    "cl": {
+     "valor": 0.72,
+     "unidad": "L/h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Ceftriaxone Sodium for Injection",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "36c07ebf-b091-483e-b2c4-f0fc0c2b4186",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=36c07ebf-b091-483e-b2c4-f0fc0c2b4186",
+    "seccion": "CLINICAL PHARMACOLOGY"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Tabla 4, parámetros medios sin dosis única asociada. La ficha no ajusta la dosis hasta 2 g/día en estas poblaciones. El aclaramiento de creatinina va entre paréntesis."
+  },
+  {
+   "id": "ceftriaxona",
+   "dosis": null,
+   "unidad_dosis": "g",
+   "via": "ev o im",
+   "regimen": "dosis única",
+   "poblacion": "insuficiencia renal leve (31–60 mL/min)",
+   "n": null,
+   "metricas": {
+    "t12": {
+     "valor": 12.4,
+     "unidad": "h"
+    },
+    "vd": {
+     "valor": 13.3,
+     "unidad": "L",
+     "tipo": "Vd aparente"
+    },
+    "cl": {
+     "valor": 0.7,
+     "unidad": "L/h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Ceftriaxone Sodium for Injection",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "36c07ebf-b091-483e-b2c4-f0fc0c2b4186",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=36c07ebf-b091-483e-b2c4-f0fc0c2b4186",
+    "seccion": "CLINICAL PHARMACOLOGY"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Tabla 4, parámetros medios sin dosis única asociada. La ficha no ajusta la dosis hasta 2 g/día en estas poblaciones. El aclaramiento de creatinina va entre paréntesis."
+  },
+  {
+   "id": "ceftriaxona",
+   "dosis": null,
+   "unidad_dosis": "g",
+   "via": "ev o im",
+   "regimen": "dosis única",
+   "poblacion": "hepatopatía",
+   "n": null,
+   "metricas": {
+    "t12": {
+     "valor": 8.8,
+     "unidad": "h"
+    },
+    "vd": {
+     "valor": 13.6,
+     "unidad": "L",
+     "tipo": "Vd aparente"
+    },
+    "cl": {
+     "valor": 1.1,
+     "unidad": "L/h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Ceftriaxone Sodium for Injection",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "36c07ebf-b091-483e-b2c4-f0fc0c2b4186",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=36c07ebf-b091-483e-b2c4-f0fc0c2b4186",
+    "seccion": "CLINICAL PHARMACOLOGY"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Tabla 4, parámetros medios sin dosis única asociada. La ficha no ajusta la dosis hasta 2 g/día en estas poblaciones. El aclaramiento de creatinina va entre paréntesis."
+  },
+  {
+   "id": "azitromicina",
+   "dosis": 500,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "dosis única en ayunas",
+   "poblacion": "varones sanos",
+   "n": 36,
+   "metricas": {
+    "cmax": {
+     "valor": 0.5,
+     "unidad": "µg/mL"
+    },
+    "tmax": {
+     "valor": 2.2,
+     "unidad": "h"
+    },
+    "auc": {
+     "valor": 4.3,
+     "unidad": "µg·h/mL",
+     "intervalo": "0–72 h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Azithromycin Tablets",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "2a8010dc-700f-45d3-94ca-ebe4a51acc1b",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2a8010dc-700f-45d3-94ca-ebe4a51acc1b",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Medias (DE): Cmax 0,5 (0,2); Tmax 2,2 (0,9); AUC0-72 4,3 (1,2). Con comida el Cmax sube un 23 % y el AUC no cambia."
+  },
+  {
+   "id": "azitromicina",
+   "dosis": 500,
+   "unidad_dosis": "mg/día",
+   "via": "oral",
+   "regimen": "3 días, día 1",
+   "poblacion": "adultos sanos",
+   "n": 12,
+   "metricas": {
+    "cmax": {
+     "valor": 0.44,
+     "unidad": "µg/mL"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Azithromycin Tablets",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "2a8010dc-700f-45d3-94ca-ebe4a51acc1b",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2a8010dc-700f-45d3-94ca-ebe4a51acc1b",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Tabla 11. Media (DE) 0,44 (0,22)."
+  },
+  {
+   "id": "azitromicina",
+   "dosis": 500,
+   "unidad_dosis": "mg/día",
+   "via": "oral",
+   "regimen": "3 días, día 3",
+   "poblacion": "adultos sanos",
+   "n": 12,
+   "metricas": {
+    "cmax": {
+     "valor": 0.54,
+     "unidad": "µg/mL"
+    },
+    "auc": {
+     "valor": 17.4,
+     "unidad": "µg·h/mL",
+     "intervalo": "0–∞ del régimen completo de 3 días"
+    },
+    "t12": {
+     "valor": 71.8,
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Azithromycin Tablets",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "2a8010dc-700f-45d3-94ca-ebe4a51acc1b",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2a8010dc-700f-45d3-94ca-ebe4a51acc1b",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Tabla 11. Media (DE) Cmax 0,54 (0,25); AUC 17,4 (6,2). El AUC es el total de los 3 días."
+  },
+  {
+   "id": "azitromicina",
+   "dosis": 250,
+   "unidad_dosis": "mg/día",
+   "via": "oral",
+   "regimen": "5 días (500 mg el día 1), día 1",
+   "poblacion": "adultos sanos",
+   "n": 12,
+   "metricas": {
+    "cmax": {
+     "valor": 0.43,
+     "unidad": "µg/mL"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Azithromycin Tablets",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "2a8010dc-700f-45d3-94ca-ebe4a51acc1b",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2a8010dc-700f-45d3-94ca-ebe4a51acc1b",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Tabla 11. Media (DE) 0,43 (0,20)."
+  },
+  {
+   "id": "azitromicina",
+   "dosis": 250,
+   "unidad_dosis": "mg/día",
+   "via": "oral",
+   "regimen": "5 días (500 mg el día 1), día 5",
+   "poblacion": "adultos sanos",
+   "n": 12,
+   "metricas": {
+    "cmax": {
+     "valor": 0.24,
+     "unidad": "µg/mL"
+    },
+    "auc": {
+     "valor": 14.9,
+     "unidad": "µg·h/mL",
+     "intervalo": "0–∞ del régimen completo de 5 días"
+    },
+    "t12": {
+     "valor": 68.9,
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Azithromycin Tablets",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "2a8010dc-700f-45d3-94ca-ebe4a51acc1b",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2a8010dc-700f-45d3-94ca-ebe4a51acc1b",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Tabla 11. Media (DE) Cmax 0,24 (0,06); AUC 14,9 (3,1). El AUC es el total de los 5 días."
+  },
+  {
+   "id": "azitromicina",
+   "dosis": 500,
+   "unidad_dosis": "mg",
+   "via": "oral o ev",
+   "regimen": "dosis única",
+   "poblacion": "adultos (sin detalle)",
+   "n": null,
+   "metricas": {
+    "t12": {
+     "valor": 68,
+     "unidad": "h"
+    },
+    "cl": {
+     "valor": 630,
+     "unidad": "mL/min"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Azithromycin Tablets",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "2a8010dc-700f-45d3-94ca-ebe4a51acc1b",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2a8010dc-700f-45d3-94ca-ebe4a51acc1b",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Aclaramiento plasmático aparente medio y t½ terminal. La ficha atribuye la t½ larga a la captación y liberación desde los tejidos; la biodisponibilidad de las cápsulas de 250 mg es 38 %."
+  },
+  {
+   "id": "claritromicina",
+   "dosis": 1000,
+   "unidad_dosis": "mg",
+   "via": "oral (liberación prolongada)",
+   "regimen": "una vez al día, en meseta",
+   "poblacion": "adultos sanos",
+   "n": null,
+   "metricas": {
+    "cmax": {
+     "valor": [
+      2,
+      3
+     ],
+     "unidad": "µg/mL"
+    },
+    "tmax": {
+     "valor": [
+      5,
+      8
+     ],
+     "unidad": "h"
+    },
+    "t12": {
+     "valor": [
+      3,
+      4
+     ],
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Clarithromycin Extended-Release Tablets",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "1d328f5d-73c1-4df7-a3df-71d0e0221181",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1d328f5d-73c1-4df7-a3df-71d0e0221181",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Ficha del comprimido de liberación prolongada. La ficha da los picos en meseta como valores aproximados, no como medias con dispersión."
+  },
+  {
+   "id": "claritromicina",
+   "analito": "14-OH claritromicina",
+   "dosis": 1000,
+   "unidad_dosis": "mg",
+   "via": "oral (liberación prolongada)",
+   "regimen": "una vez al día, en meseta",
+   "poblacion": "adultos sanos",
+   "n": null,
+   "metricas": {
+    "cmax": {
+     "valor": 0.8,
+     "unidad": "µg/mL"
+    },
+    "tmax": {
+     "valor": [
+      6,
+      9
+     ],
+     "unidad": "h"
+    },
+    "t12": {
+     "valor": [
+      5,
+      7
+     ],
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Clarithromycin Extended-Release Tablets",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "1d328f5d-73c1-4df7-a3df-71d0e0221181",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1d328f5d-73c1-4df7-a3df-71d0e0221181",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Ficha del comprimido de liberación prolongada. La ficha da los picos en meseta como valores aproximados, no como medias con dispersión."
+  },
+  {
+   "id": "claritromicina",
+   "dosis": 500,
+   "unidad_dosis": "mg",
+   "via": "oral (liberación prolongada)",
+   "regimen": "una vez al día, en meseta",
+   "poblacion": "adultos sanos",
+   "n": null,
+   "metricas": {
+    "cmax": {
+     "valor": [
+      1,
+      2
+     ],
+     "unidad": "µg/mL"
+    },
+    "tmax": {
+     "valor": [
+      5,
+      6
+     ],
+     "unidad": "h"
+    },
+    "t12": {
+     "valor": [
+      3,
+      4
+     ],
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Clarithromycin Extended-Release Tablets",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "1d328f5d-73c1-4df7-a3df-71d0e0221181",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1d328f5d-73c1-4df7-a3df-71d0e0221181",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Ficha del comprimido de liberación prolongada. La ficha da los picos en meseta como valores aproximados, no como medias con dispersión."
+  },
+  {
+   "id": "claritromicina",
+   "analito": "14-OH claritromicina",
+   "dosis": 500,
+   "unidad_dosis": "mg",
+   "via": "oral (liberación prolongada)",
+   "regimen": "una vez al día, en meseta",
+   "poblacion": "adultos sanos",
+   "n": null,
+   "metricas": {
+    "cmax": {
+     "valor": 0.6,
+     "unidad": "µg/mL"
+    },
+    "tmax": {
+     "valor": 6,
+     "unidad": "h"
+    },
+    "t12": {
+     "valor": [
+      5,
+      7
+     ],
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Clarithromycin Extended-Release Tablets",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "1d328f5d-73c1-4df7-a3df-71d0e0221181",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1d328f5d-73c1-4df7-a3df-71d0e0221181",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Ficha del comprimido de liberación prolongada. La ficha da los picos en meseta como valores aproximados, no como medias con dispersión."
+  },
+  {
+   "id": "claritromicina",
+   "dosis": 250,
+   "unidad_dosis": "mg",
+   "via": "oral (suspensión)",
+   "regimen": "cada 12 h, en meseta",
+   "poblacion": "adultos sanos",
+   "n": null,
+   "metricas": {
+    "cmax": {
+     "valor": 2,
+     "unidad": "µg/mL"
+    },
+    "t12": {
+     "valor": [
+      3,
+      4
+     ],
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Clarithromycin Extended-Release Tablets",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "1d328f5d-73c1-4df7-a3df-71d0e0221181",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1d328f5d-73c1-4df7-a3df-71d0e0221181",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Ficha del comprimido de liberación prolongada. La ficha da los picos en meseta como valores aproximados, no como medias con dispersión. La meseta se alcanza en 2–3 días. En tejido, con 250 mg cada 12 h, la ficha da 1,6 µg/g en amígdala y 8,8 µg/g en pulmón."
+  },
+  {
+   "id": "claritromicina",
+   "analito": "14-OH claritromicina",
+   "dosis": 250,
+   "unidad_dosis": "mg",
+   "via": "oral (suspensión)",
+   "regimen": "cada 12 h, en meseta",
+   "poblacion": "adultos sanos",
+   "n": null,
+   "metricas": {
+    "cmax": {
+     "valor": 0.7,
+     "unidad": "µg/mL"
+    },
+    "t12": {
+     "valor": [
+      5,
+      7
+     ],
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Clarithromycin Extended-Release Tablets",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "1d328f5d-73c1-4df7-a3df-71d0e0221181",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1d328f5d-73c1-4df7-a3df-71d0e0221181",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Ficha del comprimido de liberación prolongada. La ficha da los picos en meseta como valores aproximados, no como medias con dispersión."
+  },
+  {
+   "id": "rifampicina",
+   "dosis": 600,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "dosis única",
+   "poblacion": "adultos sanos",
+   "n": null,
+   "metricas": {
+    "cmax": {
+     "valor": 7,
+     "unidad": "µg/mL"
+    },
+    "t12": {
+     "valor": 3.35,
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Rifampin Capsules",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "50f706f9-5003-4e15-bece-85b6213b1f5c",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=50f706f9-5003-4e15-bece-85b6213b1f5c",
+    "seccion": "CLINICAL PHARMACOLOGY - Oral Administration"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "El pico medio es 7 µg/mL pero varía mucho entre personas: de 4 a 32 µg/mL. t½ media 3,35 ± 0,66 h. Con comida la absorción baja un 30 %."
+  },
+  {
+   "id": "rifampicina",
+   "dosis": 900,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "dosis única",
+   "poblacion": "adultos sanos",
+   "n": null,
+   "metricas": {
+    "t12": {
+     "valor": 5.08,
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Rifampin Capsules",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "50f706f9-5003-4e15-bece-85b6213b1f5c",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=50f706f9-5003-4e15-bece-85b6213b1f5c",
+    "seccion": "CLINICAL PHARMACOLOGY - Oral Administration"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "t½ media 5,08 ± 2,45 h."
+  },
+  {
+   "id": "rifampicina",
+   "dosis": 600,
+   "unidad_dosis": "mg/día",
+   "via": "oral",
+   "regimen": "dosis repetida",
+   "poblacion": "adultos sanos",
+   "n": null,
+   "metricas": {
+    "t12": {
+     "valor": [
+      2,
+      3
+     ],
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Rifampin Capsules",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "50f706f9-5003-4e15-bece-85b6213b1f5c",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=50f706f9-5003-4e15-bece-85b6213b1f5c",
+    "seccion": "CLINICAL PHARMACOLOGY - Oral Administration"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Con la administración repetida la t½ baja a valores medios de 2 a 3 h. La ficha no pide ajustar la dosis por insuficiencia renal hasta 600 mg/día."
+  },
+  {
+   "id": "rifampicina",
+   "dosis": 900,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "dosis única",
+   "poblacion": "adultos sanos (referencia del mismo estudio)",
+   "n": null,
+   "metricas": {
+    "t12": {
+     "valor": 3.6,
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Rifampin Capsules",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "50f706f9-5003-4e15-bece-85b6213b1f5c",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=50f706f9-5003-4e15-bece-85b6213b1f5c",
+    "seccion": "CLINICAL PHARMACOLOGY - Oral Administration"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Estudio en insuficiencia renal de grados distintos citado por la ficha; t½ media."
+  },
+  {
+   "id": "rifampicina",
+   "dosis": 900,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "dosis única",
+   "poblacion": "filtrado glomerular 30–50 mL/min",
+   "n": null,
+   "metricas": {
+    "t12": {
+     "valor": 5.0,
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Rifampin Capsules",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "50f706f9-5003-4e15-bece-85b6213b1f5c",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=50f706f9-5003-4e15-bece-85b6213b1f5c",
+    "seccion": "CLINICAL PHARMACOLOGY - Oral Administration"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Estudio en insuficiencia renal de grados distintos citado por la ficha; t½ media."
+  },
+  {
+   "id": "rifampicina",
+   "dosis": 900,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "dosis única",
+   "poblacion": "filtrado glomerular menor de 30 mL/min",
+   "n": null,
+   "metricas": {
+    "t12": {
+     "valor": 7.3,
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Rifampin Capsules",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "50f706f9-5003-4e15-bece-85b6213b1f5c",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=50f706f9-5003-4e15-bece-85b6213b1f5c",
+    "seccion": "CLINICAL PHARMACOLOGY - Oral Administration"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Estudio en insuficiencia renal de grados distintos citado por la ficha; t½ media."
+  },
+  {
+   "id": "rifampicina",
+   "dosis": 900,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "dosis única",
+   "poblacion": "pacientes anúricos",
+   "n": null,
+   "metricas": {
+    "t12": {
+     "valor": 11.0,
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Rifampin Capsules",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "50f706f9-5003-4e15-bece-85b6213b1f5c",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=50f706f9-5003-4e15-bece-85b6213b1f5c",
+    "seccion": "CLINICAL PHARMACOLOGY - Oral Administration"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Estudio en insuficiencia renal de grados distintos citado por la ficha; t½ media."
+  },
+  {
+   "id": "rifampicina",
+   "dosis": 10,
+   "unidad_dosis": "mg/kg",
+   "via": "oral (suspensión en jarabe)",
+   "regimen": "dosis única preprandial",
+   "poblacion": "niños de 6 a 58 meses",
+   "n": null,
+   "metricas": {
+    "cmax": {
+     "valor": 10.7,
+     "unidad": "µg/mL"
+    },
+    "tmax": {
+     "valor": 1,
+     "unidad": "h"
+    },
+    "t12": {
+     "valor": 2.9,
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Rifampin Capsules",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "50f706f9-5003-4e15-bece-85b6213b1f5c",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=50f706f9-5003-4e15-bece-85b6213b1f5c",
+    "seccion": "CLINICAL PHARMACOLOGY - Oral Administration"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Media ± DE 10,7 ± 3,7 µg/mL. En otros estudios pediátricos con 10 mg/kg los picos medios van de 3,5 a 15 µg/mL."
+  },
+  {
+   "id": "rifampicina",
+   "dosis": 10,
+   "unidad_dosis": "mg/kg",
+   "via": "oral (polvo con puré de manzana)",
+   "regimen": "dosis única preprandial",
+   "poblacion": "niños de 6 a 58 meses",
+   "n": null,
+   "metricas": {
+    "cmax": {
+     "valor": 11.5,
+     "unidad": "µg/mL"
+    },
+    "tmax": {
+     "valor": 1,
+     "unidad": "h"
+    },
+    "t12": {
+     "valor": 2.9,
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Rifampin Capsules",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "50f706f9-5003-4e15-bece-85b6213b1f5c",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=50f706f9-5003-4e15-bece-85b6213b1f5c",
+    "seccion": "CLINICAL PHARMACOLOGY - Oral Administration"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Media ± DE 11,5 ± 5,1 µg/mL."
+  },
+  {
+   "id": "amikacina",
+   "dosis": 250,
+   "unidad_dosis": "mg",
+   "via": "im",
+   "regimen": "dosis única",
+   "poblacion": "voluntarios adultos sanos",
+   "n": null,
+   "metricas": {
+    "cmax": {
+     "valor": 12,
+     "unidad": "µg/mL"
+    },
+    "tmax": {
+     "valor": 1,
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Amikacin Sulfate Injection",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "f260ff2a-76a0-4672-9516-91c344b67890",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f260ff2a-76a0-4672-9516-91c344b67890",
+    "seccion": "CLINICAL PHARMACOLOGY"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Pico medio aproximado 1 h después de la inyección (3,7 mg/kg). A las 10 h la ficha da 0,3; 1,2 y 2,1 µg/mL para 250, 375 y 500 mg."
+  },
+  {
+   "id": "amikacina",
+   "dosis": 375,
+   "unidad_dosis": "mg",
+   "via": "im",
+   "regimen": "dosis única",
+   "poblacion": "voluntarios adultos sanos",
+   "n": null,
+   "metricas": {
+    "cmax": {
+     "valor": 16,
+     "unidad": "µg/mL"
+    },
+    "tmax": {
+     "valor": 1,
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Amikacin Sulfate Injection",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "f260ff2a-76a0-4672-9516-91c344b67890",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f260ff2a-76a0-4672-9516-91c344b67890",
+    "seccion": "CLINICAL PHARMACOLOGY"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Pico medio aproximado 1 h después de la inyección (5 mg/kg). A las 10 h la ficha da 0,3; 1,2 y 2,1 µg/mL para 250, 375 y 500 mg."
+  },
+  {
+   "id": "amikacina",
+   "dosis": 500,
+   "unidad_dosis": "mg",
+   "via": "im",
+   "regimen": "dosis única",
+   "poblacion": "voluntarios adultos sanos",
+   "n": null,
+   "metricas": {
+    "cmax": {
+     "valor": 21,
+     "unidad": "µg/mL"
+    },
+    "tmax": {
+     "valor": 1,
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Amikacin Sulfate Injection",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "f260ff2a-76a0-4672-9516-91c344b67890",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f260ff2a-76a0-4672-9516-91c344b67890",
+    "seccion": "CLINICAL PHARMACOLOGY"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Pico medio aproximado 1 h después de la inyección (7,5 mg/kg). A las 10 h la ficha da 0,3; 1,2 y 2,1 µg/mL para 250, 375 y 500 mg."
+  },
+  {
+   "id": "amikacina",
+   "dosis": 500,
+   "unidad_dosis": "mg",
+   "via": "infusión ev 30 min",
+   "regimen": "dosis única",
+   "poblacion": "adultos sanos",
+   "n": null,
+   "metricas": {
+    "cmax": {
+     "valor": 38,
+     "unidad": "µg/mL"
+    },
+    "tmax": {
+     "valor": 0.5,
+     "unidad": "h"
+    },
+    "t12": {
+     "valor": 2,
+     "unidad": "h"
+    },
+    "vd": {
+     "valor": 24,
+     "unidad": "L",
+     "tipo": "Vd aparente total"
+    },
+    "cl": {
+     "valor": 100,
+     "unidad": "mL/min"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Amikacin Sulfate Injection",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "f260ff2a-76a0-4672-9516-91c344b67890",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f260ff2a-76a0-4672-9516-91c344b67890",
+    "seccion": "CLINICAL PHARMACOLOGY"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "7,5 mg/kg. Pico medio al terminar la infusión; luego 24 µg/mL a los 30 min y 18 µg/mL a la hora. La ficha dice t½ «algo más de 2 h»; el volumen es el 28 % del peso corporal y el aclaramiento renal 94 mL/min."
+  },
+  {
+   "id": "vancomicina",
+   "dosis": 1,
+   "unidad_dosis": "g",
+   "via": "infusión ev 60 min",
+   "regimen": "dosis única",
+   "poblacion": "adultos (sin detalle)",
+   "n": null,
+   "metricas": {
+    "cmax": {
+     "valor": 63,
+     "unidad": "µg/mL"
+    },
+    "tmax": {
+     "valor": 1,
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Vancomycin Hydrochloride for Injection",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "fb999465-0e30-49b9-8452-aa94e1a140d3",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=fb999465-0e30-49b9-8452-aa94e1a140d3",
+    "seccion": "CLINICAL PHARMACOLOGY"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "15 mg/kg. Concentración plasmática media aproximada al terminar la infusión, según la ficha."
+  },
+  {
+   "id": "vancomicina",
+   "dosis": 500,
+   "unidad_dosis": "mg",
+   "via": "infusión ev 30 min",
+   "regimen": "dosis única",
+   "poblacion": "adultos (sin detalle)",
+   "n": null,
+   "metricas": {
+    "cmax": {
+     "valor": 49,
+     "unidad": "µg/mL"
+    },
+    "tmax": {
+     "valor": 0.5,
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Vancomycin Hydrochloride for Injection",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "fb999465-0e30-49b9-8452-aa94e1a140d3",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=fb999465-0e30-49b9-8452-aa94e1a140d3",
+    "seccion": "CLINICAL PHARMACOLOGY"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Concentración plasmática media aproximada al terminar la infusión."
+  },
+  {
+   "id": "vancomicina",
+   "dosis": null,
+   "unidad_dosis": "g",
+   "via": "ev",
+   "regimen": "dosis única",
+   "poblacion": "adultos con función renal normal",
+   "n": null,
+   "metricas": {
+    "t12": {
+     "valor": [
+      4,
+      6
+     ],
+     "unidad": "h"
+    },
+    "vd": {
+     "valor": [
+      0.3,
+      0.43
+     ],
+     "unidad": "L/kg",
+     "tipo": "Vd"
+    },
+    "cl": {
+     "valor": 0.058,
+     "unidad": "L/kg/h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Vancomycin Hydrochloride for Injection",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "fb999465-0e30-49b9-8452-aa94e1a140d3",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=fb999465-0e30-49b9-8452-aa94e1a140d3",
+    "seccion": "CLINICAL PHARMACOLOGY"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Parámetros medios sin dosis asociada. Aclaramiento renal 0,048 L/kg/h y unión a proteínas 55 %."
+  },
+  {
+   "id": "vancomicina",
+   "dosis": null,
+   "unidad_dosis": "g",
+   "via": "ev",
+   "regimen": "dosis única",
+   "poblacion": "pacientes anéfricos",
+   "n": null,
+   "metricas": {
+    "t12": {
+     "valor": 180,
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Vancomycin Hydrochloride for Injection",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "fb999465-0e30-49b9-8452-aa94e1a140d3",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=fb999465-0e30-49b9-8452-aa94e1a140d3",
+    "seccion": "CLINICAL PHARMACOLOGY"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "La ficha da una t½ media de 7,5 días; aquí va en horas."
+  },
+  {
+   "id": "gentamicina",
+   "dosis": 1,
+   "unidad_dosis": "mg/kg",
+   "via": "im",
+   "regimen": "dosis única",
+   "poblacion": "adultos (sin detalle)",
+   "n": null,
+   "metricas": {
+    "cmax": {
+     "valor": 4,
+     "unidad": "µg/mL"
+    },
+    "tmax": {
+     "valor": [
+      0.5,
+      1
+     ],
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Gentamicin Sulfate Injection",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "84f6eb1c-a287-489a-8c3e-aa5954cf1992",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=84f6eb1c-a287-489a-8c3e-aa5954cf1992",
+    "seccion": "CLINICAL PHARMACOLOGY"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "La ficha no publica un Cmax por dosis: dice que el pico aparece 30–60 min después de la inyección im y que llega hasta cuatro veces la dosis en mg/kg, así que este valor es un techo, no una media. En la sección leída no hay t½ ni volumen de distribución numéricos. Por vía ev en 2 h la ficha da concentraciones parecidas."
+  },
+  {
+   "id": "gentamicina",
+   "dosis": 1.5,
+   "unidad_dosis": "mg/kg",
+   "via": "im",
+   "regimen": "dosis única",
+   "poblacion": "adultos (sin detalle)",
+   "n": null,
+   "metricas": {
+    "cmax": {
+     "valor": 6,
+     "unidad": "µg/mL"
+    },
+    "tmax": {
+     "valor": [
+      0.5,
+      1
+     ],
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Gentamicin Sulfate Injection",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "84f6eb1c-a287-489a-8c3e-aa5954cf1992",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=84f6eb1c-a287-489a-8c3e-aa5954cf1992",
+    "seccion": "CLINICAL PHARMACOLOGY"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "La ficha no publica un Cmax por dosis: dice que el pico aparece 30–60 min después de la inyección im y que llega hasta cuatro veces la dosis en mg/kg, así que este valor es un techo, no una media. En la sección leída no hay t½ ni volumen de distribución numéricos. Por vía ev en 2 h la ficha da concentraciones parecidas."
+  },
+  {
+   "id": "meropenem",
+   "dosis": 500,
+   "unidad_dosis": "mg",
+   "via": "infusión ev 30 min",
+   "regimen": "dosis única",
+   "poblacion": "adultos sanos",
+   "n": null,
+   "metricas": {
+    "cmax": {
+     "valor": 23,
+     "unidad": "µg/mL"
+    },
+    "tmax": {
+     "valor": 0.5,
+     "unidad": "h"
+    },
+    "t12": {
+     "valor": 1,
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Meropenem for Injection",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "31dd2160-7dbd-51fa-e054-00144ff88e88",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=31dd2160-7dbd-51fa-e054-00144ff88e88",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Media con rango 14–26 µg/mL. La ficha da una t½ plasmática de alrededor de 1 h en adultos con función renal normal."
+  },
+  {
+   "id": "meropenem",
+   "dosis": 1,
+   "unidad_dosis": "g",
+   "via": "infusión ev 30 min",
+   "regimen": "dosis única",
+   "poblacion": "adultos sanos",
+   "n": null,
+   "metricas": {
+    "cmax": {
+     "valor": 49,
+     "unidad": "µg/mL"
+    },
+    "tmax": {
+     "valor": 0.5,
+     "unidad": "h"
+    },
+    "t12": {
+     "valor": 1,
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Meropenem for Injection",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "31dd2160-7dbd-51fa-e054-00144ff88e88",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=31dd2160-7dbd-51fa-e054-00144ff88e88",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Media con rango 39–58 µg/mL."
+  },
+  {
+   "id": "meropenem",
+   "dosis": 500,
+   "unidad_dosis": "mg",
+   "via": "bolo ev 5 min",
+   "regimen": "dosis única",
+   "poblacion": "adultos sanos",
+   "n": null,
+   "metricas": {
+    "cmax": {
+     "valor": 45,
+     "unidad": "µg/mL"
+    },
+    "tmax": {
+     "valor": 0.083,
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Meropenem for Injection",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "31dd2160-7dbd-51fa-e054-00144ff88e88",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=31dd2160-7dbd-51fa-e054-00144ff88e88",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Media con rango 18–65 µg/mL."
+  },
+  {
+   "id": "meropenem",
+   "dosis": 1,
+   "unidad_dosis": "g",
+   "via": "bolo ev 5 min",
+   "regimen": "dosis única",
+   "poblacion": "adultos sanos",
+   "n": null,
+   "metricas": {
+    "cmax": {
+     "valor": 112,
+     "unidad": "µg/mL"
+    },
+    "tmax": {
+     "valor": 0.083,
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Meropenem for Injection",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "31dd2160-7dbd-51fa-e054-00144ff88e88",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=31dd2160-7dbd-51fa-e054-00144ff88e88",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Media con rango 83–140 µg/mL."
+  },
+  {
+   "id": "meropenem",
+   "dosis": null,
+   "unidad_dosis": "mg/kg",
+   "via": "ev",
+   "regimen": "dosis única",
+   "poblacion": "niños de 3 meses a 2 años",
+   "n": null,
+   "metricas": {
+    "t12": {
+     "valor": 1.5,
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Meropenem for Injection",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "31dd2160-7dbd-51fa-e054-00144ff88e88",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=31dd2160-7dbd-51fa-e054-00144ff88e88",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "La ficha da la t½ para este grupo de edad sin ligarla a una dosis concreta."
+  },
+  {
+   "id": "meropenem",
+   "dosis": 20,
+   "unidad_dosis": "mg/kg",
+   "via": "ev",
+   "regimen": "cada 8 h",
+   "poblacion": "recién nacidos (conjunto de la tabla 6)",
+   "n": null,
+   "metricas": {
+    "cmax": {
+     "valor": 46.9,
+     "unidad": "µg/mL"
+    },
+    "auc": {
+     "valor": 467,
+     "unidad": "µg·h/mL",
+     "intervalo": "0–24 h"
+    },
+    "t12": {
+     "valor": 2.68,
+     "unidad": "h"
+    },
+    "vd": {
+     "valor": 0.468,
+     "unidad": "L/kg",
+     "tipo": "V"
+    },
+    "cl": {
+     "valor": 0.119,
+     "unidad": "L/h/kg"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Meropenem for Injection",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "31dd2160-7dbd-51fa-e054-00144ff88e88",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=31dd2160-7dbd-51fa-e054-00144ff88e88",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Tabla 6, análisis poblacional sobre muestras dispersas, fila del conjunto. La tabla también separa cuatro grupos por edad gestacional y posnatal, con t½ de 1,58 a 3,82 h y aclaramientos de 0,089 a 0,202 L/h/kg; esas filas no están aquí."
+  },
+  {
+   "id": "piptazo",
+   "analito": "piperacilina",
+   "dosis": 2.25,
+   "unidad_dosis": "g",
+   "via": "infusión ev 30 min",
+   "regimen": "cada 6 h",
+   "poblacion": "adultos sanos",
+   "n": null,
+   "metricas": {
+    "cmax": {
+     "valor": 134,
+     "unidad": "µg/mL"
+    },
+    "auc": {
+     "valor": 131,
+     "unidad": "µg·h/mL",
+     "intervalo": "no precisado en la tabla"
+    },
+    "t12": {
+     "valor": 0.79,
+     "unidad": "h"
+    },
+    "vd": {
+     "valor": 17.4,
+     "unidad": "L",
+     "tipo": "V"
+    },
+    "cl": {
+     "valor": 257,
+     "unidad": "mL/min"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Piperacillin and Tazobactam for Injection",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "d56a4cee-865c-4604-a3be-9cae7e06288c",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d56a4cee-865c-4604-a3be-9cae7e06288c",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Tabla 8, infusión de 30 min con dosis múltiples. La tabla no precisa el intervalo del AUC. La ficha da una t½ de 0,7 a 1,2 h para ambos componentes y, en cirrosis, un aumento del 25 % para piperacilina y del 18 % para tazobactam."
+  },
+  {
+   "id": "piptazo",
+   "analito": "piperacilina",
+   "dosis": 3.375,
+   "unidad_dosis": "g",
+   "via": "infusión ev 30 min",
+   "regimen": "cada 6 h",
+   "poblacion": "adultos sanos",
+   "n": null,
+   "metricas": {
+    "cmax": {
+     "valor": 242,
+     "unidad": "µg/mL"
+    },
+    "auc": {
+     "valor": 242,
+     "unidad": "µg·h/mL",
+     "intervalo": "no precisado en la tabla"
+    },
+    "t12": {
+     "valor": 0.84,
+     "unidad": "h"
+    },
+    "vd": {
+     "valor": 15.1,
+     "unidad": "L",
+     "tipo": "V"
+    },
+    "cl": {
+     "valor": 207,
+     "unidad": "mL/min"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Piperacillin and Tazobactam for Injection",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "d56a4cee-865c-4604-a3be-9cae7e06288c",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d56a4cee-865c-4604-a3be-9cae7e06288c",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Tabla 8, infusión de 30 min con dosis múltiples. La tabla no precisa el intervalo del AUC. La ficha da una t½ de 0,7 a 1,2 h para ambos componentes y, en cirrosis, un aumento del 25 % para piperacilina y del 18 % para tazobactam."
+  },
+  {
+   "id": "piptazo",
+   "analito": "piperacilina",
+   "dosis": 4.5,
+   "unidad_dosis": "g",
+   "via": "infusión ev 30 min",
+   "regimen": "cada 8 h",
+   "poblacion": "adultos sanos",
+   "n": null,
+   "metricas": {
+    "cmax": {
+     "valor": 298,
+     "unidad": "µg/mL"
+    },
+    "auc": {
+     "valor": 322,
+     "unidad": "µg·h/mL",
+     "intervalo": "no precisado en la tabla"
+    },
+    "t12": {
+     "valor": 0.84,
+     "unidad": "h"
+    },
+    "vd": {
+     "valor": 15.4,
+     "unidad": "L",
+     "tipo": "V"
+    },
+    "cl": {
+     "valor": 210,
+     "unidad": "mL/min"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Piperacillin and Tazobactam for Injection",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "d56a4cee-865c-4604-a3be-9cae7e06288c",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d56a4cee-865c-4604-a3be-9cae7e06288c",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Tabla 8, infusión de 30 min con dosis múltiples. La tabla no precisa el intervalo del AUC. La ficha da una t½ de 0,7 a 1,2 h para ambos componentes y, en cirrosis, un aumento del 25 % para piperacilina y del 18 % para tazobactam."
+  },
+  {
+   "id": "piptazo",
+   "analito": "tazobactam",
+   "dosis": 2.25,
+   "unidad_dosis": "g",
+   "via": "infusión ev 30 min",
+   "regimen": "cada 6 h",
+   "poblacion": "adultos sanos",
+   "n": null,
+   "metricas": {
+    "cmax": {
+     "valor": 15,
+     "unidad": "µg/mL"
+    },
+    "auc": {
+     "valor": 16.0,
+     "unidad": "µg·h/mL",
+     "intervalo": "no precisado en la tabla"
+    },
+    "t12": {
+     "valor": 0.77,
+     "unidad": "h"
+    },
+    "vd": {
+     "valor": 17.0,
+     "unidad": "L",
+     "tipo": "V"
+    },
+    "cl": {
+     "valor": 258,
+     "unidad": "mL/min"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Piperacillin and Tazobactam for Injection",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "d56a4cee-865c-4604-a3be-9cae7e06288c",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d56a4cee-865c-4604-a3be-9cae7e06288c",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Tabla 8, infusión de 30 min con dosis múltiples. La tabla no precisa el intervalo del AUC. La ficha da una t½ de 0,7 a 1,2 h para ambos componentes y, en cirrosis, un aumento del 25 % para piperacilina y del 18 % para tazobactam."
+  },
+  {
+   "id": "piptazo",
+   "analito": "tazobactam",
+   "dosis": 3.375,
+   "unidad_dosis": "g",
+   "via": "infusión ev 30 min",
+   "regimen": "cada 6 h",
+   "poblacion": "adultos sanos",
+   "n": null,
+   "metricas": {
+    "cmax": {
+     "valor": 24,
+     "unidad": "µg/mL"
+    },
+    "auc": {
+     "valor": 25.0,
+     "unidad": "µg·h/mL",
+     "intervalo": "no precisado en la tabla"
+    },
+    "t12": {
+     "valor": 0.68,
+     "unidad": "h"
+    },
+    "vd": {
+     "valor": 14.8,
+     "unidad": "L",
+     "tipo": "V"
+    },
+    "cl": {
+     "valor": 251,
+     "unidad": "mL/min"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Piperacillin and Tazobactam for Injection",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "d56a4cee-865c-4604-a3be-9cae7e06288c",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d56a4cee-865c-4604-a3be-9cae7e06288c",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Tabla 8, infusión de 30 min con dosis múltiples. La tabla no precisa el intervalo del AUC. La ficha da una t½ de 0,7 a 1,2 h para ambos componentes y, en cirrosis, un aumento del 25 % para piperacilina y del 18 % para tazobactam."
+  },
+  {
+   "id": "piptazo",
+   "analito": "tazobactam",
+   "dosis": 4.5,
+   "unidad_dosis": "g",
+   "via": "infusión ev 30 min",
+   "regimen": "cada 8 h",
+   "poblacion": "adultos sanos",
+   "n": null,
+   "metricas": {
+    "cmax": {
+     "valor": 34,
+     "unidad": "µg/mL"
+    },
+    "auc": {
+     "valor": 39.8,
+     "unidad": "µg·h/mL",
+     "intervalo": "no precisado en la tabla"
+    },
+    "t12": {
+     "valor": 0.82,
+     "unidad": "h"
+    },
+    "vd": {
+     "valor": 14.7,
+     "unidad": "L",
+     "tipo": "V"
+    },
+    "cl": {
+     "valor": 206,
+     "unidad": "mL/min"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Piperacillin and Tazobactam for Injection",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "d56a4cee-865c-4604-a3be-9cae7e06288c",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d56a4cee-865c-4604-a3be-9cae7e06288c",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Tabla 8, infusión de 30 min con dosis múltiples. La tabla no precisa el intervalo del AUC. La ficha da una t½ de 0,7 a 1,2 h para ambos componentes y, en cirrosis, un aumento del 25 % para piperacilina y del 18 % para tazobactam."
+  },
+  {
+   "id": "cefepime",
+   "dosis": 0.5,
+   "unidad_dosis": "g",
+   "via": "infusión ev 30 min",
+   "regimen": "dosis única",
+   "poblacion": "adultos sanos",
+   "n": 9,
+   "metricas": {
+    "cmax": {
+     "valor": 39.1,
+     "unidad": "µg/mL"
+    },
+    "tmax": {
+     "valor": 0.5,
+     "unidad": "h"
+    },
+    "auc": {
+     "valor": 70.8,
+     "unidad": "µg·h/mL",
+     "intervalo": "no precisado en la tabla"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Cefepime for Injection",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "de477f37-40f6-4295-ae72-a2ee36a8922e",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=de477f37-40f6-4295-ae72-a2ee36a8922e",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Medias de la tabla de farmacocinética de la ficha. La tabla no precisa el intervalo del AUC."
+  },
+  {
+   "id": "cefepime",
+   "dosis": 1,
+   "unidad_dosis": "g",
+   "via": "infusión ev 30 min",
+   "regimen": "dosis única",
+   "poblacion": "adultos sanos",
+   "n": 9,
+   "metricas": {
+    "cmax": {
+     "valor": 81.7,
+     "unidad": "µg/mL"
+    },
+    "tmax": {
+     "valor": 0.5,
+     "unidad": "h"
+    },
+    "auc": {
+     "valor": 148.5,
+     "unidad": "µg·h/mL",
+     "intervalo": "no precisado en la tabla"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Cefepime for Injection",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "de477f37-40f6-4295-ae72-a2ee36a8922e",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=de477f37-40f6-4295-ae72-a2ee36a8922e",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Medias de la tabla de farmacocinética de la ficha. La tabla no precisa el intervalo del AUC."
+  },
+  {
+   "id": "cefepime",
+   "dosis": 2,
+   "unidad_dosis": "g",
+   "via": "infusión ev 30 min",
+   "regimen": "dosis única",
+   "poblacion": "adultos sanos",
+   "n": 9,
+   "metricas": {
+    "cmax": {
+     "valor": 163.9,
+     "unidad": "µg/mL"
+    },
+    "tmax": {
+     "valor": 0.5,
+     "unidad": "h"
+    },
+    "auc": {
+     "valor": 284.8,
+     "unidad": "µg·h/mL",
+     "intervalo": "no precisado en la tabla"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Cefepime for Injection",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "de477f37-40f6-4295-ae72-a2ee36a8922e",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=de477f37-40f6-4295-ae72-a2ee36a8922e",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Medias de la tabla de farmacocinética de la ficha. La tabla no precisa el intervalo del AUC."
+  },
+  {
+   "id": "cefepime",
+   "dosis": 0.5,
+   "unidad_dosis": "g",
+   "via": "im",
+   "regimen": "dosis única",
+   "poblacion": "adultos sanos",
+   "n": 6,
+   "metricas": {
+    "cmax": {
+     "valor": 13.9,
+     "unidad": "µg/mL"
+    },
+    "tmax": {
+     "valor": 1.4,
+     "unidad": "h"
+    },
+    "auc": {
+     "valor": 60,
+     "unidad": "µg·h/mL",
+     "intervalo": "no precisado en la tabla"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Cefepime for Injection",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "de477f37-40f6-4295-ae72-a2ee36a8922e",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=de477f37-40f6-4295-ae72-a2ee36a8922e",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Medias de la tabla de farmacocinética de la ficha; por vía im la biodisponibilidad es 82,3 %."
+  },
+  {
+   "id": "cefepime",
+   "dosis": 1,
+   "unidad_dosis": "g",
+   "via": "im",
+   "regimen": "dosis única",
+   "poblacion": "adultos sanos",
+   "n": 6,
+   "metricas": {
+    "cmax": {
+     "valor": 29.6,
+     "unidad": "µg/mL"
+    },
+    "tmax": {
+     "valor": 1.6,
+     "unidad": "h"
+    },
+    "auc": {
+     "valor": 137,
+     "unidad": "µg·h/mL",
+     "intervalo": "no precisado en la tabla"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Cefepime for Injection",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "de477f37-40f6-4295-ae72-a2ee36a8922e",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=de477f37-40f6-4295-ae72-a2ee36a8922e",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Medias de la tabla de farmacocinética de la ficha; por vía im la biodisponibilidad es 82,3 %."
+  },
+  {
+   "id": "cefepime",
+   "dosis": 2,
+   "unidad_dosis": "g",
+   "via": "im",
+   "regimen": "dosis única",
+   "poblacion": "adultos sanos",
+   "n": 12,
+   "metricas": {
+    "cmax": {
+     "valor": 57.5,
+     "unidad": "µg/mL"
+    },
+    "tmax": {
+     "valor": 1.5,
+     "unidad": "h"
+    },
+    "auc": {
+     "valor": 262,
+     "unidad": "µg·h/mL",
+     "intervalo": "no precisado en la tabla"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Cefepime for Injection",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "de477f37-40f6-4295-ae72-a2ee36a8922e",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=de477f37-40f6-4295-ae72-a2ee36a8922e",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Medias de la tabla de farmacocinética de la ficha; por vía im la biodisponibilidad es 82,3 %."
+  },
+  {
+   "id": "cefepime",
+   "dosis": null,
+   "unidad_dosis": "g",
+   "via": "ev",
+   "regimen": "dosis única",
+   "poblacion": "adultos con función renal normal",
+   "n": null,
+   "metricas": {
+    "t12": {
+     "valor": 2,
+     "unidad": "h"
+    },
+    "vd": {
+     "valor": 18,
+     "unidad": "L",
+     "tipo": "Vss"
+    },
+    "cl": {
+     "valor": 120,
+     "unidad": "mL/min"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Cefepime for Injection",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "de477f37-40f6-4295-ae72-a2ee36a8922e",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=de477f37-40f6-4295-ae72-a2ee36a8922e",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Parámetros medios de la ficha sin dosis asociada."
+  },
+  {
+   "id": "cefepime",
+   "dosis": null,
+   "unidad_dosis": "g",
+   "via": "ev",
+   "regimen": "dosis única",
+   "poblacion": "adultos en hemodiálisis",
+   "n": null,
+   "metricas": {
+    "t12": {
+     "valor": 13.5,
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Cefepime for Injection",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "de477f37-40f6-4295-ae72-a2ee36a8922e",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=de477f37-40f6-4295-ae72-a2ee36a8922e",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "t½ media en hemodiálisis; en diálisis peritoneal continua ambulatoria la ficha da 19 h."
+  },
+  {
+   "id": "cefepime",
+   "dosis": null,
+   "unidad_dosis": "mg/kg",
+   "via": "ev",
+   "regimen": "dosis única",
+   "poblacion": "niños",
+   "n": null,
+   "metricas": {
+    "vd": {
+     "valor": 0.3,
+     "unidad": "L/kg",
+     "tipo": "Vss"
+    },
+    "cl": {
+     "valor": 3.3,
+     "unidad": "mL/min/kg"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Cefepime for Injection",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "de477f37-40f6-4295-ae72-a2ee36a8922e",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=de477f37-40f6-4295-ae72-a2ee36a8922e",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Parámetros medios pediátricos de la ficha, sin dosis asociada."
+  },
+  {
+   "id": "trimetoprim",
+   "analito": "trimetoprim",
+   "dosis": 160,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "cada 12 h, en meseta",
+   "poblacion": "adultos (sin detalle)",
+   "n": null,
+   "metricas": {
+    "tmax": {
+     "valor": [
+      1,
+      4
+     ],
+     "unidad": "h"
+    },
+    "t12": {
+     "valor": [
+      8,
+      10
+     ],
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Sulfamethoxazole and Trimethoprim Tablets",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "7f82e5e0-b627-a3f3-e053-2991aa0abaa5",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7f82e5e0-b627-a3f3-e053-2991aa0abaa5",
+    "seccion": "CLINICAL PHARMACOLOGY"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Con 800/160 mg cada 12 h la ficha da una concentración plasmática media en meseta de 1,72 µg/mL, que no es un Cmax, por eso no va en esa columna. La meseta se alcanza a los 3 días y el 44 % va unido a proteínas."
+  },
+  {
+   "id": "trimetoprim",
+   "analito": "sulfametoxazol",
+   "dosis": 800,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "cada 12 h, en meseta",
+   "poblacion": "adultos (sin detalle)",
+   "n": null,
+   "metricas": {
+    "tmax": {
+     "valor": [
+      1,
+      4
+     ],
+     "unidad": "h"
+    },
+    "t12": {
+     "valor": 10,
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Sulfamethoxazole and Trimethoprim Tablets",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "7f82e5e0-b627-a3f3-e053-2991aa0abaa5",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7f82e5e0-b627-a3f3-e053-2991aa0abaa5",
+    "seccion": "CLINICAL PHARMACOLOGY"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Con 800/160 mg cada 12 h la ficha da concentraciones medias en meseta de 57,4 µg/mL libre y 68 µg/mL total, que no son un Cmax. El 70 % va unido a proteínas."
+  },
+  {
+   "id": "tld",
+   "analito": "dolutegravir",
+   "dosis": 50,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "una vez al día, en meseta",
+   "poblacion": "adultos con VIH-1",
+   "n": null,
+   "metricas": {
+    "cmax": {
+     "valor": 3.67,
+     "unidad": "µg/mL"
+    },
+    "tmax": {
+     "valor": [
+      1,
+      3
+     ],
+     "unidad": "h"
+    },
+    "auc": {
+     "valor": 53.6,
+     "unidad": "µg·h/mL",
+     "intervalo": "0–24 h"
+    },
+    "t12": {
+     "valor": 14,
+     "unidad": "h"
+    },
+    "vd": {
+     "valor": 17.4,
+     "unidad": "L",
+     "tipo": "Vd/F"
+    },
+    "cl": {
+     "valor": 1.0,
+     "unidad": "L/h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Tivicay (dolutegravir)",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "63df5af3-b8ac-4e76-9830-2dbb340af922",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=63df5af3-b8ac-4e76-9830-2dbb340af922",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Tabla 9, medias geométricas de un análisis poblacional de SPRING-1 y SPRING-2 (CV 20 % para Cmax y 27 % para AUC). Cmin 1,11 µg/mL. La meseta llega hacia el quinto día."
+  },
+  {
+   "id": "tld",
+   "analito": "dolutegravir",
+   "dosis": 50,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "cada 12 h, en meseta",
+   "poblacion": "adultos con VIH-1",
+   "n": null,
+   "metricas": {
+    "cmax": {
+     "valor": 4.15,
+     "unidad": "µg/mL"
+    },
+    "tmax": {
+     "valor": [
+      1,
+      3
+     ],
+     "unidad": "h"
+    },
+    "auc": {
+     "valor": 75.1,
+     "unidad": "µg·h/mL",
+     "intervalo": "0–24 h"
+    },
+    "t12": {
+     "valor": 14,
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Tivicay (dolutegravir)",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "63df5af3-b8ac-4e76-9830-2dbb340af922",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=63df5af3-b8ac-4e76-9830-2dbb340af922",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Tabla 9, medias geométricas de VIKING y VIKING-3. Cmin 2,12 µg/mL. La ficha atribuye la exposición no proporcional a los inductores del tratamiento de fondo, no a la dosis."
+  },
+  {
+   "id": "tld",
+   "analito": "lamivudina",
+   "dosis": 150,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "cada 12 h, en meseta",
+   "poblacion": "adultos con VIH-1",
+   "n": 12,
+   "metricas": {
+    "cmax": {
+     "valor": 1.4,
+     "unidad": "µg/mL"
+    },
+    "auc": {
+     "valor": 5.53,
+     "unidad": "µg·h/mL",
+     "intervalo": "0–12 h"
+    },
+    "vd": {
+     "valor": 1.3,
+     "unidad": "L/kg",
+     "tipo": "Vd aparente (ev)"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Lamivudine Tablets",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "ba7ee31e-e8d4-4e17-b27a-d2ce69e3bb00",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ba7ee31e-e8d4-4e17-b27a-d2ce69e3bb00",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Medias geométricas con IC 95 % de 1,17–1,69 µg/mL y 4,58–6,67 µg·h/mL. El volumen viene de dosis ev en 20 personas (1,3 ± 0,4 L/kg) y el aclaramiento renal fue 199,7 ± 56,9 mL/min con 300 mg. En la combinación la lamivudina va a 300 mg al día, régimen para el que la ficha solo da la razón frente a 150 mg cada 12 h: Cmax 66 % mayor. La sección leída no da t½."
+  },
+  {
+   "id": "tld",
+   "analito": "lamivudina",
+   "dosis": 2,
+   "unidad_dosis": "mg/kg",
+   "via": "oral",
+   "regimen": "cada 12 h",
+   "poblacion": "adultos con VIH-1",
+   "n": 9,
+   "metricas": {
+    "cmax": {
+     "valor": 1.5,
+     "unidad": "µg/mL"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Lamivudine Tablets",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "ba7ee31e-e8d4-4e17-b27a-d2ce69e3bb00",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ba7ee31e-e8d4-4e17-b27a-d2ce69e3bb00",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Media ± DE 1,5 ± 0,5 µg/mL. La biodisponibilidad absoluta fue 86 ± 16 % para el comprimido de 150 mg."
+  },
+  {
+   "id": "tld",
+   "analito": "tenofovir",
+   "dosis": 300,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "dosis única en ayunas",
+   "poblacion": "adultos con VIH-1",
+   "n": null,
+   "metricas": {
+    "cmax": {
+     "valor": 0.3,
+     "unidad": "µg/mL"
+    },
+    "tmax": {
+     "valor": 1.0,
+     "unidad": "h"
+    },
+    "auc": {
+     "valor": 2.29,
+     "unidad": "µg·h/mL",
+     "intervalo": "no precisado en la ficha"
+    },
+    "t12": {
+     "valor": 17,
+     "unidad": "h"
+    },
+    "vd": {
+     "valor": 1.3,
+     "unidad": "L/kg",
+     "tipo": "Vss (ev 1 mg/kg)"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Tenofovir Disoproxil Fumarate Tablets",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "da78a5d3-f5c6-47fe-b593-3252704c225d",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=da78a5d3-f5c6-47fe-b593-3252704c225d",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Medias ± DE: Cmax 0,30 ± 0,09; Tmax 1,0 ± 0,4 h; AUC 2,29 ± 0,69. Dosis de tenofovir disoproxilo fumarato; la biodisponibilidad en ayunas es 25 % y con 3 mg/kg ev el Vss fue 1,2 ± 0,4 L/kg."
   }
  ]
 }
