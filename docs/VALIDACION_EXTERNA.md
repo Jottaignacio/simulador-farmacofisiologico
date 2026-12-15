@@ -52,3 +52,13 @@ preeclampsia; circulación hiperdinámica de la cirrosis; retención de CO₂ en
 neumonía grave y de la crisis asmática; acidosis y anemia de la ERC G4–G5; caída de la albúmina en el embarazo; presión
 de la crisis hipertensiva y de la preeclampsia grave; acidosis de la diarrea; taquicardia de la tirotoxicosis; y el
 volumen de distribución del séptico en terapia de reemplazo renal. Detalle y fuentes en [AUDITORIA.md](AUDITORIA.md).
+
+## Farmacocinética observada por fármaco y población (línea 5)
+
+`datos/pk_observada.json` reúne Cmax, Tmax, AUC, t½ y volumen de distribución (y aclaramiento como dato de apoyo)
+medidos en personas, por fármaco, población y régimen, para contrastar el simulador con datos publicados. Cada fila
+es una fuente, una población y una dosis, con los valores en las unidades de la fuente, el nivel de la fuente
+(A ficha técnica, B estudio primario con PMID o DOI, C fuente terciaria) y si el valor se leyó en la fuente
+(`verificado`). Una fila no verificada lleva la nota «no verificado por humanos». Ningún valor se completa por
+analogía: si la fuente no lo da, la métrica falta. La tabla se entrega por lotes; `node val/test_pk_observada.js`
+(batería 25) revisa solo su formato. La comparación con el simulador es una batería aparte.

@@ -1,0 +1,1368 @@
+{
+ "version": "2026-12-15",
+ "descripcion": "Farmacocinética observada en personas, por fármaco, población y régimen, para contrastar el simulador con datos publicados (validación externa, línea 5). Cada fila es una fuente, una población y una dosis; las métricas van en las unidades de la fuente.",
+ "metricas": {
+  "cmax": "concentración máxima",
+  "tmax": "tiempo a la concentración máxima (h)",
+  "auc": "área bajo la curva, con su intervalo",
+  "t12": "semivida de eliminación (h)",
+  "vd": "volumen de distribución, con su tipo (Vss, Vd, Vd/F)",
+  "cl": "aclaramiento (dato de apoyo)"
+ },
+ "valores": "número, o [mínimo, máximo] cuando la fuente da un rango. null en dosis cuando la fuente no la precisa.",
+ "niveles": {
+  "A": "ficha técnica (FDA, EMA/MHRA) o alerta regulatoria",
+  "B": "estudio primario con PMID o DOI",
+  "C": "fuente terciaria o secundaria"
+ },
+ "verificado": "true: el valor se leyó en la fuente citada (ficha o resumen). false: fuente citable que no se pudo leer; lleva nota «no verificado por humanos».",
+ "filas": [
+  {
+   "id": "paracetamol",
+   "dosis": 1000,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "dosis múltiple c/6 h; 1.ª dosis (antes de morfina)",
+   "poblacion": "adultos sanos",
+   "n": 22,
+   "metricas": {
+    "cmax": {
+     "valor": 11.6,
+     "unidad": "µg/mL"
+    },
+    "tmax": {
+     "valor": 1.48,
+     "unidad": "h"
+    },
+    "auc": {
+     "valor": 31.0,
+     "unidad": "µg·h/mL",
+     "intervalo": "0-6 h"
+    }
+   },
+   "fuente": {
+    "cita": "Raffa RB, Pawasauskas J, Pergolizzi JV et al. Clin Drug Investig 2018;38(3):259-268",
+    "tipo": "estudio primario",
+    "pmid": "29214506",
+    "doi": "10.1007/s40261-017-0610-4",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29214506/",
+    "seccion": "resumen"
+   },
+   "nivel": "B",
+   "verificado": true,
+   "nota": "n = 22 es el total del análisis farmacocinético (brazos oral y EV juntos)."
+  },
+  {
+   "id": "paracetamol",
+   "dosis": 1000,
+   "unidad_dosis": "mg",
+   "via": "ev",
+   "regimen": "dosis única",
+   "poblacion": "voluntarios (varones)",
+   "n": 6,
+   "metricas": {
+    "cl": {
+     "valor": 352,
+     "unidad": "mL/min"
+    }
+   },
+   "fuente": {
+    "cita": "Rawlins MD, Henderson DB, Hijab AR. Eur J Clin Pharmacol 1977;11(4):283-6",
+    "tipo": "estudio primario",
+    "pmid": "862649",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/862649/",
+    "seccion": "resumen"
+   },
+   "nivel": "B",
+   "verificado": true,
+   "nota": "El mismo estudio da biodisponibilidad oral 0,89 con 1000 mg y 0,63 con 500 mg."
+  },
+  {
+   "id": "paracetamol",
+   "dosis": [
+    500,
+    1000
+   ],
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "dosis terapéutica",
+   "poblacion": "adultos (sin detalle)",
+   "n": null,
+   "metricas": {
+    "tmax": {
+     "valor": [
+      0.5,
+      1
+     ],
+     "unidad": "h"
+    },
+    "t12": {
+     "valor": [
+      1,
+      4
+     ],
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "SmPC Reino Unido Paracetamol 500 mg comprimidos (PL 43461/0006)",
+    "tipo": "ficha EMA/MHRA (eMC)",
+    "url": "https://www.medicines.org.uk/emc/product/13494/smpc",
+    "seccion": "5.2 Pharmacokinetic properties"
+   },
+   "nivel": "A",
+   "verificado": true
+  },
+  {
+   "id": "ibuprofeno",
+   "dosis": 400,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "dosis única en ayunas",
+   "poblacion": "voluntarios sanos (cruzado)",
+   "n": null,
+   "metricas": {
+    "cmax": {
+     "valor": 32.92,
+     "unidad": "µg/mL"
+    },
+    "tmax": {
+     "valor": 1.82,
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "Bramlage P, Goldis A. BMC Pharmacol 2008;8:18 (Nurofen forte 400 mg)",
+    "tipo": "estudio primario",
+    "pmid": "18959779",
+    "doi": "10.1186/1471-2210-8-18",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/18959779/",
+    "seccion": "resumen"
+   },
+   "nivel": "B",
+   "verificado": true,
+   "nota": "Con Eudorlin extra 400 mg: Cmax 36,62 µg/mL y Tmax 1,14 h; con Migränin: 30,87 µg/mL y 1,78 h."
+  },
+  {
+   "id": "ibuprofeno",
+   "dosis": 400,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "dosis única",
+   "poblacion": "adultos (sin detalle)",
+   "n": null,
+   "metricas": {
+    "tmax": {
+     "valor": 0.75,
+     "unidad": "h"
+    },
+    "t12": {
+     "valor": 2,
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "SmPC Reino Unido Boots Ibuprofeno 400 mg comprimidos",
+    "tipo": "ficha EMA/MHRA (eMC)",
+    "url": "https://www.medicines.org.uk/emc/product/1548/smpc",
+    "seccion": "5.2 Pharmacokinetic properties"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Tmax 45 min en ayunas; 1–2 h con alimentos."
+  },
+  {
+   "id": "tramadol",
+   "analito": "tramadol racémico",
+   "dosis": 100,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "dosis única",
+   "poblacion": "adultos sanos",
+   "n": null,
+   "metricas": {
+    "cmax": {
+     "valor": 308,
+     "unidad": "ng/mL"
+    },
+    "tmax": {
+     "valor": 1.6,
+     "unidad": "h"
+    },
+    "t12": {
+     "valor": 5.6,
+     "unidad": "h"
+    },
+    "cl": {
+     "valor": 8.5,
+     "unidad": "mL/min/kg (CL/F)"
+    }
+   },
+   "dispersion": "media (%CV): Cmax 25 %, Tmax 63 %, t½ 20 %",
+   "fuente": {
+    "cita": "Ficha FDA tramadol clorhidrato comprimidos",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "6b0b95b2-ae4c-42e8-9f2e-bcdaffda62e2",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6b0b95b2-ae4c-42e8-9f2e-bcdaffda62e2",
+    "seccion": "12.3 Pharmacokinetics, tabla 3"
+   },
+   "nivel": "A",
+   "verificado": true
+  },
+  {
+   "id": "tramadol",
+   "analito": "tramadol racémico",
+   "dosis": 100,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "c/6 h, estado estacionario",
+   "poblacion": "adultos sanos",
+   "n": null,
+   "metricas": {
+    "cmax": {
+     "valor": 592,
+     "unidad": "ng/mL"
+    },
+    "tmax": {
+     "valor": 2.3,
+     "unidad": "h"
+    },
+    "t12": {
+     "valor": 6.7,
+     "unidad": "h"
+    },
+    "cl": {
+     "valor": 5.9,
+     "unidad": "mL/min/kg (CL/F)"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA tramadol clorhidrato comprimidos",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "6b0b95b2-ae4c-42e8-9f2e-bcdaffda62e2",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6b0b95b2-ae4c-42e8-9f2e-bcdaffda62e2",
+    "seccion": "12.3 Pharmacokinetics, tabla 3"
+   },
+   "nivel": "A",
+   "verificado": true
+  },
+  {
+   "id": "tramadol",
+   "analito": "tramadol racémico",
+   "dosis": 50,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "dosis única",
+   "poblacion": "adultos mayores de 75 años",
+   "n": null,
+   "metricas": {
+    "cmax": {
+     "valor": 208,
+     "unidad": "ng/mL"
+    },
+    "tmax": {
+     "valor": 2.1,
+     "unidad": "h"
+    },
+    "t12": {
+     "valor": 7.0,
+     "unidad": "h"
+    },
+    "cl": {
+     "valor": 6.89,
+     "unidad": "mL/min/kg (CL/F)"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA tramadol clorhidrato comprimidos",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "6b0b95b2-ae4c-42e8-9f2e-bcdaffda62e2",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6b0b95b2-ae4c-42e8-9f2e-bcdaffda62e2",
+    "seccion": "12.3 Pharmacokinetics, tabla 3"
+   },
+   "nivel": "A",
+   "verificado": true
+  },
+  {
+   "id": "tramadol",
+   "analito": "tramadol racémico",
+   "dosis": 50,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "dosis única",
+   "poblacion": "insuficiencia hepática",
+   "n": null,
+   "metricas": {
+    "cmax": {
+     "valor": 217,
+     "unidad": "ng/mL"
+    },
+    "tmax": {
+     "valor": 1.9,
+     "unidad": "h"
+    },
+    "t12": {
+     "valor": 13.3,
+     "unidad": "h"
+    },
+    "cl": {
+     "valor": 4.23,
+     "unidad": "mL/min/kg (CL/F)"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA tramadol clorhidrato comprimidos",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "6b0b95b2-ae4c-42e8-9f2e-bcdaffda62e2",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6b0b95b2-ae4c-42e8-9f2e-bcdaffda62e2",
+    "seccion": "12.3 Pharmacokinetics, tabla 3"
+   },
+   "nivel": "A",
+   "verificado": true
+  },
+  {
+   "id": "tramadol",
+   "analito": "tramadol racémico",
+   "dosis": 100,
+   "unidad_dosis": "mg",
+   "via": "ev",
+   "regimen": "dosis única",
+   "poblacion": "insuficiencia renal, ClCr 10–30 mL/min",
+   "n": null,
+   "metricas": {
+    "t12": {
+     "valor": 10.6,
+     "unidad": "h"
+    },
+    "cl": {
+     "valor": 4.23,
+     "unidad": "mL/min/kg"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA tramadol clorhidrato comprimidos",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "6b0b95b2-ae4c-42e8-9f2e-bcdaffda62e2",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6b0b95b2-ae4c-42e8-9f2e-bcdaffda62e2",
+    "seccion": "12.3 Pharmacokinetics, tabla 3"
+   },
+   "nivel": "A",
+   "verificado": true
+  },
+  {
+   "id": "tramadol",
+   "analito": "tramadol racémico",
+   "dosis": 100,
+   "unidad_dosis": "mg",
+   "via": "ev",
+   "regimen": "dosis única",
+   "poblacion": "insuficiencia renal, ClCr < 5 mL/min",
+   "n": null,
+   "metricas": {
+    "t12": {
+     "valor": 11.0,
+     "unidad": "h"
+    },
+    "cl": {
+     "valor": 3.73,
+     "unidad": "mL/min/kg"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA tramadol clorhidrato comprimidos",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "6b0b95b2-ae4c-42e8-9f2e-bcdaffda62e2",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6b0b95b2-ae4c-42e8-9f2e-bcdaffda62e2",
+    "seccion": "12.3 Pharmacokinetics, tabla 3"
+   },
+   "nivel": "A",
+   "verificado": true
+  },
+  {
+   "id": "tramadol",
+   "dosis": 100,
+   "unidad_dosis": "mg",
+   "via": "ev",
+   "regimen": "dosis única",
+   "poblacion": "adultos (varones y mujeres)",
+   "n": null,
+   "metricas": {
+    "vd": {
+     "valor": [
+      2.6,
+      2.9
+     ],
+     "unidad": "L/kg",
+     "tipo": "Vd (la ficha no precisa Vss)"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA tramadol clorhidrato comprimidos",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "6b0b95b2-ae4c-42e8-9f2e-bcdaffda62e2",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6b0b95b2-ae4c-42e8-9f2e-bcdaffda62e2",
+    "seccion": "12.3 Pharmacokinetics, tabla 3"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "2,6 L/kg en varones y 2,9 L/kg en mujeres. Biodisponibilidad oral absoluta ≈ 75 %."
+  },
+  {
+   "id": "morfina",
+   "dosis": 5,
+   "unidad_dosis": "mg",
+   "via": "ev",
+   "regimen": "dosis única",
+   "poblacion": "voluntarios sanos",
+   "n": 7,
+   "metricas": {
+    "t12": {
+     "valor": 15.1,
+     "unidad": "h"
+    },
+    "vd": {
+     "valor": 2.9,
+     "unidad": "L/kg",
+     "tipo": "Vd (el resumen no precisa Vss)"
+    },
+    "cl": {
+     "valor": 21.1,
+     "unidad": "mL/min/kg"
+    }
+   },
+   "dispersion": "media ± DE: CL ± 3,4; Vd ± 0,8; t½ ± 6,5",
+   "fuente": {
+    "cita": "Hasselström J, Säwe J. Clin Pharmacokinet 1993;24(4):344-54",
+    "tipo": "estudio primario",
+    "pmid": "8491060",
+    "doi": "10.2165/00003088-199324040-00007",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/8491060/",
+    "seccion": "resumen"
+   },
+   "nivel": "B",
+   "verificado": true,
+   "nota": "t½ de 15,1 h es la fase terminal lenta con muestreo de 72 h (ciclo enterohepático); no es la t½ efectiva de ≈ 2–3 h."
+  },
+  {
+   "id": "morfina",
+   "dosis": 10,
+   "unidad_dosis": "mg",
+   "via": "ev",
+   "regimen": "dosis única (infusión)",
+   "poblacion": "varones jóvenes sanos",
+   "n": 8,
+   "metricas": {
+    "t12": {
+     "valor": 2.9,
+     "unidad": "h"
+    },
+    "vd": {
+     "valor": 3.2,
+     "unidad": "L/kg",
+     "tipo": "Vd"
+    },
+    "cl": {
+     "valor": 14.7,
+     "unidad": "mL/min/kg"
+    }
+   },
+   "dispersion": "media ± EE",
+   "fuente": {
+    "cita": "Stanski DR, Greenblatt DJ, Lowenstein E. Clin Pharmacol Ther 1978;24(1):52-9",
+    "tipo": "estudio primario",
+    "pmid": "657720",
+    "doi": "10.1002/cpt197824152",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/657720/",
+    "seccion": "resumen"
+   },
+   "nivel": "B",
+   "verificado": true
+  },
+  {
+   "id": "morfina",
+   "dosis": 10,
+   "unidad_dosis": "mg",
+   "via": "im",
+   "regimen": "dosis única",
+   "poblacion": "varones jóvenes sanos",
+   "n": 8,
+   "metricas": {
+    "cmax": {
+     "valor": [
+      51,
+      62
+     ],
+     "unidad": "ng/mL"
+    },
+    "tmax": {
+     "valor": 0.33,
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "Stanski DR, Greenblatt DJ, Lowenstein E. Clin Pharmacol Ther 1978;24(1):52-9",
+    "tipo": "estudio primario",
+    "pmid": "657720",
+    "doi": "10.1002/cpt197824152",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/657720/",
+    "seccion": "resumen"
+   },
+   "nivel": "B",
+   "verificado": true,
+   "nota": "Peak alcanzado dentro de 20 min; biodisponibilidad IM 100 %."
+  },
+  {
+   "id": "morfina",
+   "dosis": [
+    45,
+    80
+   ],
+   "unidad_dosis": "mg",
+   "via": "ev",
+   "regimen": "dosis única preoperatoria",
+   "poblacion": "varones de 61–80 años, cirugía de aneurisma aórtico",
+   "n": 4,
+   "metricas": {
+    "t12": {
+     "valor": 4.5,
+     "unidad": "h"
+    },
+    "vd": {
+     "valor": 4.7,
+     "unidad": "L/kg",
+     "tipo": "Vd"
+    },
+    "cl": {
+     "valor": 12.4,
+     "unidad": "mL/min/kg"
+    }
+   },
+   "fuente": {
+    "cita": "Stanski DR, Greenblatt DJ, Lowenstein E. Clin Pharmacol Ther 1978;24(1):52-9",
+    "tipo": "estudio primario",
+    "pmid": "657720",
+    "doi": "10.1002/cpt197824152",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/657720/",
+    "seccion": "resumen"
+   },
+   "nivel": "B",
+   "verificado": true
+  },
+  {
+   "id": "morfina",
+   "dosis": 30,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "c/6 h × 5 días, estado estacionario",
+   "poblacion": "adultos (sin detalle)",
+   "n": null,
+   "metricas": {
+    "cmax": {
+     "valor": 78,
+     "unidad": "ng/mL"
+    },
+    "t12": {
+     "valor": 2,
+     "unidad": "h"
+    },
+    "vd": {
+     "valor": [
+      1,
+      6
+     ],
+     "unidad": "L/kg",
+     "tipo": "Vd"
+    },
+    "cl": {
+     "valor": [
+      20,
+      30
+     ],
+     "unidad": "mL/min/kg"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA morfina sulfato comprimidos",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "07593aa4-f2c4-4d6e-b186-ab2a4ecaa38a",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=07593aa4-f2c4-4d6e-b186-ab2a4ecaa38a",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Cmax ≈ 78 ng/mL con comprimidos y 58 con solución oral. La t½ ≈ 2 h y el aclaramiento son tras dosis EV; con muestreo largo la t½ terminal es ≈ 15 h."
+  },
+  {
+   "id": "aas",
+   "analito": "ácido acetilsalicílico",
+   "dosis": 100,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "dosis única en ayunas (comprimido gastrorresistente Bayer)",
+   "poblacion": "adultos sanos chinos (cruzado)",
+   "n": 18,
+   "metricas": {
+    "cmax": {
+     "valor": 758.38,
+     "unidad": "ng/mL"
+    },
+    "tmax": {
+     "valor": 6.75,
+     "unidad": "h"
+    },
+    "auc": {
+     "valor": 1008.88,
+     "unidad": "ng·h/mL",
+     "intervalo": "0-t"
+    },
+    "t12": {
+     "valor": 0.43,
+     "unidad": "h"
+    }
+   },
+   "dispersion": "media ± DE (Cmax ± 455,34; t½ ± 0,08; AUC ± 452,27); Tmax mediana (rango 2–16)",
+   "fuente": {
+    "cita": "Cong D, Qi W, Liu X et al. Drug Des Devel Ther 2023;17:2421-2429",
+    "tipo": "estudio primario",
+    "pmid": "37614377",
+    "doi": "10.2147/DDDT.S409524",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37614377/",
+    "seccion": "resumen"
+   },
+   "nivel": "B",
+   "verificado": true,
+   "nota": "Ácido salicílico en el mismo brazo: Cmax 6409 ng/mL, Tmax 7,25 h, t½ 2,21 h, AUC0-t 29 131 ng·h/mL. El Tmax largo es del recubrimiento gastrorresistente."
+  },
+  {
+   "id": "buprenorfina",
+   "dosis": 0.3,
+   "unidad_dosis": "mg",
+   "via": "ev",
+   "regimen": "dosis única",
+   "poblacion": "adultos en posoperatorio",
+   "n": null,
+   "metricas": {
+    "t12": {
+     "valor": [
+      1.2,
+      7.2
+     ],
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Buprenex (buprenorfina inyectable), NDA 018401, revisión 2022",
+    "tipo": "ficha FDA (Drugs@FDA)",
+    "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2022/018401s026lbl.pdf",
+    "seccion": "Clinical Pharmacology, Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Media 2,2 h. La ficha no da Cmax, AUC ni volumen."
+  },
+  {
+   "id": "metadona",
+   "dosis": [
+    10,
+    225
+   ],
+   "unidad_dosis": "mg/día",
+   "via": "oral",
+   "regimen": "dosis diarias, estado estacionario",
+   "poblacion": "pacientes (estudios publicados que resume la ficha)",
+   "n": null,
+   "metricas": {
+    "cmax": {
+     "valor": [
+      124,
+      1255
+     ],
+     "unidad": "ng/mL"
+    },
+    "tmax": {
+     "valor": [
+      1,
+      7.5
+     ],
+     "unidad": "h"
+    },
+    "t12": {
+     "valor": [
+      8,
+      59
+     ],
+     "unidad": "h"
+    },
+    "vd": {
+     "valor": [
+      1.0,
+      8.0
+     ],
+     "unidad": "L/kg",
+     "tipo": "Vss"
+    },
+    "cl": {
+     "valor": [
+      1.4,
+      126
+     ],
+     "unidad": "L/h (aparente)"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA metadona clorhidrato",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "d5bd3e97-b3f6-4bc2-9fb7-02921be35cdb",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d5bd3e97-b3f6-4bc2-9fb7-02921be35cdb",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Concentración estacionaria 65–630 ng/mL. Biodisponibilidad oral 36–100 %. Son rangos entre estudios, no media de una población."
+  },
+  {
+   "id": "metadona",
+   "dosis": null,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "dosis única y mantención",
+   "poblacion": "adultos (sin detalle)",
+   "n": null,
+   "metricas": {
+    "tmax": {
+     "valor": [
+      1,
+      5
+     ],
+     "unidad": "h"
+    },
+    "t12": {
+     "valor": [
+      15,
+      60
+     ],
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "SmPC Reino Unido Metadona 1 mg/mL solución oral",
+    "tipo": "ficha EMA/MHRA (eMC)",
+    "url": "https://www.medicines.org.uk/emc/product/4905/smpc",
+    "seccion": "5.2 Pharmacokinetic properties"
+   },
+   "nivel": "A",
+   "verificado": true
+  },
+  {
+   "id": "fentanilo",
+   "dosis": null,
+   "unidad_dosis": "µg",
+   "via": "ev",
+   "regimen": "dosis única",
+   "poblacion": "adultos (sin detalle)",
+   "n": null,
+   "metricas": {
+    "t12": {
+     "valor": 3.65,
+     "unidad": "h"
+    },
+    "vd": {
+     "valor": 4,
+     "unidad": "L/kg",
+     "tipo": "Vd"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA fentanilo citrato inyectable",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "58dcd3f7-e3d8-4929-a186-8f680a51ff11",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=58dcd3f7-e3d8-4929-a186-8f680a51ff11",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "t½ terminal 219 min; distribución 1,7 min y redistribución 13 min (modelo tricompartimental)."
+  },
+  {
+   "id": "fentanilo",
+   "dosis": [
+    3.2,
+    6.4
+   ],
+   "unidad_dosis": "µg/kg",
+   "via": "ev",
+   "regimen": "dosis única",
+   "poblacion": "varones sanos",
+   "n": 7,
+   "metricas": {
+    "t12": {
+     "valor": 3.65,
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "McClain DA, Hug CC. Clin Pharmacol Ther 1980;28(1):106-14",
+    "tipo": "estudio primario",
+    "pmid": "7389247",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/7389247/",
+    "seccion": "resumen"
+   },
+   "nivel": "B",
+   "verificado": true,
+   "nota": "Estudio de origen de la t½ de 219 min de la ficha. 98,6 % de la dosis sale del plasma en 60 min."
+  },
+  {
+   "id": "atorvastatina",
+   "dosis": null,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "dosis terapéutica",
+   "poblacion": "adultos (sin detalle)",
+   "n": null,
+   "metricas": {
+    "tmax": {
+     "valor": [
+      1,
+      2
+     ],
+     "unidad": "h"
+    },
+    "t12": {
+     "valor": 14,
+     "unidad": "h"
+    },
+    "vd": {
+     "valor": 381,
+     "unidad": "L",
+     "tipo": "Vd (media)"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA atorvastatina cálcica",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "1914264b-4c95-4066-91ca-b5c91d8b741e",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1914264b-4c95-4066-91ca-b5c91d8b741e",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Biodisponibilidad absoluta ≈ 14 %. En mayores de 65 años Cmax ≈ +40 % y AUC ≈ +30 %; en mujeres Cmax ≈ +20 % y AUC ≈ −10 %."
+  },
+  {
+   "id": "atorvastatina",
+   "dosis": 20,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "dosis única en ayunas (producto de referencia)",
+   "poblacion": "varones sanos chinos (cruzado)",
+   "n": 45,
+   "metricas": {
+    "cmax": {
+     "valor": 10.76,
+     "unidad": "ng/mL"
+    },
+    "auc": {
+     "valor": 44.51,
+     "unidad": "ng·h/mL",
+     "intervalo": "0-inf"
+    }
+   },
+   "fuente": {
+    "cita": "Liu YM, Pu HH, Liu GY et al. Clin Ther 2010;32(7):1396-407",
+    "tipo": "estudio primario",
+    "pmid": "20678686",
+    "doi": "10.1016/j.clinthera.2010.07.004",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/20678686/",
+    "seccion": "resumen"
+   },
+   "nivel": "B",
+   "verificado": true,
+   "nota": "AUC0-t 40,02 ng·h/mL. Orto-hidroxiatorvastatina: Cmax 5,77 ng/mL, AUC0-inf 53,14 ng·h/mL."
+  },
+  {
+   "id": "enalapril",
+   "analito": "enalaprilat",
+   "dosis": null,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "dosis múltiple",
+   "poblacion": "adultos (sin detalle)",
+   "n": null,
+   "metricas": {
+    "tmax": {
+     "valor": [
+      3,
+      4
+     ],
+     "unidad": "h"
+    },
+    "t12": {
+     "valor": 11,
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA enalapril maleato",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "2061543d-67e7-46b6-aa56-cafa11ae4b93",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2061543d-67e7-46b6-aa56-cafa11ae4b93",
+    "seccion": "Clinical Pharmacology, Pharmacokinetics and Metabolism"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "t½ efectiva de acumulación del enalaprilat. Enalapril (profármaco): pico ≈ 1 h; absorción ≈ 60 %."
+  },
+  {
+   "id": "losartan",
+   "analito": "losartán",
+   "dosis": null,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "dosis terapéutica",
+   "poblacion": "adultos (sin detalle)",
+   "n": null,
+   "metricas": {
+    "tmax": {
+     "valor": 1,
+     "unidad": "h"
+    },
+    "t12": {
+     "valor": 2,
+     "unidad": "h"
+    },
+    "vd": {
+     "valor": 34,
+     "unidad": "L",
+     "tipo": "Vd"
+    },
+    "cl": {
+     "valor": 600,
+     "unidad": "mL/min"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA losartán potásico",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "35856cd6-3fc7-2c03-e063-6294a90a2f69",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=35856cd6-3fc7-2c03-e063-6294a90a2f69",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Biodisponibilidad ≈ 33 %. Lineal hasta 200 mg."
+  },
+  {
+   "id": "losartan",
+   "analito": "E-3174 (metabolito activo)",
+   "dosis": null,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "dosis terapéutica",
+   "poblacion": "adultos (sin detalle)",
+   "n": null,
+   "metricas": {
+    "tmax": {
+     "valor": [
+      3,
+      4
+     ],
+     "unidad": "h"
+    },
+    "t12": {
+     "valor": [
+      6,
+      9
+     ],
+     "unidad": "h"
+    },
+    "vd": {
+     "valor": 12,
+     "unidad": "L",
+     "tipo": "Vd"
+    },
+    "cl": {
+     "valor": 50,
+     "unidad": "mL/min"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA losartán potásico",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "35856cd6-3fc7-2c03-e063-6294a90a2f69",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=35856cd6-3fc7-2c03-e063-6294a90a2f69",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "AUC del metabolito ≈ 4 veces la del losartán."
+  },
+  {
+   "id": "amlodipino",
+   "dosis": null,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "dosis terapéutica",
+   "poblacion": "adultos (sin detalle)",
+   "n": null,
+   "metricas": {
+    "tmax": {
+     "valor": [
+      6,
+      12
+     ],
+     "unidad": "h"
+    },
+    "t12": {
+     "valor": [
+      30,
+      50
+     ],
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA amlodipino besilato",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "61bc49de-d4dd-8e71-e063-6394a90a801a",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=61bc49de-d4dd-8e71-e063-6394a90a801a",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Biodisponibilidad 64–90 %. En adultos mayores e insuficiencia hepática el AUC sube ≈ 40–60 %."
+  },
+  {
+   "id": "amlodipino",
+   "dosis": 10,
+   "unidad_dosis": "mg",
+   "via": "ev",
+   "regimen": "dosis única",
+   "poblacion": "voluntarios sanos",
+   "n": 12,
+   "metricas": {
+    "t12": {
+     "valor": 34,
+     "unidad": "h"
+    },
+    "vd": {
+     "valor": 21,
+     "unidad": "L/kg",
+     "tipo": "Vd aparente"
+    },
+    "cl": {
+     "valor": 7,
+     "unidad": "mL/min/kg"
+    }
+   },
+   "fuente": {
+    "cita": "Faulkner JK, McGibney D, Chasseaud LF et al. Br J Clin Pharmacol 1986;22(1):21-5",
+    "tipo": "estudio primario",
+    "pmid": "2943308",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/2943308/",
+    "seccion": "resumen"
+   },
+   "nivel": "B",
+   "verificado": true
+  },
+  {
+   "id": "amlodipino",
+   "dosis": 10,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "dosis única",
+   "poblacion": "voluntarios sanos",
+   "n": 12,
+   "metricas": {
+    "t12": {
+     "valor": 36,
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "Faulkner JK, McGibney D, Chasseaud LF et al. Br J Clin Pharmacol 1986;22(1):21-5",
+    "tipo": "estudio primario",
+    "pmid": "2943308",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/2943308/",
+    "seccion": "resumen"
+   },
+   "nivel": "B",
+   "verificado": true,
+   "nota": "Biodisponibilidad 64 %. Con 15 mg/día × 14 días (n = 28): t½ 45 h y acumulación ≈ 3 veces."
+  },
+  {
+   "id": "furosemida",
+   "dosis": 80,
+   "unidad_dosis": "mg",
+   "via": "ev",
+   "regimen": "2 bolos de 40 mg separados por 120 min",
+   "poblacion": "adultos sanos",
+   "n": 19,
+   "metricas": {
+    "cmax": {
+     "valor": 10100,
+     "unidad": "ng/mL"
+    },
+    "auc": {
+     "valor": 11800,
+     "unidad": "ng·h/mL",
+     "intervalo": "0-inf"
+    },
+    "t12": {
+     "valor": 1.9,
+     "unidad": "h"
+    }
+   },
+   "dispersion": "media ± DE (Cmax ± 2810; AUC ± 3510; t½ ± 0,4)",
+   "fuente": {
+    "cita": "Ficha FDA Furoscix (furosemida inyectable s.c.), brazo comparador EV",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "eac958dd-8d43-e44e-e053-2995a90a4d5e",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=eac958dd-8d43-e44e-e053-2995a90a4d5e",
+    "seccion": "12.3 Pharmacokinetics, tabla 1"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Brazo de referencia EV del estudio de Furoscix; s.c. 80 mg: Cmax 4530 ng/mL, Tmax 0,75 h, t½ 2,2 h."
+  },
+  {
+   "id": "bisoprolol",
+   "dosis": 5,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "dosis terapéutica",
+   "poblacion": "adultos (sin detalle)",
+   "n": null,
+   "metricas": {
+    "cmax": {
+     "valor": 16,
+     "unidad": "ng/mL"
+    },
+    "tmax": {
+     "valor": [
+      2,
+      4
+     ],
+     "unidad": "h"
+    },
+    "t12": {
+     "valor": [
+      9,
+      12
+     ],
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA bisoprolol fumarato",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "6517d564-ea55-4084-a8ab-34fea548c24e",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6517d564-ea55-4084-a8ab-34fea548c24e",
+    "seccion": "Clinical Pharmacology, Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Con 20 mg el pico medio es 70 ng/mL. Con ClCr < 40 mL/min la t½ sube ≈ 3 veces; en cirrosis va de 8,3 a 21,7 h."
+  },
+  {
+   "id": "metoprolol",
+   "dosis": null,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "dosis terapéutica (liberación inmediata)",
+   "poblacion": "metabolizadores extensos de CYP2D6",
+   "n": null,
+   "metricas": {
+    "t12": {
+     "valor": [
+      3,
+      4
+     ],
+     "unidad": "h"
+    },
+    "vd": {
+     "valor": [
+      3.2,
+      5.6
+     ],
+     "unidad": "L/kg",
+     "tipo": "Vd"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA metoprolol tartrato",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "17dbdf5f-d032-472a-9568-67689b08ef09",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=17dbdf5f-d032-472a-9568-67689b08ef09",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Biodisponibilidad ≈ 50 % (primer paso saturable)."
+  },
+  {
+   "id": "metoprolol",
+   "dosis": null,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "dosis terapéutica",
+   "poblacion": "metabolizadores lentos de CYP2D6",
+   "n": null,
+   "metricas": {
+    "t12": {
+     "valor": [
+      7,
+      9
+     ],
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA metoprolol tartrato",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "17dbdf5f-d032-472a-9568-67689b08ef09",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=17dbdf5f-d032-472a-9568-67689b08ef09",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true
+  },
+  {
+   "id": "losartan",
+   "analito": "losartán",
+   "dosis": null,
+   "unidad_dosis": "mg",
+   "via": "ev y oral (cruzado)",
+   "regimen": "dosis única",
+   "poblacion": "varones sanos",
+   "n": 18,
+   "metricas": {
+    "tmax": {
+     "valor": 1,
+     "unidad": "h"
+    },
+    "t12": {
+     "valor": 2.1,
+     "unidad": "h"
+    },
+    "vd": {
+     "valor": 34,
+     "unidad": "L",
+     "tipo": "Vd"
+    },
+    "cl": {
+     "valor": 610,
+     "unidad": "mL/min"
+    }
+   },
+   "fuente": {
+    "cita": "Lo MW, Goldberg MR, McCrea JB et al. Clin Pharmacol Ther 1995;58(6):641-9",
+    "tipo": "estudio primario",
+    "pmid": "8529329",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/8529329/",
+    "seccion": "resumen"
+   },
+   "nivel": "B",
+   "verificado": true,
+   "nota": "Tmax tras la dosis oral; t½, CL y Vd tras la dosis EV. Biodisponibilidad 33 %. El resumen no da las dosis."
+  },
+  {
+   "id": "losartan",
+   "analito": "EXP3174 (E-3174)",
+   "dosis": null,
+   "unidad_dosis": "mg",
+   "via": "ev y oral (cruzado)",
+   "regimen": "dosis única",
+   "poblacion": "varones sanos",
+   "n": 18,
+   "metricas": {
+    "tmax": {
+     "valor": 3.5,
+     "unidad": "h"
+    },
+    "t12": {
+     "valor": 6.3,
+     "unidad": "h"
+    },
+    "vd": {
+     "valor": 10,
+     "unidad": "L",
+     "tipo": "Vd"
+    },
+    "cl": {
+     "valor": 47,
+     "unidad": "mL/min"
+    }
+   },
+   "fuente": {
+    "cita": "Lo MW, Goldberg MR, McCrea JB et al. Clin Pharmacol Ther 1995;58(6):641-9",
+    "tipo": "estudio primario",
+    "pmid": "8529329",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/8529329/",
+    "seccion": "resumen"
+   },
+   "nivel": "B",
+   "verificado": true,
+   "nota": "CL, Vd y t½ tras EXP3174 EV; Tmax tras losartán oral."
+  },
+  {
+   "id": "metoprolol",
+   "dosis": 20,
+   "unidad_dosis": "mg",
+   "via": "ev",
+   "regimen": "dosis única",
+   "poblacion": "controles sanos",
+   "n": 6,
+   "metricas": {
+    "t12": {
+     "valor": 4.2,
+     "unidad": "h"
+    },
+    "cl": {
+     "valor": 0.8,
+     "unidad": "L/min"
+    }
+   },
+   "fuente": {
+    "cita": "Regårdh CG, Jordö L, Ervik M et al. Clin Pharmacokinet 1981;6(5):375-88",
+    "tipo": "estudio primario",
+    "pmid": "7333059",
+    "doi": "10.2165/00003088-198106050-00004",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/7333059/",
+    "seccion": "resumen"
+   },
+   "nivel": "B",
+   "verificado": true,
+   "nota": "Biodisponibilidad oral (50 mg) 50 ± 11 %."
+  },
+  {
+   "id": "metoprolol",
+   "dosis": 20,
+   "unidad_dosis": "mg",
+   "via": "ev",
+   "regimen": "dosis única",
+   "poblacion": "cirrosis hepática",
+   "n": 10,
+   "metricas": {
+    "t12": {
+     "valor": 7.2,
+     "unidad": "h"
+    },
+    "cl": {
+     "valor": 0.61,
+     "unidad": "L/min"
+    }
+   },
+   "fuente": {
+    "cita": "Regårdh CG, Jordö L, Ervik M et al. Clin Pharmacokinet 1981;6(5):375-88",
+    "tipo": "estudio primario",
+    "pmid": "7333059",
+    "doi": "10.2165/00003088-198106050-00004",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/7333059/",
+    "seccion": "resumen"
+   },
+   "nivel": "B",
+   "verificado": true,
+   "nota": "Biodisponibilidad oral (50 mg) 84 ± 10 %; el volumen no cambió frente a los controles."
+  }
+ ]
+}
