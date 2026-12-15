@@ -1363,6 +1363,1699 @@
    "nivel": "B",
    "verificado": true,
    "nota": "Biodisponibilidad oral (50 mg) 84 ± 10 %; el volumen no cambió frente a los controles."
+  },
+  {
+   "id": "noradrenalina",
+   "dosis": null,
+   "unidad_dosis": "µg/kg/min",
+   "via": "infusión ev",
+   "regimen": "infusión continua",
+   "poblacion": "adultos (sin detalle)",
+   "n": null,
+   "metricas": {
+    "t12": {
+     "valor": 0.04,
+     "unidad": "h"
+    },
+    "vd": {
+     "valor": 8.8,
+     "unidad": "L",
+     "tipo": "Vd"
+    },
+    "cl": {
+     "valor": 3.1,
+     "unidad": "L/min"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Norepinephrine Bitartrate Injection",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "a780de58-8e50-4e61-ade8-0b6224708231",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a780de58-8e50-4e61-ade8-0b6224708231",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "La ficha da t½ 2,4 min; aquí va en horas. La concentración en meseta se alcanza a los 5 min y el efecto presor cesa 1–2 min tras suspender."
+  },
+  {
+   "id": "adrenalina",
+   "dosis": 0.3,
+   "unidad_dosis": "mg",
+   "via": "im",
+   "regimen": "dosis única",
+   "poblacion": "adultos sanos",
+   "n": null,
+   "metricas": {
+    "t12": {
+     "valor": 0.042,
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "SmPC Reino Unido EpiPen Adrenalina 0,3 mg autoinyector",
+    "tipo": "ficha EMA/MHRA (eMC)",
+    "url": "https://www.medicines.org.uk/emc/product/4289/smpc",
+    "seccion": "5.2 Pharmacokinetic properties"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "La ficha atribuye la t½ plasmática de unos 2,5 min a Remington; aquí va en horas. Por vía im o sc la vasoconstricción local retrasa la absorción, así que el efecto dura más que la t½."
+  },
+  {
+   "id": "enoxaparina",
+   "analito": "actividad anti-Xa",
+   "dosis": 20,
+   "unidad_dosis": "mg",
+   "via": "sc",
+   "regimen": "dosis única",
+   "poblacion": "adultos sanos",
+   "n": null,
+   "metricas": {
+    "cmax": {
+     "valor": 0.16,
+     "unidad": "UI/mL"
+    },
+    "tmax": {
+     "valor": [
+      3,
+      5
+     ],
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Enoxaparin Sodium Injection",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "45a66675-b159-42b8-9f18-ff80f28e1503",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=45a66675-b159-42b8-9f18-ff80f28e1503",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "La ficha da el pico como 0,16 UI/mL (1,58 µg/mL) y el Tmax como 3–5 h para anti-Xa y anti-IIa."
+  },
+  {
+   "id": "enoxaparina",
+   "analito": "actividad anti-Xa",
+   "dosis": 40,
+   "unidad_dosis": "mg",
+   "via": "sc",
+   "regimen": "dosis única",
+   "poblacion": "adultos sanos",
+   "n": null,
+   "metricas": {
+    "cmax": {
+     "valor": 0.38,
+     "unidad": "UI/mL"
+    },
+    "tmax": {
+     "valor": [
+      3,
+      5
+     ],
+     "unidad": "h"
+    },
+    "t12": {
+     "valor": 4.5,
+     "unidad": "h"
+    },
+    "vd": {
+     "valor": 4.3,
+     "unidad": "L",
+     "tipo": "Vd de la actividad anti-Xa"
+    },
+    "cl": {
+     "valor": 15,
+     "unidad": "mL/min"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Enoxaparin Sodium Injection",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "45a66675-b159-42b8-9f18-ff80f28e1503",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=45a66675-b159-42b8-9f18-ff80f28e1503",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Pico 0,38 UI/mL (3,83 µg/mL). El volumen y el aclaramiento aparente (CL/F sc) la ficha los da para la actividad anti-Xa en general, no para esta dosis; por vía ev el aclaramiento es 26 mL/min."
+  },
+  {
+   "id": "enoxaparina",
+   "analito": "actividad anti-Xa",
+   "dosis": 1,
+   "unidad_dosis": "mg/kg",
+   "via": "sc",
+   "regimen": "cada 12 h, en meseta (14 días)",
+   "poblacion": "angina inestable",
+   "n": 46,
+   "metricas": {
+    "cmax": {
+     "valor": 1.1,
+     "unidad": "UI/mL"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Enoxaparin Sodium Injection",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "45a66675-b159-42b8-9f18-ff80f28e1503",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=45a66675-b159-42b8-9f18-ff80f28e1503",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true
+  },
+  {
+   "id": "enoxaparina",
+   "analito": "actividad anti-Xa",
+   "dosis": 1.5,
+   "unidad_dosis": "mg/kg",
+   "via": "sc",
+   "regimen": "una vez al día, día 5 (100 mg/mL)",
+   "poblacion": "adultos sanos",
+   "n": 25,
+   "metricas": {
+    "cmax": {
+     "valor": 1.37,
+     "unidad": "UI/mL"
+    },
+    "tmax": {
+     "valor": 3,
+     "unidad": "h"
+    },
+    "auc": {
+     "valor": 14.26,
+     "unidad": "h·UI/mL",
+     "intervalo": "0-24 h en meseta"
+    }
+   },
+   "dispersion": "Cmax 1,37 ± 0,23 UI/mL; AUC 14,26 ± 2,93 h·UI/mL; Tmax mediana 3 h (rango 2–6)",
+   "fuente": {
+    "cita": "Ficha FDA Enoxaparin Sodium Injection",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "45a66675-b159-42b8-9f18-ff80f28e1503",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=45a66675-b159-42b8-9f18-ff80f28e1503",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Con la concentración de 200 mg/mL: Cmax 1,45 UI/mL y AUC 15,43 h·UI/mL."
+  },
+  {
+   "id": "heparina",
+   "dosis": null,
+   "unidad_dosis": "UI/kg/h",
+   "via": "infusión ev",
+   "regimen": "infusión continua",
+   "poblacion": "adultos (sin detalle)",
+   "n": null,
+   "metricas": {
+    "t12": {
+     "valor": [
+      0.5,
+      2
+     ],
+     "unidad": "h"
+    },
+    "vd": {
+     "valor": 0.07,
+     "unidad": "L/kg",
+     "tipo": "Vd"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Heparin Sodium Injection",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "a5fab0b1-c472-489c-ba87-2f8e53356173",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a5fab0b1-c472-489c-ba87-2f8e53356173",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "La t½ depende de la dosis. El aclaramiento es bifásico, con una fase saturable, de modo que la cinética no es lineal."
+  },
+  {
+   "id": "dabigatran",
+   "dosis": 150,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "dosis única, en ayunas",
+   "poblacion": "adultos sanos",
+   "n": null,
+   "metricas": {
+    "tmax": {
+     "valor": 1,
+     "unidad": "h"
+    },
+    "t12": {
+     "valor": [
+      12,
+      17
+     ],
+     "unidad": "h"
+    },
+    "vd": {
+     "valor": [
+      50,
+      70
+     ],
+     "unidad": "L",
+     "tipo": "Vd"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Pradaxa (dabigatrán etexilato)",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "ba74e3cd-b06f-4145-b284-5fd6b84ff3c9",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ba74e3cd-b06f-4145-b284-5fd6b84ff3c9",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Biodisponibilidad 3–7 %. Con comida rica en grasa el Tmax se retrasa unas 2 h sin cambiar la biodisponibilidad. Los valores son la suma de dabigatrán y sus glucurónidos."
+  },
+  {
+   "id": "dabigatran",
+   "dosis": 150,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "dosis única",
+   "poblacion": "función renal normal (ClCr ≥ 80 mL/min)",
+   "n": null,
+   "metricas": {
+    "t12": {
+     "valor": 13,
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Pradaxa (dabigatrán etexilato)",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "ba74e3cd-b06f-4145-b284-5fd6b84ff3c9",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ba74e3cd-b06f-4145-b284-5fd6b84ff3c9",
+    "seccion": "12.3, tabla 10"
+   },
+   "nivel": "A",
+   "verificado": true
+  },
+  {
+   "id": "dabigatran",
+   "dosis": 150,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "dosis única",
+   "poblacion": "insuficiencia renal leve (ClCr 50–80 mL/min)",
+   "n": null,
+   "metricas": {
+    "t12": {
+     "valor": 15,
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Pradaxa (dabigatrán etexilato)",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "ba74e3cd-b06f-4145-b284-5fd6b84ff3c9",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ba74e3cd-b06f-4145-b284-5fd6b84ff3c9",
+    "seccion": "12.3, tabla 10"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "AUC ×1,5 y Cmax ×1,1 frente a función renal normal."
+  },
+  {
+   "id": "dabigatran",
+   "dosis": 150,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "dosis única",
+   "poblacion": "insuficiencia renal moderada (ClCr 30–50 mL/min)",
+   "n": null,
+   "metricas": {
+    "t12": {
+     "valor": 18,
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Pradaxa (dabigatrán etexilato)",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "ba74e3cd-b06f-4145-b284-5fd6b84ff3c9",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ba74e3cd-b06f-4145-b284-5fd6b84ff3c9",
+    "seccion": "12.3, tabla 10"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "AUC ×3,2 y Cmax ×1,7 frente a función renal normal."
+  },
+  {
+   "id": "dabigatran",
+   "dosis": 150,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "dosis única",
+   "poblacion": "insuficiencia renal grave (ClCr 15–30 mL/min)",
+   "n": null,
+   "metricas": {
+    "t12": {
+     "valor": 27,
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Pradaxa (dabigatrán etexilato)",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "ba74e3cd-b06f-4145-b284-5fd6b84ff3c9",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ba74e3cd-b06f-4145-b284-5fd6b84ff3c9",
+    "seccion": "12.3, tabla 10"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "AUC ×6,3 y Cmax ×2,1 frente a función renal normal. La ficha advierte que la insuficiencia renal grave no se estudió en los ensayos clínicos."
+  },
+  {
+   "id": "apixaban",
+   "dosis": 5,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "dosis única",
+   "poblacion": "adultos (sin detalle)",
+   "n": null,
+   "metricas": {
+    "tmax": {
+     "valor": [
+      3,
+      4
+     ],
+     "unidad": "h"
+    },
+    "t12": {
+     "valor": 12,
+     "unidad": "h"
+    },
+    "vd": {
+     "valor": 21,
+     "unidad": "L",
+     "tipo": "Vss"
+    },
+    "cl": {
+     "valor": 3.3,
+     "unidad": "L/h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Eliquis (apixabán)",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "7be1f4c1-bb2f-4ded-ae9a-515d2a22f93e",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7be1f4c1-bb2f-4ded-ae9a-515d2a22f93e",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Biodisponibilidad absoluta cercana al 50 % hasta 10 mg; la comida no la cambia. La excreción renal es el 27 % del aclaramiento total."
+  },
+  {
+   "id": "rivaroxaban",
+   "dosis": 20,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "dosis única",
+   "poblacion": "adultos sanos de 20 a 45 años",
+   "n": null,
+   "metricas": {
+    "tmax": {
+     "valor": [
+      2,
+      4
+     ],
+     "unidad": "h"
+    },
+    "t12": {
+     "valor": [
+      5,
+      9
+     ],
+     "unidad": "h"
+    },
+    "vd": {
+     "valor": 50,
+     "unidad": "L",
+     "tipo": "Vss"
+    },
+    "cl": {
+     "valor": 10,
+     "unidad": "L/h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Xarelto (rivaroxabán)",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "d0e105f6-28f3-45ee-83bd-7d458835242b",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d0e105f6-28f3-45ee-83bd-7d458835242b",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Biodisponibilidad 66 % en ayunas para 20 mg, y 80–100 % para 2,5 y 10 mg; con comida la AUC sube 39 % y la Cmax 76 %, por eso 15 y 20 mg se toman con alimento. El aclaramiento de 10 L/h es tras dosis ev."
+  },
+  {
+   "id": "rivaroxaban",
+   "dosis": 20,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "dosis única",
+   "poblacion": "adultos mayores de 60 a 76 años",
+   "n": null,
+   "metricas": {
+    "t12": {
+     "valor": [
+      11,
+      13
+     ],
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Xarelto (rivaroxabán)",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "d0e105f6-28f3-45ee-83bd-7d458835242b",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d0e105f6-28f3-45ee-83bd-7d458835242b",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true
+  },
+  {
+   "id": "rivaroxaban",
+   "dosis": null,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "dosis repetidas (tratamiento de ETV)",
+   "poblacion": "pediatría, de recién nacido a < 18 años",
+   "n": null,
+   "metricas": {
+    "tmax": {
+     "valor": [
+      1.5,
+      2.2
+     ],
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Xarelto (rivaroxabán)",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "d0e105f6-28f3-45ee-83bd-7d458835242b",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d0e105f6-28f3-45ee-83bd-7d458835242b",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Tmax como mediana por grupo de edad. La t½ baja al bajar la edad; la ficha no da su valor."
+  },
+  {
+   "id": "acenocumarol",
+   "dosis": 10,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "dosis única",
+   "poblacion": "adultos (sin detalle)",
+   "n": null,
+   "metricas": {
+    "tmax": {
+     "valor": [
+      1,
+      3
+     ],
+     "unidad": "h"
+    },
+    "t12": {
+     "valor": [
+      8,
+      11
+     ],
+     "unidad": "h"
+    },
+    "cl": {
+     "valor": 3.65,
+     "unidad": "L/h"
+    }
+   },
+   "fuente": {
+    "cita": "SmPC Reino Unido Sinthrome (acenocumarol)",
+    "tipo": "ficha EMA/MHRA (eMC)",
+    "url": "https://www.medicines.org.uk/emc/product/2058/smpc",
+    "seccion": "5.2 Pharmacokinetic properties"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Biodisponibilidad al menos 60 %; la AUC es proporcional a la dosis entre 8 y 16 mg. El aclaramiento es aparente (CL/F, oral)."
+  },
+  {
+   "id": "acenocumarol",
+   "analito": "enantiómero R(+)",
+   "dosis": null,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "no precisado",
+   "poblacion": "adultos (sin detalle)",
+   "n": null,
+   "metricas": {
+    "vd": {
+     "valor": [
+      0.16,
+      0.18
+     ],
+     "unidad": "L/kg",
+     "tipo": "Vd/F aparente"
+    }
+   },
+   "fuente": {
+    "cita": "SmPC Reino Unido Sinthrome (acenocumarol)",
+    "tipo": "ficha EMA/MHRA (eMC)",
+    "url": "https://www.medicines.org.uk/emc/product/2058/smpc",
+    "seccion": "5.2 Pharmacokinetic properties"
+   },
+   "nivel": "A",
+   "verificado": true
+  },
+  {
+   "id": "acenocumarol",
+   "analito": "enantiómero S(−)",
+   "dosis": null,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "no precisado",
+   "poblacion": "adultos (sin detalle)",
+   "n": null,
+   "metricas": {
+    "vd": {
+     "valor": [
+      0.22,
+      0.34
+     ],
+     "unidad": "L/kg",
+     "tipo": "Vd/F aparente"
+    }
+   },
+   "fuente": {
+    "cita": "SmPC Reino Unido Sinthrome (acenocumarol)",
+    "tipo": "ficha EMA/MHRA (eMC)",
+    "url": "https://www.medicines.org.uk/emc/product/2058/smpc",
+    "seccion": "5.2 Pharmacokinetic properties"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "El S(−) se aclara mucho más rápido que el R(+), que es el que sostiene el efecto anticoagulante."
+  },
+  {
+   "id": "metformina",
+   "dosis": 500,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "dosis única, en ayunas",
+   "poblacion": "adultos sanos no diabéticos",
+   "n": 24,
+   "metricas": {
+    "cmax": {
+     "valor": 1.03,
+     "unidad": "µg/mL"
+    },
+    "tmax": {
+     "valor": 2.75,
+     "unidad": "h"
+    },
+    "cl": {
+     "valor": 600,
+     "unidad": "mL/min"
+    }
+   },
+   "dispersion": "1,03 ± 0,33 µg/mL; Tmax 2,75 ± 0,81 h; CL renal 600 ± 132 mL/min",
+   "fuente": {
+    "cita": "Ficha FDA Metformin Hydrochloride Tablets",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "59743092-bae1-4725-ac4b-c8a8b0a81c1e",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=59743092-bae1-4725-ac4b-c8a8b0a81c1e",
+    "seccion": "12.3, tabla 4"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "El aclaramiento es el renal, no el total. La ficha lo normaliza a 1,73 m² de superficie corporal."
+  },
+  {
+   "id": "metformina",
+   "dosis": 850,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "dosis única, en ayunas",
+   "poblacion": "adultos sanos no diabéticos",
+   "n": 74,
+   "metricas": {
+    "cmax": {
+     "valor": 1.6,
+     "unidad": "µg/mL"
+    },
+    "tmax": {
+     "valor": 2.64,
+     "unidad": "h"
+    },
+    "t12": {
+     "valor": 6.2,
+     "unidad": "h"
+    },
+    "vd": {
+     "valor": 654,
+     "unidad": "L",
+     "tipo": "V/F aparente"
+    },
+    "cl": {
+     "valor": 552,
+     "unidad": "mL/min"
+    }
+   },
+   "dispersion": "1,6 ± 0,38 µg/mL; Tmax 2,64 ± 0,82 h; CL renal 552 ± 139 mL/min",
+   "fuente": {
+    "cita": "Ficha FDA Metformin Hydrochloride Tablets",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "59743092-bae1-4725-ac4b-c8a8b0a81c1e",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=59743092-bae1-4725-ac4b-c8a8b0a81c1e",
+    "seccion": "12.3, tabla 4"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Resultados combinados de cinco estudios, edad media 32 años. El volumen aparente (V/F, 654 ± 358 L) y la t½ plasmática de 6,2 h los da la ficha para esta dosis, fuera de la tabla 4; el aclaramiento de la tabla es el renal, normalizado a 1,73 m²."
+  },
+  {
+   "id": "metformina",
+   "dosis": 850,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "tres veces al día, dosis 19, en ayunas",
+   "poblacion": "adultos sanos no diabéticos",
+   "n": 9,
+   "metricas": {
+    "cmax": {
+     "valor": 2.01,
+     "unidad": "µg/mL"
+    },
+    "tmax": {
+     "valor": 1.79,
+     "unidad": "h"
+    },
+    "cl": {
+     "valor": 642,
+     "unidad": "mL/min"
+    }
+   },
+   "dispersion": "2,01 ± 0,42 µg/mL; Tmax 1,79 ± 0,94 h; CL renal 642 ± 173 mL/min",
+   "fuente": {
+    "cita": "Ficha FDA Metformin Hydrochloride Tablets",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "59743092-bae1-4725-ac4b-c8a8b0a81c1e",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=59743092-bae1-4725-ac4b-c8a8b0a81c1e",
+    "seccion": "12.3, tabla 4"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "El aclaramiento es el renal, no el total. La ficha lo normaliza a 1,73 m² de superficie corporal."
+  },
+  {
+   "id": "metformina",
+   "dosis": 850,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "dosis única, en ayunas",
+   "poblacion": "diabetes tipo 2",
+   "n": 23,
+   "metricas": {
+    "cmax": {
+     "valor": 1.48,
+     "unidad": "µg/mL"
+    },
+    "tmax": {
+     "valor": 3.32,
+     "unidad": "h"
+    },
+    "cl": {
+     "valor": 491,
+     "unidad": "mL/min"
+    }
+   },
+   "dispersion": "1,48 ± 0,5 µg/mL; Tmax 3,32 ± 1,08 h; CL renal 491 ± 138 mL/min",
+   "fuente": {
+    "cita": "Ficha FDA Metformin Hydrochloride Tablets",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "59743092-bae1-4725-ac4b-c8a8b0a81c1e",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=59743092-bae1-4725-ac4b-c8a8b0a81c1e",
+    "seccion": "12.3, tabla 4"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "El aclaramiento es el renal, no el total. La ficha lo normaliza a 1,73 m² de superficie corporal."
+  },
+  {
+   "id": "metformina",
+   "dosis": 850,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "tres veces al día, dosis 19, en ayunas",
+   "poblacion": "diabetes tipo 2",
+   "n": 9,
+   "metricas": {
+    "cmax": {
+     "valor": 1.9,
+     "unidad": "µg/mL"
+    },
+    "tmax": {
+     "valor": 2.01,
+     "unidad": "h"
+    },
+    "cl": {
+     "valor": 550,
+     "unidad": "mL/min"
+    }
+   },
+   "dispersion": "1,9 ± 0,62 µg/mL; Tmax 2,01 ± 1,22 h; CL renal 550 ± 160 mL/min",
+   "fuente": {
+    "cita": "Ficha FDA Metformin Hydrochloride Tablets",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "59743092-bae1-4725-ac4b-c8a8b0a81c1e",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=59743092-bae1-4725-ac4b-c8a8b0a81c1e",
+    "seccion": "12.3, tabla 4"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "El aclaramiento es el renal, no el total. La ficha lo normaliza a 1,73 m² de superficie corporal."
+  },
+  {
+   "id": "metformina",
+   "dosis": 850,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "dosis única, en ayunas",
+   "poblacion": "adultos mayores sanos (media 71 años)",
+   "n": 12,
+   "metricas": {
+    "cmax": {
+     "valor": 2.45,
+     "unidad": "µg/mL"
+    },
+    "tmax": {
+     "valor": 2.71,
+     "unidad": "h"
+    },
+    "cl": {
+     "valor": 412,
+     "unidad": "mL/min"
+    }
+   },
+   "dispersion": "2,45 ± 0,7 µg/mL; Tmax 2,71 ± 1,05 h; CL renal 412 ± 98 mL/min",
+   "fuente": {
+    "cita": "Ficha FDA Metformin Hydrochloride Tablets",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "59743092-bae1-4725-ac4b-c8a8b0a81c1e",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=59743092-bae1-4725-ac4b-c8a8b0a81c1e",
+    "seccion": "12.3, tabla 4"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "El aclaramiento es el renal, no el total. La ficha lo normaliza a 1,73 m² de superficie corporal."
+  },
+  {
+   "id": "metformina",
+   "dosis": 850,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "dosis única, en ayunas",
+   "poblacion": "insuficiencia renal leve (ClCr 61–90 mL/min)",
+   "n": 5,
+   "metricas": {
+    "cmax": {
+     "valor": 1.86,
+     "unidad": "µg/mL"
+    },
+    "tmax": {
+     "valor": 3.2,
+     "unidad": "h"
+    },
+    "cl": {
+     "valor": 384,
+     "unidad": "mL/min"
+    }
+   },
+   "dispersion": "1,86 ± 0,52 µg/mL; Tmax 3,2 ± 0,45 h; CL renal 384 ± 122 mL/min",
+   "fuente": {
+    "cita": "Ficha FDA Metformin Hydrochloride Tablets",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "59743092-bae1-4725-ac4b-c8a8b0a81c1e",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=59743092-bae1-4725-ac4b-c8a8b0a81c1e",
+    "seccion": "12.3, tabla 4"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "El aclaramiento es el renal, no el total. La ficha lo normaliza a 1,73 m² de superficie corporal."
+  },
+  {
+   "id": "metformina",
+   "dosis": 850,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "dosis única, en ayunas",
+   "poblacion": "insuficiencia renal moderada (ClCr 31–60 mL/min)",
+   "n": 4,
+   "metricas": {
+    "cmax": {
+     "valor": 4.12,
+     "unidad": "µg/mL"
+    },
+    "tmax": {
+     "valor": 3.75,
+     "unidad": "h"
+    },
+    "cl": {
+     "valor": 108,
+     "unidad": "mL/min"
+    }
+   },
+   "dispersion": "4,12 ± 1,83 µg/mL; Tmax 3,75 ± 0,5 h; CL renal 108 ± 57 mL/min",
+   "fuente": {
+    "cita": "Ficha FDA Metformin Hydrochloride Tablets",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "59743092-bae1-4725-ac4b-c8a8b0a81c1e",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=59743092-bae1-4725-ac4b-c8a8b0a81c1e",
+    "seccion": "12.3, tabla 4"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "El aclaramiento es el renal, no el total. La ficha lo normaliza a 1,73 m² de superficie corporal."
+  },
+  {
+   "id": "metformina",
+   "dosis": 850,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "dosis única, en ayunas",
+   "poblacion": "insuficiencia renal grave (ClCr 10–30 mL/min)",
+   "n": 6,
+   "metricas": {
+    "cmax": {
+     "valor": 3.93,
+     "unidad": "µg/mL"
+    },
+    "tmax": {
+     "valor": 4.01,
+     "unidad": "h"
+    },
+    "cl": {
+     "valor": 130,
+     "unidad": "mL/min"
+    }
+   },
+   "dispersion": "3,93 ± 0,92 µg/mL; Tmax 4,01 ± 1,1 h; CL renal 130 ± 90 mL/min",
+   "fuente": {
+    "cita": "Ficha FDA Metformin Hydrochloride Tablets",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "59743092-bae1-4725-ac4b-c8a8b0a81c1e",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=59743092-bae1-4725-ac4b-c8a8b0a81c1e",
+    "seccion": "12.3, tabla 4"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "El aclaramiento es el renal, no el total. La ficha lo normaliza a 1,73 m² de superficie corporal."
+  },
+  {
+   "id": "insulina",
+   "dosis": null,
+   "unidad_dosis": "UI",
+   "via": "sc",
+   "regimen": "dosis única",
+   "poblacion": "adultos (sin detalle)",
+   "n": null,
+   "metricas": {
+    "tmax": {
+     "valor": [
+      1.5,
+      2.5
+     ],
+     "unidad": "h"
+    },
+    "t12": {
+     "valor": [
+      2,
+      5
+     ],
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "SmPC Reino Unido Actrapid (insulina humana soluble)",
+    "tipo": "ficha EMA/MHRA (eMC)",
+    "url": "https://www.medicines.org.uk/emc/product/3849/smpc",
+    "seccion": "5.2 Pharmacokinetic properties"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "La t½ terminal mide la absorción desde el tejido subcutáneo, no la eliminación: en sangre la insulina dura unos minutos. La ficha no da la dosis de estos valores."
+  },
+  {
+   "id": "levotiroxina",
+   "analito": "T4",
+   "dosis": null,
+   "unidad_dosis": "µg",
+   "via": "oral",
+   "regimen": "no precisado",
+   "poblacion": "eutiroideos",
+   "n": null,
+   "metricas": {
+    "t12": {
+     "valor": [
+      144,
+      168
+     ],
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Tirosint (levotiroxina sódica)",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "7a7ade79-0165-4e31-b84e-667416c00c7e",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7a7ade79-0165-4e31-b84e-667416c00c7e",
+    "seccion": "12.3, tabla 6"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "La ficha da la t½ como 6–7 días; aquí va en horas. La absorción oral de T4 es del 40 al 80 %, sube en ayunas y baja con fibra y con soya."
+  },
+  {
+   "id": "levotiroxina",
+   "analito": "T4",
+   "dosis": null,
+   "unidad_dosis": "µg",
+   "via": "oral",
+   "regimen": "no precisado",
+   "poblacion": "hipertiroidismo",
+   "n": null,
+   "metricas": {
+    "t12": {
+     "valor": [
+      72,
+      96
+     ],
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Tirosint (levotiroxina sódica)",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "7a7ade79-0165-4e31-b84e-667416c00c7e",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7a7ade79-0165-4e31-b84e-667416c00c7e",
+    "seccion": "12.3, tabla 6"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "La ficha da la t½ como 3–4 días; aquí va en horas. La absorción oral de T4 es del 40 al 80 %, sube en ayunas y baja con fibra y con soya."
+  },
+  {
+   "id": "levotiroxina",
+   "analito": "T4",
+   "dosis": null,
+   "unidad_dosis": "µg",
+   "via": "oral",
+   "regimen": "no precisado",
+   "poblacion": "hipotiroidismo",
+   "n": null,
+   "metricas": {
+    "t12": {
+     "valor": [
+      216,
+      240
+     ],
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Tirosint (levotiroxina sódica)",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "7a7ade79-0165-4e31-b84e-667416c00c7e",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7a7ade79-0165-4e31-b84e-667416c00c7e",
+    "seccion": "12.3, tabla 6"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "La ficha da la t½ como 9–10 días; aquí va en horas. La absorción oral de T4 es del 40 al 80 %, sube en ayunas y baja con fibra y con soya."
+  },
+  {
+   "id": "prednisona",
+   "dosis": 5,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "dosis única, liberación inmediata",
+   "poblacion": "varones sanos",
+   "n": 27,
+   "metricas": {
+    "tmax": {
+     "valor": 2,
+     "unidad": "h"
+    },
+    "t12": {
+     "valor": [
+      2,
+      3
+     ],
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Prednisone Delayed-Release Tablets",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "01bdc479-1f1f-af94-837c-12e7e861321a",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=01bdc479-1f1f-af94-837c-12e7e861321a",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Tmax como mediana, frente a 6,0–6,5 h de la forma de liberación retardada. La t½ de 2–3 h vale igual para la prednisona y para la prednisolona, su metabolito activo, cuya exposición es 4 a 6 veces mayor."
+  },
+  {
+   "id": "hidrocortisona",
+   "dosis": 5,
+   "unidad_dosis": "mg",
+   "via": "ev",
+   "regimen": "dosis única",
+   "poblacion": "varones sanos de 21 a 29 años",
+   "n": 6,
+   "metricas": {
+    "cmax": {
+     "valor": 312,
+     "unidad": "ng/mL"
+    },
+    "tmax": {
+     "valor": 0.17,
+     "unidad": "h"
+    },
+    "auc": {
+     "valor": 410,
+     "unidad": "ng·h/mL",
+     "intervalo": "0-∞"
+    },
+    "t12": {
+     "valor": 1.3,
+     "unidad": "h"
+    },
+    "vd": {
+     "valor": 20.7,
+     "unidad": "L",
+     "tipo": "Vdss"
+    },
+    "cl": {
+     "valor": 209,
+     "unidad": "mL/min/m²"
+    }
+   },
+   "dispersion": "AUC 410 ± 80 ng·h/mL; CL 209 ± 42 mL/min/m²; Vdss 20,7 ± 7,3 L; t½ 1,3 ± 0,3 h",
+   "fuente": {
+    "cita": "SmPC Reino Unido Solu-Cortef (hidrocortisona succinato sódico)",
+    "tipo": "ficha EMA/MHRA (eMC)",
+    "url": "https://www.medicines.org.uk/emc/product/14379/smpc",
+    "seccion": "5.2, tabla 2"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "La Cmax es el valor medio a los 10 min de la inyección, que es cuando la ficha midió el pico, no un Tmax buscado. Por encima de 20 mg la cinética deja de ser lineal: suben el volumen y el aclaramiento."
+  },
+  {
+   "id": "hidrocortisona",
+   "dosis": 10,
+   "unidad_dosis": "mg",
+   "via": "ev",
+   "regimen": "dosis única",
+   "poblacion": "varones sanos de 21 a 29 años",
+   "n": 6,
+   "metricas": {
+    "cmax": {
+     "valor": 573,
+     "unidad": "ng/mL"
+    },
+    "tmax": {
+     "valor": 0.17,
+     "unidad": "h"
+    },
+    "auc": {
+     "valor": 790,
+     "unidad": "ng·h/mL",
+     "intervalo": "0-∞"
+    },
+    "t12": {
+     "valor": 1.3,
+     "unidad": "h"
+    },
+    "vd": {
+     "valor": 20.8,
+     "unidad": "L",
+     "tipo": "Vdss"
+    },
+    "cl": {
+     "valor": 218,
+     "unidad": "mL/min/m²"
+    }
+   },
+   "dispersion": "AUC 790 ± 100 ng·h/mL; CL 218 ± 23 mL/min/m²; Vdss 20,8 ± 4,3 L; t½ 1,3 ± 0,2 h",
+   "fuente": {
+    "cita": "SmPC Reino Unido Solu-Cortef (hidrocortisona succinato sódico)",
+    "tipo": "ficha EMA/MHRA (eMC)",
+    "url": "https://www.medicines.org.uk/emc/product/14379/smpc",
+    "seccion": "5.2, tabla 2"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "La Cmax es el valor medio a los 10 min de la inyección, que es cuando la ficha midió el pico, no un Tmax buscado. Por encima de 20 mg la cinética deja de ser lineal: suben el volumen y el aclaramiento."
+  },
+  {
+   "id": "hidrocortisona",
+   "dosis": 20,
+   "unidad_dosis": "mg",
+   "via": "ev",
+   "regimen": "dosis única",
+   "poblacion": "varones sanos de 21 a 29 años",
+   "n": 6,
+   "metricas": {
+    "cmax": {
+     "valor": 1095,
+     "unidad": "ng/mL"
+    },
+    "tmax": {
+     "valor": 0.17,
+     "unidad": "h"
+    },
+    "auc": {
+     "valor": 1480,
+     "unidad": "ng·h/mL",
+     "intervalo": "0-∞"
+    },
+    "t12": {
+     "valor": 1.7,
+     "unidad": "h"
+    },
+    "vd": {
+     "valor": 26.0,
+     "unidad": "L",
+     "tipo": "Vdss"
+    },
+    "cl": {
+     "valor": 239,
+     "unidad": "mL/min/m²"
+    }
+   },
+   "dispersion": "AUC 1480 ± 310 ng·h/mL; CL 239 ± 44 mL/min/m²; Vdss 26,0 ± 4,1 L; t½ 1,7 ± 0,2 h",
+   "fuente": {
+    "cita": "SmPC Reino Unido Solu-Cortef (hidrocortisona succinato sódico)",
+    "tipo": "ficha EMA/MHRA (eMC)",
+    "url": "https://www.medicines.org.uk/emc/product/14379/smpc",
+    "seccion": "5.2, tabla 2"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "La Cmax es el valor medio a los 10 min de la inyección, que es cuando la ficha midió el pico, no un Tmax buscado. Por encima de 20 mg la cinética deja de ser lineal: suben el volumen y el aclaramiento."
+  },
+  {
+   "id": "hidrocortisona",
+   "dosis": 40,
+   "unidad_dosis": "mg",
+   "via": "ev",
+   "regimen": "dosis única",
+   "poblacion": "varones sanos de 21 a 29 años",
+   "n": 6,
+   "metricas": {
+    "cmax": {
+     "valor": 1854,
+     "unidad": "ng/mL"
+    },
+    "tmax": {
+     "valor": 0.17,
+     "unidad": "h"
+    },
+    "auc": {
+     "valor": 2290,
+     "unidad": "ng·h/mL",
+     "intervalo": "0-∞"
+    },
+    "t12": {
+     "valor": 1.9,
+     "unidad": "h"
+    },
+    "vd": {
+     "valor": 37.5,
+     "unidad": "L",
+     "tipo": "Vdss"
+    },
+    "cl": {
+     "valor": 294,
+     "unidad": "mL/min/m²"
+    }
+   },
+   "dispersion": "AUC 2290 ± 260 ng·h/mL; CL 294 ± 34 mL/min/m²; Vdss 37,5 ± 5,8 L; t½ 1,9 ± 0,1 h",
+   "fuente": {
+    "cita": "SmPC Reino Unido Solu-Cortef (hidrocortisona succinato sódico)",
+    "tipo": "ficha EMA/MHRA (eMC)",
+    "url": "https://www.medicines.org.uk/emc/product/14379/smpc",
+    "seccion": "5.2, tabla 2"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "La Cmax es el valor medio a los 10 min de la inyección, que es cuando la ficha midió el pico, no un Tmax buscado. Por encima de 20 mg la cinética deja de ser lineal: suben el volumen y el aclaramiento."
+  },
+  {
+   "id": "amoxicilina",
+   "dosis": 250,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "dosis única (cápsulas)",
+   "poblacion": "adultos (sin detalle)",
+   "n": null,
+   "metricas": {
+    "cmax": {
+     "valor": [
+      3.5,
+      5.0
+     ],
+     "unidad": "µg/mL"
+    },
+    "tmax": {
+     "valor": [
+      1,
+      2
+     ],
+     "unidad": "h"
+    },
+    "t12": {
+     "valor": 1.02,
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Amoxicillin Capsules and Tablets",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "81fe142e-a163-4632-93fb-7cd8d80c50bd",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=81fe142e-a163-4632-93fb-7cd8d80c50bd",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "La ficha da la t½ como 61,3 min; aquí va en horas."
+  },
+  {
+   "id": "amoxicilina",
+   "dosis": 500,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "dosis única (cápsulas)",
+   "poblacion": "adultos (sin detalle)",
+   "n": null,
+   "metricas": {
+    "cmax": {
+     "valor": [
+      5.5,
+      7.5
+     ],
+     "unidad": "µg/mL"
+    },
+    "tmax": {
+     "valor": [
+      1,
+      2
+     ],
+     "unidad": "h"
+    },
+    "t12": {
+     "valor": 1.02,
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "Ficha FDA Amoxicillin Capsules and Tablets",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "81fe142e-a163-4632-93fb-7cd8d80c50bd",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=81fe142e-a163-4632-93fb-7cd8d80c50bd",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true
+  },
+  {
+   "id": "amoxicilina",
+   "dosis": 875,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "dosis única, al inicio de una comida ligera",
+   "poblacion": "adultos",
+   "n": 27,
+   "metricas": {
+    "cmax": {
+     "valor": 13.8,
+     "unidad": "µg/mL"
+    },
+    "auc": {
+     "valor": 35.4,
+     "unidad": "µg·h/mL",
+     "intervalo": "0-∞"
+    },
+    "t12": {
+     "valor": 1.02,
+     "unidad": "h"
+    }
+   },
+   "dispersion": "Cmax 13,8 ± 4,1 µg/mL; AUC 35,4 ± 8,1 µg·h/mL",
+   "fuente": {
+    "cita": "Ficha FDA Amoxicillin Capsules and Tablets",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "81fe142e-a163-4632-93fb-7cd8d80c50bd",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=81fe142e-a163-4632-93fb-7cd8d80c50bd",
+    "seccion": "12.3 Pharmacokinetics"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Estudio de bioequivalencia cruzado frente a amoxicilina con ácido clavulánico 875 mg."
+  },
+  {
+   "id": "amoxiclav",
+   "analito": "amoxicilina",
+   "dosis": null,
+   "unidad_dosis": "250 mg/125 mg",
+   "via": "oral",
+   "regimen": "cada 8 h, al inicio de una comida ligera",
+   "poblacion": "adultos sanos",
+   "n": 14,
+   "metricas": {
+    "cmax": {
+     "valor": 3.3,
+     "unidad": "µg/mL"
+    },
+    "tmax": {
+     "valor": 1.5,
+     "unidad": "h"
+    },
+    "auc": {
+     "valor": 26.7,
+     "unidad": "µg·h/mL",
+     "intervalo": "0-24 h"
+    },
+    "t12": {
+     "valor": 1.3,
+     "unidad": "h"
+    }
+   },
+   "dispersion": "Cmax 3,3 ± 1,12 µg/mL",
+   "fuente": {
+    "cita": "Ficha FDA Amoxicillin and Clavulanate Potassium Tablets",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "af4c2ea8-73bd-429b-8392-fa20fec6fb3f",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=af4c2ea8-73bd-429b-8392-fa20fec6fb3f",
+    "seccion": "12.3, tabla 7"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "La dosis va en la unidad porque la ficha la expresa como amoxicilina más ácido clavulánico. El pico se alcanza a eso de 1,5 h."
+  },
+  {
+   "id": "amoxiclav",
+   "analito": "ácido clavulánico",
+   "dosis": null,
+   "unidad_dosis": "250 mg/125 mg",
+   "via": "oral",
+   "regimen": "cada 8 h, al inicio de una comida ligera",
+   "poblacion": "adultos sanos",
+   "n": 14,
+   "metricas": {
+    "cmax": {
+     "valor": 1.5,
+     "unidad": "µg/mL"
+    },
+    "tmax": {
+     "valor": 1.5,
+     "unidad": "h"
+    },
+    "auc": {
+     "valor": 12.6,
+     "unidad": "µg·h/mL",
+     "intervalo": "0-24 h"
+    },
+    "t12": {
+     "valor": 1.0,
+     "unidad": "h"
+    }
+   },
+   "dispersion": "Cmax 1,5 ± 0,70 µg/mL",
+   "fuente": {
+    "cita": "Ficha FDA Amoxicillin and Clavulanate Potassium Tablets",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "af4c2ea8-73bd-429b-8392-fa20fec6fb3f",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=af4c2ea8-73bd-429b-8392-fa20fec6fb3f",
+    "seccion": "12.3, tabla 7"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "n = 15 para el clavulánico en los dos regímenes de dosis baja."
+  },
+  {
+   "id": "amoxiclav",
+   "analito": "amoxicilina",
+   "dosis": null,
+   "unidad_dosis": "500 mg/125 mg",
+   "via": "oral",
+   "regimen": "cada 12 h, al inicio de una comida ligera",
+   "poblacion": "adultos sanos",
+   "n": 14,
+   "metricas": {
+    "cmax": {
+     "valor": 6.5,
+     "unidad": "µg/mL"
+    },
+    "tmax": {
+     "valor": 1.5,
+     "unidad": "h"
+    },
+    "auc": {
+     "valor": 33.4,
+     "unidad": "µg·h/mL",
+     "intervalo": "0-24 h"
+    },
+    "t12": {
+     "valor": 1.3,
+     "unidad": "h"
+    }
+   },
+   "dispersion": "Cmax 6,5 ± 1,41 µg/mL",
+   "fuente": {
+    "cita": "Ficha FDA Amoxicillin and Clavulanate Potassium Tablets",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "af4c2ea8-73bd-429b-8392-fa20fec6fb3f",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=af4c2ea8-73bd-429b-8392-fa20fec6fb3f",
+    "seccion": "12.3, tabla 7"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "La dosis va en la unidad porque la ficha la expresa como amoxicilina más ácido clavulánico. El pico se alcanza a eso de 1,5 h."
+  },
+  {
+   "id": "amoxiclav",
+   "analito": "ácido clavulánico",
+   "dosis": null,
+   "unidad_dosis": "500 mg/125 mg",
+   "via": "oral",
+   "regimen": "cada 12 h, al inicio de una comida ligera",
+   "poblacion": "adultos sanos",
+   "n": 14,
+   "metricas": {
+    "cmax": {
+     "valor": 1.8,
+     "unidad": "µg/mL"
+    },
+    "tmax": {
+     "valor": 1.5,
+     "unidad": "h"
+    },
+    "auc": {
+     "valor": 8.6,
+     "unidad": "µg·h/mL",
+     "intervalo": "0-24 h"
+    },
+    "t12": {
+     "valor": 1.0,
+     "unidad": "h"
+    }
+   },
+   "dispersion": "Cmax 1,8 ± 0,61 µg/mL",
+   "fuente": {
+    "cita": "Ficha FDA Amoxicillin and Clavulanate Potassium Tablets",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "af4c2ea8-73bd-429b-8392-fa20fec6fb3f",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=af4c2ea8-73bd-429b-8392-fa20fec6fb3f",
+    "seccion": "12.3, tabla 7"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "n = 15 para el clavulánico en los dos regímenes de dosis baja."
+  },
+  {
+   "id": "amoxiclav",
+   "analito": "amoxicilina",
+   "dosis": null,
+   "unidad_dosis": "500 mg/125 mg",
+   "via": "oral",
+   "regimen": "cada 8 h, al inicio de una comida ligera",
+   "poblacion": "adultos sanos",
+   "n": 14,
+   "metricas": {
+    "cmax": {
+     "valor": 7.2,
+     "unidad": "µg/mL"
+    },
+    "tmax": {
+     "valor": 1.5,
+     "unidad": "h"
+    },
+    "auc": {
+     "valor": 53.4,
+     "unidad": "µg·h/mL",
+     "intervalo": "0-24 h"
+    },
+    "t12": {
+     "valor": 1.3,
+     "unidad": "h"
+    }
+   },
+   "dispersion": "Cmax 7,2 ± 2,26 µg/mL",
+   "fuente": {
+    "cita": "Ficha FDA Amoxicillin and Clavulanate Potassium Tablets",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "af4c2ea8-73bd-429b-8392-fa20fec6fb3f",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=af4c2ea8-73bd-429b-8392-fa20fec6fb3f",
+    "seccion": "12.3, tabla 7"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "La dosis va en la unidad porque la ficha la expresa como amoxicilina más ácido clavulánico. El pico se alcanza a eso de 1,5 h."
+  },
+  {
+   "id": "amoxiclav",
+   "analito": "ácido clavulánico",
+   "dosis": null,
+   "unidad_dosis": "500 mg/125 mg",
+   "via": "oral",
+   "regimen": "cada 8 h, al inicio de una comida ligera",
+   "poblacion": "adultos sanos",
+   "n": 14,
+   "metricas": {
+    "cmax": {
+     "valor": 2.4,
+     "unidad": "µg/mL"
+    },
+    "tmax": {
+     "valor": 1.5,
+     "unidad": "h"
+    },
+    "auc": {
+     "valor": 15.7,
+     "unidad": "µg·h/mL",
+     "intervalo": "0-24 h"
+    },
+    "t12": {
+     "valor": 1.0,
+     "unidad": "h"
+    }
+   },
+   "dispersion": "Cmax 2,4 ± 0,83 µg/mL",
+   "fuente": {
+    "cita": "Ficha FDA Amoxicillin and Clavulanate Potassium Tablets",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "af4c2ea8-73bd-429b-8392-fa20fec6fb3f",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=af4c2ea8-73bd-429b-8392-fa20fec6fb3f",
+    "seccion": "12.3, tabla 7"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "n = 15 para el clavulánico en los dos regímenes de dosis baja."
+  },
+  {
+   "id": "amoxiclav",
+   "analito": "amoxicilina",
+   "dosis": null,
+   "unidad_dosis": "875 mg/125 mg",
+   "via": "oral",
+   "regimen": "cada 12 h, al inicio de una comida ligera",
+   "poblacion": "adultos sanos",
+   "n": 14,
+   "metricas": {
+    "cmax": {
+     "valor": 11.6,
+     "unidad": "µg/mL"
+    },
+    "tmax": {
+     "valor": 1.5,
+     "unidad": "h"
+    },
+    "auc": {
+     "valor": 53.5,
+     "unidad": "µg·h/mL",
+     "intervalo": "0-24 h"
+    },
+    "t12": {
+     "valor": 1.3,
+     "unidad": "h"
+    }
+   },
+   "dispersion": "Cmax 11,6 ± 2,78 µg/mL",
+   "fuente": {
+    "cita": "Ficha FDA Amoxicillin and Clavulanate Potassium Tablets",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "af4c2ea8-73bd-429b-8392-fa20fec6fb3f",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=af4c2ea8-73bd-429b-8392-fa20fec6fb3f",
+    "seccion": "12.3, tabla 7"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "La dosis va en la unidad porque la ficha la expresa como amoxicilina más ácido clavulánico. El pico se alcanza a eso de 1,5 h."
+  },
+  {
+   "id": "amoxiclav",
+   "analito": "ácido clavulánico",
+   "dosis": null,
+   "unidad_dosis": "875 mg/125 mg",
+   "via": "oral",
+   "regimen": "cada 12 h, al inicio de una comida ligera",
+   "poblacion": "adultos sanos",
+   "n": 14,
+   "metricas": {
+    "cmax": {
+     "valor": 2.2,
+     "unidad": "µg/mL"
+    },
+    "tmax": {
+     "valor": 1.5,
+     "unidad": "h"
+    },
+    "auc": {
+     "valor": 10.2,
+     "unidad": "µg·h/mL",
+     "intervalo": "0-24 h"
+    },
+    "t12": {
+     "valor": 1.0,
+     "unidad": "h"
+    }
+   },
+   "dispersion": "Cmax 2,2 ± 0,99 µg/mL",
+   "fuente": {
+    "cita": "Ficha FDA Amoxicillin and Clavulanate Potassium Tablets",
+    "tipo": "ficha FDA (DailyMed)",
+    "setid": "af4c2ea8-73bd-429b-8392-fa20fec6fb3f",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=af4c2ea8-73bd-429b-8392-fa20fec6fb3f",
+    "seccion": "12.3, tabla 7"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "n = 15 para el clavulánico en los dos regímenes de dosis baja."
   }
  ]
 }
