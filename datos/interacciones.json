@@ -6,27 +6,10 @@
   "B": "metaanálisis o estudio primario",
   "C": "fuente terciaria, serie de casos o estudio antiguo"
  },
- "tipos_validos": [
-  "PK",
-  "PD",
-  "PK+PD"
- ],
- "conductas_validas": [
-  "separar",
-  "ajustar",
-  "evitar",
-  "vigilar"
- ],
- "gravedades_validas": [
-  "mayor",
-  "moderada",
-  "menor"
- ],
- "vias_validas": [
-  "enteral",
-  "EV",
-  "cualquiera"
- ],
+ "tipos_validos": ["PK", "PD", "PK+PD"],
+ "conductas_validas": ["separar", "ajustar", "evitar", "vigilar"],
+ "gravedades_validas": ["mayor", "moderada", "menor"],
+ "vias_validas": ["enteral", "EV", "cualquiera"],
  "externos": [
   {
    "id": "cacarb",
@@ -53,10 +36,7 @@
    "mecanismo": "el carbonato de calcio forma un quelato insoluble con la levotiroxina en el intestino",
    "efecto": "menor absorción de levotiroxina: riesgo de hipotiroidismo",
    "conducta": "separar",
-   "separar_h": {
-    "antes": 4,
-    "despues": 4
-   },
+   "separar_h": { "antes": 4, "despues": 4 },
    "gravedad": "moderada",
    "recomendacion": "Separar la levotiroxina al menos 4 h del carbonato de calcio.",
    "fuente": "Ficha FDA de levotiroxina (Tirosint), sección 7.1, tabla 2; DailyMed setid 7a7ade79-0165-4e31-b84e-667416c00c7e",
@@ -239,10 +219,7 @@
    "mecanismo": "los cationes polivalentes (aluminio, magnesio) reducen la absorción del dolutegravir",
    "efecto": "menor exposición a dolutegravir y posible pérdida de su efecto terapéutico",
    "conducta": "separar",
-   "separar_h": {
-    "antes": 2,
-    "despues": 6
-   },
+   "separar_h": { "antes": 2, "despues": 6 },
    "gravedad": "moderada",
    "recomendacion": "Dar el dolutegravir 2 h antes o 6 h después del antiácido con aluminio o magnesio.",
    "fuente": "Ficha FDA de dolutegravir (Tivicay), sección 7.3, tabla 8; DailyMed setid 63df5af3-b8ac-4e76-9830-2dbb340af922",
@@ -257,10 +234,7 @@
    "mecanismo": "el calcio oral reduce la absorción del dolutegravir",
    "efecto": "menor exposición a dolutegravir y posible pérdida de su efecto terapéutico",
    "conducta": "separar",
-   "separar_h": {
-    "antes": 2,
-    "despues": 6
-   },
+   "separar_h": { "antes": 2, "despues": 6 },
    "gravedad": "moderada",
    "recomendacion": "En ayunas, dar el dolutegravir 2 h antes o 6 h después del suplemento de calcio. Si ambos se toman con comida, pueden darse a la vez.",
    "fuente": "Ficha FDA de dolutegravir (Tivicay), sección 7.3, tabla 8; DailyMed setid 63df5af3-b8ac-4e76-9830-2dbb340af922",
@@ -275,10 +249,7 @@
    "mecanismo": "el hierro oral reduce la absorción del dolutegravir",
    "efecto": "menor exposición a dolutegravir y posible pérdida de su efecto terapéutico",
    "conducta": "separar",
-   "separar_h": {
-    "antes": 2,
-    "despues": 6
-   },
+   "separar_h": { "antes": 2, "despues": 6 },
    "gravedad": "moderada",
    "recomendacion": "En ayunas, dar el dolutegravir 2 h antes o 6 h después del suplemento de hierro. Si ambos se toman con comida, pueden darse a la vez.",
    "fuente": "Ficha FDA de dolutegravir (Tivicay), sección 7.3, tabla 8; DailyMed setid 63df5af3-b8ac-4e76-9830-2dbb340af922",
@@ -293,10 +264,7 @@
    "mecanismo": "el sulfato ferroso probablemente forma un complejo férrico con la tiroxina en el intestino",
    "efecto": "menor absorción de levotiroxina: riesgo de hipotiroidismo",
    "conducta": "separar",
-   "separar_h": {
-    "antes": 4,
-    "despues": 4
-   },
+   "separar_h": { "antes": 4, "despues": 4 },
    "gravedad": "moderada",
    "recomendacion": "Separar la levotiroxina al menos 4 h del sulfato ferroso.",
    "fuente": "Ficha FDA de levotiroxina (Tirosint), sección 7.1, tabla 2; DailyMed setid 7a7ade79-0165-4e31-b84e-667416c00c7e",
@@ -325,12 +293,12 @@
    "mecanismo": "depresión del SNC aditiva entre el opioide y la benzodiacepina",
    "efecto": "más riesgo de hipotensión, depresión respiratoria, sedación profunda, coma y muerte",
    "conducta": "evitar",
+   "alternativa": "ajustar",
    "gravedad": "mayor",
    "recomendacion": "Evitar en pacientes con alternativas más seguras. En pacientes que la requieran, ajustar: dosis y duración mínimas, vigilar sedación y depresión respiratoria, y considerar indicar naloxona.",
    "fuente": "Ficha FDA de morfina sulfato comprimidos, recuadro de advertencia y sección 7, tabla 1; DailyMed setid 07593aa4-f2c4-4d6e-b186-ab2a4ecaa38a",
    "nivel": "A",
-   "revisado": "2026-12",
-   "alternativa": "ajustar"
+   "revisado": "2026-12"
   },
   {
    "a": "morfina",
@@ -340,12 +308,12 @@
    "mecanismo": "depresión del SNC aditiva entre el opioide y la benzodiacepina",
    "efecto": "más riesgo de hipotensión, depresión respiratoria, sedación profunda, coma y muerte",
    "conducta": "evitar",
+   "alternativa": "ajustar",
    "gravedad": "mayor",
    "recomendacion": "Evitar en pacientes con alternativas más seguras. En pacientes que la requieran, ajustar: dosis y duración mínimas, vigilar sedación y depresión respiratoria, y considerar indicar naloxona.",
    "fuente": "Ficha FDA de morfina sulfato comprimidos, recuadro de advertencia y sección 7, tabla 1; DailyMed setid 07593aa4-f2c4-4d6e-b186-ab2a4ecaa38a",
    "nivel": "A",
-   "revisado": "2026-12",
-   "alternativa": "ajustar"
+   "revisado": "2026-12"
   },
   {
    "a": "fentanilo",
@@ -355,12 +323,12 @@
    "mecanismo": "depresión del SNC aditiva entre el opioide y la benzodiacepina",
    "efecto": "hipotensión y baja de la presión arterial pulmonar; como analgesia posoperatoria, más riesgo de depresión respiratoria, sedación profunda, coma y muerte.",
    "conducta": "evitar",
+   "alternativa": "ajustar",
    "gravedad": "mayor",
    "recomendacion": "Evitar en pacientes con alternativas más seguras. En pacientes que la requieran, ajustar: partir con una dosis menor de fentanilo, vigilar depresión respiratoria, sedación e hipotensión, y tener a mano volumen u otras medidas contra la hipotensión.",
    "fuente": "Ficha FDA de fentanilo citrato inyectable, sección 7, tabla 2; DailyMed setid 58dcd3f7-e3d8-4929-a186-8f680a51ff11",
    "nivel": "A",
-   "revisado": "2026-12",
-   "alternativa": "ajustar"
+   "revisado": "2026-12"
   },
   {
    "a": "fentanilo",
@@ -370,12 +338,12 @@
    "mecanismo": "depresión del SNC aditiva entre el opioide y la benzodiacepina",
    "efecto": "hipotensión y baja de la presión arterial pulmonar; como analgesia posoperatoria, más riesgo de depresión respiratoria, sedación profunda, coma y muerte. Incluso dosis bajas de diazepam pueden causar depresión cardiovascular si se suman a dosis altas o anestésicas de fentanilo.",
    "conducta": "evitar",
+   "alternativa": "ajustar",
    "gravedad": "mayor",
    "recomendacion": "Evitar en pacientes con alternativas más seguras. En pacientes que la requieran, ajustar: partir con una dosis menor de fentanilo, vigilar depresión respiratoria, sedación e hipotensión, y tener a mano volumen u otras medidas contra la hipotensión.",
    "fuente": "Ficha FDA de fentanilo citrato inyectable, sección 7, tabla 2; DailyMed setid 58dcd3f7-e3d8-4929-a186-8f680a51ff11",
    "nivel": "A",
-   "revisado": "2026-12",
-   "alternativa": "ajustar"
+   "revisado": "2026-12"
   },
   {
    "a": "metadona",
@@ -385,12 +353,12 @@
    "mecanismo": "depresión del SNC aditiva entre el opioide y la benzodiacepina",
    "efecto": "más riesgo de depresión respiratoria, sedación profunda, coma y muerte",
    "conducta": "evitar",
+   "alternativa": "ajustar",
    "gravedad": "mayor",
    "recomendacion": "Evitar en pacientes con alternativas más seguras: en la mayoría de los casos se prefiere suspender la benzodiacepina o bajarla gradualmente a la mínima dosis eficaz. En pacientes que la requieran, ajustar: considerar indicar naloxona y, si el paciente está sedado, evaluar la causa y considerar retrasar u omitir la dosis de metadona.",
    "fuente": "Ficha FDA de metadona clorhidrato solución oral concentrada, recuadro de advertencia y sección 7; DailyMed setid d5bd3e97-b3f6-4bc2-9fb7-02921be35cdb",
    "nivel": "A",
-   "revisado": "2026-12",
-   "alternativa": "ajustar"
+   "revisado": "2026-12"
   },
   {
    "a": "metadona",
@@ -400,12 +368,12 @@
    "mecanismo": "depresión del SNC aditiva entre el opioide y la benzodiacepina",
    "efecto": "más riesgo de depresión respiratoria, sedación profunda, coma y muerte",
    "conducta": "evitar",
+   "alternativa": "ajustar",
    "gravedad": "mayor",
    "recomendacion": "Evitar en pacientes con alternativas más seguras: en la mayoría de los casos se prefiere suspender la benzodiacepina o bajarla gradualmente a la mínima dosis eficaz. En pacientes que la requieran, ajustar: considerar indicar naloxona y, si el paciente está sedado, evaluar la causa y considerar retrasar u omitir la dosis de metadona.",
    "fuente": "Ficha FDA de metadona clorhidrato solución oral concentrada, recuadro de advertencia y sección 7; DailyMed setid d5bd3e97-b3f6-4bc2-9fb7-02921be35cdb",
    "nivel": "A",
-   "revisado": "2026-12",
-   "alternativa": "ajustar"
+   "revisado": "2026-12"
   },
   {
    "a": "tramadol",
@@ -415,12 +383,12 @@
    "mecanismo": "depresión del SNC aditiva entre el opioide y la benzodiacepina",
    "efecto": "más riesgo de depresión respiratoria, sedación profunda, coma y muerte",
    "conducta": "evitar",
+   "alternativa": "ajustar",
    "gravedad": "mayor",
    "recomendacion": "Evitar en pacientes con alternativas más seguras. En pacientes que la requieran, ajustar: dosis y duración mínimas, vigilar sedación y depresión respiratoria, y considerar indicar naloxona.",
    "fuente": "Ficha FDA de tramadol clorhidrato comprimidos, sección 7, tabla 2; DailyMed setid 6b0b95b2-ae4c-42e8-9f2e-bcdaffda62e2",
    "nivel": "A",
-   "revisado": "2026-12",
-   "alternativa": "ajustar"
+   "revisado": "2026-12"
   },
   {
    "a": "tramadol",
@@ -430,12 +398,12 @@
    "mecanismo": "depresión del SNC aditiva entre el opioide y la benzodiacepina",
    "efecto": "más riesgo de depresión respiratoria, sedación profunda, coma y muerte",
    "conducta": "evitar",
+   "alternativa": "ajustar",
    "gravedad": "mayor",
    "recomendacion": "Evitar en pacientes con alternativas más seguras. En pacientes que la requieran, ajustar: dosis y duración mínimas, vigilar sedación y depresión respiratoria, y considerar indicar naloxona.",
    "fuente": "Ficha FDA de tramadol clorhidrato comprimidos, sección 7, tabla 2; DailyMed setid 6b0b95b2-ae4c-42e8-9f2e-bcdaffda62e2",
    "nivel": "A",
-   "revisado": "2026-12",
-   "alternativa": "ajustar"
+   "revisado": "2026-12"
   },
   {
    "a": "buprenorfina",
@@ -445,12 +413,12 @@
    "mecanismo": "depresión del SNC aditiva entre el opioide y la benzodiacepina",
    "efecto": "más riesgo de hipotensión, depresión respiratoria, sedación profunda, coma y muerte",
    "conducta": "evitar",
+   "alternativa": "ajustar",
    "gravedad": "mayor",
    "recomendacion": "Evitar en pacientes con alternativas más seguras. En pacientes que la requieran, ajustar: dosis y duración mínimas, y vigilar de cerca sedación y depresión respiratoria.",
    "fuente": "Ficha FDA de buprenorfina clorhidrato inyectable, Interacciones; DailyMed setid 69ec3405-78ee-4cb4-9180-9bea937a8dcd",
    "nivel": "A",
-   "revisado": "2026-12",
-   "alternativa": "ajustar"
+   "revisado": "2026-12"
   },
   {
    "a": "buprenorfina",
@@ -460,12 +428,12 @@
    "mecanismo": "depresión del SNC aditiva entre el opioide y la benzodiacepina",
    "efecto": "más riesgo de hipotensión, depresión respiratoria, sedación profunda, coma y muerte",
    "conducta": "evitar",
+   "alternativa": "ajustar",
    "gravedad": "mayor",
    "recomendacion": "Evitar en pacientes con alternativas más seguras. En pacientes que la requieran, ajustar: dosis y duración mínimas, y vigilar de cerca sedación y depresión respiratoria.",
    "fuente": "Ficha FDA de buprenorfina clorhidrato inyectable, Interacciones; DailyMed setid 69ec3405-78ee-4cb4-9180-9bea937a8dcd",
    "nivel": "A",
-   "revisado": "2026-12",
-   "alternativa": "ajustar"
+   "revisado": "2026-12"
   },
   {
    "a": "morfina",
