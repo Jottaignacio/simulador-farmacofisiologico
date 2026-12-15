@@ -7444,7 +7444,7 @@
    "unidad_dosis": "mg",
    "via": "ev",
    "regimen": "dosis única",
-   "poblacion": "insuficiencia hepatica moderada",
+   "poblacion": "insuficiencia hepática moderada",
    "n": null,
    "metricas": {
     "t12": {
@@ -7894,6 +7894,1211 @@
    "nivel": "A",
    "verificado": true,
    "nota": "El valle previo a la dosis subió a 190 ± 55 µmol/L a las 8 semanas (normal 40-50). En otro estudio con la misma pauta, los valles medios fueron 189 µmol/L a las 12 semanas (n=25) y 243 a las 24 (n=23)."
+  },
+  {
+   "id": "salbutamol",
+   "dosis": null,
+   "unidad_dosis": "mg",
+   "via": "ev",
+   "regimen": "dosis única",
+   "poblacion": "adultos",
+   "n": null,
+   "metricas": {
+    "t12": {
+     "valor": [
+      4,
+      6
+     ],
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "SmPC Reino Unido Ventolin Evohaler (producto eMC 850)",
+    "tipo": "ficha EMA/MHRA (eMC)",
+    "url": "https://www.medicines.org.uk/emc/product/850/smpc",
+    "seccion": "5.2 Pharmacokinetic properties"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "La ficha solo da la semivida por vía ev; no da Cmax, Tmax ni volumen. Por vía inhalada, entre el 10 y el 20 % de la dosis llega a la vía aérea baja y el resto queda en el dispositivo o se deposita en la orofaringe y se traga, con metabolismo de primer paso importante. Se une a proteínas plasmáticas un 10 % y la mayor parte de la dosis se elimina en 72 h."
+  },
+  {
+   "id": "budesonida",
+   "dosis": 800,
+   "unidad_dosis": "microgramos",
+   "via": "inhalatoria",
+   "regimen": "dosis única",
+   "poblacion": "adultos sanos",
+   "n": null,
+   "metricas": {
+    "cmax": {
+     "valor": 4.0,
+     "unidad": "nmol/L"
+    },
+    "tmax": {
+     "valor": 0.5,
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "SmPC Reino Unido Pulmicort Turbohaler 100 (producto eMC 1692)",
+    "tipo": "ficha EMA/MHRA (eMC)",
+    "url": "https://www.medicines.org.uk/emc/product/1692/smpc",
+    "seccion": "5.2 Pharmacokinetic properties"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "El pico llega dentro de los 30 min. El Cmax y el AUC suben de forma lineal con la dosis y son un 20-30 % mayores tras tres semanas de tratamiento que con dosis única. El depósito pulmonar fue 34 % ± 10 % de la dosis emitida, el 22 % quedó en la boquilla y cerca del 45 % se tragó. La unión a proteínas es de 85-90 %."
+  },
+  {
+   "id": "budesonida",
+   "dosis": 1,
+   "unidad_dosis": "mg",
+   "via": "inhalatoria",
+   "regimen": "dosis única",
+   "poblacion": "adultos sanos",
+   "n": null,
+   "metricas": {
+    "cmax": {
+     "valor": 3.5,
+     "unidad": "nmol/L"
+    },
+    "tmax": {
+     "valor": 0.33,
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "SmPC Reino Unido Pulmicort Turbohaler 100 (producto eMC 1692)",
+    "tipo": "ficha EMA/MHRA (eMC)",
+    "url": "https://www.medicines.org.uk/emc/product/1692/smpc",
+    "seccion": "5.2 Pharmacokinetic properties"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "La ficha da un Cmax de unos 3,5 nmol/L alcanzado a unos 20 min con 1 mg inhalado, menor que el de 800 microgramos: así está publicado."
+  },
+  {
+   "id": "budesonida",
+   "dosis": null,
+   "unidad_dosis": "mg",
+   "via": "ev",
+   "regimen": "dosis única",
+   "poblacion": "adultos sanos",
+   "n": null,
+   "metricas": {
+    "t12": {
+     "valor": [
+      2,
+      3
+     ],
+     "unidad": "h"
+    },
+    "vd": {
+     "valor": 3,
+     "unidad": "L/kg",
+     "tipo": "Vd"
+    },
+    "cl": {
+     "valor": 1.2,
+     "unidad": "L/min"
+    }
+   },
+   "fuente": {
+    "cita": "SmPC Reino Unido Pulmicort Turbohaler 100 (producto eMC 1692)",
+    "tipo": "ficha EMA/MHRA (eMC)",
+    "url": "https://www.medicines.org.uk/emc/product/1692/smpc",
+    "seccion": "5.2 Pharmacokinetic properties"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "La semivida terminal de 2-3 h es la de la vía ev; el volumen de unos 3 L/kg y el aclaramiento sistémico alto de unos 1,2 L/min son los que la ficha da para adultos sanos. Cerca del 90 % se biotransforma en el primer paso hepático, sobre todo por CYP3A."
+  },
+  {
+   "id": "budesonida",
+   "dosis": 800,
+   "unidad_dosis": "microgramos",
+   "via": "inhalatoria",
+   "regimen": "dosis única",
+   "poblacion": "niños asmáticos de 4 a 6 años",
+   "n": null,
+   "metricas": {
+    "cmax": {
+     "valor": 4.85,
+     "unidad": "nmol/L"
+    },
+    "tmax": {
+     "valor": 0.23,
+     "unidad": "h"
+    },
+    "auc": {
+     "valor": 10.3,
+     "unidad": "nmol·h/L",
+     "intervalo": "no precisado en la ficha"
+    },
+    "t12": {
+     "valor": 2.3,
+     "unidad": "h"
+    },
+    "cl": {
+     "valor": 0.5,
+     "unidad": "L/min"
+    }
+   },
+   "fuente": {
+    "cita": "SmPC Reino Unido Pulmicort Turbohaler 100 (producto eMC 1692)",
+    "tipo": "ficha EMA/MHRA (eMC)",
+    "url": "https://www.medicines.org.uk/emc/product/1692/smpc",
+    "seccion": "5.2 Pharmacokinetic properties"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "El pico llegó a los 13,8 min. El AUC es comparable al del adulto a igual dosis, pero el Cmax tiende a ser mayor en niños. Por kilo, el aclaramiento es cerca de un 50 % mayor que en el adulto, y el depósito pulmonar (31 % de la dosis nominal) es parecido al del adulto sano (34 %)."
+  },
+  {
+   "id": "omeprazol",
+   "dosis": null,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "dosis única o una vez al día",
+   "poblacion": "adultos sanos",
+   "n": null,
+   "metricas": {
+    "tmax": {
+     "valor": [
+      1,
+      2
+     ],
+     "unidad": "h"
+    },
+    "vd": {
+     "valor": 0.3,
+     "unidad": "L/kg",
+     "tipo": "Vd/F"
+    }
+   },
+   "fuente": {
+    "cita": "SmPC Reino Unido Losec Capsules 10 mg (producto eMC 1495)",
+    "tipo": "ficha EMA/MHRA (eMC)",
+    "url": "https://www.medicines.org.uk/emc/product/1495/smpc",
+    "seccion": "5.2 Pharmacokinetic properties"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "La ficha no da Cmax y dice que la semivida plasmática suele ser menor de 1 h, tanto en dosis única como repetida, sin cifra exacta, así que no va como valor. La biodisponibilidad es de cerca del 40 % con dosis única y sube a cerca del 60 % con dosis diaria repetida; la unión a proteínas es del 97 % y cerca del 80 % de la dosis se elimina como metabolitos por orina. En metabolizadores lentos de CYP2C19 (3 % de los caucásicos y 15-20 % de los asiáticos) el AUC medio es 5 a 10 veces mayor y el pico 3 a 5 veces mayor que en metabolizadores extensivos, sin valores absolutos."
+  },
+  {
+   "id": "ondansetron",
+   "dosis": 8,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "dosis única",
+   "poblacion": "adultos",
+   "n": null,
+   "metricas": {
+    "cmax": {
+     "valor": 30,
+     "unidad": "ng/mL"
+    },
+    "tmax": {
+     "valor": 1.5,
+     "unidad": "h"
+    },
+    "t12": {
+     "valor": 3,
+     "unidad": "h"
+    },
+    "vd": {
+     "valor": 140,
+     "unidad": "L",
+     "tipo": "Vss"
+    }
+   },
+   "fuente": {
+    "cita": "SmPC Reino Unido Ondansetron 2 mg/ml Solution for Injection (producto eMC 6469)",
+    "tipo": "ficha EMA/MHRA (eMC)",
+    "url": "https://www.medicines.org.uk/emc/product/6469/smpc",
+    "seccion": "5.2 Pharmacokinetic properties"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "La biodisponibilidad oral es de cerca del 60 %. Sobre 8 mg la exposición sube más que en proporción a la dosis, lo que puede reflejar menos metabolismo de primer paso. La comida la aumenta algo y los antiácidos no la cambian. Menos del 5 % de lo absorbido se elimina sin cambios por orina."
+  },
+  {
+   "id": "ondansetron",
+   "dosis": 4,
+   "unidad_dosis": "mg",
+   "via": "ev",
+   "regimen": "perfusión de 5 min",
+   "poblacion": "adultos",
+   "n": null,
+   "metricas": {
+    "cmax": {
+     "valor": 65,
+     "unidad": "ng/mL"
+    },
+    "t12": {
+     "valor": 3,
+     "unidad": "h"
+    },
+    "vd": {
+     "valor": 140,
+     "unidad": "L",
+     "tipo": "Vss"
+    }
+   },
+   "fuente": {
+    "cita": "SmPC Reino Unido Ondansetron 2 mg/ml Solution for Injection (producto eMC 6469)",
+    "tipo": "ficha EMA/MHRA (eMC)",
+    "url": "https://www.medicines.org.uk/emc/product/6469/smpc",
+    "seccion": "5.2 Pharmacokinetic properties"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "La disposición por vía oral, im y ev es parecida, con el mismo volumen en estado estacionario. La unión a proteínas es de 70-76 %."
+  },
+  {
+   "id": "ondansetron",
+   "dosis": null,
+   "unidad_dosis": "mg",
+   "via": "im",
+   "regimen": "dosis única",
+   "poblacion": "adultos",
+   "n": null,
+   "metricas": {
+    "cmax": {
+     "valor": 25,
+     "unidad": "ng/mL"
+    },
+    "tmax": {
+     "valor": 0.17,
+     "unidad": "h"
+    },
+    "t12": {
+     "valor": 3,
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "SmPC Reino Unido Ondansetron 2 mg/ml Solution for Injection (producto eMC 6469)",
+    "tipo": "ficha EMA/MHRA (eMC)",
+    "url": "https://www.medicines.org.uk/emc/product/6469/smpc",
+    "seccion": "5.2 Pharmacokinetic properties"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "El pico llega dentro de los 10 min de la inyección. La exposición sistémica es equivalente por vía im y ev. La ficha no precisa la dosis de este dato."
+  },
+  {
+   "id": "ondansetron",
+   "dosis": null,
+   "unidad_dosis": "mg",
+   "via": "ev",
+   "regimen": "dosis única en cirugía",
+   "poblacion": "lactantes de 1 a 4 meses",
+   "n": 19,
+   "metricas": {
+    "t12": {
+     "valor": 6.7,
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "SmPC Reino Unido Ondansetron 2 mg/ml Solution for Injection (producto eMC 6469)",
+    "tipo": "ficha EMA/MHRA (eMC)",
+    "url": "https://www.medicines.org.uk/emc/product/6469/smpc",
+    "seccion": "5.2 Pharmacokinetic properties"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "El aclaramiento normalizado por peso fue cerca de un 30 % más lento que en los de 5 a 24 meses, pero comparable al de los de 3 a 12 años. Parte de la diferencia se explica por el mayor porcentaje de agua corporal del recién nacido y el lactante."
+  },
+  {
+   "id": "ondansetron",
+   "dosis": null,
+   "unidad_dosis": "mg",
+   "via": "ev",
+   "regimen": "dosis única en cirugía",
+   "poblacion": "niños de 5 a 24 meses y de 3 a 12 años",
+   "n": 22,
+   "metricas": {
+    "t12": {
+     "valor": 2.9,
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "SmPC Reino Unido Ondansetron 2 mg/ml Solution for Injection (producto eMC 6469)",
+    "tipo": "ficha EMA/MHRA (eMC)",
+    "url": "https://www.medicines.org.uk/emc/product/6469/smpc",
+    "seccion": "5.2 Pharmacokinetic properties"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Valor medio para los dos grupos de edad. El n corresponde al grupo de 5 a 24 meses."
+  },
+  {
+   "id": "ondansetron",
+   "dosis": [
+    2,
+    4
+   ],
+   "unidad_dosis": "mg",
+   "via": "ev",
+   "regimen": "dosis única en cirugía electiva",
+   "poblacion": "niños de 3 a 12 años",
+   "n": 21,
+   "metricas": {
+    "vd": {
+     "valor": [
+      17,
+      75
+     ],
+     "unidad": "L",
+     "tipo": "Vd"
+    },
+    "cl": {
+     "valor": [
+      100,
+      300
+     ],
+     "unidad": "mL/min"
+    }
+   },
+   "fuente": {
+    "cita": "SmPC Reino Unido Ondansetron 2 mg/ml Solution for Injection (producto eMC 6469)",
+    "tipo": "ficha EMA/MHRA (eMC)",
+    "url": "https://www.medicines.org.uk/emc/product/6469/smpc",
+    "seccion": "5.2 Pharmacokinetic properties"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Los valores absolutos bajan con la edad: el aclaramiento pasa de unos 300 mL/min a los 12 años a 100 mL/min a los 3, y el volumen de unos 75 L a los 12 años a 17 L a los 3. La dosis fue 2 mg en los de 3 a 7 años y 4 mg en los de 8 a 12. Dosificar por peso (0,1 mg/kg hasta 4 mg) compensa estos cambios."
+  },
+  {
+   "id": "ondansetron",
+   "dosis": null,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "dosis única",
+   "poblacion": "mayores de 65 años sanos",
+   "n": null,
+   "metricas": {
+    "t12": {
+     "valor": 5,
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "SmPC Reino Unido Ondansetron 2 mg/ml Solution for Injection (producto eMC 6469)",
+    "tipo": "ficha EMA/MHRA (eMC)",
+    "url": "https://www.medicines.org.uk/emc/product/6469/smpc",
+    "seccion": "5.2 Pharmacokinetic properties"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Con la edad suben algo la biodisponibilidad oral (65 %) y la semivida (5 h)."
+  },
+  {
+   "id": "ondansetron",
+   "dosis": null,
+   "unidad_dosis": "mg",
+   "via": "ev",
+   "regimen": "dosis única",
+   "poblacion": "insuficiencia renal (aclaramiento de creatinina 15-60 mL/min)",
+   "n": null,
+   "metricas": {
+    "t12": {
+     "valor": 5.4,
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "SmPC Reino Unido Ondansetron 2 mg/ml Solution for Injection (producto eMC 6469)",
+    "tipo": "ficha EMA/MHRA (eMC)",
+    "url": "https://www.medicines.org.uk/emc/product/6469/smpc",
+    "seccion": "5.2 Pharmacokinetic properties"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Bajan tanto el aclaramiento sistémico como el volumen, con un alargamiento pequeño y sin relevancia clínica de la semivida. En hemodiálisis regular, medida entre diálisis, la cinética es prácticamente igual a la normal."
+  },
+  {
+   "id": "ondansetron",
+   "dosis": null,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "dosis única",
+   "poblacion": "insuficiencia hepática grave",
+   "n": null,
+   "metricas": {
+    "t12": {
+     "valor": [
+      15,
+      32
+     ],
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "SmPC Reino Unido Ondansetron 2 mg/ml Solution for Injection (producto eMC 6469)",
+    "tipo": "ficha EMA/MHRA (eMC)",
+    "url": "https://www.medicines.org.uk/emc/product/6469/smpc",
+    "seccion": "5.2 Pharmacokinetic properties"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "El aclaramiento sistémico baja mucho y la biodisponibilidad oral se acerca al 100 % por menos metabolismo presistémico. Vale igual para las vías oral, im y ev."
+  },
+  {
+   "id": "digoxina",
+   "dosis": null,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "dosis única",
+   "poblacion": "adultos con función renal normal",
+   "n": null,
+   "metricas": {
+    "tmax": {
+     "valor": [
+      2,
+      6
+     ],
+     "unidad": "h"
+    },
+    "t12": {
+     "valor": [
+      30,
+      40
+     ],
+     "unidad": "h"
+    },
+    "vd": {
+     "valor": 510,
+     "unidad": "L",
+     "tipo": "Vdss"
+    },
+    "cl": {
+     "valor": 193,
+     "unidad": "mL/min"
+    }
+   },
+   "dispersion": "media ± DE: aclaramiento total 193 ± 25 mL/min; aclaramiento renal 152 ± 24 mL/min",
+   "fuente": {
+    "cita": "SmPC Reino Unido Digoxin 0,05 mg/mL oral solution (producto eMC 5463)",
+    "tipo": "ficha EMA/MHRA (eMC)",
+    "url": "https://www.medicines.org.uk/emc/product/5463/smpc",
+    "seccion": "5.2 Pharmacokinetic properties"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "La biodisponibilidad es de cerca del 63 % en comprimido y 75 % en solución oral. La distribución inicial dura de 6 a 8 h y el volumen grande refleja la unión a tejidos: en corazón la concentración es unas 30 veces la plasmática. Solo cerca del 25 % de lo que circula va unido a proteínas. La ficha no da Cmax."
+  },
+  {
+   "id": "digoxina",
+   "dosis": null,
+   "unidad_dosis": "mg",
+   "via": "ev",
+   "regimen": "dosis única",
+   "poblacion": "adultos con función renal normal",
+   "n": null,
+   "metricas": {
+    "tmax": {
+     "valor": [
+      1,
+      5
+     ],
+     "unidad": "h"
+    },
+    "t12": {
+     "valor": [
+      30,
+      40
+     ],
+     "unidad": "h"
+    },
+    "vd": {
+     "valor": 510,
+     "unidad": "L",
+     "tipo": "Vdss"
+    },
+    "cl": {
+     "valor": 193,
+     "unidad": "mL/min"
+    }
+   },
+   "fuente": {
+    "cita": "SmPC Reino Unido Digoxin 0,05 mg/mL oral solution (producto eMC 5463)",
+    "tipo": "ficha EMA/MHRA (eMC)",
+    "url": "https://www.medicines.org.uk/emc/product/5463/smpc",
+    "seccion": "5.2 Pharmacokinetic properties"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Tras la dosis ev se recupera sin cambios por orina entre el 60 y el 75 % en seis días. El aclaramiento total es proporcional a la función renal. La hemodiálisis de 5 h retira solo cerca del 3 % de la dosis."
+  },
+  {
+   "id": "digoxina",
+   "dosis": null,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "dosis repetida",
+   "poblacion": "pacientes anúricos",
+   "n": null,
+   "metricas": {
+    "t12": {
+     "valor": 100,
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "SmPC Reino Unido Digoxin 0,05 mg/mL oral solution (producto eMC 5463)",
+    "tipo": "ficha EMA/MHRA (eMC)",
+    "url": "https://www.medicines.org.uk/emc/product/5463/smpc",
+    "seccion": "5.2 Pharmacokinetic properties"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "La semivida terminal se alarga con la insuficiencia renal y en el anúrico puede ser del orden de 100 h."
+  },
+  {
+   "id": "digoxina",
+   "dosis": null,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "dosis repetida",
+   "poblacion": "recién nacidos de una semana",
+   "n": null,
+   "metricas": {
+    "cl": {
+     "valor": 32,
+     "unidad": "mL/min/1,73 m²"
+    }
+   },
+   "dispersion": "media ± DE 32 ± 7 mL/min/1,73 m²",
+   "fuente": {
+    "cita": "SmPC Reino Unido Digoxin 0,05 mg/mL oral solution (producto eMC 5463)",
+    "tipo": "ficha EMA/MHRA (eMC)",
+    "url": "https://www.medicines.org.uk/emc/product/5463/smpc",
+    "seccion": "5.2 Pharmacokinetic properties"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "El aclaramiento renal está disminuido en el periodo neonatal, sobre todo en el prematuro, porque refleja la maduración renal."
+  },
+  {
+   "id": "digoxina",
+   "dosis": null,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "dosis repetida",
+   "poblacion": "lactantes de tres meses",
+   "n": null,
+   "metricas": {
+    "cl": {
+     "valor": 65.6,
+     "unidad": "mL/min/1,73 m²"
+    }
+   },
+   "dispersion": "media ± DE 65,6 ± 30 mL/min/1,73 m²",
+   "fuente": {
+    "cita": "SmPC Reino Unido Digoxin 0,05 mg/mL oral solution (producto eMC 5463)",
+    "tipo": "ficha EMA/MHRA (eMC)",
+    "url": "https://www.medicines.org.uk/emc/product/5463/smpc",
+    "seccion": "5.2 Pharmacokinetic properties"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "A los 12 meses la ficha da 88 ± 43 mL/min/1,73 m². Pasado el periodo neonatal, los niños necesitan dosis proporcionalmente mayores que el adulto por peso y por superficie corporal."
+  },
+  {
+   "id": "digoxina",
+   "dosis": null,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "dosis repetida",
+   "poblacion": "personas mayores",
+   "n": null,
+   "metricas": {
+    "cl": {
+     "valor": 53,
+     "unidad": "mL/min/1,73 m²"
+    }
+   },
+   "fuente": {
+    "cita": "SmPC Reino Unido Digoxin 0,05 mg/mL oral solution (producto eMC 5463)",
+    "tipo": "ficha EMA/MHRA (eMC)",
+    "url": "https://www.medicines.org.uk/emc/product/5463/smpc",
+    "seccion": "5.2 Pharmacokinetic properties"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "La caída de la función renal con la edad baja el aclaramiento. En mujeres el aclaramiento es un 12-14 % menor que en hombres."
+  },
+  {
+   "id": "glibenclamida",
+   "dosis": 5,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "comprimido Daonil triturado, dosis única",
+   "poblacion": "adultos",
+   "n": null,
+   "metricas": {
+    "cmax": {
+     "valor": 148.34,
+     "unidad": "ng/mL"
+    },
+    "tmax": {
+     "valor": 3,
+     "unidad": "h"
+    }
+   },
+   "dispersion": "media ± DE 148,34 ± 46,74 ng/mL; Tmax mediana 3 h",
+   "fuente": {
+    "cita": "SmPC Reino Unido AMGLIDIA 0,6 mg/mL suspensión oral (producto eMC 10424)",
+    "tipo": "ficha EMA/MHRA (eMC)",
+    "url": "https://www.medicines.org.uk/emc/product/10424/smpc",
+    "seccion": "5.2 Pharmacokinetic properties"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Dato del estudio comparativo de biodisponibilidad frente a dos suspensiones. La semivida del comprimido triturado es algo más larga que las casi 8 h de las suspensiones, sin cifra. Los comprimidos no micronizados no son bioequivalentes a los micronizados."
+  },
+  {
+   "id": "glibenclamida",
+   "dosis": null,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "suspensión de 0,6 mg/mL, dosis única",
+   "poblacion": "adultos",
+   "n": null,
+   "metricas": {
+    "cmax": {
+     "valor": 206.93,
+     "unidad": "ng/mL"
+    },
+    "tmax": {
+     "valor": 2.5,
+     "unidad": "h"
+    },
+    "t12": {
+     "valor": 8,
+     "unidad": "h"
+    }
+   },
+   "dispersion": "media ± DE 206,93 ± 67,33 ng/mL; Tmax mediana 2,5 h",
+   "fuente": {
+    "cita": "SmPC Reino Unido AMGLIDIA 0,6 mg/mL suspensión oral (producto eMC 10424)",
+    "tipo": "ficha EMA/MHRA (eMC)",
+    "url": "https://www.medicines.org.uk/emc/product/10424/smpc",
+    "seccion": "5.2 Pharmacokinetic properties"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "La ficha no precisa la dosis de las suspensiones en ese estudio. El Cmax fue cerca de un 40 % mayor que el del comprimido triturado y la biodisponibilidad relativa 121,6 %; con la suspensión de 6 mg/mL fue 201,71 ± 71,43 ng/mL y 114,1 %."
+  },
+  {
+   "id": "glibenclamida",
+   "dosis": null,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "dosis única",
+   "poblacion": "adultos",
+   "n": null,
+   "metricas": {
+    "t12": {
+     "valor": [
+      5,
+      10
+     ],
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "SmPC Reino Unido AMGLIDIA 0,6 mg/mL suspensión oral (producto eMC 10424)",
+    "tipo": "ficha EMA/MHRA (eMC)",
+    "url": "https://www.medicines.org.uk/emc/product/10424/smpc",
+    "seccion": "5.2 Pharmacokinetic properties"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "El efecto aparece dentro de las 2,5 h y dura hasta 15 h. Se une a la albúmina un 99 %, se metaboliza por completo en el hígado a tres metabolitos inactivos que se eliminan por bilis (60 %) y orina (40 %), con eliminación completa en 45 a 72 h. En niños de 10 a 30 kg con 0,9 mg cada 12 h, las concentraciones simuladas en meseta quedaron un 30-60 % por debajo de las del adulto con 1,25 mg cada 12 h."
+  },
+  {
+   "id": "glimepirida",
+   "dosis": 4,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "una vez al día, dosis repetida",
+   "poblacion": "adultos",
+   "n": null,
+   "metricas": {
+    "cmax": {
+     "valor": 0.3,
+     "unidad": "µg/mL"
+    },
+    "tmax": {
+     "valor": 2.5,
+     "unidad": "h"
+    },
+    "t12": {
+     "valor": [
+      5,
+      8
+     ],
+     "unidad": "h"
+    },
+    "vd": {
+     "valor": 8.8,
+     "unidad": "L",
+     "tipo": "Vd"
+    },
+    "cl": {
+     "valor": 48,
+     "unidad": "mL/min"
+    }
+   },
+   "fuente": {
+    "cita": "SmPC Reino Unido Glimepiride 1 mg tablets (producto eMC 10742)",
+    "tipo": "ficha EMA/MHRA (eMC)",
+    "url": "https://www.medicines.org.uk/emc/product/10742/smpc",
+    "seccion": "5.2 Pharmacokinetic properties"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "La biodisponibilidad oral es completa y hay relación lineal entre dosis, Cmax y AUC. El volumen pequeño coincide con el espacio de distribución de la albúmina y la unión a proteínas pasa del 99 %. Los metabolitos hidroxi y carboxi tienen semividas de 3-6 y 5-6 h. No hay acumulación relevante ni diferencias por sexo o edad."
+  },
+  {
+   "id": "pioglitazona",
+   "dosis": null,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "dosis única o repetida",
+   "poblacion": "adultos",
+   "n": null,
+   "metricas": {
+    "tmax": {
+     "valor": 2,
+     "unidad": "h"
+    },
+    "t12": {
+     "valor": [
+      5,
+      6
+     ],
+     "unidad": "h"
+    },
+    "vd": {
+     "valor": 0.25,
+     "unidad": "L/kg",
+     "tipo": "Vd"
+    }
+   },
+   "fuente": {
+    "cita": "SmPC Reino Unido Pioglitazone 15 mg Tablets (producto eMC 7407)",
+    "tipo": "ficha EMA/MHRA (eMC)",
+    "url": "https://www.medicines.org.uk/emc/product/7407/smpc",
+    "seccion": "5.2 Pharmacokinetic properties"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "La ficha no da Cmax. La concentración sube de forma proporcional entre 2 y 60 mg, la meseta llega a los 4-7 días y no hay acumulación. La biodisponibilidad absoluta pasa del 80 % y no la cambia la comida. La semivida de los metabolitos activos totales es de 16 a 23 h y la unión a proteínas pasa del 99 %."
+  },
+  {
+   "id": "amilorida",
+   "dosis": null,
+   "unidad_dosis": "mg",
+   "via": "oral",
+   "regimen": "dosis única",
+   "poblacion": "adultos",
+   "n": null,
+   "metricas": {
+    "tmax": {
+     "valor": [
+      3,
+      4
+     ],
+     "unidad": "h"
+    },
+    "t12": {
+     "valor": 6,
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "SmPC Reino Unido Amiloride 5 mg Tablets (producto eMC 4986)",
+    "tipo": "ficha EMA/MHRA (eMC)",
+    "url": "https://www.medicines.org.uk/emc/product/4986/smpc",
+    "seccion": "5.2 Pharmacokinetic properties"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Se absorbe de forma incompleta, cerca del 50 %. No se une a proteínas plasmáticas y la ficha describe su volumen aparente como mayor que el agua corporal, sin cifra. No se metaboliza: se secreta en el túbulo proximal y se elimina sin cambios por orina."
+  },
+  {
+   "id": "octreotida",
+   "dosis": null,
+   "unidad_dosis": "microgramos",
+   "via": "sc",
+   "regimen": "dosis única",
+   "poblacion": "adultos",
+   "n": null,
+   "metricas": {
+    "tmax": {
+     "valor": 0.5,
+     "unidad": "h"
+    },
+    "t12": {
+     "valor": 1.67,
+     "unidad": "h"
+    },
+    "vd": {
+     "valor": 0.27,
+     "unidad": "L/kg",
+     "tipo": "Vd"
+    },
+    "cl": {
+     "valor": 160,
+     "unidad": "mL/min"
+    }
+   },
+   "fuente": {
+    "cita": "SmPC Reino Unido Octreotide 100 microgramos/mL solución inyectable (producto eMC 13627)",
+    "tipo": "ficha EMA/MHRA (eMC)",
+    "url": "https://www.medicines.org.uk/emc/product/13627/smpc",
+    "seccion": "5.2 Pharmacokinetic properties"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Por vía sc la absorción es rápida y completa, con el pico dentro de los 30 min y una semivida de 100 min, que aquí va en horas. La unión a proteínas es del 65 % y la unión a células sanguíneas es despreciable; cerca del 32 % se elimina sin cambios por orina. La insuficiencia renal no cambió el AUC. La ficha no da Cmax."
+  },
+  {
+   "id": "octreotida",
+   "dosis": null,
+   "unidad_dosis": "microgramos",
+   "via": "ev",
+   "regimen": "dosis única",
+   "poblacion": "adultos",
+   "n": null,
+   "metricas": {
+    "t12": {
+     "valor": [
+      0.17,
+      1.5
+     ],
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "SmPC Reino Unido Octreotide 100 microgramos/mL solución inyectable (producto eMC 13627)",
+    "tipo": "ficha EMA/MHRA (eMC)",
+    "url": "https://www.medicines.org.uk/emc/product/13627/smpc",
+    "seccion": "5.2 Pharmacokinetic properties"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Por vía ev la eliminación es bifásica, con semividas de 10 y 90 min, que aquí van como rango en horas. La capacidad de eliminación puede estar reducida en la cirrosis, no en el hígado graso."
+  },
+  {
+   "id": "succinilcolina",
+   "dosis": 1,
+   "unidad_dosis": "mg/kg",
+   "via": "ev",
+   "regimen": "bolo",
+   "poblacion": "adultos anestesiados",
+   "n": null,
+   "metricas": {
+    "cmax": {
+     "valor": 79.5,
+     "unidad": "µg/mL"
+    },
+    "auc": {
+     "valor": 124.3,
+     "unidad": "min·µg/mL",
+     "intervalo": "no precisado en la ficha"
+    },
+    "t12": {
+     "valor": 0.0046,
+     "unidad": "h"
+    },
+    "vd": {
+     "valor": 16.4,
+     "unidad": "mL/kg",
+     "tipo": "Vd"
+    },
+    "cl": {
+     "valor": 40.5,
+     "unidad": "L/min"
+    }
+   },
+   "dispersion": "media ± DE: concentración a los 30 s 79,5 ± 108,4 µg/mL; AUC 124,3 ± 163,2; Vd 16,4 ± 14,7 mL/kg; aclaramiento 40,5 ± 38,7 L/min; t½ 16,6 ± 4,8 s",
+   "fuente": {
+    "cita": "SmPC Reino Unido Suxamethonium Chloride 50 mg/mL solución inyectable (producto eMC 5189)",
+    "tipo": "ficha EMA/MHRA (eMC)",
+    "url": "https://www.medicines.org.uk/emc/product/5189/smpc",
+    "seccion": "5.2 Pharmacokinetic properties"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "El valor anotado como Cmax es la concentración en sangre arterial a los 30 s de la inyección, no un pico muestreado; a los 120 s era 3,3 ± 6,7 µg/mL. La semivida es de 16,6 s, que aquí va en horas. La hidrólisis por pseudocolinesterasa es muy rápida y solo una fracción pequeña llega a la unión neuromuscular: su efecto termina por difusión desde la placa motora."
+  },
+  {
+   "id": "succinilcolina",
+   "dosis": 2,
+   "unidad_dosis": "mg/kg",
+   "via": "ev",
+   "regimen": "bolo",
+   "poblacion": "adultos anestesiados",
+   "n": null,
+   "metricas": {
+    "cmax": {
+     "valor": 336.2,
+     "unidad": "µg/mL"
+    },
+    "auc": {
+     "valor": 695,
+     "unidad": "min·µg/mL",
+     "intervalo": "no precisado en la ficha"
+    },
+    "t12": {
+     "valor": 0.00325,
+     "unidad": "h"
+    },
+    "vd": {
+     "valor": 5.6,
+     "unidad": "mL/kg",
+     "tipo": "Vd"
+    },
+    "cl": {
+     "valor": 15.0,
+     "unidad": "L/min"
+    }
+   },
+   "dispersion": "media ± DE: concentración a los 30 s 336,2 ± 512,5 µg/mL; AUC 695 ± 1008,9; Vd 5,6 ± 6,8 mL/kg; aclaramiento 15,0 ± 14,8 L/min; t½ 11,7 ± 4,5 s",
+   "fuente": {
+    "cita": "SmPC Reino Unido Suxamethonium Chloride 50 mg/mL solución inyectable (producto eMC 5189)",
+    "tipo": "ficha EMA/MHRA (eMC)",
+    "url": "https://www.medicines.org.uk/emc/product/5189/smpc",
+    "seccion": "5.2 Pharmacokinetic properties"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "Mismo estudio que la dosis de 1 mg/kg, medido por cromatografía líquida de alta resolución. A los 120 s la concentración arterial era 7,2 ± 13,0 µg/mL. La semivida es de 11,7 s, que aquí va en horas. La desviación estándar es mayor que la media en varios parámetros."
+  },
+  {
+   "id": "dantroleno",
+   "dosis": 2.4,
+   "unidad_dosis": "mg/kg",
+   "via": "ev",
+   "regimen": "dosis única",
+   "poblacion": "adultos sanos conscientes",
+   "n": 12,
+   "metricas": {
+    "cmax": {
+     "valor": 4.2,
+     "unidad": "µg/mL"
+    },
+    "t12": {
+     "valor": [
+      9,
+      11
+     ],
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "SmPC Reino Unido Agilus 120 mg polvo para solución inyectable (producto eMC 15912)",
+    "tipo": "ficha EMA/MHRA (eMC)",
+    "url": "https://www.medicines.org.uk/emc/product/15912/smpc",
+    "seccion": "5.2 Pharmacokinetic properties"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "El Cmax es en sangre total y con esa dosis se bloquea hasta el 75 % de la contracción del músculo esquelético, que es la meseta de la curva dosis-respuesta."
+  },
+  {
+   "id": "dantroleno",
+   "dosis": 2.5,
+   "unidad_dosis": "mg/kg",
+   "via": "ev",
+   "regimen": "profilaxis, dosis única",
+   "poblacion": "sospecha o diagnóstico de hipertermia maligna",
+   "n": 6,
+   "metricas": {
+    "cmax": {
+     "valor": [
+      4.3,
+      6.5
+     ],
+     "unidad": "µg/mL"
+    },
+    "t12": {
+     "valor": [
+      9,
+      11
+     ],
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "SmPC Reino Unido Agilus 120 mg polvo para solución inyectable (producto eMC 15912)",
+    "tipo": "ficha EMA/MHRA (eMC)",
+    "url": "https://www.medicines.org.uk/emc/product/15912/smpc",
+    "seccion": "5.2 Pharmacokinetic properties"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "La ficha da el rango de los Cmax notificados en estos seis pacientes, no una media."
+  },
+  {
+   "id": "dantroleno",
+   "dosis": 120,
+   "unidad_dosis": "mg",
+   "via": "ev",
+   "regimen": "dosis única",
+   "poblacion": "adultos sanos",
+   "n": null,
+   "metricas": {
+    "t12": {
+     "valor": [
+      9,
+      11
+     ],
+     "unidad": "h"
+    },
+    "vd": {
+     "valor": 49.2,
+     "unidad": "L",
+     "tipo": "Vd"
+    }
+   },
+   "fuente": {
+    "cita": "SmPC Reino Unido Agilus 120 mg polvo para solución inyectable (producto eMC 15912)",
+    "tipo": "ficha EMA/MHRA (eMC)",
+    "url": "https://www.medicines.org.uk/emc/product/15912/smpc",
+    "seccion": "5.2 Pharmacokinetic properties"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "A 6 µg/mL el fármaco va unido a albúmina un 94,9 %. Se elimina por riñón y bilis: en orina aparece como 5-hidroxidantroleno (79 %), acetilamino-dantroleno (17 %) y sin cambios (1-4 %). El aclaramiento renal del 5-hidroxidantroleno es de 1,8 a 7,8 L/h."
+  },
+  {
+   "id": "dantroleno",
+   "dosis": 2.4,
+   "unidad_dosis": "mg/kg",
+   "via": "ev",
+   "regimen": "dosis única en cirugía electiva menor",
+   "poblacion": "niños de 2 a 7 años",
+   "n": 10,
+   "metricas": {
+    "t12": {
+     "valor": 10,
+     "unidad": "h"
+    }
+   },
+   "fuente": {
+    "cita": "SmPC Reino Unido Agilus 120 mg polvo para solución inyectable (producto eMC 15912)",
+    "tipo": "ficha EMA/MHRA (eMC)",
+    "url": "https://www.medicines.org.uk/emc/product/15912/smpc",
+    "seccion": "5.2 Pharmacokinetic properties"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "El perfil cinético en niños fue parecido al del adulto."
+  },
+  {
+   "id": "glucagon",
+   "dosis": null,
+   "unidad_dosis": "mg",
+   "via": "parenteral",
+   "regimen": "dosis única",
+   "poblacion": "adultos",
+   "n": null,
+   "metricas": {
+    "t12": {
+     "valor": [
+      0.05,
+      0.1
+     ],
+     "unidad": "h"
+    },
+    "cl": {
+     "valor": 10,
+     "unidad": "mL/kg/min"
+    }
+   },
+   "fuente": {
+    "cita": "SmPC Reino Unido glucagón (producto eMC 1289)",
+    "tipo": "ficha EMA/MHRA (eMC)",
+    "url": "https://www.medicines.org.uk/emc/product/1289/smpc",
+    "seccion": "5.2 Pharmacokinetic properties"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "La semivida en sangre es de 3 a 6 min, que aquí va en horas. La sección no precisa la vía. Se degrada por enzimas en el plasma y en los órganos donde se distribuye; el hígado y el riñón aportan cerca del 30 % cada uno del aclaramiento metabólico. La ficha no da Cmax, Tmax ni volumen."
+  },
+  {
+   "id": "oxitocina",
+   "dosis": 4,
+   "unidad_dosis": "mUI/min",
+   "via": "ev",
+   "regimen": "perfusión continua",
+   "poblacion": "embarazadas a término",
+   "n": null,
+   "metricas": {
+    "cmax": {
+     "valor": [
+      2,
+      5
+     ],
+     "unidad": "µUI/mL"
+    },
+    "t12": {
+     "valor": [
+      0.05,
+      0.33
+     ],
+     "unidad": "h"
+    },
+    "cl": {
+     "valor": 20,
+     "unidad": "mL/kg/min"
+    }
+   },
+   "fuente": {
+    "cita": "SmPC Reino Unido Oxytocin 10 UI/mL concentrado para solución para perfusión (producto eMC 1971)",
+    "tipo": "ficha EMA/MHRA (eMC)",
+    "url": "https://www.medicines.org.uk/emc/product/1971/smpc",
+    "seccion": "5.2 Pharmacokinetic properties"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "El valor anotado como Cmax es el nivel plasmático durante la perfusión, no un pico tras un bolo. La semivida plasmática va de 3 a 20 min, que aquí va en horas, y el aclaramiento metabólico de 20 mL/kg/min es el de la embarazada. Menos del 1 % se elimina sin cambios por orina. La oxitocinasa del embarazo degrada la hormona."
+  },
+  {
+   "id": "oxitocina",
+   "dosis": null,
+   "unidad_dosis": "UI",
+   "via": "ev",
+   "regimen": "dosis única",
+   "poblacion": "varones sanos",
+   "n": 6,
+   "metricas": {
+    "vd": {
+     "valor": 12.2,
+     "unidad": "L",
+     "tipo": "Vss"
+    }
+   },
+   "fuente": {
+    "cita": "SmPC Reino Unido Oxytocin 10 UI/mL concentrado para solución para perfusión (producto eMC 1971)",
+    "tipo": "ficha EMA/MHRA (eMC)",
+    "url": "https://www.medicines.org.uk/emc/product/1971/smpc",
+    "seccion": "5.2 Pharmacokinetic properties"
+   },
+   "nivel": "A",
+   "verificado": true,
+   "nota": "El volumen en estado estacionario equivale a 0,17 L/kg. La unión a proteínas plasmáticas es despreciable y atraviesa la placenta en los dos sentidos."
   }
  ],
  "farmacos_sin_datos": [
@@ -7948,6 +9153,42 @@
     "seccion": "CLINICAL PHARMACOLOGY"
    },
    "nota": "La ficha no da Cmax, Tmax, t½ ni volumen: solo dice que el inicio de acción es rápido y que la neutralización de la heparina ocurre dentro de los 5 min de la administración ev. El destino metabólico del complejo heparina-protamina no está establecido."
+  },
+  {
+   "id": "sevoflurano",
+   "via": "inhalatoria",
+   "poblacion": "adultos",
+   "fuente": {
+    "cita": "SmPC Reino Unido Sevoflurane (producto eMC 833)",
+    "tipo": "ficha EMA/MHRA (eMC)",
+    "url": "https://www.medicines.org.uk/emc/product/833/smpc",
+    "seccion": "5.2 Pharmacokinetic properties"
+   },
+   "nota": "La ficha no da Cmax, Tmax, AUC, semivida ni volumen, porque en un anestésico inhalatorio la exposición se describe por concentración alveolar y coeficientes de partición. Dice que la baja solubilidad en sangre hace que la concentración alveolar suba rápido al inducir y baje rápido al suspenderlo, que en humanos se metaboliza menos del 5 % de lo absorbido, y que el fluoruro inorgánico sérico alcanza su pico dentro de las 2 h del fin de la anestesia y vuelve al nivel preoperatorio en 48 h."
+  },
+  {
+   "id": "desflurano",
+   "via": "inhalatoria",
+   "poblacion": "adultos",
+   "fuente": {
+    "cita": "SmPC Reino Unido Desflurane 100 % (v/v) vapor inhalatorio (producto eMC 10799)",
+    "tipo": "ficha EMA/MHRA (eMC)",
+    "url": "https://www.medicines.org.uk/emc/product/10799/smpc",
+    "seccion": "5.2 Pharmacokinetic properties"
+   },
+   "nota": "La ficha no da Cmax, Tmax, AUC, semivida ni volumen. Dice que entra y sale del organismo más rápido que otros anestésicos volátiles, que se elimina por el pulmón con un metabolismo mínimo (0,02 %), que el efecto es proporcional a la concentración inspirada y que la concentración alveolar mínima baja con la edad, sin dar su valor."
+  },
+  {
+   "id": "isoflurano",
+   "via": "inhalatoria",
+   "poblacion": "adultos",
+   "fuente": {
+    "cita": "SmPC Reino Unido ISOFLURANE 100 % vapor inhalatorio (producto eMC 9800)",
+    "tipo": "ficha EMA/MHRA (eMC)",
+    "url": "https://www.medicines.org.uk/emc/product/9800/smpc",
+    "seccion": "5.2 Pharmacokinetic properties"
+   },
+   "nota": "La sección de cinética solo trae la concentración alveolar mínima por edad, que no es ninguna de las métricas de esta tabla: 1,28 % a los 26 ± 4 años, 1,15 % a los 44 ± 7 y 1,05 % a los 64 ± 5 con oxígeno al 100 %, y 0,56 %, 0,50 % y 0,37 % con óxido nitroso al 70 %. No da Cmax, Tmax, AUC, semivida ni volumen."
   }
  ]
 }
