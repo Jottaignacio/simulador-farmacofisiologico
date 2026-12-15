@@ -3,7 +3,7 @@
    interaccionesFT(D, indicaciones) recibe las indicaciones activas del paciente:
      [{ id, via: 'enteral' | 'EV', horas: [h, …] }]   (horas del día, 0 a 24; puede faltar)
    y devuelve una alerta por cada interacción que aplica:
-     { a, b, tipo, gravedad, conducta, mecanismo, efecto, recomendacion, fuente, nivel, cumple, detalle }
+     { a, b, tipo, via, gravedad, conducta, mecanismo, efecto, recomendacion, fuente, nivel, cumple, detalle }
    · una interacción «enteral» aplica solo si los dos fármacos van por vía enteral;
    · si la conducta es «separar», se revisan los horarios: cumple = true si cada toma de A queda al menos
      separar_h.antes horas antes de cada toma de B, o al menos separar_h.despues horas después (horario diario);
@@ -39,7 +39,7 @@
           detalle = p ? `tomas a las ${p.ta} h y ${p.tb} h: ${Math.abs(p.delta)} h de separación` : 'los horarios respetan la separación';
         } else detalle = 'sin horario: no se puede verificar la separación';
       }
-      out.push({ a: e.a, b: e.b, tipo: e.tipo, gravedad: e.gravedad, conducta: e.conducta, mecanismo: e.mecanismo, efecto: e.efecto,
+      out.push({ a: e.a, b: e.b, tipo: e.tipo, via: e.via, gravedad: e.gravedad, conducta: e.conducta, mecanismo: e.mecanismo, efecto: e.efecto,
         recomendacion: e.recomendacion, fuente: e.fuente, nivel: e.nivel, cumple, detalle });
     });
     return out.sort((x, y) => GRAV[x.gravedad] - GRAV[y.gravedad]);
