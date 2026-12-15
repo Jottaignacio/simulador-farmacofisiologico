@@ -895,6 +895,306 @@
    "nivel": "B",
    "revisado": "2026-12",
    "nota": "sulfato de magnesio 10 %; sin rotura de la emulsión ni cambio relevante del tamaño de gota"
+  },
+  {
+   "a": "hidrocortisona",
+   "b": "paracetamol",
+   "modo": "Y",
+   "solvente": "SF",
+   "concA": null,
+   "concB": null,
+   "unidadB": "mg/mL",
+   "resultado": "compatible",
+   "metodo": "Y simulado 1:1, 1 h (cada 15 min); inspección visual y turbidimetría, en triplicado",
+   "fuente": "Foushee 2020, Am J Health-Syst Pharm 77(14):1144, doi 10.1093/ajhp/zxaa118 (PMID 32537625)",
+   "nivel": "B",
+   "revisado": "2026-12",
+   "nota": "hidrocortisona en SF; ambos a la concentración máxima o comercial usada en UCI (valores no informados en el resumen); solo compatibilidad física, sin análisis químico"
+  },
+  {
+   "a": "hidrocortisona",
+   "b": "cefepime",
+   "modo": "Y",
+   "solvente": "SF",
+   "concA": null,
+   "concB": null,
+   "unidadB": "mg/mL",
+   "resultado": "compatible",
+   "metodo": "Y simulado 1:1, 1 h (cada 15 min); inspección visual y turbidimetría, en triplicado",
+   "fuente": "Foushee 2020, Am J Health-Syst Pharm 77(14):1144, doi 10.1093/ajhp/zxaa118 (PMID 32537625)",
+   "nivel": "B",
+   "revisado": "2026-12",
+   "nota": "hidrocortisona en SF; ambos a la concentración máxima o comercial usada en UCI (valores no informados en el resumen); solo compatibilidad física, sin análisis químico"
+  },
+  {
+   "a": "hidrocortisona",
+   "b": "meropenem",
+   "modo": "Y",
+   "solvente": "SF",
+   "concA": null,
+   "concB": null,
+   "unidadB": "mg/mL",
+   "resultado": "compatible",
+   "metodo": "Y simulado 1:1, 1 h (cada 15 min); inspección visual y turbidimetría, en triplicado",
+   "fuente": "Foushee 2020, Am J Health-Syst Pharm 77(14):1144, doi 10.1093/ajhp/zxaa118 (PMID 32537625)",
+   "nivel": "B",
+   "revisado": "2026-12",
+   "nota": "hidrocortisona en SF; ambos a la concentración máxima o comercial usada en UCI (valores no informados en el resumen); solo compatibilidad física, sin análisis químico"
+  },
+  {
+   "a": "hidrocortisona",
+   "b": "adrenalina",
+   "modo": "Y",
+   "solvente": "SF",
+   "concA": null,
+   "concB": null,
+   "unidadB": "mg/mL",
+   "resultado": "compatible",
+   "metodo": "Y simulado 1:1, 1 h (cada 15 min); inspección visual y turbidimetría, en triplicado",
+   "fuente": "Foushee 2020, Am J Health-Syst Pharm 77(14):1144, doi 10.1093/ajhp/zxaa118 (PMID 32537625)",
+   "nivel": "B",
+   "revisado": "2026-12",
+   "nota": "hidrocortisona en SF; ambos a la concentración máxima o comercial usada en UCI (valores no informados en el resumen); solo compatibilidad física, sin análisis químico"
+  },
+  {
+   "a": "hidrocortisona",
+   "b": "noradrenalina",
+   "modo": "Y",
+   "solvente": "SF",
+   "concA": null,
+   "concB": null,
+   "unidadB": "mg/mL",
+   "resultado": "compatible",
+   "metodo": "Y simulado 1:1, 1 h (cada 15 min); inspección visual y turbidimetría, en triplicado",
+   "fuente": "Foushee 2020, Am J Health-Syst Pharm 77(14):1144, doi 10.1093/ajhp/zxaa118 (PMID 32537625)",
+   "nivel": "B",
+   "revisado": "2026-12",
+   "nota": "hidrocortisona en SF; ambos a la concentración máxima o comercial usada en UCI (valores no informados en el resumen); solo compatibilidad física, sin análisis químico"
+  },
+  {
+   "a": "hidrocortisona",
+   "b": "midazolam",
+   "modo": "Y",
+   "solvente": "no_informado",
+   "concA": [
+    1,
+    1
+   ],
+   "concB": [
+    1,
+    1
+   ],
+   "unidadB": "mg/mL",
+   "resultado": "compatible",
+   "metodo": "Y simulado 1:1 en triplicado, 2 h; inspección visual y HPLC de hidrocortisona",
+   "fuente": "Semark 2013, Crit Care Resusc 15(1):63 (PMID 23432505)",
+   "nivel": "B",
+   "revisado": "2026-12",
+   "nota": "hidrocortisona succinato sódico 1 mg/mL con midazolam 1 mg/mL: estable física y químicamente"
+  },
+  {
+   "a": "hidrocortisona",
+   "b": "midazolam",
+   "modo": "Y",
+   "solvente": "no_informado",
+   "concA": [
+    1,
+    1
+   ],
+   "concB": [
+    2,
+    2
+   ],
+   "unidadB": "mg/mL",
+   "resultado": "incompatible",
+   "metodo": "Y simulado 1:1 en triplicado, 2 h; inspección visual y HPLC de hidrocortisona",
+   "fuente": "Semark 2013, Crit Care Resusc 15(1):63 (PMID 23432505)",
+   "nivel": "B",
+   "revisado": "2026-12",
+   "nota": "con midazolam 2 mg/mL la mezcla quedó transparente, pero la hidrocortisona bajó 18,6 % a las 2 h (más de 10 %): incompatibilidad química"
+  },
+  {
+   "a": "paracetamol",
+   "b": "hidrocortisona",
+   "modo": "Y",
+   "solvente": "no_informado",
+   "concA": [
+    10,
+    10
+   ],
+   "concB": null,
+   "unidadB": "mg/mL",
+   "resultado": "compatible",
+   "metodo": "Y simulado 1:1 (2 + 2 mL), 4 h en jeringa; inspección visual y filtración 0,45 µm",
+   "fuente": "Anderson 2014, Hosp Pharm 49(1):42, doi 10.1310/hpj4901-42 (PMID 24421562)",
+   "nivel": "B",
+   "revisado": "2026-12",
+   "nota": "paracetamol 10 mg/mL; solo compatibilidad física (partículas según USP), sin HPLC para este par"
+  },
+  {
+   "a": "paracetamol",
+   "b": "ondansetron",
+   "modo": "Y",
+   "solvente": "no_informado",
+   "concA": [
+    10,
+    10
+   ],
+   "concB": null,
+   "unidadB": "mg/mL",
+   "resultado": "compatible",
+   "metodo": "Y simulado 1:1 (2 + 2 mL), 4 h en jeringa; inspección visual, filtración 0,45 µm y HPLC a 0, 1 y 4 h",
+   "fuente": "Anderson 2014, Hosp Pharm 49(1):42, doi 10.1310/hpj4901-42 (PMID 24421562)",
+   "nivel": "B",
+   "revisado": "2026-12",
+   "nota": "paracetamol 10 mg/mL; compatible física y químicamente (más de 90 % de ambos a las 4 h)"
+  },
+  {
+   "a": "ondansetron",
+   "b": "naloxona",
+   "modo": "matraz",
+   "solvente": "SF",
+   "concA": [
+    1,
+    1.33
+   ],
+   "concB": null,
+   "unidadB": "mg/mL",
+   "resultado": "compatible",
+   "metodo": "mezcla en jeringa de plástico con SF, 24 h a 23 y 4 °C; HPLC, pH, inspección visual y conteo de partículas",
+   "fuente": "Stewart 1998, Am J Health-Syst Pharm 55(24):2630, doi 10.1093/ajhp/55.24.2630 (PMID 9872702)",
+   "nivel": "B",
+   "revisado": "2026-12",
+   "nota": "ondansetrón 1 o 1,33 mg/mL; concentración de naloxona no informada en el resumen; estable 24 h"
+  },
+  {
+   "a": "ondansetron",
+   "b": "midazolam",
+   "modo": "matraz",
+   "solvente": "SF",
+   "concA": [
+    1,
+    1.33
+   ],
+   "concB": null,
+   "unidadB": "mg/mL",
+   "resultado": "compatible",
+   "metodo": "mezcla en jeringa de plástico con SF, 24 h a 23 y 4 °C; HPLC, pH, inspección visual y conteo de partículas",
+   "fuente": "Stewart 1998, Am J Health-Syst Pharm 55(24):2630, doi 10.1093/ajhp/55.24.2630 (PMID 9872702)",
+   "nivel": "B",
+   "revisado": "2026-12",
+   "nota": "ondansetrón 1 o 1,33 mg/mL; concentración de midazolam no informada en el resumen; estable 24 h"
+  },
+  {
+   "a": "ondansetron",
+   "b": "fentanilo",
+   "modo": "matraz",
+   "solvente": "SF",
+   "concA": [
+    1,
+    1.33
+   ],
+   "concB": null,
+   "unidadB": "mg/mL",
+   "resultado": "compatible",
+   "metodo": "mezcla en jeringa de plástico con SF, 24 h a 23 y 4 °C; HPLC, pH, inspección visual y conteo de partículas",
+   "fuente": "Stewart 1998, Am J Health-Syst Pharm 55(24):2630, doi 10.1093/ajhp/55.24.2630 (PMID 9872702)",
+   "nivel": "B",
+   "revisado": "2026-12",
+   "nota": "ondansetrón 1 o 1,33 mg/mL; concentración de fentanilo no informada en el resumen; estable 24 h"
+  },
+  {
+   "a": "ondansetron",
+   "b": "atropina",
+   "modo": "matraz",
+   "solvente": "SF",
+   "concA": [
+    1,
+    1.33
+   ],
+   "concB": null,
+   "unidadB": "mg/mL",
+   "resultado": "compatible",
+   "metodo": "mezcla en jeringa de plástico con SF, 24 h a 23 y 4 °C; HPLC, pH, inspección visual y conteo de partículas",
+   "fuente": "Stewart 1998, Am J Health-Syst Pharm 55(24):2630, doi 10.1093/ajhp/55.24.2630 (PMID 9872702)",
+   "nivel": "B",
+   "revisado": "2026-12",
+   "nota": "ondansetrón 1 o 1,33 mg/mL; concentración de atropina no informada en el resumen; estable 24 h"
+  },
+  {
+   "a": "ondansetron",
+   "b": "morfina",
+   "modo": "matraz",
+   "solvente": "SF",
+   "concA": [
+    1,
+    1.33
+   ],
+   "concB": null,
+   "unidadB": "mg/mL",
+   "resultado": "compatible",
+   "metodo": "mezcla en jeringa de plástico con SF, 24 h a 23 y 4 °C; HPLC, pH, inspección visual y conteo de partículas",
+   "fuente": "Stewart 1998, Am J Health-Syst Pharm 55(24):2630, doi 10.1093/ajhp/55.24.2630 (PMID 9872702)",
+   "nivel": "B",
+   "revisado": "2026-12",
+   "nota": "ondansetrón 1 o 1,33 mg/mL; concentración de morfina no informada en el resumen; estable 24 h"
+  },
+  {
+   "a": "ondansetron",
+   "b": "propofol",
+   "modo": "matraz",
+   "solvente": "SF",
+   "concA": [
+    1,
+    1
+   ],
+   "concB": [
+    1,
+    5
+   ],
+   "unidadB": "mg/mL",
+   "resultado": "compatible",
+   "metodo": "mezcla en jeringa de vidrio con SF, 4 h a temperatura ambiente; HPLC, pH, inspección visual y conteo de partículas",
+   "fuente": "Stewart 1998, Am J Health-Syst Pharm 55(24):2630, doi 10.1093/ajhp/55.24.2630 (PMID 9872702)",
+   "nivel": "B",
+   "revisado": "2026-12",
+   "nota": "ondansetrón 1 mg/mL con propofol 1 y 5 mg/mL; estable solo 4 h"
+  },
+  {
+   "a": "naloxona",
+   "b": "morfina",
+   "modo": "matraz",
+   "solvente": "SF",
+   "concA": [
+    0.004,
+    0.025
+   ],
+   "concB": [
+    1,
+    1
+   ],
+   "unidadB": "mg/mL",
+   "resultado": "compatible",
+   "metodo": "bolsa de SF, 72 h a 22 °C y 30 días a 4 °C; pH, color, precipitado y HPLC indicador de estabilidad",
+   "fuente": "Kistner 2013, Can J Hosp Pharm 66(3):163, doi 10.4212/cjhp.v66i3.1253 (PMID 23814283)",
+   "nivel": "B",
+   "revisado": "2026-12",
+   "nota": "naloxona 4, 12,5 y 25 µg/mL con morfina 1 mg/mL en la misma bolsa; ambos conservaron más de 90 %"
+  },
+  {
+   "a": "nac",
+   "b": "cefepime",
+   "modo": "Y",
+   "solvente": "no_informado",
+   "concA": null,
+   "concB": null,
+   "unidadB": "mg/mL",
+   "resultado": "incompatible",
+   "metodo": "contacto 1 h a 25 °C simulando la coadministración en UCI",
+   "fuente": "Baririan 2003, J Antimicrob Chemother 51(3):651, doi 10.1093/jac/dkg134 (PMID 12615867)",
+   "nivel": "B",
+   "revisado": "2026-12",
+   "nota": "el resumen informa incompatibilidad de cefepime con N-acetilcisteína sin detallar el tipo ni las concentraciones"
   }
  ],
  "veredictos": [
@@ -1146,6 +1446,118 @@
    "modo": "Y",
    "veredicto": "compatible",
    "recomendacion": "Compatible en Y durante 2 h con sulfato de magnesio 10 %."
+  },
+  {
+   "a": "hidrocortisona",
+   "b": "paracetamol",
+   "modo": "Y",
+   "veredicto": "compatible",
+   "recomendacion": "Compatible en Y; estudiado 1 h con hidrocortisona en SF y 4 h con paracetamol 10 mg/mL.",
+   "aviso": "Corroborar la estabilidad con el fabricante para casos reales."
+  },
+  {
+   "a": "hidrocortisona",
+   "b": "cefepime",
+   "modo": "Y",
+   "veredicto": "compatible",
+   "recomendacion": "Compatible en Y durante 1 h, con hidrocortisona en SF.",
+   "aviso": "Corroborar la estabilidad con el fabricante para casos reales."
+  },
+  {
+   "a": "hidrocortisona",
+   "b": "meropenem",
+   "modo": "Y",
+   "veredicto": "compatible",
+   "recomendacion": "Compatible en Y durante 1 h, con hidrocortisona en SF.",
+   "aviso": "Corroborar la estabilidad con el fabricante para casos reales."
+  },
+  {
+   "a": "hidrocortisona",
+   "b": "adrenalina",
+   "modo": "Y",
+   "veredicto": "compatible",
+   "recomendacion": "Compatible en Y durante 1 h, con hidrocortisona en SF.",
+   "aviso": "Corroborar la estabilidad con el fabricante para casos reales."
+  },
+  {
+   "a": "hidrocortisona",
+   "b": "noradrenalina",
+   "modo": "Y",
+   "veredicto": "compatible",
+   "recomendacion": "Compatible en Y durante 1 h, con hidrocortisona en SF.",
+   "aviso": "Corroborar la estabilidad con el fabricante para casos reales."
+  },
+  {
+   "a": "hidrocortisona",
+   "b": "midazolam",
+   "modo": "Y",
+   "veredicto": "variable",
+   "recomendacion": "Depende de la concentración: con hidrocortisona 1 mg/mL sirve midazolam 1 mg/mL, pero con 2 mg/mL la hidrocortisona se degrada; si no se puede asegurar, usar vías separadas."
+  },
+  {
+   "a": "paracetamol",
+   "b": "ondansetron",
+   "modo": "Y",
+   "veredicto": "compatible",
+   "recomendacion": "Compatible en Y durante 4 h con paracetamol 10 mg/mL.",
+   "aviso": "Corroborar la estabilidad con el fabricante para casos reales."
+  },
+  {
+   "a": "ondansetron",
+   "b": "naloxona",
+   "modo": "matraz",
+   "veredicto": "compatible",
+   "recomendacion": "Estable 24 h mezclados en jeringa con SF."
+  },
+  {
+   "a": "ondansetron",
+   "b": "midazolam",
+   "modo": "matraz",
+   "veredicto": "compatible",
+   "recomendacion": "Estable 24 h mezclados en jeringa con SF."
+  },
+  {
+   "a": "ondansetron",
+   "b": "fentanilo",
+   "modo": "matraz",
+   "veredicto": "compatible",
+   "recomendacion": "Estable 24 h mezclados en jeringa con SF."
+  },
+  {
+   "a": "ondansetron",
+   "b": "atropina",
+   "modo": "matraz",
+   "veredicto": "compatible",
+   "recomendacion": "Estable 24 h mezclados en jeringa con SF."
+  },
+  {
+   "a": "ondansetron",
+   "b": "morfina",
+   "modo": "matraz",
+   "veredicto": "compatible",
+   "recomendacion": "Estable 24 h mezclados en jeringa con SF."
+  },
+  {
+   "a": "ondansetron",
+   "b": "propofol",
+   "modo": "matraz",
+   "veredicto": "compatible",
+   "recomendacion": "Estable solo 4 h mezclados; con más fármacos en la vía, vigilar la emulsión.",
+   "aviso": "Corroborar la estabilidad con el fabricante para casos reales."
+  },
+  {
+   "a": "naloxona",
+   "b": "morfina",
+   "modo": "matraz",
+   "veredicto": "compatible",
+   "recomendacion": "Estable 72 h a temperatura ambiente en la misma bolsa de SF (morfina 1 mg/mL, naloxona hasta 25 µg/mL)."
+  },
+  {
+   "a": "nac",
+   "b": "cefepime",
+   "modo": "Y",
+   "veredicto": "incompatible",
+   "recomendacion": "No administrar por la misma vía: usar lumen separado o lavar la vía entre ambos."
   }
  ],
  "solventes": [
