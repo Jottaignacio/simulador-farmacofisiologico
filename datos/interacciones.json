@@ -6,27 +6,10 @@
   "B": "metaanálisis o estudio primario",
   "C": "fuente terciaria, serie de casos o estudio antiguo"
  },
- "tipos_validos": [
-  "PK",
-  "PD",
-  "PK+PD"
- ],
- "conductas_validas": [
-  "separar",
-  "ajustar",
-  "evitar",
-  "vigilar"
- ],
- "gravedades_validas": [
-  "mayor",
-  "moderada",
-  "menor"
- ],
- "vias_validas": [
-  "enteral",
-  "EV",
-  "cualquiera"
- ],
+ "tipos_validos": ["PK", "PD", "PK+PD"],
+ "conductas_validas": ["separar", "ajustar", "evitar", "vigilar"],
+ "gravedades_validas": ["mayor", "moderada", "menor"],
+ "vias_validas": ["enteral", "EV", "cualquiera"],
  "externos": [
   {
    "id": "cacarb",
@@ -43,10 +26,7 @@
    "mecanismo": "el carbonato de calcio forma un quelato insoluble con la levotiroxina en el intestino",
    "efecto": "menor absorción de levotiroxina: riesgo de hipotiroidismo",
    "conducta": "separar",
-   "separar_h": {
-    "antes": 4,
-    "despues": 4
-   },
+   "separar_h": { "antes": 4, "despues": 4 },
    "gravedad": "moderada",
    "recomendacion": "Separar la levotiroxina al menos 4 h del carbonato de calcio.",
    "fuente": "Ficha FDA de levotiroxina (Tirosint), sección 7.1, tabla 2; DailyMed setid 7a7ade79-0165-4e31-b84e-667416c00c7e",
