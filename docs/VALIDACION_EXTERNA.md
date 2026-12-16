@@ -60,5 +60,7 @@ medidos en personas, por fármaco, población y régimen, para contrastar el sim
 es una fuente, una población y una dosis, con los valores en las unidades de la fuente, el nivel de la fuente
 (A ficha técnica, B estudio primario con PMID o DOI, C fuente terciaria) y si el valor se leyó en la fuente
 (`verificado`). Una fila no verificada lleva la nota «no verificado por humanos». Ningún valor se completa por
-analogía: si la fuente no lo da, la métrica falta. La tabla se entrega por lotes; `node val/test_pk_observada.js`
-(batería 25) revisa solo su formato. La comparación con el simulador es una batería aparte.
+analogía: si la fuente no lo da, la métrica falta. Cuando la fuente leída no publica ninguna métrica, el fármaco va
+en `farmacos_sin_datos`, con su fuente y la nota de qué falta, para que `filas` solo tenga valores contrastables y
+para no repetir la búsqueda. La tabla se entrega por lotes; `node val/test_pk_observada.js` (batería 25) revisa solo
+su formato. La comparación con el simulador es una batería aparte.
