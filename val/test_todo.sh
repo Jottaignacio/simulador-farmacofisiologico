@@ -31,6 +31,7 @@ run "25. Tabla de PK observada para la validación externa: formato y fuentes" n
 if [ -z "$SIN_ESCRITORIO" ]; then run "13. Interfaz en navegador" node val/test_interfaz.js; fi
 if [ -z "$SIN_ESCRITORIO" ]; then run "13b. Portada: cada botón deja el simulador en el estado que anuncia" node val/test_portada.js; fi
 if [ -z "$SIN_ESCRITORIO" ]; then run "26. Tema claro/oscuro: sigue al sistema, se recuerda, no destella y contrasta" node val/test_tema.js; fi
+if [ -z "$SIN_ESCRITORIO" ]; then run "27. Tablas en la app: consulta, alertas con el régimen y vía de reporte" node val/test_tablas.js; fi
 run "20. Sello de la obra: huellas y procedencia" python3 -I val/sello.py
 if [ -z "$SIN_ESCRITORIO" ]; then run "21. Sello de la obra en la página publicada" node val/test_sello.js; fi
 if [ -z "$SIN_ESCRITORIO" ]; then run "22. Estadística de uso: consentimiento, contenido y borrado" node val/test_uso.js; fi
