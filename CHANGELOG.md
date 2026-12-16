@@ -1,5 +1,54 @@
 # Cambios
 
+## 1.0.0-rc.6 (candidata, 2026-12-16)
+
+**Huella del sello: `fa1d409dcab3`**. **El motor de simulación no cambia** (sigue en `4c6e5482f98b`): ningún resultado
+numérico es distinto. Lo que cambia es que las tablas de datos dejan de ser material de las baterías y pasan a estar
+en la app, y que aparece una vía para reportar lo que se observa.
+
+### Las tablas, dentro de la app
+
+Las tablas de compatibilidad endovenosa (99 registros, 81 veredictos por par, 8 mezclas de tres o más) y de
+interacciones PK/PD (105) viajan ahora dentro de la página, selladas con el resto de la obra: la copia sigue siendo
+autocontenida y funciona sin internet. No hay una segunda copia de los datos ni una consulta distinta: la app usa los
+mismos módulos (`datos/compat.js` y `datos/interacciones.js`) que validan las baterías 23 y 24.
+
+El panel **Tablas de referencia** permite consultarlas sin cargar un paciente: un par con su modo y su solvente, o la
+lista completa con búsqueda y filtros por veredicto, por gravedad y por conducta. Cada ficha muestra los registros que
+respaldan el veredicto, con el método con que se midieron, la fuente y el nivel de evidencia. Lo que la tabla no dice
+no se inventa: un par sin datos se trata como «no mezclar», nunca como compatible.
+
+### Las alertas que salen de las tablas
+
+El panel «Interacciones y alertas», que hasta ahora mostraba solo lo que calcula el motor, suma lo que dicen las
+tablas para el régimen activo:
+
+- cada par de fármacos que comparte **vía física** se consulta con su diluyente y su concentración reales, tomados de
+  la preparación endovenosa que ya tenía la app; con diluyentes distintos solo se aplican los registros que no
+  dependen del solvente, y la alerta lo dice;
+- un **diluyente incompatible** con el propio fármaco alerta sin necesidad de un segundo (fenitoína en suero
+  glucosado, por ejemplo);
+- las **mezclas de tres o más** y las **emulsiones lipídicas**, donde la compatibilidad por pares no basta;
+- las **interacciones PK/PD**, con los horarios del régimen: si la conducta es separar, la alerta dice si la
+  separación se cumple con las horas que el estudiante eligió.
+
+Cada fármaco endovenoso tiene ahora un selector de **vía física** (vía 1, 2 o 3): los que comparten vía se revisan
+entre sí, y separarlos apaga la alerta, que es lo que se hace en la práctica. Los productos que no se simulan
+(antiácidos, carbonato de calcio, sulfato ferroso) se declaran con «Además toma» y participan solo en las alertas.
+
+### Reportar, para que lo observado vuelva al proyecto
+
+Un formulario nuevo recoge lo que la persona ve: falta una alerta, una observación, un efecto que no corresponde o un
+dato de una tabla que habría que corregir, con su evidencia (DOI, PMID o enlace) y el tipo de fuente. El reporte se
+guarda en el navegador y sale por donde se decida: descargado, copiado o abierto como incidencia en el repositorio,
+ya escrito. Lleva el contexto que permite reproducir lo observado —paciente simulado, antecedentes, régimen con sus
+vías y diluyentes, tiempo observado y alertas vivas— y la versión con su huella. Advierte, donde se escribe, que no
+se ingresen datos de pacientes reales.
+
+Batería 27 (`val/test_tablas.js`), 24 controles: que las tablas viajen completas y selladas, que el panel consulte y
+filtre lo mismo que dice `datos/`, que el régimen encienda las alertas que la tabla respalda y solo esas, y que el
+reporte guarde, liste y borre con su contexto dentro.
+
 ## 1.0.0-rc.5 (candidata, 2026-12-15)
 
 **Huella del motor: `4c6e5482f98b`** (antes `8a2252be82ae`). **Huella del sello: `7f821f8d3ad6`**. Es la primera

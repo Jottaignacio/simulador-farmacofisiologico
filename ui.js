@@ -1,6 +1,6 @@
 /* ===================== INTERFAZ ===================== */
 // Versión de la distribución. La app de escritorio la entrega desde package.json; la página publicada usa esta.
-const APP_VER = (typeof window !== 'undefined' && window.sfhDesktop && window.sfhDesktop.version) || '1.0.0-rc.5';
+const APP_VER = (typeof window !== 'undefined' && window.sfhDesktop && window.sfhDesktop.version) || '1.0.0-rc.6';
 // Almacenamiento de los registros del modo evaluación. En la app de escritorio van a un archivo JSON en la carpeta de
 // datos del usuario (sobrevive a reinstalar y se puede respaldar desde el menú); en el navegador, a localStorage.
 const STORE = (typeof window !== 'undefined' && window.sfhDesktop && window.sfhDesktop.store) || null;
@@ -217,7 +217,7 @@ const S = {
   reg: [], pt: DEFPT(), dist: 'all', hsim: null, tis: 'snc',
   H: 24, t: 1.5, layers: { skin: 1, musc: 0, bone: 0, vasc: 1, org: 1, nerv: 1, lymph: 0, dis: 1, dist: 1, acc: 1 }, sel: null, grp: 'all', q: '',
   view: 'ant', region: 'all', vbAnim: null,
-  sim: null, iso: null, ser: null, pkA: [], cur: null, playing: false, uid: 1,
+  sim: null, iso: null, ser: null, pkA: [], tbA: [], otros: [], tb: { vista: 'compat', q: '', filtro: '', grav: '', cond: '', sel: null, todo: false, a: '', b: '', modo: 'Y', solv: '' }, cur: null, playing: false, uid: 1,
   popOn: false, popN: 100, pop: null, tdm: { id: null, by: {} }, pkpd: null, evalOn: false, ev: null, evLog: [], evCurso: [], evWho: '', spd: 12, scrub: false
 };
 const $ = s => document.querySelector(s);
@@ -519,6 +519,7 @@ function recompute() {
     S.pkA = pkAlerts(S.sim, S.iso);
     S.hsim = isHealthy() ? null : simulate(S.reg, healthyPt(S.pt.w, S.pt.kpMode), S.H, true);
   } else { S.sim = null; S.ser = null; S.pkA = []; S.hsim = null; }
+  S.tbA = alertasTabla();
   renderPatientSummary();
   renderRegimen(); renderPKPD(); renderPK(); renderKp(); renderAll(); renderTDM(); renderEval(); runPop();
   medirPaneles();   // el alto de los paneles cambió: hay que volver a medirlos (con retardo)
@@ -871,6 +872,7 @@ function renderRegimen() {
       <div class="row">${!inf && x.mode !== 'unica' ? `<label class="u" for="tau-${x.uid}">cada</label><select id="tau-${x.uid}" data-act="tau" style="flex:0 0 auto">${TAUS.map(t => `<option value="${t}" ${x.tau === t ? 'selected' : ''}>${t} h</option>`).join('')}</select>` : ''}
         <label class="u" for="st-${x.uid}">inicio</label><input id="st-${x.uid}" type="number" data-act="start" min="0" step="0.5" value="${x.start}" style="width:72px"><span class="u">h</span>
         ${D.load && rt === D.route ? `<label class="bol"><input id="bol-${x.uid}" type="checkbox" data-act="bolus" ${x.bolus ? 'checked' : ''}>bolo ${nf(D.load, 1)} ${D.ru === 'uikgh' ? 'UI/kg' : 'mg/kg'}</label>` : ''}</div>
+      ${isIV(x) ? `<div class="row"><label class="u" for="lin-${x.uid}">Vía física</label><select id="lin-${x.uid}" data-act="linea">${[1, 2, 3].map(L => `<option value="${L}" ${lineaDe(x) === L ? 'selected' : ''}>Vía ${L}</option>`).join('')}</select><span class="u">los que comparten vía se revisan en la tabla de compatibilidad</span></div>` : ''}
       ${ivBlock(x)}
       <div class="meta"><span>Cmax <span class="mono">${p ? fc(cmax * D.cf) : '—'}</span> ${esc(D.cu)}</span><span>t½ ${nf(D.th, D.th < 1 ? 2 : 1)} h${D.km ? ' (a baja concentración)' : ''}</span><span>UPP ${nf(D.pb, 0)} %</span><span class="evid ev-${evidPK(D.id)}" title="Nivel de evidencia de la curva de concentración: ${esc(EVIDN[evidPK(D.id)])}">evidencia ${evidPK(D.id)}</span></div>
       <details><summary>Mecanismo y notas</summary><p>${esc(D.note)}</p></details>
@@ -907,6 +909,7 @@ function onRegChange(e) {
     if (val === D.route) { delete x.rt; x.dose = D.d; x.mode = D.mode; } else { x.rt = val; const a = D.alt[val]; if (a.d != null) x.dose = a.d; if (val === 'inf') x.mode = 'continua'; else if (x.mode === 'continua') x.mode = 'unica'; }
     delete x.dur; x.prep = isIV(x) ? prepDefaults(x) : null; recompute();
   }
+  else if (act === 'linea') { x.linea = +val; recompute(); }
   else if (act === 'acc') { x.prep.acc = val; recompute(); }
   else if (act === 'pres') { x.prep.pres = +val; recompute(); }
   else if (act === 'dil') { const was = x.prep.dil; x.prep.dil = val; if (was === 'none' && val !== 'none' && rtOf(x) !== 'inf') { const P = PREP[x.id]; x.prep.vol = Math.max(1, Math.round(x.dose / (P.defC && P.defC < P.pres[0][1] ? P.defC : P.pres[0][1] / 10))); } if (val !== 'none' && rtOf(x) === 'inf' && !x.prep.bagAmt) { const d = prepDefaults(x); x.prep.bagAmt = d.bagAmt; x.prep.vol = d.vol; } recompute(); }
@@ -1092,6 +1095,294 @@ function renderMonitor() {
 }
 
 /* ---------- alertas ---------- */
+/* ---------- alertas que salen de las tablas de datos ----------
+   Las tablas de compatibilidad EV (datos/compatibilidad.json) y de interacciones PK/PD (datos/interacciones.json)
+   viajan dentro de la página, selladas con el resto de la obra. Aquí solo se las consulta con el régimen activo: qué
+   fármacos comparten vía física, con qué diluyente y a qué concentración van, y a qué horas se administran los
+   enterales. Lo que la tabla no dice no se inventa, y la ausencia de datos nunca se lee como compatible. */
+const SEV_TABLA = { mayor: 'grave', moderada: 'moderada', menor: 'leve' };
+const VIA_TABLA = { oral: 'enteral', iv: 'EV', ivc: 'EV', inf: 'EV' };
+const VERED_SEV = { incompatible: 'grave', variable: 'moderada', provisorio: 'moderada', sin_datos: 'moderada', compatible: 'leve' };
+const VERED_N = { incompatible: 'incompatible', variable: 'variable', provisorio: 'provisorio', sin_datos: 'sin datos', compatible: 'compatible' };
+const nomTabla = id => (DB[id] && DB[id].n) || ((SFH_INTER.externos || []).find(e => e.id === id) || {}).n || id;
+const lineaDe = x => (isIV(x) ? +(x.linea || 1) : 0);
+const prepDe = x => (isIV(x) && PREP[x.id] ? (x.prep || prepDefaults(x)) : null);
+const solvDe = x => { const p = prepDe(x); return p && ['SF', 'SG5', 'RL'].includes(p.dil) ? p.dil : null; };
+// la tabla trabaja en mg/mL: una presentación en unidades internacionales (heparina, insulina) no se compara
+const concDe = x => { const p = prepDe(x); if (!p) return null; try { const i = prepInfo(x, S.pt); return i && i.amtU === 'mg' ? i.c : null; } catch (e) { return null; } };
+function horasDe(x) {
+  if (x.mode === 'continua' || !isFinite(x.start)) return null;
+  const tau = x.mode === 'unica' ? 24 : (x.tau || 24), hs = [];
+  for (let h = x.start; h < x.start + 24 && hs.length < 24; h += tau) hs.push(((h % 24) + 24) % 24);
+  return [...new Set(hs)].sort((a, b) => a - b);
+}
+function alertasTabla() {
+  const out = [];
+  const add = (id, sev, type, title, body, drugs, resumen) => out.push({ id, sev, type, title, body, drugs: drugs.filter(d => d != null), resumen: resumen || '' });
+  if (typeof CompatEV !== 'undefined' && S.reg.length) {
+    const ev = S.reg.map((x, di) => ({ x, di })).filter(o => isIV(o.x));
+    const lineas = {};
+    ev.forEach(o => { const L = lineaDe(o.x); (lineas[L] = lineas[L] || []).push(o); });
+    // 1 · el diluyente elegido para un fármaco: no necesita un segundo fármaco para ser un problema
+    ev.forEach(o => {
+      const s = solvDe(o.x); if (!s) return;
+      const inc = CompatEV.solventeEV(SFH_COMPAT, o.x.id, s);
+      if (!inc) return;
+      add(`tb-sol-${o.x.uid}`, 'grave', 'Compatibilidad EV', `${nomTabla(o.x.id)} no va en ${DIL[s].n}`,
+        `${inc.nota ? inc.nota + '. ' : ''}Diluyentes incompatibles según la tabla: ${inc.incompatibles.map(d => DIL[d] ? DIL[d].n : d).join(', ')}. Fuente: ${inc.fuente}`, [o.di]);
+    });
+    Object.keys(lineas).forEach(L => {
+      const miembros = lineas[L];
+      const nL = Object.keys(lineas).length > 1 ? ` (vía ${L})` : '';
+      // 2 · cada par que comparte la vía física
+      for (let i = 0; i < miembros.length; i++) for (let j = i + 1; j < miembros.length; j++) {
+        const A = miembros[i], B = miembros[j];
+        const sa = solvDe(A.x), sb = solvDe(B.x);
+        // con diluyentes distintos solo valen los registros que no dependen del solvente: «mezcla» no calza con ninguno
+        const mixto = !!(sa && sb && sa !== sb);
+        const solvente = mixto ? 'mezcla' : (sa || sb || null);
+        const r = CompatEV.compatEV(SFH_COMPAT, A.x.id, B.x.id, { modo: 'Y', solvente, concA: concDe(A.x), concB: concDe(B.x) });
+        if (!r.alerta) continue;
+        const partes = [r.recomendacion];
+        if (r.veredicto !== 'sin_datos') partes.push(`Veredicto del par: ${VERED_N[r.veredicto]}; en las condiciones de este régimen: ${VERED_N[r.condicion]}.`);
+        if (mixto) partes.push(`Van con diluyentes distintos (${DIL[sa].n} y ${DIL[sb].n}): solo se aplicaron los registros que no dependen del solvente.`);
+        if (r.aviso) partes.push(r.aviso);
+        if (r.registros.length) partes.push(`Fuente: ${r.registros[0].fuente}`);
+        add(`tb-par-${A.x.uid}-${B.x.uid}`, VERED_SEV[r.veredicto] || 'moderada', 'Compatibilidad EV',
+          `${nomTabla(A.x.id)} + ${nomTabla(B.x.id)} en la misma vía${nL}`, partes.filter(Boolean).join(' '), [A.di, B.di],
+          `Tabla de CHARLIE: par ${VERED_N[r.veredicto]}${r.condicion !== r.veredicto ? `, ${VERED_N[r.condicion]} en estas condiciones` : ''}${r.registros.length ? `. Fuente: ${r.registros[0].fuente}` : ''}`);
+      }
+      // 3 · mezclas de tres o más fármacos y emulsiones lipídicas: la compatibilidad por pares no basta
+      const lin = CompatEV.lineaEV(SFH_COMPAT, miembros.map(o => o.x.id), { modo: 'Y' });
+      const diDe = id => { const o = miembros.find(m => m.x.id === id); return o ? o.di : null; };
+      lin.mezclas.filter(m => m.resultado !== 'compatible').forEach((m, k) => {
+        add(`tb-mez-${L}-${k}`, m.resultado === 'incompatible' ? 'grave' : 'moderada', 'Compatibilidad EV',
+          `Mezcla de ${m.farmacos.length} fármacos${nL}: ${VERED_N[m.resultado] || m.resultado}`,
+          `${m.farmacos.map(nomTabla).join(' + ')}. ${m.nota || ''} Fuente: ${m.fuente}`, m.farmacos.map(diDe));
+      });
+      if (lin.emulsion) {
+        add(`tb-emu-${L}`, 'moderada', 'Compatibilidad EV', `Emulsión lipídica con otros fármacos en la misma vía${nL}`,
+          `${lin.emulsion.nota} Fuente: ${lin.emulsion.fuente}`, [diDe(lin.emulsion.farmaco)]);
+      }
+    });
+  }
+  if (typeof InteraccionesFT !== 'undefined' && (S.reg.length || (S.otros || []).length)) {
+    const dis = {};
+    const ind = [];
+    S.reg.forEach((x, di) => {
+      const via = VIA_TABLA[rtOf(x)]; if (!via) return;
+      if (dis[x.id] == null) dis[x.id] = di;
+      ind.push({ id: x.id, via, horas: horasDe(x) });
+    });
+    // productos que el paciente toma por su cuenta y no se simulan (antiácidos, calcio, hierro): solo alertan
+    (S.otros || []).forEach(id => ind.push({ id, via: 'enteral', horas: null }));
+    InteraccionesFT.interaccionesFT(SFH_INTER, ind).forEach((e, k) => {
+      const sev = e.conducta === 'separar' && e.cumple ? 'leve' : (SEV_TABLA[e.gravedad] || 'moderada');
+      const partes = [e.recomendacion, e.efecto ? `Efecto: ${e.efecto}.` : '', e.mecanismo ? `Mecanismo: ${e.mecanismo}.` : ''];
+      if (e.conducta === 'separar') partes.push(e.cumple ? `Los horarios del régimen respetan la separación (${e.detalle}).` : `No se cumple con este horario: ${e.detalle}.`);
+      if (e.alternativa) partes.push(`Si no hay alternativa más segura: ${e.alternativa}.`);
+      partes.push(`Conducta: ${e.conducta} · gravedad ${e.gravedad} · evidencia ${e.nivel}. Fuente: ${e.fuente}`);
+      add(`tb-ix-${k}`, sev, `Interacción ${e.tipo}`, `${nomTabla(e.a)} + ${nomTabla(e.b)}`, partes.filter(Boolean).join(' '), [dis[e.a], dis[e.b]],
+        `Tabla de CHARLIE: conducta ${e.conducta}, gravedad ${e.gravedad}, evidencia ${e.nivel}.${e.conducta === 'separar' ? ` ${e.cumple ? 'Los horarios respetan la separación' : 'No se cumple con este horario'}.` : ''} Fuente: ${e.fuente}`);
+    });
+  }
+  return out;
+}
+/* ---------- las tablas, para consultarlas sin un paciente cargado ----------
+   Mismo dato que alimenta las alertas: no hay una copia aparte. Cada fila lleva su fuente y su nivel de evidencia,
+   y la ficha muestra los registros que respaldan el veredicto, con el método con que se midieron. */
+const GRAV_N = { mayor: 'mayor', moderada: 'moderada', menor: 'menor' };
+function tbFarmacos() {
+  const ids = new Set();
+  SFH_COMPAT.veredictos.forEach(v => { ids.add(v.a); ids.add(v.b); });
+  return [...ids].sort((x, y) => nomTabla(x).localeCompare(nomTabla(y), 'es'));
+}
+function tbCompatHTML() {
+  const t = S.tb, fs = tbFarmacos();
+  const opc = (sel) => fs.map(id => `<option value="${id}" ${sel === id ? 'selected' : ''}>${esc(nomTabla(id))}</option>`).join('');
+  let res = '';
+  if (t.a && t.b && t.a !== t.b) {
+    const r = CompatEV.compatEV(SFH_COMPAT, t.a, t.b, { modo: t.modo, solvente: t.solv || null });
+    res = `<div class="tbr"><h4>${esc(nomTabla(t.a))} + ${esc(nomTabla(t.b))} <span class="vd vd-${r.veredicto}">${esc(VERED_N[r.veredicto])}</span></h4>
+      <p>${esc(r.recomendacion)}</p>
+      <p class="tbf">En las condiciones elegidas: <b>${esc(VERED_N[r.condicion])}</b>${r.aviso ? ' · ' + esc(r.aviso) : ''}</p>
+      ${r.registros.length ? `<p class="tbf">Registros que calzan: ${r.registros.map(x => `${esc(x.metodo)} (${esc(x.fuente)}, nivel ${esc(x.nivel)})`).join(' · ')}</p>` : '<p class="tbf">Ningún registro calza con el solvente y las concentraciones elegidos: la tabla no respalda esa condición.</p>'}</div>`;
+  }
+  const q = (t.q || '').toLowerCase();
+  const vers = SFH_COMPAT.veredictos
+    .filter(v => !t.filtro || v.veredicto === t.filtro)
+    .filter(v => !q || (nomTabla(v.a) + ' ' + nomTabla(v.b)).toLowerCase().includes(q))
+    .sort((x, y) => nomTabla(x.a).localeCompare(nomTabla(y.a), 'es') || nomTabla(x.b).localeCompare(nomTabla(y.b), 'es'));
+  const tope = t.todo ? vers.length : 15;
+  const filas = vers.slice(0, tope).map((v, k) => {
+    const clave = `${v.a}|${v.b}|${v.modo}`;
+    const regs = SFH_COMPAT.registros.filter(x => (x.a === v.a && x.b === v.b) || (x.a === v.b && x.b === v.a));
+    return `<button type="button" class="tbi" data-par="${esc(clave)}" aria-expanded="${t.sel === clave}">
+        <span>${esc(nomTabla(v.a))} + ${esc(nomTabla(v.b))} <span class="tbf">· ${esc(v.modo === 'Y' ? 'en Y' : v.modo)}</span></span>
+        <span class="vd vd-${v.veredicto}">${esc(VERED_N[v.veredicto])}</span></button>
+      ${t.sel === clave ? `<div class="tbr"><p>${esc(v.recomendacion)}</p>${v.aviso ? `<p class="tbf">${esc(v.aviso)}</p>` : ''}
+        ${regs.map(x => `<p class="tbf"><b>${esc(x.resultado)}</b> · ${esc(x.metodo)} · solvente ${esc(x.solvente)}${x.concA ? ` · ${x.concA[0]}–${x.concA[1]} mg/mL` : ''} · nivel ${esc(x.nivel)} · ${esc(x.fuente)}${x.nota ? ` · ${esc(x.nota)}` : ''}</p>`).join('')}</div>` : ''}`;
+  }).join('');
+  return `<div class="tbq">
+      <label class="lbl" for="tb-a">Fármaco</label><select id="tb-a" data-tb="a"><option value="">—</option>${opc(t.a)}</select>
+      <label class="lbl" for="tb-b">con</label><select id="tb-b" data-tb="b"><option value="">—</option>${opc(t.b)}</select>
+      <label class="lbl" for="tb-modo">Modo</label><select id="tb-modo" data-tb="modo"><option value="Y" ${t.modo === 'Y' ? 'selected' : ''}>En Y</option><option value="matraz" ${t.modo === 'matraz' ? 'selected' : ''}>En el mismo matraz</option><option value="linea" ${t.modo === 'linea' ? 'selected' : ''}>En la misma línea</option></select>
+      <label class="lbl" for="tb-solv">Solvente</label><select id="tb-solv" data-tb="solv"><option value="">Sin especificar</option><option value="SF" ${t.solv === 'SF' ? 'selected' : ''}>Suero fisiológico</option><option value="SG5" ${t.solv === 'SG5' ? 'selected' : ''}>Suero glucosado 5 %</option><option value="RL" ${t.solv === 'RL' ? 'selected' : ''}>Ringer lactato</option></select>
+    </div>${res}
+    <div class="tbq"><input id="tb-q" type="search" data-tb="q" value="${esc(t.q || '')}" placeholder="Buscar fármaco" aria-label="Buscar en la tabla de compatibilidad">
+      ${['', 'incompatible', 'variable', 'provisorio', 'compatible'].map(f => `<button type="button" class="chip${t.filtro === f ? ' on' : ''}" data-tbf="${f}">${f ? esc(VERED_N[f]) : 'todos'}</button>`).join('')}</div>
+    <p class="tbcount">${vers.length} ${vers.length === 1 ? 'par' : 'pares'} en la tabla · ${SFH_COMPAT.registros.length} registros, ${(SFH_COMPAT.mezclas || []).length} mezclas de tres o más</p>
+    <div class="tbl">${filas}</div>
+    ${vers.length > tope ? `<p class="tbcount"><button type="button" class="chip" data-tbtodo="1">Ver los ${vers.length} pares</button></p>` : (t.todo && vers.length > 15 ? `<p class="tbcount"><button type="button" class="chip" data-tbtodo="0">Ver menos</button></p>` : '')}
+    <p class="tbf">Tabla propia de CHARLIE, armada desde fichas técnicas y estudios primarios: cada fila dice con qué método se midió y de dónde viene. Para consultas que esta tabla no cubre existe <a href="https://www.stabilis.org/" target="_blank" rel="noopener">Stabilis</a>, cuyos datos no se reproducen aquí.</p>`;
+}
+function tbInterHTML() {
+  const t = S.tb, q = (t.q || '').toLowerCase();
+  const xs = SFH_INTER.interacciones
+    .filter(e => !t.grav || e.gravedad === t.grav)
+    .filter(e => !t.cond || e.conducta === t.cond)
+    .filter(e => !q || (nomTabla(e.a) + ' ' + nomTabla(e.b)).toLowerCase().includes(q))
+    .sort((x, y) => (['mayor', 'moderada', 'menor'].indexOf(x.gravedad) - ['mayor', 'moderada', 'menor'].indexOf(y.gravedad)) || nomTabla(x.a).localeCompare(nomTabla(y.a), 'es'));
+  const tope = t.todo ? xs.length : 15;
+  const filas = xs.slice(0, tope).map((e, k) => {
+    const clave = `${e.a}|${e.b}|${e.tipo}`;
+    return `<button type="button" class="tbi" data-ix="${esc(clave)}" aria-expanded="${t.sel === clave}">
+        <span>${esc(nomTabla(e.a))} + ${esc(nomTabla(e.b))} <span class="tbf">· ${esc(e.tipo)} · ${esc(e.conducta)}${e.via !== 'cualquiera' ? ' · ' + esc(e.via) : ''}</span></span>
+        <span class="vd vd-${e.gravedad}">${esc(GRAV_N[e.gravedad])}</span></button>
+      ${t.sel === clave ? `<div class="tbr"><p>${esc(e.recomendacion)}</p>
+        <p class="tbf"><b>Efecto:</b> ${esc(e.efecto)}</p><p class="tbf"><b>Mecanismo:</b> ${esc(e.mecanismo)}</p>
+        ${e.separar_h ? `<p class="tbf"><b>Separación:</b> ${e.separar_h.antes} h antes o ${e.separar_h.despues} h después</p>` : ''}
+        ${e.alternativa ? `<p class="tbf"><b>Si no hay alternativa:</b> ${esc(e.alternativa)}</p>` : ''}
+        <p class="tbf">Nivel ${esc(e.nivel)} · ${esc(e.fuente)}</p></div>` : ''}`;
+  }).join('');
+  const cuenta = (campo, v) => SFH_INTER.interacciones.filter(e => e[campo] === v).length;
+  return `<div class="tbq"><input id="tb-q" type="search" data-tb="q" value="${esc(t.q || '')}" placeholder="Buscar fármaco" aria-label="Buscar en la tabla de interacciones">
+      ${['', 'mayor', 'moderada', 'menor'].map(g => `<button type="button" class="chip${t.grav === g ? ' on' : ''}" data-tbg="${g}">${g ? esc(g) + ' (' + cuenta('gravedad', g) + ')' : 'toda gravedad'}</button>`).join('')}</div>
+    <div class="tbq">${['', 'separar', 'ajustar', 'evitar', 'vigilar'].map(c => `<button type="button" class="chip${t.cond === c ? ' on' : ''}" data-tbc="${c}">${c ? esc(c) + ' (' + cuenta('conducta', c) + ')' : 'toda conducta'}</button>`).join('')}</div>
+    <p class="tbcount">${xs.length} ${xs.length === 1 ? 'interacción' : 'interacciones'} de ${SFH_INTER.interacciones.length} en la tabla</p>
+    <div class="tbl">${filas}</div>
+    ${xs.length > tope ? `<p class="tbcount"><button type="button" class="chip" data-tbtodo="1">Ver las ${xs.length}</button></p>` : (t.todo && xs.length > 15 ? `<p class="tbcount"><button type="button" class="chip" data-tbtodo="0">Ver menos</button></p>` : '')}
+    <p class="tbf">Los productos que no están en la biblioteca (antiácidos, calcio, hierro) aparecen en la tabla porque alteran la absorción de fármacos que sí están: se activan con «Además toma», en el panel de alertas.</p>`;
+}
+function renderTablas() {
+  const el = $('#tbbody'); if (!el) return;
+  el.innerHTML = S.tb.vista === 'inter' ? tbInterHTML() : tbCompatHTML();
+  document.querySelectorAll('#tbsel .chip').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.vista === S.tb.vista)));
+}
+/* ---------- reportar: la vía por la que una observación vuelve al proyecto ----------
+   Sin servidor todavía, de modo que el reporte se guarda en este navegador y sale por donde la persona decida:
+   descargado, copiado o abierto como incidencia en el repositorio. Lleva el contexto de la simulación (fármacos,
+   paciente simulado, tiempo y alertas vivas) y la versión con su huella, que es lo que permite reproducirlo. */
+const REPK = 'sfh.reportes';
+const REP_LBL = { alerta: 'Qué alerta debería mostrar el simulador', obs: 'Tu observación', noesp: 'Qué efecto simulado no corresponde', tabla: 'Qué dato de la tabla habría que corregir' };
+const REP_N = { alerta: 'Falta una alerta', obs: 'Observación', noesp: 'Efecto no esperado', tabla: 'Dato de una tabla' };
+let repTipo = 'alerta', repSobre = 'simulacion';
+const repLeer = () => { try { return JSON.parse(stGet(REPK) || '[]'); } catch (e) { return []; } };
+const repEscribir = rs => stSet(REPK, JSON.stringify(rs.slice(-50)));
+function repContexto() {
+  const p = S.pt, c = [];
+  c.push(`Paciente simulado: ${p.yrs} años, ${p.sex === 'F' ? 'mujer' : 'hombre'}, ${nf(p.w, 0)} kg, ${nf(p.h, 0)} cm, ClCr ${nf(p.clcr, 0)} mL/min${p.emb ? ', embarazada' : ''}`);
+  const conds = Object.keys(p.conds || {}).filter(k => p.conds[k]);
+  if (conds.length) c.push(`Antecedentes activos: ${conds.join(', ')}`);
+  if (p.ecc && p.ecc.mode && p.ecc.mode !== 'none') c.push(`Terapia extracorpórea: ${p.ecc.mode}`);
+  if (S.reg.length) c.push('Régimen: ' + S.reg.map(x => {
+    const extra = isIV(x) ? ` · vía ${lineaDe(x)}${solvDe(x) ? ' en ' + DIL[solvDe(x)].n : ''}` : '';
+    return `${DB[x.id].n} ${nf(x.dose, 2)} ${unitOf(x)} ${ROUTES[rtOf(x)]}${x.mode !== 'unica' ? ` c/${x.tau || 24} h` : ''} desde ${nf(x.start, 1)} h${extra}`;
+  }).join(' · '));
+  c.push(`Tiempo observado: ${nf(S.t, 1)} h de ${S.H} h`);
+  const viv = [...(S.tbA || []), ...(S.pkA || []), ...((S.cur && S.cur.alerts) || [])];
+  if (viv.length) c.push('Alertas vivas: ' + viv.slice(0, 8).map(a => a.title).join(' · '));
+  if (repSobre === 'tabla') c.push(`Tabla abierta: ${S.tb.vista === 'inter' ? 'interacciones' : 'compatibilidad EV'}${S.tb.sel ? ` · fila ${S.tb.sel}` : ''}`);
+  return c;
+}
+function repTexto(r) {
+  return [`# Reporte de CHARLIE · ${REP_N[r.tipo] || r.tipo}`,
+    `Fecha: ${r.fecha}`,
+    `Versión: ${r.version} · huella ${r.huella}`,
+    '', '## Lo observado', r.texto || '(sin texto)',
+    ...(r.porque ? ['', '## Por qué no debería producirse', r.porque] : []),
+    ...(r.ref ? ['', '## Evidencia', `${r.ref} (${r.fuente})`] : []),
+    '', '## Contexto', ...r.ctx.map(x => '- ' + x), ''].join('\n');
+}
+function repMsg(t) { const el = $('#rep-msg'); if (el) el.textContent = t || ''; }
+function repRender() {
+  $('#rep-lbl').textContent = REP_LBL[repTipo];
+  $('#rep-pqw').hidden = repTipo !== 'noesp';
+  document.querySelectorAll('#rep-tipo .chip').forEach(b => b.classList.toggle('on', b.dataset.reptipo === repTipo));
+  const ctx = repContexto();
+  $('#rep-ctx').innerHTML = ctx.map(x => `<span class="chip" aria-hidden="false">${esc(x.length > 90 ? x.slice(0, 88) + '…' : x)}</span>`).join('');
+  const rs = repLeer();
+  $('#rep-n').textContent = String(rs.length);
+  $('#rep-list').innerHTML = rs.length ? rs.slice().reverse().map((r, k) => `<div class="repi"><button type="button" data-repdel="${rs.length - 1 - k}" aria-label="Borrar este reporte">quitar</button><b>${esc(REP_N[r.tipo] || r.tipo)}</b> · ${esc(r.fecha.slice(0, 16).replace('T', ' '))}<br>${esc((r.texto || '').slice(0, 140))}</div>`).join('')
+    : '<p class="sello">Todavía no hay reportes guardados en este navegador.</p>';
+}
+function repActual() {
+  return { tipo: repTipo, sobre: repSobre, fecha: new Date().toISOString(), version: (SFH_SELLO && SFH_SELLO.version) || APP_VER,
+    huella: (SFH_SELLO && SFH_SELLO.huella) || '—', texto: $('#rep-txt').value.trim(), porque: repTipo === 'noesp' ? $('#rep-pq').value.trim() : '',
+    ref: $('#rep-ref').value.trim(), fuente: $('#rep-src').value, ctx: repContexto() };
+}
+function repAbrir(sobre) {
+  repSobre = sobre || 'simulacion';
+  if (sobre === 'tabla') repTipo = 'tabla';
+  repRender(); repMsg('');
+  const d = $('#rep'); if (d && d.showModal) d.showModal();
+}
+function repEntregar(data, filename, ok) {
+  return dlReady().then(cap => {
+    if (cap) return cap.save({ filename, data }).then(() => repMsg(ok));
+    return navigator.clipboard.writeText(data).then(() => repMsg('No se pudo descargar aquí: el reporte quedó copiado al portapapeles.'));
+  }).catch(() => repMsg('No se pudo entregar el archivo. Usa «Copiar» y pégalo donde quieras guardarlo.'));
+}
+function repIniciar() {
+  const d = $('#rep'); if (!d) return;
+  document.addEventListener('click', ev => { const b = ev.target.closest('[data-rep]'); if (b) { ev.preventDefault(); repAbrir(b.dataset.rep); } });
+  $('#rep-tipo').addEventListener('click', ev => { const b = ev.target.closest('[data-reptipo]'); if (!b) return; repTipo = b.dataset.reptipo; repRender(); });
+  $('#rep-list').addEventListener('click', ev => {
+    const b = ev.target.closest('[data-repdel]'); if (!b) return;
+    const rs = repLeer(); rs.splice(+b.dataset.repdel, 1); repEscribir(rs); repRender();
+  });
+  $('#rep-save').addEventListener('click', () => {
+    const r = repActual();
+    if (!r.texto) return repMsg('Escribe primero qué observaste.');
+    const rs = repLeer(); rs.push(r); repEscribir(rs); USO.marcar('accion', 'reporte'); repRender();
+    repMsg('Guardado en este navegador. Descárgalo o ábrelo como incidencia para que llegue al proyecto.');
+  });
+  $('#rep-dl').addEventListener('click', () => {
+    const r = repActual();
+    if (!r.texto) return repMsg('Escribe primero qué observaste.');
+    repEntregar(repTexto(r), `reporte_charlie_${r.fecha.slice(0, 10)}.md`, 'Reporte descargado.');
+  });
+  $('#rep-copy').addEventListener('click', () => {
+    const r = repActual();
+    if (!r.texto) return repMsg('Escribe primero qué observaste.');
+    navigator.clipboard.writeText(repTexto(r)).then(() => repMsg('Reporte copiado al portapapeles.')).catch(() => repMsg('No se pudo copiar aquí.'));
+  });
+  $('#rep-gh').addEventListener('click', () => {
+    const r = repActual();
+    if (!r.texto) return repMsg('Escribe primero qué observaste.');
+    // la barra de direcciones tiene límite: el cuerpo va recortado y el reporte completo se puede descargar aparte
+    const cuerpo = repTexto(r).slice(0, 5500);
+    const u = `${(SFH_SELLO && SFH_SELLO.origen) || 'https://github.com/Jottaignacio/simulador-farmacofisiologico'}/issues/new?title=${encodeURIComponent('[reporte] ' + (REP_N[r.tipo] || r.tipo) + ': ' + r.texto.slice(0, 60))}&body=${encodeURIComponent(cuerpo)}`;
+    window.open(u, '_blank', 'noopener');
+    repMsg('Se abrió el formulario de incidencia con el reporte escrito. Revísalo antes de enviarlo.');
+  });
+  $('#rep-dlall').addEventListener('click', () => {
+    const rs = repLeer();
+    if (!rs.length) return repMsg('No hay reportes guardados.');
+    repEntregar(rs.map(repTexto).join('\n---\n\n'), `reportes_charlie_${new Date().toISOString().slice(0, 10)}.md`, `${rs.length} reportes descargados.`);
+  });
+  $('#rep-clear').addEventListener('click', () => {
+    if (!confirm('¿Borrar todos los reportes guardados en este navegador? Los que ya descargaste o enviaste no se ven afectados.')) return;
+    stDel(REPK); repRender(); repMsg('Reportes borrados.');
+  });
+}
+function renderOtros() {
+  const el = $('#otros'); if (!el) return;
+  const ext = SFH_INTER.externos || [];
+  el.innerHTML = `<span class="lbl">Además toma</span>` + ext.map(e =>
+    `<button type="button" class="chip${(S.otros || []).includes(e.id) ? ' on' : ''}" data-otro="${e.id}" title="${esc(e.nota || '')}">${esc(e.n)}</button>`).join('')
+    + `<span class="hint">productos que no se simulan: solo entran en las alertas de la tabla</span>`;
+}
 const SEVORD = { grave: 0, moderada: 1, leve: 2, info: 3 };
 const SEVN = { grave: 'Grave', moderada: 'Moderada', leve: 'Leve', info: 'Informativa' };
 function renderAlerts() {
@@ -1110,12 +1401,31 @@ function renderAlerts() {
   const ids = new Set(now.map(a => a.id));
   const later = [];
   if (S.ser) for (const k in S.ser.seen) if (!ids.has(k)) later.push(S.ser.seen[k]);
-  const pk = S.pkA;
+  const pk = [...S.pkA, ...(S.tbA || [])];
   const all = [...pk.map(a => ({ a, now: true })), ...now.map(a => ({ a, now: true })), ...later.map(o => ({ a: o.a, now: false, t: o.t }))];
   all.sort((x, y) => (y.now - x.now) || (SEVORD[x.a.sev] - SEVORD[y.a.sev]));
   // el motor ya funde las alertas idénticas del instante; aquí se funden también entre fuentes
   // (PK + clínicas + futuras), para que la lista completa no muestre nunca dos veces el mismo texto.
   // Lo de ahora manda sobre lo futuro, porque va primero tras el ordenamiento.
+  // Una misma pareja de fármacos no puede dar dos tarjetas. Cuando el motor ya alerta sobre ella, su texto se queda
+  // (suele decir cosas que la tabla no dice, como qué pasa con vías distintas) y de la tabla se le suma lo que agrega:
+  // el veredicto o la conducta con su nivel de evidencia y su fuente, que es lo que permite rastrear el dato. Si el
+  // motor no dice nada de esa pareja, la alerta de la tabla va sola, completa.
+  const parDe = a => (a.drugs && a.drugs.length === 2 ? a.drugs.map(d => (S.reg[d] ? S.reg[d].id : String(d))).sort().join('|') : null);
+  const esDeTabla = a => String(a.id || '').startsWith('tb-');
+  const delMotor = {};
+  all.forEach(o => { if (esDeTabla(o.a)) return; const k = parDe(o.a); if (k && !delMotor[k]) delMotor[k] = o; });
+  const fundidas = [];
+  all.forEach(o => {
+    const k = esDeTabla(o.a) ? parDe(o.a) : null;
+    const m = k ? delMotor[k] : null;
+    if (!m) { fundidas.push(o); return; }
+    if (o.a.resumen && !m.a.__conTabla) {
+      m.a = Object.assign({}, m.a, { body: `${m.a.body} ${o.a.resumen}`, __conTabla: true });
+      if (SEVORD[o.a.sev] < SEVORD[m.a.sev]) m.a.sev = o.a.sev;
+    }
+  });
+  all.length = 0; all.push(...fundidas);
   const unicas = [], ix = {};
   all.forEach(o => {
     const k = `${o.a.sev}|${o.a.title}|${o.a.body}`;
@@ -2447,6 +2757,40 @@ function init() {
     });
     portada(!stGet(PORTK));
   }
+  renderOtros();
+  renderTablas();
+  $('#tbsel').addEventListener('click', ev => {
+    const b = ev.target.closest('[data-vista]'); if (!b) return;
+    S.tb.vista = b.dataset.vista; S.tb.sel = null; S.tb.q = ''; S.tb.todo = false; renderTablas();
+  });
+  $('#tablasp').addEventListener('click', ev => {
+    const par = ev.target.closest('[data-par]'), ix = ev.target.closest('[data-ix]');
+    const f = ev.target.closest('[data-tbf]'), g = ev.target.closest('[data-tbg]'), c = ev.target.closest('[data-tbc]'), td = ev.target.closest('[data-tbtodo]');
+    if (par) { S.tb.sel = S.tb.sel === par.dataset.par ? null : par.dataset.par; }
+    else if (ix) { S.tb.sel = S.tb.sel === ix.dataset.ix ? null : ix.dataset.ix; }
+    else if (f) { S.tb.filtro = f.dataset.tbf; S.tb.sel = null; }
+    else if (g) { S.tb.grav = g.dataset.tbg; S.tb.sel = null; }
+    else if (c) { S.tb.cond = c.dataset.tbc; S.tb.sel = null; }
+    else if (td) { S.tb.todo = td.dataset.tbtodo === '1'; }
+    else return;
+    renderTablas();
+  });
+  $('#tablasp').addEventListener('change', ev => {
+    const b = ev.target.closest('[data-tb]'); if (!b) return;
+    S.tb[b.dataset.tb] = b.value; if (b.dataset.tb !== 'q') S.tb.sel = null; renderTablas();
+  });
+  $('#tablasp').addEventListener('input', ev => {
+    const b = ev.target.closest('[data-tb=q]'); if (!b) return;
+    S.tb.q = b.value; renderTablas();
+    const n = $('#tb-q'); if (n) { n.focus(); n.setSelectionRange(n.value.length, n.value.length); }
+  });
+  $('#otros').addEventListener('click', ev => {
+    const b = ev.target.closest('[data-otro]'); if (!b) return;
+    const id = b.dataset.otro, i = S.otros.indexOf(id);
+    if (i < 0) S.otros.push(id); else S.otros.splice(i, 1);
+    renderOtros(); recompute();
+  });
+  repIniciar();
   selloPintar();
   usoIniciar();
   document.addEventListener('click', ev => { const b = ev.target.closest('[data-uso]'); if (b) { ev.preventDefault(); usoAccion(b.dataset.uso); } });

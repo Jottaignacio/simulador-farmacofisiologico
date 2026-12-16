@@ -35,6 +35,15 @@ S = json.loads(rd('SELLO.json'))
 motor, ui, tpl = rd('engine.js').rstrip('\n'), rd('ui.js').rstrip('\n'), rd('val', 'template.html').rstrip('\n')
 chk(sha(motor) == S['huellaMotor'], 'la huella del motor coincide con SELLO.json')
 chk(sha(ui) == S['huellaInterfaz'], 'la huella de la interfaz coincide con SELLO.json')
+if 'huellaDatos' in S:
+    datos = []
+    for tabla, modulo in [('datos/compatibilidad.json', 'datos/compat.js'), ('datos/interacciones.json', 'datos/interacciones.js')]:
+        datos.append(rd(*tabla.split('/')).strip())
+        datos.append(rd(*modulo.split('/')).rstrip('\n'))
+    # el nombre de cada tabla no entra en la huella: se recompone igual que en val/build.py
+    nombres = ['SFH_COMPAT', 'SFH_INTER']
+    txt = '\n'.join('const %s = %s;\n%s' % (nombres[k // 2], datos[k], datos[k + 1]) for k in range(0, len(datos), 2))
+    chk(sha(txt) == S['huellaDatos'], 'la huella de las tablas de datos coincide con SELLO.json')
 chk(S['autor'] and S['origen'] and S['licencia'], 'el sello declara autoría, origen y licencia', '%s · %s' % (S['autor'], S['licencia']))
 
 objetivo = sys.argv[1] if len(sys.argv) > 1 else os.path.join(root, 'simulador.html')

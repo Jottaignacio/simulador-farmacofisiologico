@@ -6,6 +6,15 @@ h=open(os.path.join(root,'val','template.html'),encoding='utf-8').read().split('
 e=open(os.path.join(root,'engine.js'),encoding='utf-8').read().rstrip('\n').split('\n')
 u=open(os.path.join(root,'ui.js'),encoding='utf-8').read().rstrip('\n').split('\n')
 uso=open(os.path.join(root,'uso.js'),encoding='utf-8').read().rstrip('\n').split('\n')
+# Tablas de compatibilidad EV e interacciones PK/PD: van dentro de la página, no como archivos aparte, para que la
+# copia siga siendo autocontenida y funcione sin internet (es la misma que empaqueta la app de escritorio). Cada tabla
+# entra como un dato (el JSON tal cual, sin reformatear) y su módulo de consulta, que ya sirve en Node y en navegador.
+DATOS=[('SFH_COMPAT','datos/compatibilidad.json','datos/compat.js'),
+       ('SFH_INTER','datos/interacciones.json','datos/interacciones.js')]
+datos=[]
+for nombre,tabla,modulo in DATOS:
+    datos.append('const %s = %s;' % (nombre, open(os.path.join(root,tabla),encoding='utf-8').read().strip()))
+    datos += open(os.path.join(root,modulo),encoding='utf-8').read().rstrip('\n').split('\n')
 # Destino del resumen de uso: variable de entorno o uso.config.json (no versionado). Vacío = la copia no envía nada y
 # ni siquiera pregunta; el conteo queda solo en el navegador de quien la usa. Ver docs/USO.md.
 cfg_p=os.path.join(root,'uso.config.json')
@@ -24,14 +33,16 @@ VER    = next(l.split("'")[-2] for l in u if l.startswith('const APP_VER'))
 M0, M1 = '/*SFH-MOTOR:inicio*/', '/*SFH-MOTOR:fin*/'
 sha = lambda t: hashlib.sha256(t.encode('utf-8')).hexdigest()
 motor_txt, ui_txt, tpl_txt, uso_txt = '\n'.join(e), '\n'.join(u), '\n'.join(h), '\n'.join(uso)
+datos_txt = '\n'.join(datos)
 extra = {}
 for f in ['anat.js','atlas.js','atlas_corporal.js','atlas_corporal.css']:
     extra[f] = sha(open(os.path.join(root,f),encoding='utf-8').read())
-obra = sha(motor_txt + ui_txt + tpl_txt + uso_txt + ''.join(extra[k] for k in sorted(extra)))
+obra = sha(motor_txt + ui_txt + tpl_txt + uso_txt + datos_txt + ''.join(extra[k] for k in sorted(extra)))
 SELLO = {
   'obra': 'CHARLIE · Simulador farmacofisiológico', 'autor': AUTOR, 'version': VER,
   'fecha': datetime.date.today().isoformat(), 'huella': obra[:12], 'huellaObra': obra,
   'huellaMotor': sha(motor_txt), 'huellaInterfaz': sha(ui_txt), 'huellaPlantilla': sha(tpl_txt), 'huellaUso': sha(uso_txt),
+  'huellaDatos': sha(datos_txt),
   'archivos': extra, 'origen': ORIGEN, 'doi': None, 'licencia': 'Apache-2.0',
 }
 json.dump(SELLO, open(os.path.join(root,'SELLO.json'),'w',encoding='utf-8'), ensure_ascii=False, indent=1)
@@ -57,7 +68,7 @@ else: raise SystemExit('no se encontró <body> en la plantilla')
 i,j=h.index('<script>'),h.index('</script>')
 head=[banner]+h[:i+1]
 head[1]=head[1].replace('<meta charset=utf8>','<meta charset=utf8>'+meta,1)
-out=head+sello_js+[M0]+e+[M1]+uso+u+h[j:]
+out=head+sello_js+[M0]+e+[M1]+datos+uso+u+h[j:]
 open(os.path.join(root,'simulador.html'),'w',encoding='utf-8').write('\n'.join(out))
 print('simulador.html',len('\n'.join(out)),'· sello',SELLO['huella'],'· destino de uso:',USO_CFG['endpoint'] or '(ninguno: no envía)')
 
