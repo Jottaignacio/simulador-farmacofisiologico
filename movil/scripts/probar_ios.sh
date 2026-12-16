@@ -11,17 +11,29 @@ c=[(r,x) for r,xs in d.items() if 'iOS' in r for x in xs if x['name'].lower().st
 c.sort(key=lambda t:t[0]); print(c[-1][1]['udid'] if c else '')" "$TIPO")
 [ -n "$UDID" ] || { echo "No hay simulador de $TIPO disponible."; xcrun simctl list devices available; exit 1; }
 echo "Simulador: $(xcrun simctl list devices | grep "$UDID")"
+# Apaga cualquier otro simulador (el del teléfono, si ya se probó) para que este arranque con toda la máquina, y apaga
+# este al terminar, porque dos simuladores a la vez dejan sin aire al equipo de GitHub.
+xcrun simctl shutdown all 2>/dev/null || true
+trap 'xcrun simctl shutdown "$UDID" 2>/dev/null || true' EXIT
 xcrun simctl boot "$UDID" 2>/dev/null || true
 xcrun simctl bootstatus "$UDID" -b
 xcrun simctl install "$UDID" "$APP" || { echo 'No se pudo instalar la app.'; exit 1; }
 registro=$(mktemp)
-xcrun simctl launch --console-pty "$UDID" "$PKG" > "$registro" 2>&1 &
-lanzador=$!
+# La primera vez que arranca, un simulador recién creado tarda varios minutos más en poder abrir apps. Si a los 3 minutos
+# la página todavía no avisó, se cierra la app y se abre otra vez, una sola vez, con 4 minutos más de espera.
 linea=''
-for _ in $(seq 1 90); do
-  linea=$(grep -m1 'CHARLIE-MOVIL' "$registro" || true)
+for intento in 1 2; do
+  xcrun simctl launch --terminate-running-process --console-pty "$UDID" "$PKG" >> "$registro" 2>&1 &
+  lanzador=$!
+  vueltas=$([ "$intento" = 1 ] && echo 90 || echo 120)
+  for _ in $(seq 1 "$vueltas"); do
+    linea=$(grep -m1 'CHARLIE-MOVIL' "$registro" || true)
+    [ -n "$linea" ] && break
+    sleep 2
+  done
   [ -n "$linea" ] && break
-  sleep 2
+  echo "Intento $intento: la página aún no avisa que arrancó."
+  kill "$lanzador" 2>/dev/null || true
 done
 sleep 3
 xcrun simctl io "$UDID" screenshot "$SALIDA.png"
