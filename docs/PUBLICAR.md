@@ -14,7 +14,7 @@ un árbol ya sellado. Antes de etiquetar:
 ```
 python3 -I val/build.py          # recompila simulador.html y dist/web, y escribe SELLO.json
 python3 -I val/sello.py          # verifica las huellas y que el archivo publicado las lleve
-bash val/test_todo.sh            # las 31 baterías
+bash val/test_todo.sh            # todas las baterías (las lista el propio guion)
 git add -A && git commit -m "Sello de la versión X.Y.Z"
 ```
 
@@ -49,10 +49,20 @@ git tag -a vX.Y.Z -m "CHARLIE X.Y.Z"
 git push origin vX.Y.Z
 ```
 
-Eso dispara la integración continua, que corre las 31 baterías, construye los instaladores de Windows, macOS y Linux,
-los instala y los abre de verdad en cada sistema (`.github/scripts/probar_instalador.sh`), arma la versión web
+Eso dispara la integración continua, que corre todas las baterías, construye los instaladores de Windows, macOS y
+Linux, los instala y los abre de verdad en cada sistema (`.github/scripts/probar_instalador.sh`), arma la versión web
 autocontenida y deja una **versión en borrador**, ya marcada como pre-release, con todo adjunto. Las notas son la primera
 sección del `CHANGELOG.md`.
+
+> **macOS no bloquea la versión.** Su trabajo tiene hoy dos problemas propios: muchas veces no consigue runner y GitHub
+> lo cancela a los 15 minutos sin ejecutar un paso, y cuando lo consigue, la app muere al arrancar en el runner
+> (`Trace/BPT trap: 5`, código 133). Mientras eso siga así, la versión se arma igual con Windows, Linux y la web, y las
+> notas del borrador dicen qué instalador faltó. Si faltan el de Windows o el de Linux, que sí están probados, la
+> versión no se arma. El `.dmg` se agrega después a la misma versión, sin volver a etiquetar:
+>
+> ```
+> gh release upload vX.Y.Z CHARLIE-X.Y.Z-arm64.dmg --clobber
+> ```
 
 Si prefieres no usar la terminal: GitHub → **Releases** → **Draft a new release** → en **Choose a tag** escribe
 `vX.Y.Z` → **Create new tag on publish** → **Save draft**. La integración continua sube los instaladores a esa
@@ -60,8 +70,8 @@ versión cuando la etiqueta exista.
 
 ## 4. Revisar y publicar la versión
 
-GitHub → **Releases** → el borrador `vX.Y.Z`. Revisa que estén los cuatro archivos (`.exe`, `.dmg`, `.AppImage`,
-`-web.zip`) y las notas (salen del `CHANGELOG.md`). Abre ese borrador con el lápiz (**Edit**), marca **Set as a
+GitHub → **Releases** → el borrador `vX.Y.Z`. Revisa los archivos (`.exe`, `.AppImage`, `-web.zip` y, cuando macOS
+haya funcionado, `.dmg`) y las notas (salen del `CHANGELOG.md`; si faltó un instalador, lo dicen al final). Abre ese borrador con el lápiz (**Edit**), marca **Set as a
 pre-release** (es una candidata) y pulsa **Publish release**.
 
 > **No uses «Draft a new release».** Ese botón crea una versión aparte con la misma etiqueta, sin instaladores ni notas;

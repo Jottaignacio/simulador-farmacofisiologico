@@ -91,6 +91,13 @@ jobs:
       matrix:
         os: [windows-latest, macos-latest, ubuntu-latest]
     runs-on: ${{ matrix.os }}
+    # macOS no bloquea: hoy tiene dos problemas propios, independientes de lo que traiga cada cambio. Su runner suele
+    # no llegar a tomarse y GitHub cancela el trabajo a los 15 minutos sin ejecutar un paso; y cuando sí llega, la app
+    # muere al arrancar en el runner (Trace/BPT trap: 5, código 133, en todas las variantes probadas el 2026-12-13:
+    # sin firma, ad-hoc, sin GPU, sin sandbox y abierta desde Finder). Mientras eso no se arregle, su falla no puede
+    # impedir que se publiquen la web y los instaladores de Windows y Linux, que sí están probados. El trabajo
+    # «borrador» avisa en las notas si faltó el .dmg, y se sube después con `gh release upload`.
+    continue-on-error: ${{ matrix.os == 'macos-latest' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -126,24 +133,47 @@ jobs:
           if-no-files-found: error
 
   borrador:
-    needs: instaladores
-    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [validar, instaladores]
+    # Corre aunque la pata de macOS haya caído o quedado cancelada sin runner, pero nunca con las baterías en rojo.
+    if: always() && startsWith(github.ref, 'refs/tags/v') && needs.validar.result == 'success'
     runs-on: ubuntu-latest
     permissions: { contents: write }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with: { path: instaladores, merge-multiple: true }
+      - name: Qué instaladores llegaron
+        id: faltan
+        run: |
+          set -eu
+          ls -l instaladores || true
+          falta=''
+          for par in 'Windows:*.exe' 'Linux:*.AppImage' 'macOS:*.dmg'; do
+            sistema=${par%%:*}; patron=${par#*:}
+            if ! compgen -G "instaladores/$patron" > /dev/null; then falta="$falta $sistema"; fi
+          done
+          falta=${falta# }
+          echo "faltan=$falta" >> "$GITHUB_OUTPUT"
+          # Windows y Linux sí están probados: si falta alguno de ellos, la versión no sale.
+          case " $falta " in
+            *" Windows "*|*" Linux "*) echo "Falta un instalador probado ($falta): no se arma la versión."; exit 1 ;;
+          esac
+          [ -n "$falta" ] && echo "Falta el instalador de $falta: se avisa en las notas y se sube después." || true
       - name: Web autocontenida
         run: python3 -I val/build.py && (cd dist && zip -qr ../instaladores/CHARLIE-${GITHUB_REF_NAME#v}-web.zip web)
       - name: Borrador de versión
-        env: { GH_TOKEN: '${{ github.token }}' }
+        env:
+          GH_TOKEN: '${{ github.token }}'
+          FALTAN: '${{ steps.faltan.outputs.faltan }}'
         # Si la versión ya existe (por ejemplo porque la etiqueta se creó desde la interfaz de GitHub), sube los
         # instaladores a esa versión en vez de fallar. Zenodo archiva el código fuente de la etiqueta, no estos
         # archivos, así que el orden entre publicar y subir instaladores no afecta al DOI.
         run: |
           # Notas: solo la sección de esta versión (la primera del CHANGELOG), no el historial completo.
           awk '/^## /{n++} n==1' CHANGELOG.md > notas.md
+          if [ -n "${FALTAN:-}" ]; then
+            printf '\n---\n\n**Falta el instalador de %s**: su construcción no terminó en esta ejecución. Se sube a esta misma versión con `gh release upload` cuando esté.\n' "$FALTAN" >> notas.md
+          fi
           if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
             gh release upload "$GITHUB_REF_NAME" instaladores/* --clobber
           else
