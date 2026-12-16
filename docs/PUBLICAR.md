@@ -94,7 +94,7 @@ el del conjunto sirve para citar la obra como algo que evoluciona.
   `CITATION.cff`, así que no cambia entre versiones.
 - DOI de cada versión: 1.0.0-rc.1 → 10.5281/zenodo.25159445; 1.0.0-rc.2 → 10.5281/zenodo.25172431;
   1.0.0-rc.3 → 10.5281/zenodo.25194451; 1.0.0-rc.4 →
-  10.5281/zenodo.25200376. El de una versión no puede ir dentro de su propia
+  10.5281/zenodo.25200376; 1.0.0-rc.5 → 10.5281/zenodo.25301604. El de una versión no puede ir dentro de su propia
   etiqueta, porque Zenodo lo acuña al publicarla: después de publicar, se agrega en `identifiers` de `CITATION.cff`
   con un commit en `main`.
 - La descripción del registro en Zenodo sale de `.zenodo.json` de la etiqueta. Si las cifras cambiaron, se corrigen en
