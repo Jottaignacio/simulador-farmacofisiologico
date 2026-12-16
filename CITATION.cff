@@ -30,6 +30,9 @@ identifiers:
   - type: doi
     value: "10.5281/zenodo.25301604"
     description: "Versión 1.0.0-rc.5"
+  - type: doi
+    value: "10.5281/zenodo.25303177"
+    description: "Versión 1.0.0-rc.6"
 license: Apache-2.0
 keywords:
   - farmacocinética
