@@ -1,0 +1,59 @@
+name: Publicar la web en GitHub Pages
+
+# Publica en GitHub Pages la misma distribución web autocontenida que empaqueta la app de escritorio
+# (`python3 -I val/build.py` → `dist/web`), para que CHARLIE se pueda abrir desde un enlace sin instalar nada.
+#
+# Esta versión no tiene cuentas ni guarda nada en ningún servidor: todo ocurre en el navegador de quien la usa.
+# Por eso no le aplica la lista «Pendientes antes de subir la app a un servidor», que trata de los datos de usuarios.
+# Antes de publicar una versión con cuentas hay que cerrar esa lista y cargar `servidor/esquema.sql`.
+#
+# Se publica al empujar una etiqueta v*, para que la página sea siempre una versión sellada y archivada en Zenodo,
+# y a mano desde Actions → «Publicar la web en GitHub Pages» → «Run workflow» cuando haga falta.
+#
+# Requiere, una sola vez: Settings → Pages → Build and deployment → Source: «GitHub Actions» (docs/PUBLICAR.md).
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# No se cancela una publicación a medias: dejaría la página en un estado incompleto.
+concurrency:
+  group: paginas
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Construir la web
+        run: python3 -I val/build.py
+      - name: Verificar el sello
+        # La página publicada tiene que ser la compilación sellada, no una recompilación distinta.
+        run: python3 -I val/sello.py
+      - name: Comprobar que no se publica nada de más
+        run: |
+          set -eu
+          test -f dist/web/index.html
+          # dist/web se arma desde cero en el paso anterior; aun así, un control barato antes de exponerlo.
+          if find dist/web -name '*.env' -o -name '*.key' -o -name '*.pem' | grep -q .; then
+            echo 'Hay archivos que no deberían publicarse en dist/web.' >&2; exit 1
+          fi
+          echo "Archivos: $(find dist/web -type f | wc -l) · Tamaño: $(du -sh dist/web | cut -f1)"
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: dist/web }
+      - id: despliegue
+        uses: actions/deploy-pages@v4

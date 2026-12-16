@@ -89,3 +89,29 @@ el del conjunto sirve para citar la obra como algo que evoluciona.
   con un commit en `main`.
 - La descripción del registro en Zenodo sale de `.zenodo.json` de la etiqueta. Si las cifras cambiaron, se corrigen en
   Zenodo con **Edit** → **Publish** (cambiar la descripción no cambia el DOI).
+
+## 6. Publicar la web en GitHub Pages
+
+La distribución web autocontenida (`python3 -I val/build.py` → `dist/web`) se puede servir como página, para abrir
+CHARLIE desde un enlace sin instalar nada. El flujo `.github/workflows/paginas.yml` la construye, verifica el sello y
+la publica.
+
+Esta versión **no tiene cuentas ni guarda nada en ningún servidor**: todo ocurre en el navegador de quien la usa. Por
+eso no le aplica la lista «Pendientes antes de subir la app a un servidor», que trata de los datos de usuarios. Esa
+lista hay que cerrarla antes de publicar una versión con cuentas, que además necesita cargar `servidor/esquema.sql`.
+
+### Una sola vez: encender Pages
+
+1. GitHub → el repositorio → **Settings** → **Pages**.
+2. En **Build and deployment**, en **Source**, elige **GitHub Actions** (no «Deploy from a branch»).
+3. Listo. No hay que elegir rama ni carpeta: el flujo se encarga.
+
+### Cada vez
+
+- Al empujar una etiqueta `v*`, la página se actualiza sola con esa versión, que es la sellada y archivada en Zenodo.
+- Para publicarla ahora, sin esperar una etiqueta: **Actions** → **Publicar la web en GitHub Pages** → **Run
+  workflow** → rama `main` → **Run workflow**. Termina en pocos minutos y el enlace queda en el resumen de la
+  ejecución y en Settings → Pages.
+
+La página queda en `https://jottaignacio.github.io/simulador-farmacofisiologico/`. Conviene agregar ese enlace al
+`README.md` y, si corresponde, al registro de Zenodo.
