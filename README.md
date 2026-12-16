@@ -13,6 +13,8 @@ Simulador docente de farmacocinética fisiológica (PBPK) y farmacodinamia por s
 
 > **Uso docente, cualitativo/semicuantitativo.** No está destinado a diagnosticar, tratar ni ajustar dosis de pacientes reales.
 
+**Abrir en el navegador, sin instalar nada:** [jottaignacio.github.io/simulador-farmacofisiologico](https://jottaignacio.github.io/simulador-farmacofisiologico/). Los instaladores de escritorio están en [Releases](https://github.com/Jottaignacio/simulador-farmacofisiologico/releases).
+
 
 ## Sello y verificación
 
