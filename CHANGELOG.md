@@ -2,7 +2,7 @@
 
 ## 1.0.0-rc.6 (candidata, 2026-12-16)
 
-**Huella del sello: `fa1d409dcab3`**. **El motor de simulación no cambia** (sigue en `4c6e5482f98b`): ningún resultado
+**Huella del sello: `6ddd52ea751c`**. **El motor de simulación no cambia** (sigue en `4c6e5482f98b`): ningún resultado
 numérico es distinto. Lo que cambia es que las tablas de datos dejan de ser material de las baterías y pasan a estar
 en la app, y que aparece una vía para reportar lo que se observa.
 
