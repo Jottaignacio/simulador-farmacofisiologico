@@ -91,12 +91,14 @@ jobs:
       matrix:
         os: [windows-latest, macos-latest, ubuntu-latest]
     runs-on: ${{ matrix.os }}
-    # macOS no bloquea: hoy tiene dos problemas propios, independientes de lo que traiga cada cambio. Su runner suele
-    # no llegar a tomarse y GitHub cancela el trabajo a los 15 minutos sin ejecutar un paso; y cuando sí llega, la app
-    # muere al arrancar en el runner (Trace/BPT trap: 5, código 133, en todas las variantes probadas el 2026-12-13:
-    # sin firma, ad-hoc, sin GPU, sin sandbox y abierta desde Finder). Mientras eso no se arregle, su falla no puede
-    # impedir que se publiquen la web y los instaladores de Windows y Linux, que sí están probados. El trabajo
-    # «borrador» avisa en las notas si faltó el .dmg, y se sube después con `gh release upload`.
+    # macOS no bloquea, porque su falla casi nunca dice algo del cambio que se está probando: el runner a menudo no
+    # llega a tomarse y GitHub cancela el trabajo a los 15 minutos sin ejecutar un solo paso (así cayeron las
+    # ejecuciones de #20, #24, #26 y #32, con las baterías aprobadas). Cuando sí consigue runner, el trabajo pasa: el
+    # 2026-12-16 construyó, instaló y abrió la app sin problemas. Queda una falla distinta, vista el 2026-12-13 en un
+    # flujo de diagnóstico sobre la imagen macos-26: la app moría al arrancar (Trace/BPT trap: 5, código 133) en las
+    # cinco variantes probadas. Por eso su caída no puede impedir que se publiquen la web y los instaladores de
+    # Windows y Linux. El trabajo «borrador» avisa en las notas si faltó el .dmg, y se sube después con
+    # `gh release upload`.
     continue-on-error: ${{ matrix.os == 'macos-latest' }}
     steps:
       - uses: actions/checkout@v4

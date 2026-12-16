@@ -54,9 +54,9 @@ Linux, los instala y los abre de verdad en cada sistema (`.github/scripts/probar
 autocontenida y deja una **versión en borrador**, ya marcada como pre-release, con todo adjunto. Las notas son la primera
 sección del `CHANGELOG.md`.
 
-> **macOS no bloquea la versión.** Su trabajo tiene hoy dos problemas propios: muchas veces no consigue runner y GitHub
-> lo cancela a los 15 minutos sin ejecutar un paso, y cuando lo consigue, la app muere al arrancar en el runner
-> (`Trace/BPT trap: 5`, código 133). Mientras eso siga así, la versión se arma igual con Windows, Linux y la web, y las
+> **macOS no bloquea la versión.** Su trabajo muchas veces no consigue runner y GitHub lo cancela a los 15 minutos sin
+> ejecutar un solo paso, aunque todo lo demás haya aprobado. Cuando sí lo consigue, el trabajo pasa. Para que esa
+> lotería no deje sin publicar una etiqueta ya validada, la versión se arma igual con Windows, Linux y la web, y las
 > notas del borrador dicen qué instalador faltó. Si faltan el de Windows o el de Linux, que sí están probados, la
 > versión no se arma. El `.dmg` se agrega después a la misma versión, sin volver a etiquetar:
 >
