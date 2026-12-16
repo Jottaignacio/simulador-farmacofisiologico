@@ -15,6 +15,7 @@ Uso docente, cualitativo/semicuantitativo. El simulador enseña principios de fa
 | Instrument Serif (`fonts/`) | Instrument, empaquetada por Fontsource | SIL Open Font License 1.1 (`fonts/LICENCIAS.txt`) |
 | Coeficientes de prueba del índice de riesgo (`calibracion/calibracion_demo_mimic_iv_2.2.json`) | Derivados de MIMIC-IV Clinical Database Demo 2.2 (Johnson A, Bulgarelli L, Pollard T, Horng S, Celi LA, Mark R; PhysioNet; doi 10.13026/dp1f-ex47) | Open Data Commons Open Database License v1.0 |
 | Electron (solo la app de escritorio) | OpenJS Foundation | MIT |
+| Capacitor y sus complementos Filesystem, Preferences y Share (solo las apps de celular y tablet) | Ionic | MIT |
 | Ilustración «Charlie estirado» (`marca/charlie-estirado.svg`, portada) | Generada con Gemini (Google) a partir de indicaciones del autor y vectorizada para esta obra | Parte de la obra |
 
 Los valores farmacocinéticos y fisiológicos citados en las fichas son hechos tomados de publicaciones y fichas técnicas; cada uno indica su fuente dentro del simulador.

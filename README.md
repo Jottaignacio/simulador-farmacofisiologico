@@ -24,6 +24,8 @@ Cada compilación publicada se sella con su huella SHA-256 (`SELLO.json`): la p�
 
 Los instaladores están en [Releases](../../releases): Windows (`.exe`), macOS (`.dmg`), Linux (`.AppImage`) y una versión web autocontenida (`-web.zip`, se abre `web/index.html` desde un servidor local). Mientras no estén firmados, el sistema advierte al abrirlos; ver [docs/FIRMA.md](docs/FIRMA.md).
 
+Las apps de celular y tablet (Android e iOS) llevan la misma web sellada; cómo probarlas y publicarlas está en [docs/MOVIL.md](docs/MOVIL.md).
+
 ## Estructura
 
 | Ruta | Qué es |
@@ -31,6 +33,7 @@ Los instaladores están en [Releases](../../releases): Windows (`.exe`), macOS (
 | `engine.js` | Motor: PBPK, farmacodinamia, condiciones, índice de riesgo, ECG/EEG, TDM |
 | `ui.js`, `anat.js`, `atlas*.js`, `val/template.html` | Interfaz; `val/build.py` arma `simulador.html` y `dist/web/` |
 | `desktop/` | App de escritorio (Electron) |
+| `movil/` | Apps de celular y tablet, Android e iOS (Capacitor); ver [docs/MOVIL.md](docs/MOVIL.md) |
 | `val/` | Baterías de validación; `bash val/test_todo.sh` las corre todas |
 | `calibracion/` | Conducto de calibración del índice de riesgo con MIMIC-IV |
 | `marca/` | Logos e ilustración de CHARLIE; `marca/iconos.py` genera el ícono de la app de escritorio |

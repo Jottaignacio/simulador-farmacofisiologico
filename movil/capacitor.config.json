@@ -1,0 +1,13 @@
+{
+  "appId": "cl.farias.simuladorfarmacofisiologico",
+  "appName": "CHARLIE",
+  "webDir": "www",
+  "backgroundColor": "#EDF1F0",
+  "android": {
+    "allowMixedContent": false
+  },
+  "ios": {
+    "contentInset": "never",
+    "scrollEnabled": true
+  }
+}
