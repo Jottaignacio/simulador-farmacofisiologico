@@ -1,5 +1,5 @@
 -- CHARLIE · esquema de la base de datos de usuarios (Supabase / PostgreSQL)
--- Versión 2026-12-15. Se ejecuta entero en el editor SQL de Supabase; es idempotente.
+-- Versión 2026-12-16. Se ejecuta entero en el editor SQL de Supabase; es idempotente.
 --
 -- Qué resuelve, de la lista «Pendientes antes de subir la app a un servidor»:
 --   2. El correo vive solo en auth.users. Las simulaciones y los reportes guardan un código aleatorio.
@@ -49,6 +49,11 @@ create table if not exists public.reportes (
   comparte    boolean not null default false
 );
 
+-- El tipo «dato_tabla» llegó con la vía de reporte de las tablas de compatibilidad e interacciones (2026-12-16).
+alter table public.reportes drop constraint if exists reportes_tipo_check;
+alter table public.reportes add constraint reportes_tipo_check
+  check (tipo in ('alerta', 'observacion', 'efecto_no_esperado', 'dato_tabla'));
+
 create index if not exists simulaciones_codigo_idx on public.simulaciones (codigo, creado_en desc);
 create index if not exists reportes_codigo_idx     on public.reportes (codigo, creado_en desc);
 
@@ -88,6 +93,35 @@ create policy reportes_propios on public.reportes
   for all to authenticated
   using (codigo = public.mi_codigo())
   with check (codigo = public.mi_codigo());
+
+-- La app no necesita conocer su propio código para guardar: lo pone el servidor. Y el consentimiento de cada fila se
+-- copia del perfil al momento de guardar, de modo que la app no puede marcar como compartido lo que la persona no
+-- aceptó compartir. Las inserciones sin sesión (el editor SQL del administrador) quedan tal cual.
+alter table public.simulaciones alter column codigo set default public.mi_codigo();
+alter table public.reportes     alter column codigo set default public.mi_codigo();
+
+create or replace function public.fijar_consentimiento()
+returns trigger
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+begin
+  if auth.uid() is not null then
+    new.comparte := coalesce((select p.comparte from public.perfiles p where p.usuario = auth.uid()), false);
+  end if;
+  return new;
+end;
+$$;
+
+drop trigger if exists fijar_consentimiento on public.simulaciones;
+create trigger fijar_consentimiento
+  before insert on public.simulaciones
+  for each row execute function public.fijar_consentimiento();
+drop trigger if exists fijar_consentimiento on public.reportes;
+create trigger fijar_consentimiento
+  before insert on public.reportes
+  for each row execute function public.fijar_consentimiento();
 
 -- El perfil se crea solo al registrarse, para que nadie quede sin código.
 create or replace function public.crear_perfil()
@@ -162,4 +196,22 @@ begin
 end;
 $$;
 
-grant execute on function public.exportar_mis_datos(), public.borrar_mis_datos() to authenticated;
+-- Borra la cuenta entera: el correo, el perfil y, en cascada, las simulaciones y los reportes. Es la supresión
+-- completa que pide la ley; antes solo podía hacerse desde el panel del administrador. Corre como dueño de la función
+-- porque la app no tiene permiso sobre auth.users, y por eso solo puede borrar la cuenta de quien la llama.
+create or replace function public.borrar_mi_cuenta()
+returns void
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+begin
+  if auth.uid() is null then
+    raise exception 'sin sesión no hay cuenta que borrar' using errcode = '42501';
+  end if;
+  delete from auth.users where id = auth.uid();
+end;
+$$;
+
+revoke all on function public.exportar_mis_datos(), public.borrar_mis_datos(), public.borrar_mi_cuenta() from public, anon;
+grant execute on function public.exportar_mis_datos(), public.borrar_mis_datos(), public.borrar_mi_cuenta() to authenticated;

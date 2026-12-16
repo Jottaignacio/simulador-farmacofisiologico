@@ -426,6 +426,11 @@ body.scrubbing { user-select: none; }
 @media (max-width: 560px) { .repgrid { grid-template-columns: 1fr; } }
 .repi { border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; margin: 6px 0; font-size: 12.5px; }
 .repi b { color: var(--ink); }
+.ctai { border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; margin: 6px 0; font-size: 12.5px; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
+.ctai b { color: var(--ink); flex: 1 1 14ch; }
+.ctai .sellochk { flex-basis: 100%; margin: 0; }
+.ctai button { font: inherit; font-size: 11px; padding: 2px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--surf); color: var(--ink); cursor: pointer; }
+.ctachk { display: flex; gap: 8px; align-items: flex-start; font-size: 12.5px; margin: 8px 0; }
 .repi button { float: right; border: 0; background: none; color: var(--muted); cursor: pointer; font: inherit; }
 .tbq { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 4px 0 10px; }
 .tbq select, .tbq input { max-width: 220px; }
@@ -593,6 +598,7 @@ dialog#uso ul{padding-left:1.1rem;margin:.2rem 0}dialog#uso form{margin-top:1rem
     <label class="lbl" for="preset">Escenario docente</label>
     <select id="preset"></select>
     <button class="btn sm" id="evalbtn" type="button" aria-pressed="false" title="Genera un caso con un paciente aleatorio y puntúa el régimen que propongas">Modo evaluación</button>
+    <button class="btn sm" id="cuentabtn" type="button" hidden title="Guardar tus simulaciones y abrirlas desde otro equipo o desde la app">Mi cuenta</button>
   </div>
 </header>
 
@@ -624,6 +630,36 @@ dialog#uso ul{padding-left:1.1rem;margin:.2rem 0}dialog#uso form{margin-top:1rem
     <li>Prueba funcional del índice de riesgo con MIMIC-IV Clinical Database Demo 2.2 (Johnson et al., PhysioNet, doi 10.13026/dp1f-ex47), ODbL v1.0.</li>
   </ul>
   <form method="dialog"><button class="btn" id="usook" value="ok">Entiendo</button></form>
+</dialog>
+
+<dialog id="cuenta" aria-labelledby="cuenta-t">
+  <h2 id="cuenta-t">Mi cuenta</h2>
+  <p class="sello"><b>No ingreses datos de pacientes reales.</b> Lo que se guarda aquí son pacientes simulados: el escenario, el régimen y un resumen de los resultados.</p>
+  <div id="cta-fuera">
+    <p>Entra para guardar tus simulaciones y abrirlas desde otro equipo o desde la app del celular o la tableta. No hay contraseña: te llega un código al correo.</p>
+    <label class="replbl" for="cta-correo"><span>Tu correo</span><input id="cta-correo" type="email" autocomplete="email" inputmode="email" placeholder="nombre@ejemplo.cl"></label>
+    <p class="usobtns"><button type="button" data-cta="codigo">Enviarme un código</button></p>
+    <div id="cta-paso2" hidden>
+      <label class="replbl" for="cta-cod"><span>Código que llegó a tu correo</span><input id="cta-cod" inputmode="numeric" autocomplete="one-time-code" maxlength="12"></label>
+      <p class="usobtns"><button type="button" data-cta="verificar">Entrar</button></p>
+    </div>
+    <p class="usobtns"><button type="button" data-cta="anonimo">Entrar sin cuenta</button></p>
+    <p class="sello">Sin cuenta no se pide ningún dato tuyo, pero lo guardado queda atado a este navegador: si borras sus datos, cierras la sesión o cambias de equipo, ya no podrás abrirlo. Lo que guardes antes de entrar se sube a la cuenta con que entres en este equipo.</p>
+  </div>
+  <div id="cta-dentro" hidden>
+    <p id="cta-quien" class="sellochk"></p>
+    <label class="replbl" for="cta-titulo"><span>Nombre de la simulación</span><input id="cta-titulo" maxlength="120" placeholder="Por ejemplo: vancomicina en ERC, semana 3"></label>
+    <p class="usobtns"><button type="button" data-cta="guardar">Guardar la simulación actual</button> <button type="button" data-cta="salir">Salir</button></p>
+    <h3>Mis simulaciones</h3>
+    <div id="cta-lista"></div>
+    <details class="fsec"><summary>Privacidad y datos</summary>
+      <label class="ctachk"><input type="checkbox" id="cta-comparte"> Acepto que las simulaciones y los reportes que guarde desde ahora entren en las estadísticas del proyecto CHARLIE.</label>
+      <p class="sello">Qué se comparte: el escenario, el régimen, el resumen de resultados y los reportes, identificados con un código al azar y nunca con tu correo. Con quién: solo con el autor del simulador, que los analiza para mejorar el motor y las tablas; lo que se publique irá agregado, nunca fila por fila. Quien administra el servidor podría unir ese código con tu correo, así que son datos seudonimizados, no anónimos. Nace apagado y puedes apagarlo cuando quieras: lo que guardes después ya no entra.</p>
+      <p class="usobtns"><button type="button" data-cta="exportar">Descargar mis datos</button> <button type="button" data-cta="borrar">Borrar mis simulaciones y reportes</button> <button type="button" data-cta="borrar-cuenta">Borrar mi cuenta</button></p>
+    </details>
+  </div>
+  <p id="cta-msg" class="sellochk" role="status" aria-live="polite"></p>
+  <form method="dialog"><button class="btn" value="ok">Cerrar</button></form>
 </dialog>
 
 <dialog id="rep" aria-labelledby="rep-t">
