@@ -1,6 +1,6 @@
 /* ===================== INTERFAZ ===================== */
 // Versión de la distribución. La app de escritorio la entrega desde package.json; la página publicada usa esta.
-const APP_VER = (typeof window !== 'undefined' && window.sfhDesktop && window.sfhDesktop.version) || '1.0.0-rc.4';
+const APP_VER = (typeof window !== 'undefined' && window.sfhDesktop && window.sfhDesktop.version) || '1.0.0-rc.5';
 // Almacenamiento de los registros del modo evaluación. En la app de escritorio van a un archivo JSON en la carpeta de
 // datos del usuario (sobrevive a reinstalar y se puede respaldar desde el menú); en el navegador, a localStorage.
 const STORE = (typeof window !== 'undefined' && window.sfhDesktop && window.sfhDesktop.store) || null;
@@ -2390,6 +2390,37 @@ function init() {
   // uso previsto: se muestra al abrir por primera vez cada versión, y siempre desde el enlace del encabezado
   const dlg = $('#uso'), USOK = 'sfh.usoPrevisto.' + APP_VER;
   if ($('#appver')) $('#appver').textContent = 'v' + APP_VER;
+  // tema claro/oscuro: sin elección guardada sigue al sistema; al elegir, se recuerda y se respeta en adelante.
+  // La clave se guarda también en localStorage porque el guion del encabezado la lee antes del primer pintado.
+  const TEMAK = 'sfh.tema';
+  const temaBtns = Array.prototype.slice.call(document.querySelectorAll('.tema-btn'));
+  const temaSistema = () => (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'oscuro' : 'claro';
+  const temaElegido = () => { const t = stGet(TEMAK); return (t === 'claro' || t === 'oscuro') ? t : null; };
+  const temaActual = () => temaElegido() || temaSistema();
+  const pintaTema = () => {
+    const osc = temaActual() === 'oscuro';
+    document.documentElement.dataset.theme = osc ? 'dark' : 'light';
+    temaBtns.forEach(b => {
+      const txt = osc ? 'Cambiar al tema claro' : 'Cambiar al tema oscuro';
+      b.setAttribute('aria-label', txt); b.title = txt;
+      // en oscuro se ofrece el sol, en claro la luna. En SVG hay que tocar el atributo: la propiedad .hidden
+      // solo existe en HTMLElement, así que asignarla no oculta nada.
+      const ver = (el, on) => { if (el) { if (on) el.removeAttribute('hidden'); else el.setAttribute('hidden', ''); } };
+      ver(b.querySelector('.t-sol'), osc);
+      ver(b.querySelector('.t-luna'), !osc);
+    });
+  };
+  temaBtns.forEach(b => b.addEventListener('click', () => {
+    const nuevo = temaActual() === 'oscuro' ? 'claro' : 'oscuro';
+    stSet(TEMAK, nuevo);
+    try { localStorage.setItem(TEMAK, nuevo); } catch (e) { }
+    pintaTema();
+  }));
+  // mientras no se haya elegido, el sistema manda; y si otra ventana cambia el tema, esta lo sigue
+  try { window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (!temaElegido()) pintaTema(); }); } catch (e) { }
+  window.addEventListener('storage', e => { if (!e || e.key === TEMAK) pintaTema(); });
+  pintaTema();
+
   // portada de inicio (marca CHARLIE): se muestra al abrir salvo que se haya pedido no hacerlo; el logo del encabezado la
   // vuelve a abrir. Es una franja de la página y no un diálogo, así que nunca bloquea la estación de trabajo.
   const PORTK = 'sfh.portada.oculta', pt = $('#portada');

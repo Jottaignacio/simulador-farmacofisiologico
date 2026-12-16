@@ -1,10 +1,47 @@
 # Cambios
 
-## Sin publicar (rama `fisicoquimica-verificada`)
+## 1.0.0-rc.5 (candidata, 2026-12-15)
 
-**Huella del motor: `4c6e5482f98b`** (antes `8a2252be82ae`). **Huella del sello: `b9b73b4a2a61`**. Cambian
-propiedades fisicoquímicas de la tabla `PHYS` que alimentan Rodgers y Rowland, tras verificarlas una por una contra
-fuentes primarias.
+**Huella del motor: `4c6e5482f98b`** (antes `8a2252be82ae`). **Huella del sello: `7f821f8d3ad6`**. Es la primera
+versión pensada para publicarse en la web: añade el tema claro/oscuro, tres tablas de datos con fuente propia y el
+esquema del servidor, y cambia propiedades fisicoquímicas de la tabla `PHYS` verificadas una por una contra fuentes
+primarias.
+
+### Tema claro y oscuro
+
+La página ya tenía los colores de ambos temas, pero no había cómo elegirlos: seguía al sistema y nada más. Ahora hay
+un botón en la portada y otro en el encabezado. Sin elección guardada sigue al sistema, incluso si el sistema cambia
+con la página abierta; al elegir, la elección manda y se recuerda entre visitas. El tema queda puesto antes de que
+exista el cuerpo de la página, de modo que al abrir en oscuro no hay destello claro. El icono y su etiqueta dicen
+siempre a qué tema se pasa, y el esquema de color del navegador acompaña, así que los formularios y las barras de
+desplazamiento no quedan claros sobre fondo oscuro. La batería 26 lo comprueba de punta a punta, contraste incluido:
+texto principal, texto apagado y botón principal cumplen 4.5:1 en los dos temas.
+
+### Tablas de datos con fuente propia
+
+- **Compatibilidad endovenosa**: 99 registros con 81 veredictos de compatibilidad por par, 8 mezclas de tres o más
+  fármacos y la nota de emulsión lipídica, cada uno con su fuente primaria, su solvente y su modo (en Y, en matraz o
+  en la misma línea). No reproduce datos de Stabilis: su aviso legal exige permiso escrito, de modo que la tabla es
+  propia y solo se enlaza a stabilis.org. La capa de fármacos del simulador lee esta tabla para sus alertas.
+- **Interacciones PK/PD**: 105 interacciones con gravedad, conducta, mecanismo, efecto esperado, separación horaria
+  cuando la fuente la indica y nivel de evidencia. Donde la fuente no da una hora de separación ni un porcentaje de
+  ajuste, la ficha no lo inventa.
+- **PK observada para validación externa**: 269 filas en 80 fármacos (246 de nivel A y 23 de nivel B), con el régimen,
+  la población y el n de cada estudio. Es el material contra el que se contrastará el simulador.
+
+Las tres tienen batería propia (23, 24 y 25) y corren con el resto.
+
+### Servidor y publicación
+
+- `servidor/esquema.sql` define el esquema con seguridad por fila: cada persona solo ve y borra lo suyo, el análisis
+  de uso trabaja sobre un código seudónimo y la vista de análisis no expone correo ni identificador de cuenta.
+  `servidor/prueba_rls.sql` lo comprueba con 16 controles sobre PostgreSQL, incluido el intento de escribir en los
+  datos de otra persona, que falla sin dejar rastro.
+- `docs/SERVIDOR.md` explica cómo levantarlo; la guía de publicación cubre la web sin cuentas, que no envía nada a
+  ningún servidor.
+- La integración continua ya no construye instaladores para cambios que no tocan la app (datos, documentación,
+  esquema), y cancela ejecuciones viejas de la misma rama: era la causa de que las ejecuciones quedaran en falla
+  cuando el runner de macOS no llegaba a tomarse en 15 minutos.
 
 ### Valores fisicoquímicos verificados
 
