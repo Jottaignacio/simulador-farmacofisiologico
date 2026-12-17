@@ -54,6 +54,14 @@ Linux, los instala y los abre de verdad en cada sistema (`.github/scripts/probar
 autocontenida y deja una **versión en borrador**, ya marcada como pre-release, con todo adjunto. Las notas son la primera
 sección del `CHANGELOG.md`.
 
+> **Una vez, antes de que la etiqueta publique sola.** GitHub protege el entorno `github-pages` y, por omisión, solo
+> deja desplegar desde ramas: las ejecuciones de las etiquetas `v1.0.0-rc.5` y `v1.0.0-rc.6` terminaron en «Tag … is
+> not allowed to deploy to github-pages due to environment protection rules», de modo que la página siguió mostrando
+> lo último que se publicó a mano. Para que la etiqueta publique sola: **Settings → Environments → github-pages →
+> Deployment branches and tags → Add deployment branch or tag rule → `v*`** (tipo «tag»). Mientras eso no esté, la
+> página se publica a mano desde Actions → «Publicar la web en GitHub Pages» → «Run workflow», **después** de que la
+> etiqueta esté en `main`, o la página mostrará una versión distinta de la publicada.
+
 > **macOS no bloquea la versión.** Su trabajo tiene hoy dos problemas propios: muchas veces no consigue runner y GitHub
 > lo cancela a los 15 minutos sin ejecutar un paso, y cuando lo consigue, la app muere al arrancar en el runner
 > (`Trace/BPT trap: 5`, código 133). Mientras eso siga así, la versión se arma igual con Windows, Linux y la web, y las
