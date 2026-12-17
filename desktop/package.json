@@ -1,7 +1,7 @@
 {
   "name": "simulador-farmacofisiologico",
   "productName": "CHARLIE",
-  "version": "1.0.0-rc.6",
+  "version": "1.0.0-rc.7",
   "description": "CHARLIE · Simulador docente de farmacocinética y farmacodinamia por sistemas. Uso docente, cualitativo/semicuantitativo.",
   "author": "José Ignacio Farías Meza",
   "license": "SEE LICENSE IN LICENSE",

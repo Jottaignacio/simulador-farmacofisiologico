@@ -43,6 +43,18 @@ const malPmid = F.map((r, i) => r.fuente.pmid && !/^\d{5,9}$/.test(r.fuente.pmid
 chk(!malPmid.length, 'cada PMID es numérico', lista(malPmid), 'todos');
 const malN = F.map((r, i) => ['A', 'B', 'C'].includes(r.nivel) ? null : et(r, i)).filter(Boolean);
 chk(!malN.length, 'cada fila trae nivel A, B o C', lista(malN), 'todas');
+
+// El tipo de analito decide qué filas puede contrastar el simulador: una métrica de psilocina no se compara con la
+// psilocibina simulada, ni una actividad anti-Xa con una concentración de enoxaparina.
+const TIPOS = ['original', 'metabolito', 'enantiomero', 'componente', 'actividad'];
+const malT = F.filter(r => !TIPOS.includes(r.analito_tipo));
+chk(!malT.length, 'cada fila dice de qué analito es la métrica', lista(malT), 'todas');
+const sinNombre = F.filter(r => r.analito_tipo !== 'original' && !r.analito);
+chk(!sinNombre.length, 'toda fila que no mide el fármaco original nombra su analito', lista(sinNombre), 'todas');
+const mentira = F.filter(r => r.analito_tipo === 'original' && /metabolito|desmetil|nor[a-z]|hidroxi/i.test(r.analito || ''));
+chk(!mentira.length, 'ninguna fila marcada «original» nombra un metabolito', lista(mentira), 'ninguna');
+const orig = F.filter(r => r.analito_tipo === 'original');
+chk(orig.length >= 200, 'quedan filas suficientes del fármaco original para contrastar el simulador', orig.length, '>= 200');
 const malVer = F.map((r, i) => typeof r.verificado !== 'boolean' ? et(r, i) : (!r.verificado && !/no verificado por humanos/i.test(r.nota || '') ? et(r, i) : null)).filter(Boolean);
 chk(!malVer.length, 'cada fila dice si se verificó, y las no verificadas lo advierten', lista(malVer), 'todas');
 const SD = D.farmacos_sin_datos || [];
