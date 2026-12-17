@@ -92,6 +92,9 @@ Deja creado:
   el consentimiento los pone el servidor al insertar: una app no puede guardar con el código de otra persona
   ni marcar como compartido lo que su dueño no aceptó compartir.
 - Seguridad por fila en las tres, de modo que cada persona ve y escribe solo lo suyo.
+- Los permisos de la API sobre las tres tablas, dados de forma explícita: desde el 30 de mayo de 2026 Supabase ya
+  no los da solo a las tablas nuevas. La sesión iniciada recibe solo lo que la app usa, y sin sesión no hay ninguno.
+  Si un proyecto cargó una versión anterior del esquema, basta con volver a ejecutarlo.
 - Un disparador que crea el perfil al registrarse, para que nadie quede sin código.
 - El esquema `analisis`, con dos vistas que traen solo el código y los datos, y solo de quien aceptó compartir.
   La app no puede leerlas; se consultan desde el editor SQL del proyecto.
@@ -100,9 +103,9 @@ Deja creado:
 
 ## 3. Comprobar que la seguridad por fila funciona
 
-La prueba levanta un remedo del esquema `auth` de Supabase, carga el esquema y comprueba 22 controles: que cada
+La prueba levanta un remedo del esquema `auth` de Supabase, carga el esquema y comprueba 25 controles: que cada
 cuenta nace con su código y sin consentimiento, que nadie ve ni escribe lo de otra persona, que quien entra sin
-cuenta queda igual de protegido, que el servidor pone el código y el consentimiento, que exportar, borrar los datos
+cuenta queda igual de protegido, que la app tiene los permisos que usa y nadie puede cambiar su código, que el servidor pone el código y el consentimiento, que exportar, borrar los datos
 y borrar la cuenta hacen lo que dicen y solo con lo propio, que la vista de análisis solo trae lo compartido y no
 expone el correo, y que sin sesión no se ve ninguna fila.
 

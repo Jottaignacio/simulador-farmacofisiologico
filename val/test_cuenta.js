@@ -118,6 +118,18 @@ const almacen = () => { const m = new Map(); return { get: k => (m.has(k) ? m.ge
   await otro.borrarDatos();
   control('borrar mis datos deja vacía la cuenta en el servidor y en el equipo', (await otro.listar()).lista.length === 0 && !srv.S.sims.some(x => x.titulo === 'Vancomicina ERC'));
 
+  // 12. Proyecto sin permisos sobre las tablas (Supabase nuevo sin el bloque de permisos del esquema)
+  {
+    const s2 = servidor();
+    const sinPermiso = (u, op) => (op && op.method === 'PATCH' && u.includes('/rest/v1/perfiles'))
+      ? Promise.resolve({ ok: false, status: 403, text: async () => JSON.stringify({ code: '42501', message: 'permission denied for table perfiles' }) })
+      : s2.fetch(u, op);
+    const c2 = CUENTA.crear({ cfg: { url: URL_, clave: PUB }, almacen: almacen(), fetch: sinPermiso });
+    await c2.entrarSinCuenta();
+    let error = ''; try { await c2.fijarComparte(true); } catch (e) { error = e.message; }
+    control('sin permisos en la base, el aviso dice qué falta en vez de pedir volver a entrar', /esquema\.sql/.test(error) && !/Vuelve a entrar/.test(error), error);
+  }
+
   console.log('RESULTADO:', fallas ? `FALLA (${fallas})` : 'todos los controles aprobados');
   process.exit(fallas ? 1 : 0);
 })().catch(e => { console.error('FALLA la batería se detuvo:', e); console.log('RESULTADO: FALLA'); process.exit(1); });

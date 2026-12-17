@@ -15,10 +15,18 @@
   proyecto y su clave pública; la compilación rechaza una clave secreta. Sin esas dos variables la web se compila
   como antes y no muestra el botón.
 - El esquema pone en el servidor el código del usuario y el consentimiento al guardar, y suma `borrar_mi_cuenta()`.
-  La prueba de seguridad por fila pasa de 16 a 22 controles. Nuevas baterías 28 (cliente, 29 controles) y 28b
+  La prueba de seguridad por fila pasa de 16 a 22 controles (25 con los permisos de abajo). Nuevas baterías 28 (cliente, 29 controles) y 28b
   (pantalla, en el navegador).
 - `docs/SERVIDOR.md`: por qué Supabase, el paso a paso para crear el proyecto y el contrato para las apps de
   celular y tableta.
+- Permisos explícitos en el esquema: los proyectos Supabase creados desde el 30 de mayo de 2026 ya no dan permisos
+  automáticos sobre tablas nuevas, y sin ellos no se podía guardar en el servidor, encender el consentimiento,
+  exportar ni borrar. La sesión recibe solo lo que la app usa; en `perfiles`, solo leer y cambiar el consentimiento.
+  La prueba de seguridad por fila ya no regala esos permisos y pasa a 25 controles. Si el servidor responde que
+  faltan permisos, la app lo dice en vez de pedir volver a entrar.
+- La ventana «Mi cuenta» toma los colores del tema (antes tomaba los del sistema y algunos botones quedaban sin
+  texto visible), la casilla de consentimiento es más grande y «Privacidad y datos», con «Descargar mis datos»,
+  viene abierta. La ventana de reportes también toma los colores del tema.
 
 ### Apps de celular y tablet
 

@@ -24,12 +24,11 @@ do $$ begin
   if not exists (select 1 from pg_roles where rolname = 'anon') then create role anon nologin; end if;
   if not exists (select 1 from pg_roles where rolname = 'authenticated') then create role authenticated nologin; end if;
 end $$;
-grant usage on schema public, auth to anon, authenticated;
-alter default privileges in schema public grant all on tables to authenticated;
+grant usage on schema auth to anon, authenticated;
+-- Como un proyecto de Supabase creado desde el 30 de mayo de 2026: sin permisos automáticos sobre tablas nuevas.
+-- Los permisos que la app necesita los tiene que dar servidor/esquema.sql.
 
 \i servidor/esquema.sql
-
-grant all on public.perfiles, public.simulaciones, public.reportes to authenticated;
 
 -- ── dos personas ───────────────────────────────────────────────────────────────
 insert into auth.users (email) values ('ana@ejemplo.cl'), ('beto@ejemplo.cl');
@@ -165,6 +164,27 @@ select pg_temp.control('borrar una cuenta no toca las demás',
   (select count(*) = 2 from auth.users));
 select pg_temp.control('quien entra sin sesión no puede llamar a borrar la cuenta',
   (select not has_function_privilege('anon', 'public.borrar_mi_cuenta()', 'execute')));
+
+-- ── permisos de la API (proyectos creados desde el 30 de mayo de 2026) ─────────
+select pg_temp.control('el esquema da a la sesión los permisos que la app usa',
+  has_table_privilege('authenticated', 'public.perfiles', 'select')
+  and has_column_privilege('authenticated', 'public.perfiles', 'comparte', 'update')
+  and has_table_privilege('authenticated', 'public.simulaciones', 'select, insert, delete')
+  and has_table_privilege('authenticated', 'public.reportes', 'select, insert, delete'));
+select pg_temp.control('sin sesión no hay permiso sobre ninguna tabla',
+  not has_table_privilege('anon', 'public.perfiles', 'select, insert, update, delete')
+  and not has_table_privilege('anon', 'public.simulaciones', 'select, insert, update, delete')
+  and not has_table_privilege('anon', 'public.reportes', 'select, insert, update, delete'));
+set role authenticated;
+select pg_temp.entrar('ana@ejemplo.cl');
+do $$
+begin
+  update public.perfiles set codigo = gen_random_uuid() where usuario = auth.uid();
+  raise exception 'FALLA cambiar el propio código debería fallar';
+exception
+  when insufficient_privilege then raise notice 'OK    nadie puede cambiar su propio código';
+end $$;
+reset role;
 
 -- ── sin sesión no se ve nada ───────────────────────────────────────────────────
 set role authenticated;

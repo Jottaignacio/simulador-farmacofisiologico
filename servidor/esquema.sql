@@ -94,6 +94,19 @@ create policy reportes_propios on public.reportes
   using (codigo = public.mi_codigo())
   with check (codigo = public.mi_codigo());
 
+-- ───────────────────────────── permisos de la API ─────────────────────────────
+-- Desde el 30 de mayo de 2026 los proyectos nuevos de Supabase ya no dan permisos automáticos sobre las tablas
+-- nuevas de «public» (y desde el 30 de octubre de 2026 tampoco los existentes). Sin estas líneas la app no puede
+-- guardar, ni encender el consentimiento, ni exportar o borrar: la seguridad por fila de arriba decide QUÉ filas,
+-- pero antes hace falta el permiso sobre la tabla. Solo la sesión iniciada («authenticated») recibe permisos, y solo
+-- los que la app usa: en «perfiles» puede leer y cambiar el consentimiento, nunca su código ni su cuenta.
+grant usage on schema public to authenticated;
+revoke all on public.perfiles, public.simulaciones, public.reportes from anon;
+grant select on public.perfiles to authenticated;
+grant update (comparte) on public.perfiles to authenticated;
+grant select, insert, delete on public.simulaciones to authenticated;
+grant select, insert, delete on public.reportes to authenticated;
+
 -- La app no necesita conocer su propio código para guardar: lo pone el servidor. Y el consentimiento de cada fila se
 -- copia del perfil al momento de guardar, de modo que la app no puede marcar como compartido lo que la persona no
 -- aceptó compartir. Las inserciones sin sesión (el editor SQL del administrador) quedan tal cual.
