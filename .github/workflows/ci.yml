@@ -70,6 +70,7 @@ jobs:
               case "$f" in
                 datos/*|docs/*|servidor/*|calibracion/*) ;;                       # tablas, guías y calibración
                 movil/*|.github/workflows/movil.yml) ;;                         # apps de celular y tablet (flujo propio)
+                .github/workflows/latido.yml) ;;                                # latido del servidor de cuentas (flujo propio)
                 README.md|CHANGELOG.md|CITATION.cff|LICENSE|NOTICE|NOTICE.md) ;;  # textos del repositorio
                 val/build.py) necesita=true ;;                                    # arma la web que va dentro de la app
                 val/*) ;;                                                         # baterías y utilidades de validación

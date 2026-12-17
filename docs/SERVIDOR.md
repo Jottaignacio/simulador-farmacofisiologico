@@ -20,7 +20,7 @@ El esquema está en `servidor/esquema.sql` y su prueba en `servidor/prueba_rls.s
 
 Lo que hay que saber del plan gratuito: **el proyecto se pausa tras una semana sin actividad**, y el correo que
 trae Supabase de serie solo llega a los miembros del equipo del proyecto y a razón de unos pocos por hora. Lo
-primero se resuelve reanudándolo a mano desde el panel; lo segundo, con un servicio de correo propio (paso 4 de la
+primero lo evita el flujo «Latido del servidor de cuentas» (sección 2b); lo segundo, con un servicio de correo propio (paso 4 de la
 lista de abajo).
 
 ## 1. Crear el proyecto (lo hace Ignacio)
@@ -101,11 +101,40 @@ Deja creado:
 - `exportar_mis_datos()`, `borrar_mis_datos()` y `borrar_mi_cuenta()`, detrás de los botones de la pantalla
   «Privacidad y datos». Solo las puede llamar una sesión iniciada.
 
+## 2b. Que el plan gratuito no pause el proyecto
+
+El flujo `.github/workflows/latido.yml` llama cada tres días a `latido()`, una función del esquema que solo devuelve
+la hora del servidor y no abre ninguna tabla. Usa las variables `SFH_CUENTA_URL` y `SFH_CUENTA_CLAVE` que ya tiene la
+publicación, así que no hay nada más que configurar en GitHub.
+
+Si el esquema se cargó antes de que existiera la función, basta con pegar esto en el editor SQL de Supabase y pulsar
+«Run» (o volver a ejecutar `servidor/esquema.sql` completo):
+
+```sql
+create or replace function public.latido()
+returns timestamptz
+language sql
+stable
+security invoker
+set search_path = pg_catalog, pg_temp
+as $$ select now() $$;
+
+revoke all on function public.latido() from public;
+grant execute on function public.latido() to anon, authenticated;
+```
+
+Para comprobarlo: Actions → «Latido del servidor de cuentas» → «Run workflow». Debe terminar en verde y mostrar la
+hora del servidor. Si sale en rojo con «no tiene la función latido()», falta el bloque de arriba.
+
+GitHub apaga los flujos programados de un repositorio público que pasa 60 días sin cambios y avisa por correo; se
+vuelve a encender en esa misma página con «Enable workflow». Si aun así el proyecto se pausa, Supabase avisa por
+correo y se reanuda desde el panel con «Resume project», con los datos intactos.
+
 ## 3. Comprobar que la seguridad por fila funciona
 
-La prueba levanta un remedo del esquema `auth` de Supabase, carga el esquema y comprueba 25 controles: que cada
+La prueba levanta un remedo del esquema `auth` de Supabase, carga el esquema y comprueba 27 controles: que cada
 cuenta nace con su código y sin consentimiento, que nadie ve ni escribe lo de otra persona, que quien entra sin
-cuenta queda igual de protegido, que la app tiene los permisos que usa y nadie puede cambiar su código, que el servidor pone el código y el consentimiento, que exportar, borrar los datos
+cuenta queda igual de protegido, que la app tiene los permisos que usa y nadie puede cambiar su código, que el latido responde sin sesión y no abre nada más, que el servidor pone el código y el consentimiento, que exportar, borrar los datos
 y borrar la cuenta hacen lo que dicen y solo con lo propio, que la vista de análisis solo trae lo compartido y no
 expone el correo, y que sin sesión no se ve ninguna fila.
 

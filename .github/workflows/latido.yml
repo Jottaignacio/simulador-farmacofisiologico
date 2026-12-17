@@ -1,0 +1,55 @@
+name: Latido del servidor de cuentas
+
+# El plan gratuito de Supabase pausa el proyecto tras una semana sin actividad en la base de datos, y mientras
+# está pausado nadie puede entrar ni guardar. Este flujo llama cada tres días a la función `public.latido()` de
+# `servidor/esquema.sql`, que solo devuelve la hora del servidor, para que el proyecto nunca quede una semana quieto.
+#
+# Usa las mismas variables que la publicación de la web (SFH_CUENTA_URL y SFH_CUENTA_CLAVE, la dirección y la clave
+# PÚBLICA del proyecto). No necesita secretos. Si faltan las variables, no hace nada.
+#
+# Ojo: GitHub apaga los flujos programados de un repositorio público que pasa 60 días sin cambios y avisa por
+# correo; se vuelve a encender en Actions → «Latido del servidor de cuentas» → «Enable workflow».
+# También se puede lanzar a mano desde Actions → «Run workflow», por ejemplo para comprobar que responde.
+
+on:
+  schedule:
+    - cron: '17 12 */3 * *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: latido
+  cancel-in-progress: false
+
+jobs:
+  latido:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      SFH_CUENTA_URL: ${{ vars.SFH_CUENTA_URL }}
+      SFH_CUENTA_CLAVE: ${{ vars.SFH_CUENTA_CLAVE }}
+    steps:
+      - name: Llamar a latido()
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -z "${SFH_CUENTA_URL}" ] || [ -z "${SFH_CUENTA_CLAVE}" ]; then
+            echo "::notice::Sin SFH_CUENTA_URL o SFH_CUENTA_CLAVE: no hay servidor de cuentas que mantener despierto."
+            exit 0
+          fi
+          case "${SFH_CUENTA_CLAVE}" in
+            sb_secret_*) echo "::error::SFH_CUENTA_CLAVE es una clave secreta; tiene que ser la pública."; exit 1 ;;
+          esac
+          url="${SFH_CUENTA_URL%/}/rest/v1/rpc/latido"
+          codigo=$(curl -sS -o respuesta.json -w '%{http_code}' --retry 3 --retry-delay 20 --max-time 30 \
+            -X POST "$url" -H "apikey: ${SFH_CUENTA_CLAVE}" -H 'content-type: application/json' -d '{}')
+          echo "Respuesta HTTP ${codigo}: $(head -c 200 respuesta.json)"
+          if [ "$codigo" = "404" ]; then
+            echo "::error::El proyecto no tiene la función latido(). Hay que volver a ejecutar servidor/esquema.sql (o el bloque «latido» de docs/SERVIDOR.md) en el editor SQL de Supabase."
+            exit 1
+          fi
+          if [ "$codigo" -lt 200 ] || [ "$codigo" -ge 300 ]; then
+            echo "::error::El servidor no respondió bien (HTTP ${codigo}). Si el proyecto está pausado, se reanuda desde el panel de Supabase con «Resume project»."
+            exit 1
+          fi

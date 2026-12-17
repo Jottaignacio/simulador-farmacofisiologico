@@ -50,6 +50,9 @@ La batería 25 comprueba además que ninguna fila marcada «original» nombre un
 - La ventana «Mi cuenta» toma los colores del tema (antes tomaba los del sistema y algunos botones quedaban sin
   texto visible), la casilla de consentimiento es más grande y «Privacidad y datos», con «Descargar mis datos»,
   viene abierta. La ventana de reportes también toma los colores del tema.
+- Latido del servidor: el flujo `latido.yml` llama cada tres días a la nueva función `latido()`, que solo devuelve
+  la hora, para que el plan gratuito de Supabase no pause el proyecto por una semana sin uso. La prueba de
+  seguridad por fila pasa a 27 controles.
 
 ### Apps de celular y tablet
 
