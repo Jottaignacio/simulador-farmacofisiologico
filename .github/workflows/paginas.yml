@@ -3,9 +3,12 @@ name: Publicar la web en GitHub Pages
 # Publica en GitHub Pages la misma distribución web autocontenida que empaqueta la app de escritorio
 # (`python3 -I val/build.py` → `dist/web`), para que CHARLIE se pueda abrir desde un enlace sin instalar nada.
 #
-# Esta versión no tiene cuentas ni guarda nada en ningún servidor: todo ocurre en el navegador de quien la usa.
-# Por eso no le aplica la lista «Pendientes antes de subir la app a un servidor», que trata de los datos de usuarios.
-# Antes de publicar una versión con cuentas hay que cerrar esa lista y cargar `servidor/esquema.sql`.
+# Cuentas: si el repositorio tiene las variables SFH_CUENTA_URL y SFH_CUENTA_CLAVE (Settings → Secrets and variables →
+# Actions → pestaña «Variables»), la página publicada muestra «Mi cuenta» y guarda las simulaciones en ese proyecto de
+# Supabase. Son la dirección y la clave PÚBLICA del proyecto: van a la vista de cualquiera dentro de la página, por eso
+# son variables y no secretos, y el build se niega a seguir si la clave fuera secreta. Sin esas variables la página
+# no tiene cuentas ni envía nada a ningún servidor. Antes de definirlas: cargar `servidor/esquema.sql` y cerrar la
+# lista «Antes de abrir el registro» de docs/SERVIDOR.md.
 #
 # Se publica al empujar una etiqueta v*, para que la página sea siempre una versión sellada y archivada en Zenodo,
 # y a mano desde Actions → «Publicar la web en GitHub Pages» → «Run workflow» cuando haga falta.
@@ -39,6 +42,9 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       - name: Construir la web
+        env:
+          SFH_CUENTA_URL: ${{ vars.SFH_CUENTA_URL }}
+          SFH_CUENTA_CLAVE: ${{ vars.SFH_CUENTA_CLAVE }}
         run: python3 -I val/build.py
       - name: Verificar el sello
         # La página publicada tiene que ser la compilación sellada, no una recompilación distinta.

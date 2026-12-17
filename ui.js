@@ -1346,6 +1346,12 @@ function repIniciar() {
     if (!r.texto) return repMsg('Escribe primero qué observaste.');
     const rs = repLeer(); rs.push(r); repEscribir(rs); USO.marcar('accion', 'reporte'); repRender();
     repMsg('Guardado en este navegador. Descárgalo o ábrelo como incidencia para que llegue al proyecto.');
+    // Con sesión abierta, el reporte también queda en la cuenta (con su contexto), y entra en las estadísticas solo
+    // si la persona aceptó compartir. Sin red queda pendiente y sube después.
+    if (typeof CUENTA !== 'undefined' && CUENTA.activa && CUENTA.sesion())
+      CUENTA.reporte({ tipo: r.tipo, texto: repTexto(r), evidencia: r.ref ? `${r.ref} (${r.fuente})` : '' })
+        .then(x => repMsg(x.pendientes ? 'Guardado en este navegador; se sube a tu cuenta cuando haya conexión.' : 'Guardado en este navegador y en tu cuenta.'))
+        .catch(() => repMsg('Guardado en este navegador; se sube a tu cuenta cuando haya conexión.'));
   });
   $('#rep-dl').addEventListener('click', () => {
     const r = repActual();
@@ -2051,6 +2057,141 @@ function usoAccion(a) {
     const d = $('#uso-aviso'); if (d) d.hidden = true;
     usoPintar();
   }
+}
+/* ===== Interfaz de la cuenta =====
+   CUENTA (cuenta.js) habla con el servidor del proyecto; esta parte arma lo que se guarda y lo que la persona ve. El
+   motor no participa: se guarda el escenario (paciente simulado, régimen y tiempo) más un resumen de resultados, y al
+   abrir una simulación guardada el motor la vuelve a calcular con la versión que esté en uso. Sin servidor configurado
+   en el build, el botón «Mi cuenta» no aparece y nada de esto corre. docs/SERVIDOR.md. */
+let ctaCorreo = '';
+function ctaEscenario() {
+  const copia = o => JSON.parse(JSON.stringify(o));
+  const tdmObs = S.tdm && S.tdm.id && S.tdm.by[S.tdm.id] ? S.tdm.by[S.tdm.id].obs : null;
+  return {
+    v: 1, preset: ($('#preset') && $('#preset').selectedOptions[0] ? $('#preset').selectedOptions[0].textContent : ''),
+    reg: S.reg.map(x => { const r = copia(x); delete r.uid; delete r.color; return r; }),
+    pt: copia(S.pt), H: S.H, t: S.t, popOn: !!S.popOn, otros: (S.otros || []).slice(),
+    pkpd: S.pkpd ? { id: S.pkpd.id, mic: S.pkpd.mic } : null,
+    tdm: tdmObs ? { id: S.tdm.id, obs: tdmObs.map(o => ({ t: o.t, c: o.c })) } : null,
+  };
+}
+function ctaResultados() {
+  const farmacos = S.reg.map((x, di) => {
+    const D = DB[x.id], p = S.sim ? S.sim.comps.find(c => c.di === di && c.kind === 'p') : null;
+    let cmax = 0; if (p) for (let i = 0; i < p.C.length; i++) cmax = Math.max(cmax, p.C[i]);
+    return { id: x.id, nombre: D.n, cmax: p ? +(cmax * D.cf).toPrecision(4) : null, unidad: D.cu };
+  });
+  const viv = [...(S.tbA || []), ...(S.pkA || []), ...((S.cur && S.cur.alerts) || [])];
+  return { farmacos, alertas: viv.slice(0, 20).map(a => a.title), horas: S.H, observado_en: S.t };
+}
+function ctaAbrir(e) {
+  if (!e || !Array.isArray(e.reg) || !e.pt) return ctaMsg('Esa simulación no se puede abrir en esta versión del simulador.');
+  const faltan = e.reg.filter(r => !DB[r.id]).map(r => r.id);
+  S.reg = []; S.uid = 1;
+  e.reg.filter(r => DB[r.id]).forEach((r, k) => S.reg.push(Object.assign(JSON.parse(JSON.stringify(r)), { uid: S.uid++, color: COLORS[k % COLORS.length] })));
+  S.pt = Object.assign(DEFPT(), JSON.parse(JSON.stringify(e.pt)));
+  S.pt.conds = S.pt.conds || {}; S.pt.ecc = Object.assign(DEFECC(), S.pt.ecc || {});
+  S.tdm = { id: null, by: {} }; S.pop = null; S.pkpd = null;
+  if (S.ev) { S.ev = null; if (S.evalOn) { S.evalOn = false; $('#evalbtn').setAttribute('aria-pressed', false); $('#evalp').hidden = true; } }
+  if (e.pkpd && DB[e.pkpd.id] && DB[e.pkpd.id].pkpd) S.pkpd = { id: e.pkpd.id, mic: e.pkpd.mic, tgt: DB[e.pkpd.id].pkpd.tgt, pta: null };
+  if (e.tdm && DB[e.tdm.id] && Array.isArray(e.tdm.obs)) { S.tdm.id = e.tdm.id; S.tdm.by[e.tdm.id] = { obs: e.tdm.obs.map(o => ({ t: o.t, c: o.c })), fit: null, hid: null, rec: null }; }
+  S.popOn = !!e.popOn; $('#popbtn').setAttribute('aria-pressed', S.popOn);
+  S.otros = Array.isArray(e.otros) ? e.otros.slice() : [];
+  S.H = +e.H > 0 ? +e.H : 24; S.t = Math.min(Math.max(+e.t || 0, 0), S.H); S.sel = null; S.dist = 'all';
+  $('#preset').value = '-1';
+  obesSync('cond'); syncPatient(); renderLib(); renderOtros(); recompute();
+  USO.marcar('accion', 'cuenta-abrir');
+  return faltan.length ? ctaMsg('Se abrió sin ' + faltan.join(', ') + ': esta versión ya no tiene ese fármaco.') : ctaMsg('Simulación abierta.');
+}
+function ctaMsg(t) { const el = $('#cta-msg'); if (el) el.textContent = t || ''; }
+const ctaFecha = iso => { try { return new Date(iso).toLocaleString('es-CL', { dateStyle: 'medium', timeStyle: 'short' }); } catch (e) { return iso; } };
+let ctaVista = [];
+async function ctaPintar() {
+  const ses = CUENTA.sesion();
+  $('#cta-fuera').hidden = !!ses; $('#cta-dentro').hidden = !ses;
+  $('#cuentabtn').textContent = ses ? 'Mi cuenta ✓' : 'Mi cuenta';
+  if (!ses) { $('#cta-paso2').hidden = !ctaCorreo; return; }
+  $('#cta-quien').textContent = ses.usuario.anonimo
+    ? 'Entraste sin cuenta. Lo guardado queda atado a este navegador: si sales o borras sus datos, ya no podrás abrirlo.'
+    : 'Entraste como ' + ses.usuario.correo + '.';
+  const lista = $('#cta-lista');
+  if (!ctaVista.length) lista.innerHTML = '<p class="sello">Cargando…</p>';
+  const { lista: sims, error } = await CUENTA.listar();
+  ctaVista = sims;
+  lista.innerHTML = sims.length ? sims.map(x => `<div class="ctai"><b>${esc(x.titulo)}</b><span>${esc(ctaFecha(x.creado_en))}</span>`
+    + `<button type="button" data-ctaabrir="${esc(x.id)}">Abrir</button><button type="button" data-ctaborrar="${esc(x.id)}" aria-label="Borrar ${esc(x.titulo)}">Borrar</button>`
+    + (x.sincronizada ? '' : '<p class="sellochk">Solo en este equipo por ahora: se sube cuando haya conexión.</p>') + '</div>').join('')
+    : '<p class="sello">Todavía no guardas simulaciones.</p>';
+  if (error) ctaMsg(error);
+  CUENTA.perfil().then(p => { if (p) $('#cta-comparte').checked = !!p.comparte; }).catch(() => null);
+}
+function ctaEntregar(data, filename, ok) {
+  return dlReady().then(cap => {
+    if (cap) return cap.save({ filename, data }).then(() => ctaMsg(ok));
+    return navigator.clipboard.writeText(data).then(() => ctaMsg('No se pudo descargar aquí: tus datos quedaron copiados al portapapeles.'));
+  }).catch(() => ctaMsg('No se pudo entregar el archivo.'));
+}
+async function ctaAccion(a, b) {
+  ctaMsg('');
+  try {
+    if (a === 'codigo') {
+      const c = $('#cta-correo').value.trim();
+      await CUENTA.pedirCodigo(c); ctaCorreo = c; $('#cta-paso2').hidden = false; $('#cta-cod').focus();
+      return ctaMsg('Te enviamos un código a ' + c + '. Puede tardar un minuto; revisa también la carpeta de spam.');
+    }
+    if (a === 'verificar') { await CUENTA.verificarCodigo(ctaCorreo || $('#cta-correo').value, $('#cta-cod').value); ctaCorreo = ''; $('#cta-cod').value = ''; USO.marcar('accion', 'cuenta-entrar'); ctaMsg(''); return ctaPintar(); }
+    if (a === 'anonimo') { await CUENTA.entrarSinCuenta(); USO.marcar('accion', 'cuenta-sin-correo'); return ctaPintar(); }
+    if (a === 'salir') {
+      const s = CUENTA.sesion();
+      if (s && s.usuario.anonimo && !confirm('Entraste sin cuenta: si sales, ya no podrás volver a abrir lo que guardaste. ¿Salir de todos modos?')) return;
+      await CUENTA.salir(); ctaVista = []; return ctaPintar();
+    }
+    if (a === 'guardar') {
+      const tit = $('#cta-titulo').value.trim() || (S.reg.length ? S.reg.map(x => DB[x.id].n).join(' + ') : 'Paciente sin fármacos');
+      const r = await CUENTA.guardarSimulacion({ titulo: tit, escenario: ctaEscenario(), resultados: ctaResultados(), version_motor: APP_VER + ' · huella ' + ((SFH_SELLO && SFH_SELLO.huella) || '—') });
+      $('#cta-titulo').value = ''; USO.marcar('accion', 'cuenta-guardar');
+      await ctaPintar();
+      return ctaMsg(r.sim.sincronizada ? 'Guardada en tu cuenta.' : 'Guardada en este equipo. ' + (r.error || 'Se sube cuando haya conexión.'));
+    }
+    if (a === 'abrir') { const x = ctaVista.find(s => s.id === b); return ctaAbrir(x && x.escenario); }
+    if (a === 'borrar1') {
+      const x = ctaVista.find(s => s.id === b);
+      if (!x || !confirm('¿Borrar «' + x.titulo + '»? Se borra también del servidor y de tus otros equipos.')) return;
+      await CUENTA.borrarSimulacion(b); await ctaPintar(); return ctaMsg('Simulación borrada.');
+    }
+    if (a === 'comparte') {
+      const quiere = $('#cta-comparte').checked;
+      try { await CUENTA.fijarComparte(quiere); } catch (e) { $('#cta-comparte').checked = !quiere; throw e; }
+      return ctaMsg(quiere ? 'Desde ahora, lo que guardes entra en las estadísticas del proyecto, con un código al azar.' : 'Desde ahora, lo que guardes ya no entra en las estadísticas.');
+    }
+    if (a === 'exportar') { const d = await CUENTA.exportar(); return ctaEntregar(JSON.stringify(d, null, 1), 'charlie-mis-datos-' + new Date().toISOString().slice(0, 10) + '.json', 'Tus datos se descargaron.'); }
+    if (a === 'borrar') {
+      if (!confirm('¿Borrar todas tus simulaciones y reportes del servidor y de este equipo? La cuenta sigue abierta. No se puede deshacer.')) return;
+      await CUENTA.borrarDatos(); ctaVista = []; await ctaPintar(); return ctaMsg('Se borraron tus simulaciones y reportes.');
+    }
+    if (a === 'borrar-cuenta') {
+      if (!confirm('¿Borrar tu cuenta? Se borran tu correo, tus simulaciones y tus reportes del servidor. No se puede deshacer.')) return;
+      await CUENTA.borrarCuenta(); ctaVista = []; await ctaPintar(); return ctaMsg('Tu cuenta se borró.');
+    }
+  } catch (e) { ctaMsg(e && e.message ? e.message : 'No se pudo completar.'); }
+}
+function ctaIniciar() {
+  const d = $('#cuenta'), btn = $('#cuentabtn');
+  if (!d || !btn || typeof CUENTA === 'undefined' || !CUENTA.activa) return;
+  btn.hidden = false;
+  btn.addEventListener('click', () => { ctaMsg(''); if (d.showModal) d.showModal(); ctaPintar(); });
+  d.addEventListener('click', ev => {
+    const b = ev.target.closest('[data-cta],[data-ctaabrir],[data-ctaborrar]'); if (!b) return;
+    ev.preventDefault();
+    if (b.dataset.ctaabrir) { ctaAccion('abrir', b.dataset.ctaabrir); d.close(); return; }
+    if (b.dataset.ctaborrar) return ctaAccion('borrar1', b.dataset.ctaborrar);
+    ctaAccion(b.dataset.cta);
+  });
+  $('#cta-comparte').addEventListener('change', () => ctaAccion('comparte'));
+  $('#cta-correo').addEventListener('keydown', ev => { if (ev.key === 'Enter') { ev.preventDefault(); ctaAccion('codigo'); } });
+  $('#cta-cod').addEventListener('keydown', ev => { if (ev.key === 'Enter') { ev.preventDefault(); ctaAccion('verificar'); } });
+  if (CUENTA.sesion()) { btn.textContent = 'Mi cuenta ✓'; CUENTA.sincronizar().catch(() => null); }
+  window.addEventListener('online', () => { if (CUENTA.sesion()) CUENTA.sincronizar().catch(() => null); });
 }
 /* Verificación de la huella en el propio navegador: la página vuelve a calcular el SHA-256 del motor (el texto entre
    las marcas que puso el build) y lo compara con el del sello. Si no coincide, el archivo se modificó después de
@@ -2793,6 +2934,7 @@ function init() {
   repIniciar();
   selloPintar();
   usoIniciar();
+  ctaIniciar();
   document.addEventListener('click', ev => { const b = ev.target.closest('[data-uso]'); if (b) { ev.preventDefault(); usoAccion(b.dataset.uso); } });
   if (dlg && dlg.showModal) {
     $('#usobtn').addEventListener('click', () => dlg.showModal());

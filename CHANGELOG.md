@@ -1,5 +1,25 @@
 # Cambios
 
+## Sin publicar
+
+**El motor de simulación no cambia** (sigue en `4c6e5482f98b`).
+
+### Cuentas y guardado en un servidor
+
+- Botón **Mi cuenta**: se entra con un código de un solo uso que llega al correo, o sin cuenta. Desde ahí se guarda
+  la simulación actual (escenario, régimen y resumen de resultados), se abren las guardadas en cualquier equipo y se
+  administra la privacidad: compartir para estadísticas (apagado por defecto), descargar los datos, borrarlos y
+  borrar la cuenta. Los reportes del simulador también se guardan en la cuenta.
+- El guardado es local primero: sin conexión, lo guardado espera en el equipo y se sube después.
+- El servidor es un proyecto Supabase aparte del motor (`cuenta.js` y `servidor/`). La web solo lleva la URL del
+  proyecto y su clave pública; la compilación rechaza una clave secreta. Sin esas dos variables la web se compila
+  como antes y no muestra el botón.
+- El esquema pone en el servidor el código del usuario y el consentimiento al guardar, y suma `borrar_mi_cuenta()`.
+  La prueba de seguridad por fila pasa de 16 a 22 controles. Nuevas baterías 28 (cliente, 29 controles) y 28b
+  (pantalla, en el navegador).
+- `docs/SERVIDOR.md`: por qué Supabase, el paso a paso para crear el proyecto y el contrato para las apps de
+  celular y tableta.
+
 ## 1.0.0-rc.6 (candidata, 2026-12-16)
 
 **Huella del sello: `6ddd52ea751c`**. **El motor de simulación no cambia** (sigue en `4c6e5482f98b`): ningún resultado

@@ -35,6 +35,8 @@ if [ -z "$SIN_ESCRITORIO" ]; then run "27. Tablas en la app: consulta, alertas c
 run "20. Sello de la obra: huellas y procedencia" python3 -I val/sello.py
 if [ -z "$SIN_ESCRITORIO" ]; then run "21. Sello de la obra en la página publicada" node val/test_sello.js; fi
 if [ -z "$SIN_ESCRITORIO" ]; then run "22. Estadística de uso: consentimiento, contenido y borrado" node val/test_uso.js; fi
+run "28. Cuenta: guardado local primero, sesión, sincronización y derechos (servidor simulado)" node val/test_cuenta.js
+if [ -z "$SIN_ESCRITORIO" ]; then run "28b. Cuenta en la página: sin servidor no aparece; con servidor entra, guarda y abre" node val/test_cuenta_pagina.js; fi
 for f in val/test_lit_*.js; do [ -e "$f" ] || continue; run "Literatura · $(head -1 "$f" | sed 's#^// ##; s#^/\* ##')" node "$f"; done
 if [ -z "$SIN_ESCRITORIO" ] && [ -d desktop/node_modules ]; then
   (cd desktop && npm run web > /dev/null 2>&1)

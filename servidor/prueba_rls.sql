@@ -112,7 +112,9 @@ select pg_temp.entrar('beto@ejemplo.cl');
 select pg_temp.control('borrar no tocó lo de Beto', (select count(*) = 1 from public.simulaciones));
 
 -- ── la vista de análisis ───────────────────────────────────────────────────────
+-- Lo que sigue lo hace el administrador desde el editor SQL, que no trae sesión de usuario.
 reset role;
+select set_config('request.jwt.claim.sub', '', false);
 insert into public.simulaciones (codigo, version_motor, titulo, comparte)
   select codigo, '1.0.0-rc.1', 'Compartida', true from public.perfiles limit 1;
 insert into public.simulaciones (codigo, version_motor, titulo, comparte)
@@ -124,6 +126,45 @@ select pg_temp.control('la vista no expone el id de la cuenta ni el correo',
      where table_schema = 'analisis' and column_name in ('usuario', 'email', 'id'))));
 select pg_temp.control('la app no puede leer el esquema de análisis',
   (select not has_schema_privilege('authenticated', 'analisis', 'usage')));
+
+-- ── lo que agregó la integración con la web (2026-12-16) ───────────────────────
+set role authenticated;
+select pg_temp.entrar('beto@ejemplo.cl');
+insert into public.simulaciones (version_motor, titulo, comparte)
+  values ('1.0.0-rc.6', 'Sin código y diciendo que comparte', true);
+select pg_temp.control('el servidor pone el código de quien guarda',
+  (select count(*) = 1 from public.simulaciones where titulo = 'Sin código y diciendo que comparte' and codigo = public.mi_codigo()));
+select pg_temp.control('la app no puede marcar como compartido lo que la persona no aceptó compartir',
+  (select bool_and(not comparte) from public.simulaciones where titulo = 'Sin código y diciendo que comparte'));
+update public.perfiles set comparte = true where usuario = auth.uid();
+insert into public.reportes (tipo, texto) values ('dato_tabla', 'La fila de ceftriaxona con calcio no cita la fuente.');
+select pg_temp.control('con el consentimiento encendido, lo nuevo entra compartido y acepta el tipo «dato_tabla»',
+  (select count(*) = 1 and bool_and(comparte) from public.reportes where tipo = 'dato_tabla'));
+
+reset role;
+create temp table beto_id as select id from auth.users where email = 'beto@ejemplo.cl';
+grant select on beto_id to authenticated;
+select set_config('request.jwt.claim.sub', '', false);
+set role authenticated;
+do $$
+begin
+  perform public.borrar_mi_cuenta();
+  raise exception 'FALLA borrar la cuenta sin sesión debería fallar';
+exception
+  when insufficient_privilege then raise notice 'OK    sin sesión no se puede borrar ninguna cuenta';
+end $$;
+select pg_temp.entrar('beto@ejemplo.cl');
+select public.borrar_mi_cuenta();
+reset role;
+select set_config('request.jwt.claim.sub', '', false);
+select pg_temp.control('borrar la cuenta elimina el correo, el perfil, las simulaciones y los reportes',
+  (select count(*) = 0 from auth.users where id in (select id from beto_id))
+  and (select count(*) = 0 from public.perfiles where usuario in (select id from beto_id))
+  and (select count(*) = 0 from public.reportes where tipo = 'dato_tabla'));
+select pg_temp.control('borrar una cuenta no toca las demás',
+  (select count(*) = 2 from auth.users));
+select pg_temp.control('quien entra sin sesión no puede llamar a borrar la cuenta',
+  (select not has_function_privilege('anon', 'public.borrar_mi_cuenta()', 'execute')));
 
 -- ── sin sesión no se ve nada ───────────────────────────────────────────────────
 set role authenticated;
