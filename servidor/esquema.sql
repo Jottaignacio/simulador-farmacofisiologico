@@ -228,3 +228,18 @@ $$;
 
 revoke all on function public.exportar_mis_datos(), public.borrar_mis_datos(), public.borrar_mi_cuenta() from public, anon;
 grant execute on function public.exportar_mis_datos(), public.borrar_mis_datos(), public.borrar_mi_cuenta() to authenticated;
+
+-- ───────────────────────────── latido del plan gratuito ─────────────────────────────
+-- Supabase pausa un proyecto gratuito tras una semana sin actividad en la base de datos. El flujo
+-- .github/workflows/latido.yml llama a esta función cada tres días con la clave pública. Solo devuelve la hora
+-- del servidor: no lee ni escribe ninguna tabla, así que poder llamarla sin sesión no expone nada.
+create or replace function public.latido()
+returns timestamptz
+language sql
+stable
+security invoker
+set search_path = pg_catalog, pg_temp
+as $$ select now() $$;
+
+revoke all on function public.latido() from public;
+grant execute on function public.latido() to anon, authenticated;

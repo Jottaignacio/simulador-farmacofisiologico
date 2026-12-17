@@ -186,6 +186,16 @@ exception
 end $$;
 reset role;
 
+-- ── latido ────────────────────────────────────────────────────────────────────
+set role anon;
+select pg_temp.control('sin sesión se puede llamar al latido y responde la hora', public.latido() is not null);
+reset role;
+select pg_temp.control('el latido es la única función que se abre sin sesión',
+  has_function_privilege('anon', 'public.latido()', 'execute')
+  and not has_function_privilege('anon', 'public.exportar_mis_datos()', 'execute')
+  and not has_function_privilege('anon', 'public.borrar_mis_datos()', 'execute')
+  and not has_function_privilege('anon', 'public.mi_codigo()', 'execute'));
+
 -- ── sin sesión no se ve nada ───────────────────────────────────────────────────
 set role authenticated;
 select set_config('request.jwt.claim.sub', '', false);
