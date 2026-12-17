@@ -9,7 +9,7 @@
 .usoaviso{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:8px 0;background:var(--surf2);font-size:12px;max-width:72ch}
 .usoaviso p{margin:4px 0}
 .usobtns{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.usobtns button{font:inherit;font-size:11px;padding:3px 8px;border:1px solid var(--line);border-radius:6px;background:var(--surf);cursor:pointer}
+.usobtns button{font:inherit;font-size:11px;padding:3px 8px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);cursor:pointer}
 .usobtns button:hover{background:var(--surf2)}
 .usopre{font-size:10px;max-height:220px;overflow:auto;background:var(--surf2);border:1px solid var(--line);border-radius:6px;padding:8px;white-space:pre-wrap}
 /* Sello de la obra: línea de autoría con huella, su estado de verificación y la marca de agua al imprimir */
@@ -429,8 +429,9 @@ body.scrubbing { user-select: none; }
 .ctai { border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; margin: 6px 0; font-size: 12.5px; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
 .ctai b { color: var(--ink); flex: 1 1 14ch; }
 .ctai .sellochk { flex-basis: 100%; margin: 0; }
-.ctai button { font: inherit; font-size: 11px; padding: 2px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--surf); color: var(--ink); cursor: pointer; }
-.ctachk { display: flex; gap: 8px; align-items: flex-start; font-size: 12.5px; margin: 8px 0; }
+.ctai button { font: inherit; font-size: 11px; padding: 2px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--ink); cursor: pointer; }
+.ctachk { display: flex; gap: 8px; align-items: flex-start; font-size: 12.5px; margin: 8px 0; cursor: pointer; }
+.ctachk input { flex: none; width: 18px; height: 18px; margin: 1px 0 0; accent-color: var(--accent); cursor: pointer; }
 .repi button { float: right; border: 0; background: none; color: var(--muted); cursor: pointer; font: inherit; }
 .tbq { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 4px 0 10px; }
 .tbq select, .tbq input { max-width: 220px; }
@@ -563,7 +564,8 @@ footer p { margin: 6px 0 0; max-width: 70ch; }
 .usoline{margin:.35rem 0 0;font-size:12.5px;color:var(--muted)}.usoline b{color:var(--ink);font-weight:600}
 .linkbtn{background:none;border:0;padding:0;color:var(--accent);text-decoration:underline;cursor:pointer;font:inherit}
 .usoline .ver{font-family:'IBM Plex Mono',monospace;font-size:11.5px;margin-left:.4rem}
-dialog#uso{max-width:640px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);padding:1.2rem 1.4rem;line-height:1.5}
+dialog#uso,dialog#cuenta,dialog#rep{max-width:640px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);padding:1.2rem 1.4rem;line-height:1.5}
+dialog#cuenta::backdrop,dialog#rep::backdrop{background:rgba(10,20,20,.45)}dialog#cuenta h2,dialog#rep h2{margin:0 0 .5rem;font-size:1.25rem}dialog#cuenta h3{margin:1rem 0 .3rem;font-size:1rem}dialog#cuenta form,dialog#rep form{margin-top:1rem;text-align:right}
 dialog#uso::backdrop{background:rgba(10,20,20,.45)}dialog#uso h2{margin:0 0 .5rem;font-size:1.25rem}dialog#uso h3{margin:1rem 0 .3rem;font-size:1rem}
 dialog#uso ul{padding-left:1.1rem;margin:.2rem 0}dialog#uso form{margin-top:1rem;text-align:right}
 </style>
@@ -652,7 +654,7 @@ dialog#uso ul{padding-left:1.1rem;margin:.2rem 0}dialog#uso form{margin-top:1rem
     <p class="usobtns"><button type="button" data-cta="guardar">Guardar la simulación actual</button> <button type="button" data-cta="salir">Salir</button></p>
     <h3>Mis simulaciones</h3>
     <div id="cta-lista"></div>
-    <details class="fsec"><summary>Privacidad y datos</summary>
+    <details class="fsec" open><summary>Privacidad y datos</summary>
       <label class="ctachk"><input type="checkbox" id="cta-comparte"> Acepto que las simulaciones y los reportes que guarde desde ahora entren en las estadísticas del proyecto CHARLIE.</label>
       <p class="sello">Qué se comparte: el escenario, el régimen, el resumen de resultados y los reportes, identificados con un código al azar y nunca con tu correo. Con quién: solo con el autor del simulador, que los analiza para mejorar el motor y las tablas; lo que se publique irá agregado, nunca fila por fila. Quien administra el servidor podría unir ese código con tu correo, así que son datos seudonimizados, no anónimos. Nace apagado y puedes apagarlo cuando quieras: lo que guardes después ya no entra.</p>
       <p class="usobtns"><button type="button" data-cta="exportar">Descargar mis datos</button> <button type="button" data-cta="borrar">Borrar mis simulaciones y reportes</button> <button type="button" data-cta="borrar-cuenta">Borrar mi cuenta</button></p>

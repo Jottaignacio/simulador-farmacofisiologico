@@ -86,6 +86,7 @@ const CUENTA = (() => {
       if (c === 'anonymous_provider_disabled' || /anonymous sign-ins are disabled/i.test(m)) return 'Este servidor no tiene activada la entrada sin cuenta.';
       if (/sending|smtp|email/i.test(m) && estado >= 500) return 'El servidor no pudo enviar el correo. Quien administra el proyecto tiene que configurar el envío de correos.';
       if (c === 'email_address_invalid' || /invalid.*email|email.*invalid/i.test(m)) return 'Ese correo no parece válido.';
+      if (c === '42501' && /permission denied for/i.test(m)) return 'El servidor no tiene los permisos de la base de datos para esto. Quien administra el proyecto tiene que volver a ejecutar servidor/esquema.sql.';
       if (estado === 401 || estado === 403) return 'La sesión no es válida. Vuelve a entrar.';
       return 'El servidor respondió con un error (' + estado + (m ? ': ' + m.slice(0, 120) : '') + ').';
     }
