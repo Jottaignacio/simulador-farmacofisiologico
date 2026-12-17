@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Política de privacidad · CHARLIE</title>
+<!-- Página pública de la política de privacidad de CHARLIE (web, escritorio y apps de celular y tableta).
+     val/build.py la copia a dist/web, así que se publica junto a la web en GitHub Pages. Es la dirección que piden
+     App Store Connect y Google Play Console. Si cambia lo que la app recoge, hay que actualizar también
+     movil/ios/App/App/PrivacyInfo.xcprivacy y las respuestas de las tiendas en docs/MOVIL.md. -->
+<style>
+:root{color-scheme:light dark;--bg:#EDF1F0;--surface:#FAFCFB;--ink:#13201E;--muted:#586765;--line:#CBD6D3;--accent:#0D6266}
+@media (prefers-color-scheme:dark){:root{--bg:#0D1315;--surface:#141C1F;--ink:#E2EBE9;--muted:#96A6A3;--line:#27353A;--accent:#4CB2AE}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0)}
+main{max-width:720px;margin:0 auto;padding:28px 20px 56px}
+h1{font-size:28px;line-height:1.2;margin:0 0 4px}
+h2{font-size:19px;margin:32px 0 8px;padding-top:12px;border-top:1px solid var(--line)}
+p,li{margin:0 0 10px}
+ul{padding-left:22px}
+a{color:var(--accent)}
+.meta{color:var(--muted);font-size:14px;margin-bottom:20px}
+.caja{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:18px 0}
+</style>
+</head>
+<body>
+<main>
+<h1>Política de privacidad de CHARLIE</h1>
+<p class="meta">Simulador farmacofisiológico docente · web, app de escritorio y apps de celular y tableta · vigente desde el 17 de diciembre de 2026</p>
+
+<div class="caja">
+<p><b>En corto:</b> el simulador funciona sin pedirte ningún dato. Solo si entras en «Mi cuenta» se guarda tu correo
+(si entras con código) y lo que tú decidas guardar. Nada se vende, no hay publicidad ni rastreo, y desde la misma app
+puedes descargar tus datos, borrarlos o borrar tu cuenta.</p>
+</div>
+
+<h2>Quién es responsable</h2>
+<p>CHARLIE es un proyecto docente de José Ignacio Farías Meza, publicado como código abierto en
+<a href="https://github.com/Jottaignacio/simulador-farmacofisiologico">github.com/Jottaignacio/simulador-farmacofisiologico</a>.
+Él decide qué datos se recogen y para qué. Más abajo está cómo contactarlo.</p>
+
+<h2>Lo que pasa si solo usas el simulador</h2>
+<p>Los cálculos se hacen dentro de tu navegador o de la app, en tu propio equipo. No se envía a ningún servidor el paciente
+simulado, los fármacos ni los resultados.</p>
+<p>La app guarda en tu equipo tus preferencias (por ejemplo el tema claro u oscuro), los reportes que escribas y el registro
+del modo evaluación. En las apps de celular y tableta se guarda además una copia de respaldo en el almacenamiento
+privado de la app, para que no se pierda si el sistema limpia la memoria del navegador interno. Estos datos no salen de
+tu equipo salvo que tú los descargues, los compartas o los subas a tu cuenta, y se borran al desinstalar la app o al
+borrar los datos del sitio.</p>
+<p>Esta versión no envía estadísticas de uso ni informes de errores. Las fuentes tipográficas van dentro de la app, así que
+abrirla no consulta servicios de terceros.</p>
+
+<h2>Lo que se guarda si entras en «Mi cuenta»</h2>
+<p>«Mi cuenta» es opcional y sirve para guardar simulaciones y abrirlas desde otro equipo. Hay dos formas de entrar:</p>
+<ul>
+<li><b>Con tu correo:</b> recibes un código de 6 dígitos. Se guarda tu dirección de correo y un identificador de cuenta
+generado al azar. No hay contraseña.</li>
+<li><b>Sin cuenta:</b> no se pide ningún dato tuyo. Se crea solo un identificador al azar, atado a ese navegador o a esa app.</li>
+</ul>
+<p>Lo que guardes (el escenario simulado, el régimen, el resumen de resultados y los reportes) queda identificado con un
+código al azar, nunca con tu correo. Ese código y tu correo están en tablas separadas, pero quien administra el
+servidor podría unirlos: son datos seudonimizados, no anónimos.</p>
+<p><b>No ingreses datos de pacientes reales.</b> CHARLIE es una herramienta docente y no está pensada para guardar
+información clínica de personas.</p>
+
+<h2>Estadísticas del proyecto, solo si lo aceptas</h2>
+<p>En «Mi cuenta» → «Privacidad y datos» hay un interruptor que <b>nace apagado</b>. Si lo activas, las simulaciones y
+reportes que guardes desde ese momento entran en las estadísticas del proyecto: el autor los analiza para mejorar el
+motor y las tablas, identificados solo por el código al azar. Lo que se publique de ese análisis irá agregado, nunca
+fila por fila. Puedes apagarlo cuando quieras; lo que guardes después ya no entra.</p>
+
+<h2>Quién más interviene</h2>
+<ul>
+<li><b>Supabase</b> (Supabase, Inc.) aloja las cuentas y lo guardado en «Mi cuenta» y envía el correo con el código. Como
+cualquier servidor, ve la dirección IP de la conexión y lleva registros técnicos para su funcionamiento y seguridad.</li>
+<li><b>GitHub</b> (GitHub, Inc.) publica la versión web. Al abrirla, GitHub ve la dirección IP de la conexión.</li>
+<li>El <b>servicio de correo</b> configurado en Supabase entrega el mensaje con el código a tu dirección.</li>
+<li>Si abres un enlace a un artículo (DOI, PubMed u otro), se abre el sitio de ese tercero con sus propias reglas. Si eliges
+«Abrir incidencia en GitHub» en un reporte, lo que escribas queda público en GitHub con tu usuario de esa plataforma.</li>
+</ul>
+<p>Estos datos pueden guardarse en servidores fuera de Chile. No se venden ni se ceden a nadie para publicidad, y la app
+no usa identificadores de publicidad ni rastrea tu actividad en otras apps o sitios.</p>
+
+<h2>Cuánto tiempo se guardan</h2>
+<p>Lo que guardas en «Mi cuenta» se mantiene hasta que lo borres o borres tu cuenta. Al borrarlo desaparece de la base de
+datos; puede seguir un tiempo limitado en las copias de seguridad del proveedor hasta que estas se renueven. Lo que ya
+entró en un análisis agregado publicado no se puede retirar de él, porque no contiene datos de ninguna persona.</p>
+
+<h2 id="borrar">Tus derechos y cómo ejercerlos</h2>
+<p>Puedes saber qué datos tuyos hay, corregirlos, llevártelos, pedir que se borren u oponerte a su uso. La mayoría se
+resuelve en la propia app, en «Mi cuenta» → «Privacidad y datos»:</p>
+<ul>
+<li><b>Descargar mis datos:</b> un archivo con todo lo que guardaste.</li>
+<li><b>Borrar mis simulaciones y reportes:</b> borra lo guardado y apaga el interruptor de estadísticas.</li>
+<li><b>Borrar mi cuenta:</b> borra la cuenta, tu correo y todo lo asociado.</li>
+</ul>
+<p>Si ya no tienes la app o la web a mano, puedes pedir que se borre tu cuenta y todo lo asociado escribiendo desde
+el correo con que entraste al correo de contacto de abajo. Se borra en un plazo de 30 días y se te avisa por la misma vía.
+Una cuenta creada «sin cuenta» no tiene correo: solo se puede borrar desde la misma app o el mismo navegador.</p>
+<p>Para cualquier otra consulta, escribe al autor al correo de contacto que aparece en la ficha de la app en App Store o
+Google Play, o abre una consulta en el repositorio del proyecto. No pongas tu correo ni datos personales en una
+incidencia pública.</p>
+
+<h2>Menores de edad</h2>
+<p>CHARLIE está pensado para estudiantes universitarios y profesionales de la salud. No está dirigido a niños ni recoge
+a sabiendas datos de menores de 14 años.</p>
+
+<h2>Cambios a esta política</h2>
+<p>Si cambia lo que la app recoge, se actualizará esta página y su fecha antes de que el cambio llegue a la app. El
+historial completo de cambios queda en el repositorio del proyecto.</p>
+</main>
+</body>
+</html>
