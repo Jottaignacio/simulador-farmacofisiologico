@@ -34,6 +34,7 @@ Las apps de celular y tablet (Android e iOS) llevan la misma web sellada; cómo 
 | `ui.js`, `anat.js`, `atlas*.js`, `val/template.html` | Interfaz; `val/build.py` arma `simulador.html` y `dist/web/` |
 | `desktop/` | App de escritorio (Electron) |
 | `movil/` | Apps de celular y tablet, Android e iOS (Capacitor); ver [docs/MOVIL.md](docs/MOVIL.md) |
+| `cuenta.js`, `servidor/` | Cuentas opcionales y guardado en un servidor Supabase, aparte del motor; la misma base sirve a la web y a las apps (`docs/SERVIDOR.md`) |
 | `val/` | Baterías de validación; `bash val/test_todo.sh` las corre todas |
 | `calibracion/` | Conducto de calibración del índice de riesgo con MIMIC-IV |
 | `marca/` | Logos e ilustración de CHARLIE; `marca/iconos.py` genera el ícono de la app de escritorio |

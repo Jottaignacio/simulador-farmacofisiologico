@@ -114,6 +114,9 @@ jobs:
           # Para firmar, definir en los secretos del repositorio CSC_LINK / CSC_KEY_PASSWORD (Windows y macOS) y
           # APPLE_ID / APPLE_APP_SPECIFIC_PASSWORD / APPLE_TEAM_ID (notarización de macOS). Ver docs/FIRMA.md.
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+          # Servidor de cuentas (dirección y clave pública, variables del repositorio; vacías = sin cuentas). docs/SERVIDOR.md
+          SFH_CUENTA_URL: ${{ vars.SFH_CUENTA_URL }}
+          SFH_CUENTA_CLAVE: ${{ vars.SFH_CUENTA_CLAVE }}
         run: |
           npm ci
           npm run dist
@@ -161,6 +164,9 @@ jobs:
           esac
           [ -n "$falta" ] && echo "Falta el instalador de $falta: se avisa en las notas y se sube después." || true
       - name: Web autocontenida
+        env:
+          SFH_CUENTA_URL: ${{ vars.SFH_CUENTA_URL }}
+          SFH_CUENTA_CLAVE: ${{ vars.SFH_CUENTA_CLAVE }}
         run: python3 -I val/build.py && (cd dist && zip -qr ../instaladores/CHARLIE-${GITHUB_REF_NAME#v}-web.zip web)
       - name: Borrador de versión
         env:

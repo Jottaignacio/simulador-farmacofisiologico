@@ -20,6 +20,7 @@ on:
       - 'engine.js'
       - 'ui.js'
       - 'uso.js'
+      - 'cuenta.js'
       - 'anat.js'
       - 'atlas.js'
       - 'atlas_corporal.js'
@@ -60,6 +61,10 @@ jobs:
       - name: Prueba del puente
         run: node movil/scripts/prueba_puente.mjs
       - name: Armar la web de la app
+        env:
+          # «Mi cuenta», igual que en la web publicada: sin estas variables la app se arma sin el botón.
+          SFH_CUENTA_URL: ${{ vars.SFH_CUENTA_URL }}
+          SFH_CUENTA_CLAVE: ${{ vars.SFH_CUENTA_CLAVE }}
         id: web
         working-directory: movil
         run: |
@@ -147,6 +152,10 @@ jobs:
       - name: Versión de Xcode
         run: xcodebuild -version
       - name: Armar la web de la app
+        env:
+          # «Mi cuenta», igual que en la web publicada: sin estas variables la app se arma sin el botón.
+          SFH_CUENTA_URL: ${{ vars.SFH_CUENTA_URL }}
+          SFH_CUENTA_CLAVE: ${{ vars.SFH_CUENTA_CLAVE }}
         id: web
         working-directory: movil
         run: |

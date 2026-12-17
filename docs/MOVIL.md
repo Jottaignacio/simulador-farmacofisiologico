@@ -86,20 +86,20 @@ mano. `movil/www/` se genera y no se versiona.
 
 ## Servidor de datos
 
-Cuando la web sume inicio de sesión y guardado en el servidor (`docs/SERVIDOR.md`), las apps lo heredan al volver a
-armarlas, porque usan la misma interfaz. Lo único propio de las apps que quedará por hacer en ese momento:
+Las apps traen el mismo botón **Mi cuenta** que la web (`cuenta.js`, `docs/SERVIDOR.md`), contra el mismo proyecto de
+Supabase. Para que aparezca, el repositorio tiene que tener las variables `SFH_CUENTA_URL` y `SFH_CUENTA_CLAVE`
+(Settings → Secrets and variables → Actions → Variables), las mismas que usa la web: el flujo de las apps las pasa a la
+compilación. Sin ellas, la app se arma como antes y no muestra el botón.
 
-1. **Los enlaces de los correos de inicio de sesión.** Si se entra con enlace por correo o se confirma la cuenta por
-   correo, ese enlace tiene que volver a la app y no al navegador. La app ya tiene reservado el esquema
-   `cl.farias.simuladorfarmacofisiologico://` (en `android/app/src/main/res/values/strings.xml`). Falta agregar
-   `cl.farias.simuladorfarmacofisiologico://auth` en Supabase → Authentication → URL Configuration → Redirect URLs,
-   declarar el esquema en Android (`intent-filter` en `AndroidManifest.xml`) e iOS (`CFBundleURLTypes` en
-   `Info.plist`), y agregar `@capacitor/app` para recibir el enlace. El inicio sin cuenta y el inicio con contraseña
-   no necesitan nada de esto.
-2. **Los datos guardados sin conexión.** `docs/SERVIDOR.md` pide guardar primero en el dispositivo y sincronizar
-   después. En las apps ese «primero en el dispositivo» ya queda respaldado por `movil.js`.
-
-La clave `anon` de Supabase puede ir en la app; la `service_role` no, igual que en la web.
+- **Sin enlaces que vuelvan a la app.** Se entra con un código de 6 dígitos que llega al correo y se escribe en la
+  app, o sin cuenta, así que no hace falta registrar un esquema de enlaces ni tocar las Redirect URLs de Supabase.
+  El esquema `cl.farias.simuladorfarmacofisiologico://` queda reservado por si algún día se usan enlaces.
+- **Guardado sin conexión.** `cuenta.js` guarda primero en el dispositivo y sube después; en las apps ese guardado
+  local queda además respaldado por `movil.js` en el almacenamiento de la app.
+- **Claves.** La clave publicable (o `anon`) puede ir en la app; la secreta no, y la compilación se niega a seguir si
+  se la pasan.
+- **Borrar la cuenta.** Google Play y la App Store exigen que se pueda borrar la cuenta desde la app; el botón de
+  privacidad de «Mi cuenta» lo hace con `borrar_mi_cuenta()`.
 
 ## Publicar (lo que le toca al autor)
 

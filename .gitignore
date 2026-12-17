@@ -13,4 +13,6 @@ __pycache__/
 *.pyc
 # Destino del resumen de uso: es específico de cada despliegue
 uso.config.json
+# Servidor de cuentas de cada despliegue (dirección y clave pública); en GitHub van como variables del repositorio
+cuenta.config.json
 prueba-instalador/
