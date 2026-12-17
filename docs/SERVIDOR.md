@@ -34,21 +34,29 @@ no se hace desde una sesión de Claude. Son unos 20 minutos:
 2. **Esquema.** En **SQL Editor → New query**, pega `servidor/esquema.sql` completo y ejecútalo (ver sección 2).
 3. **Inicio de sesión.** En **Authentication → Sign In / Providers**: deja activo *Email*, activa
    *Allow anonymous sign-ins* (para «Entrar sin cuenta») y, en *Email*, deja activado *Confirm email*.
-4. **Correo con código.** La app no usa enlaces mágicos sino un código de 6 dígitos, así que en
-   **Authentication → Emails → Templates** cambia las dos plantillas *Magic link* y *Confirm signup* para que digan
-   el código, por ejemplo:
+4. **Correo propio, y después el código en el correo.** Desde el 3 de junio de 2026, Supabase no deja editar
+   las plantillas de correo en los proyectos gratuitos nuevos mientras usan su correo de serie, y ese correo además
+   solo llega a los miembros del equipo del proyecto. Por eso el correo propio va primero:
+
+   - **Sin dominio propio: un Gmail dedicado a CHARLIE.** En la cuenta de Google, *Seguridad*: activa la
+     verificación en 2 pasos y crea una *contraseña de aplicación* llamada «Supabase» (16 letras, se muestra una
+     vez). En **Authentication → Emails → SMTP Settings**, activa *Enable custom SMTP* con remitente y usuario = ese
+     Gmail, nombre «CHARLIE», servidor `smtp.gmail.com`, puerto `587` y contraseña = la de aplicación. Gmail admite
+     unos 500 correos al día.
+   - **Con dominio propio: Brevo** (plan gratuito). Verifica el dominio en Brevo, genera una *clave SMTP* y úsala
+     con servidor `smtp-relay.brevo.com`, puerto 587 y usuario = tu correo de Brevo.
+
+   La contraseña de aplicación o la clave SMTP se pegan solo en el panel de Supabase.
+
+   Con el correo propio conectado, **Authentication → Emails → Templates** ya se puede editar. La app no usa
+   enlaces mágicos sino un código de 6 dígitos, así que cambia las dos plantillas *Magic link* y *Confirm signup*
+   para que digan el código; sin esto el correo trae solo un enlace y la app no tiene qué escribir:
 
    ```
    <h2>Tu código para CHARLIE</h2>
    <p>Escribe este código en la app: <b>{{ .Token }}</b></p>
    <p>Vence en una hora. Si no lo pediste, ignora este correo.</p>
    ```
-
-   Después, en **Authentication → Emails → SMTP Settings**, conecta un servicio de correo propio. Sin eso los
-   códigos solo llegan a tu correo y al de quienes agregues al equipo del proyecto. Brevo tiene un plan gratuito
-   que sirve (servidor `smtp-relay.brevo.com`, puerto 587, usuario = tu correo de Brevo, contraseña = una
-   *clave SMTP* que se genera en Brevo); pide verificar un dominio remitente. Esa clave SMTP se pega solo en el
-   panel de Supabase.
 5. **Límites.** En **Authentication → Rate Limits**: un curso entero suele salir a internet por una sola IP, y el
    límite de inicios sin cuenta viene en 30 por hora por IP. Súbelo antes de una clase (por ejemplo a 150).
 6. **URL del sitio.** En **Authentication → URL Configuration**, pon como *Site URL* la dirección de la web
@@ -177,7 +185,7 @@ terminó acotado al 15 de octubre, así que el calendario puede volver a moverse
 - [x] Texto de consentimiento que diga qué se comparte, con quién y para qué.
 - [ ] Botones de exportar y borrar probados de punta a punta contra el proyecto real, con la confirmación de
       borrado (están probados contra un servidor simulado).
-- [ ] Correo propio configurado (paso 4) y un código recibido en una cuenta que no sea del equipo del proyecto.
+- [ ] Correo propio y plantillas configurados (paso 4), y un código recibido en una cuenta que no sea del equipo del proyecto.
 - [ ] La app de escritorio probada contra el proyecto real.
 - [ ] Atribución de BodyParts3D (CC BY 4.0) visible en la vista anatómica.
 - [ ] Nada de Stabilis reproducido: la app usa su propia tabla de compatibilidad y solo enlaza al sitio.
