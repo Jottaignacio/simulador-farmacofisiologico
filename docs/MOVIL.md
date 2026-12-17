@@ -118,7 +118,8 @@ de iOS y la firma de Android desde secretos.
    `CHARLIE_KEYSTORE_B64` (el archivo en base64: `base64 -w0 charlie.jks`), `CHARLIE_KEYSTORE_CLAVE`, `CHARLIE_ALIAS`
    y `CHARLIE_ALIAS_CLAVE`. Con eso, cada etiqueta `v*` deja además `CHARLIE-<versión>-android.aab` en los artefactos.
 4. En la consola: ficha de la app, capturas (las del flujo sirven de base), clasificación de contenido, público
-   objetivo, la sección de seguridad de los datos y una URL con la política de privacidad. Subir el `.aab`.
+   objetivo, la sección de seguridad de los datos y la URL de la política de privacidad (ver «Privacidad» abajo).
+   Subir el `.aab`.
 5. Las cuentas personales nuevas tienen que pasar primero por una prueba cerrada con un grupo de testers durante un
    tiempo mínimo antes de poder publicar; la consola dice cuántos y cuánto tiempo.
 6. Cada subida necesita un `versionCode` mayor que el anterior: se cambia en `movil/android/app/build.gradle`, junto
@@ -129,8 +130,8 @@ de iOS y la firma de Android desde secretos.
 1. Inscribirse en el Apple Developer Program (pago anual) y aceptar sus acuerdos.
 2. En un Mac con Xcode: `npm run ios`, elegir el equipo de desarrollo, *Product → Archive* y subir a App Store Connect.
    Desde ahí se puede repartir por TestFlight antes de publicar.
-3. En App Store Connect: ficha, capturas de iPhone y de iPad, privacidad («Datos no recopilados» mientras la app no
-   tenga servidor) y una URL de soporte.
+3. En App Store Connect: ficha, capturas de iPhone y de iPad, la URL de la política de privacidad, las respuestas de
+   privacidad (ver «Privacidad» abajo) y una URL de soporte.
 4. `MARKETING_VERSION` (en Xcode, *General → Version*) tiene que ser solo números (`1.0.0`); el sufijo de candidata
    (`-rc.6`) no se acepta.
 
@@ -138,3 +139,37 @@ Dos puntos de la revisión de Apple que conviene tener a la vista: rechaza apps 
 (CHARLIE funciona sin conexión y no carga nada de internet, que es lo que se espera), y mira con cuidado las apps que
 calculan dosis. El aviso de uso docente que ya muestra la app ayuda; vale la pena repetirlo en la descripción de la
 ficha.
+
+### Privacidad: lo que piden las dos tiendas
+
+Desde que las apps traen «Mi cuenta», las dos tiendas piden una política de privacidad pública y una declaración de
+los datos que la app recoge. El repositorio deja listo lo que es código; los formularios de cada consola los llena el
+autor.
+
+- **Política de privacidad:** `privacidad.html`, en la raíz. La compilación la copia a la web, así que queda en
+  <https://jottaignacio.github.io/simulador-farmacofisiologico/privacidad.html> la próxima vez que se publique la web (Actions → «Publicar la web en GitHub Pages» → «Run workflow», o
+  una etiqueta `v*`). La ventana «Mi cuenta» enlaza a ella, que es lo que pide Google Play dentro de la app.
+- **Manifiesto de privacidad de iOS:** `movil/ios/App/App/PrivacyInfo.xcprivacy`, ya incluido en el proyecto de
+  Xcode. Declara que no hay rastreo, los datos de abajo y las dos API con motivo que usan los complementos
+  (UserDefaults, motivo CA92.1; fechas de archivos, motivo C617.1). El flujo de iOS comprueba que va dentro de la app.
+
+Las respuestas, iguales en las dos consolas y en el manifiesto:
+
+| Dato | Se recoge | Para qué | Unido a la persona | Rastreo |
+|---|---|---|---|---|
+| Correo | Solo si entra con código | Funcionamiento de la app (iniciar sesión) | Sí | No |
+| Identificador de la cuenta | Solo si entra en «Mi cuenta» | Funcionamiento de la app | Sí | No |
+| Simulaciones y reportes guardados («otro contenido del usuario») | Solo lo que la persona guarda | Funcionamiento; estadísticas solo si activa el interruptor | Sí | No |
+
+- En Google Play, «Seguridad de los datos»: los datos se cifran en tránsito (HTTPS), se pueden pedir borrar (el botón
+  «Borrar mi cuenta» y la misma URL de la política), no se comparten con terceros (Supabase actúa como proveedor del
+  servicio, que Google no cuenta como «compartir») y la recogida es opcional, porque el simulador funciona sin cuenta.
+  Google pide además una dirección web para pedir el borrado de la cuenta sin la app: es la misma política,
+  sección «Tus derechos» (`privacidad.html#borrar`). Promete responder en 30 días, así que alguien tiene que leer el
+  correo de contacto de la ficha.
+- En App Store Connect, el correo e identificador van como «Información de contacto → Correo» e «Identificadores →
+  ID de usuario»; las simulaciones como «Contenido del usuario → Otro contenido del usuario», con «Analítica» además
+  de «Funcionalidad de la app».
+- La política dice que el contacto es el correo de la ficha en la tienda: ponlo al llenar la ficha.
+- Si algún día se activa el resumen de uso (`SFH_USO_ENDPOINT`), hay que sumarlo a la política, al manifiesto y a
+  las dos consolas antes de publicar esa versión.
