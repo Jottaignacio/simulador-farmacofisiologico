@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">CHARLIE</string>
+    <string name="title_activity_main">CHARLIE</string>
+    <string name="package_name">cl.farias.simuladorfarmacofisiologico</string>
+    <string name="custom_url_scheme">cl.farias.simuladorfarmacofisiologico</string>
+</resources>

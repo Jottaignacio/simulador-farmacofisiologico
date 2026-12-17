@@ -20,6 +20,19 @@
 - `docs/SERVIDOR.md`: por qué Supabase, el paso a paso para crear el proyecto y el contrato para las apps de
   celular y tableta.
 
+### Apps de celular y tablet
+
+CHARLIE llega a Android e iOS (`movil/`, con Capacitor), para teléfono y tablet. Las apps llevan dentro la misma web
+sellada que se publica en GitHub Pages, con el mismo motor y la misma huella de la obra que la web; las apps no tocan
+el motor, la interfaz, la plantilla ni las tablas. Lo único propio de las apps es `movil/movil.js`, que guarda
+planillas y reportes con la hoja de compartir del sistema y respalda los datos locales en el almacenamiento de la app.
+«Mi cuenta» funciona igual que en la web (código de 6 dígitos por correo) cuando el repositorio tiene las variables
+`SFH_CUENTA_URL` y `SFH_CUENTA_CLAVE`.
+
+El flujo «Apps de celular y tablet» arma un APK de prueba y la app para el simulador de iOS, las abre en emuladores de
+teléfono y de tablet, comprueba que la página verifica la huella del motor y deja capturas. Cómo probarlas y qué falta
+para publicarlas en Google Play y la App Store: `docs/MOVIL.md`.
+
 ## 1.0.0-rc.6 (candidata, 2026-12-16)
 
 **Huella del sello: `6ddd52ea751c`**. **El motor de simulación no cambia** (sigue en `4c6e5482f98b`): ningún resultado

@@ -1,0 +1,192 @@
+name: Apps de celular y tablet
+
+# Arma las apps de Android e iOS (movil/, Capacitor) con la misma web sellada que se publica en GitHub Pages, las
+# instala en emuladores de teléfono y tablet, comprueba que abren con el motor sellado y deja capturas de pantalla.
+#
+# - Android: un APK de prueba (debug) que se instala directo en un teléfono o tablet. Con una etiqueta v* y los
+#   secretos de firma cargados (docs/MOVIL.md), arma además el paquete firmado (.aab) que pide Google Play.
+# - iOS: una compilación para el simulador. Para un iPhone o iPad de verdad, y para la App Store, hace falta firmar con
+#   una cuenta de Apple Developer; ver docs/MOVIL.md.
+#
+# Está aparte de «Validación e instaladores» para no sumar trabajos a la cola de runners de macOS de cada cambio:
+# solo corre cuando se toca algo que va dentro de las apps.
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+    paths: &rutas
+      - 'movil/**'
+      - 'engine.js'
+      - 'ui.js'
+      - 'uso.js'
+      - 'cuenta.js'
+      - 'anat.js'
+      - 'atlas.js'
+      - 'atlas_corporal.js'
+      - 'atlas_corporal.css'
+      - 'val/template.html'
+      - 'val/build.py'
+      - 'datos/**'
+      - 'fonts/**'
+      - 'laminas/**'
+      - 'desktop/build/icon.png'
+      - '.github/workflows/movil.yml'
+  pull_request:
+    paths: *rutas
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    outputs:
+      huella: ${{ steps.web.outputs.huella }}
+      version: ${{ steps.web.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - name: Dependencias
+        working-directory: movil
+        run: npm ci
+      - name: Prueba del puente
+        run: node movil/scripts/prueba_puente.mjs
+      - name: Armar la web de la app
+        env:
+          # «Mi cuenta», igual que en la web publicada: sin estas variables la app se arma sin el botón.
+          SFH_CUENTA_URL: ${{ vars.SFH_CUENTA_URL }}
+          SFH_CUENTA_CLAVE: ${{ vars.SFH_CUENTA_CLAVE }}
+        id: web
+        working-directory: movil
+        run: |
+          npm run web
+          npx cap sync android
+          echo "huella=$(python3 -c "import json;print(json.load(open('www/SELLO.json'))['huella'])")" >> "$GITHUB_OUTPUT"
+          echo "version=$(python3 -c "import json;print(json.load(open('www/SELLO.json'))['version'])")" >> "$GITHUB_OUTPUT"
+      - name: Compilar el APK de prueba
+        working-directory: movil/android
+        run: ./gradlew assembleDebug --no-daemon --stacktrace
+      - name: Paquete firmado para Google Play
+        # Solo con una etiqueta y con los secretos de firma cargados; sin ellos se salta sin fallar.
+        if: startsWith(github.ref, 'refs/tags/v')
+        working-directory: movil/android
+        env:
+          KEYSTORE_B64: ${{ secrets.CHARLIE_KEYSTORE_B64 }}
+          CHARLIE_KEYSTORE_CLAVE: ${{ secrets.CHARLIE_KEYSTORE_CLAVE }}
+          CHARLIE_ALIAS: ${{ secrets.CHARLIE_ALIAS }}
+          CHARLIE_ALIAS_CLAVE: ${{ secrets.CHARLIE_ALIAS_CLAVE }}
+        run: |
+          if [ -z "$KEYSTORE_B64" ]; then echo 'Sin secretos de firma: no se arma el paquete para Google Play.'; exit 0; fi
+          echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/charlie.jks"
+          CHARLIE_KEYSTORE="$RUNNER_TEMP/charlie.jks" ./gradlew bundleRelease --no-daemon
+          rm -f "$RUNNER_TEMP/charlie.jks"
+      - name: Nombrar los archivos
+        env: { VER: '${{ steps.web.outputs.version }}' }
+        run: |
+          mkdir -p salida
+          cp movil/android/app/build/outputs/apk/debug/app-debug.apk "salida/CHARLIE-$VER-android-prueba.apk"
+          if [ -f movil/android/app/build/outputs/bundle/release/app-release.aab ]; then
+            cp movil/android/app/build/outputs/bundle/release/app-release.aab "salida/CHARLIE-$VER-android.aab"
+          fi
+          ls -l salida
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android
+          path: salida/*
+          if-no-files-found: error
+
+  android-prueba:
+    # Instala el APK en un emulador de teléfono y en uno de tablet, lo abre y guarda una captura de cada uno.
+    needs: android
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        dispositivo:
+          - { nombre: telefono, perfil: pixel_7 }
+          - { nombre: tablet, perfil: pixel_tablet }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: android, path: apk }
+      - name: Acelerar el emulador
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Abrir la app en el emulador (${{ matrix.dispositivo.nombre }})
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: ${{ matrix.dispositivo.perfil }}
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          script: bash movil/scripts/probar_android.sh "$(ls apk/*-prueba.apk)" captura-android-${{ matrix.dispositivo.nombre }} ${{ needs.android.outputs.huella }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: captura-android-${{ matrix.dispositivo.nombre }}
+          path: captura-android-*.png
+          if-no-files-found: ignore
+
+  ios:
+    runs-on: macos-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Versión de Xcode
+        run: xcodebuild -version
+      - name: Armar la web de la app
+        env:
+          # «Mi cuenta», igual que en la web publicada: sin estas variables la app se arma sin el botón.
+          SFH_CUENTA_URL: ${{ vars.SFH_CUENTA_URL }}
+          SFH_CUENTA_CLAVE: ${{ vars.SFH_CUENTA_CLAVE }}
+        id: web
+        working-directory: movil
+        run: |
+          npm ci
+          npm run web
+          npx cap sync ios
+          echo "huella=$(python3 -c "import json;print(json.load(open('www/SELLO.json'))['huella'])")" >> "$GITHUB_OUTPUT"
+          echo "version=$(python3 -c "import json;print(json.load(open('www/SELLO.json'))['version'])")" >> "$GITHUB_OUTPUT"
+      - name: Compilar para el simulador
+        working-directory: movil/ios/App
+        run: |
+          xcodebuild -project App.xcodeproj -scheme App -configuration Debug \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath "$RUNNER_TEMP/dd" build
+          cp -R "$RUNNER_TEMP/dd/Build/Products/Debug-iphonesimulator/App.app" "$GITHUB_WORKSPACE/App.app"
+      - name: Abrir la app en el simulador de iPhone
+        run: bash movil/scripts/probar_ios.sh App.app iphone captura-ios-telefono ${{ steps.web.outputs.huella }}
+      - name: Abrir la app en el simulador de iPad
+        if: always()
+        run: bash movil/scripts/probar_ios.sh App.app ipad captura-ios-tablet ${{ steps.web.outputs.huella }}
+      - name: Empaquetar
+        if: always()
+        env: { VER: '${{ steps.web.outputs.version }}' }
+        run: |
+          mkdir -p salida
+          [ -d App.app ] && ditto -c -k --keepParent App.app "salida/CHARLIE-$VER-ios-simulador.zip"
+          cp captura-ios-*.png salida/ 2>/dev/null || true
+          ls -l salida
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ios
+          path: salida/*
+          if-no-files-found: ignore
