@@ -1,8 +1,31 @@
 # Cambios
 
-## Sin publicar
+## 1.0.0-rc.7 (candidata, 2026-12-17)
 
-**El motor de simulación no cambia** (sigue en `4c6e5482f98b`).
+**Huella del sello: `701aee6fdff3`**. **El motor de simulación no cambia** (sigue en `4c6e5482f98b`): ningún resultado
+numérico es distinto. Es la primera versión que sale con cuentas, con apps de celular y tablet y con el motor
+contrastado contra farmacocinética publicada.
+
+### Validación externa: el motor contra lo publicado
+
+La tabla de farmacocinética observada ya decía de qué fármaco venía cada métrica, pero no si la habían medido sobre
+el fármaco o sobre otra cosa. Ahora cada fila lleva `analito_tipo`: **original** (226 filas), **metabolito** (12),
+**componente** de una asociación (21), **enantiómero** (2) y **actividad** medida en vez de concentración (8). La
+distinción no es formal: la Cmax de 11 ng/mL de «psilocibina» es de psilocina, el metabolito activo, según el propio
+estudio ([Holze 2023](https://doi.org/10.1002/cpt.2821)); la t½ de 100 h de «diazepam» es de su metabolito
+N-desmetildiazepam, y la de enalapril es de enalaprilat. Contrastarlas contra el original habría dado por errado al
+motor donde el error era de lectura.
+
+La **batería 29** contrasta lo que predice el motor con lo publicado, solo donde la comparación es limpia: analito
+original, adultos sanos, dosis única y vías que el motor administra. Hoy **62 de 67 comparaciones caen dentro de un
+factor de dos** (Cmax 23/24, Tmax 17/20, t½ 22/23) en 20 fármacos. Las cinco que quedan fuera están nombradas: el
+Tmax de metformina, que el motor adelanta a 0,9 h frente a las 2,6–2,8 h de la ficha, y la t½ de morfina endovenosa,
+3,8 h frente a 15,1 h del estudio de Hasselström. La batería guarda esa cuenta en `val/pk_externa_base.json` y falla
+si una predicción que caía dentro del factor sale de él: no declara validado el motor, impide que empeore sin que
+nadie lo note. Las 22 filas que no se comparan dicen por qué (vía intramuscular, forma de liberación modificada,
+dosis en unidades que el motor no administra).
+
+La batería 25 comprueba además que ninguna fila marcada «original» nombre un metabolito.
 
 ### Cuentas y guardado en un servidor
 
