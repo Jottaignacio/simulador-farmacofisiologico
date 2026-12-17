@@ -6,12 +6,12 @@
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
 /* Módulo de uso: aviso de consentimiento y panel con lo que se cuenta */
-.usoaviso{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:8px 0;background:var(--surf2);font-size:12px;max-width:72ch}
+.usoaviso{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:8px 0;background:var(--sunk);font-size:12px;max-width:72ch}
 .usoaviso p{margin:4px 0}
 .usobtns{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .usobtns button{font:inherit;font-size:11px;padding:3px 8px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);cursor:pointer}
-.usobtns button:hover{background:var(--surf2)}
-.usopre{font-size:10px;max-height:220px;overflow:auto;background:var(--surf2);border:1px solid var(--line);border-radius:6px;padding:8px;white-space:pre-wrap}
+.usobtns button:hover{background:var(--sunk)}
+.usopre{font-size:10px;max-height:220px;overflow:auto;background:var(--sunk);border:1px solid var(--line);border-radius:6px;padding:8px;white-space:pre-wrap}
 /* Sello de la obra: línea de autoría con huella, su estado de verificación y la marca de agua al imprimir */
 .sello{font-size:11px;color:var(--faint);word-break:break-word}
 .sellochk{font-size:11px;margin-top:2px}
@@ -390,9 +390,9 @@ body.midiendo .panel { content-visibility: visible; }
 .evlog th { font: 600 10px/1.5 var(--f-cond); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); text-align: left; padding: 3px 5px; border-bottom: 1px solid var(--line); }
 .evlog td { padding: 3px 5px; border-bottom: 1px solid var(--line); }
 .evlog td.p { text-align: right; font-family: var(--f-mono); font-weight: 600; font-variant-numeric: tabular-nums; }
-.evcurso { margin-top: 10px; border-top: 1px solid var(--bd); padding-top: 8px; }
+.evcurso { margin-top: 10px; border-top: 1px solid var(--line); padding-top: 8px; }
 .evcurso summary { cursor: pointer; font-weight: 600; font-size: .92rem; }
-.evcurso summary::marker { color: var(--mut); }
+.evcurso summary::marker { color: var(--muted); }
 .evcurso .csvta { min-height: 64px; }
 .csvta { width: 100%; min-height: 110px; font-family: var(--f-mono); font-size: 11px; background: var(--sunk); border: 1px solid var(--line); border-radius: 6px; padding: 6px; color: inherit; }
 #ev-who { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; min-height: 30px; color: inherit; }
@@ -550,8 +550,8 @@ footer p { margin: 6px 0 0; max-width: 70ch; }
 .csrc{margin:.25rem 0 0 .1rem;font-size:.72rem}
 .csrc summary{cursor:pointer;list-style:none;opacity:.75}
 .csrc summary::-webkit-details-marker{display:none}
-.csrc p{margin:.3rem 0 .45rem;padding:.35rem .5rem;border-left:2px solid var(--bd);opacity:.85;line-height:1.45}
-.sp{display:inline-block;padding:0 .3rem;border-radius:.25rem;border:1px solid var(--bd);font-size:.68rem;letter-spacing:.01em}
+.csrc p{margin:.3rem 0 .45rem;padding:.35rem .5rem;border-left:2px solid var(--line);opacity:.85;line-height:1.45}
+.sp{display:inline-block;padding:0 .3rem;border-radius:.25rem;border:1px solid var(--line);font-size:.68rem;letter-spacing:.01em}
 .sp-pub{color:#1b6b3a;border-color:#1b6b3a}
 .sp-clas{color:#1b4f7a;border-color:#1b4f7a}
 .sp-cal{color:#7a5a1b;border-color:#7a5a1b}
