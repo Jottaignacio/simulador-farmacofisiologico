@@ -13,6 +13,7 @@
   guardado; motivos de UserDefaults y de fechas de archivos. El flujo de iOS comprueba que va dentro de la app.
 - `docs/MOVIL.md`: las respuestas de privacidad para Google Play y App Store, y la corrección de «Datos no
   recopilados», que dejó de ser cierto con «Mi cuenta».
+- La versión de la app de Android sale ahora de `SELLO.json` (decía `1.0.0-rc.6` aunque la web ya era `rc.7`).
 
 ## 1.0.0-rc.7 (candidata, 2026-12-17)
 
