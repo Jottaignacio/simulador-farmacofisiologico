@@ -64,3 +64,21 @@ analogía: si la fuente no lo da, la métrica falta. Cuando la fuente leída no 
 en `farmacos_sin_datos`, con su fuente y la nota de qué falta, para que `filas` solo tenga valores contrastables y
 para no repetir la búsqueda. La tabla se entrega por lotes; `node val/test_pk_observada.js` (batería 25) revisa solo
 su formato. La comparación con el simulador es una batería aparte.
+
+Una fila puede declarar en `no_comparable` las métricas que, aun bien medidas, no se pueden contrastar con lo que el
+motor produce, cada una con su motivo. Es para la métrica que mide otra cosa, no para la que el motor predice mal: la
+t½ de 15,1 h de la morfina endovenosa es la fase terminal lenta que
+[Hasselström 1993](https://doi.org/10.2165/00003088-199324040-00007) midió con muestreo de 72 h y atribuyó al ciclo
+enterohepático, mientras el motor simula la fase β, que la fila de
+[Stanski 1978](https://doi.org/10.1002/cpt197824152) contrasta con t½β de 2,9 h. La batería 29 deja esas métricas
+fuera del contraste con su motivo a la vista y las cuenta aparte, de modo que el piso de la línea de base no baja al
+quitarlas: solo se puede dejar de comparar algo declarándolo y diciendo por qué.
+
+## Farmacocinética del motor contra lo publicado (batería 29)
+
+`node val/test_pk_externa.js [--informe]` contrasta Cmax, Tmax y t½ del motor con las filas de adultos sanos y dosis
+única de esa tabla, con el criterio habitual del factor de dos. Hoy caen dentro **65 de 66 comparaciones** en 19
+fármacos (Cmax 23/24, Tmax 20/20, t½ 22/22). Queda fuera la Cmax de meropenem 1 g en bolo de 5 minutos (45,8 frente a
+112 mg/L de la ficha FDA), que es el siguiente pendiente de calibración: con el mismo gramo en infusión de 30 minutos
+la predicción sí cae dentro (40,2 frente a 49 mg/L), así que lo que falla es el compartimento central frente a un
+bolo, no el aclaramiento.

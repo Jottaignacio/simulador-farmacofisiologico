@@ -1,5 +1,40 @@
 # Cambios
 
+## Sin publicar
+
+**El motor de simulación cambia**: la absorción oral de la metformina. La huella del sello pasa a `f7dd0ad71432` y
+la del motor a `e3d7e380f998`, de modo que `SELLO.json` ya no es la de rc.7, aunque todavía lleve ese número: subir la
+versión es decisión aparte.
+
+### Metformina: el peak oral llegaba demasiado pronto
+
+La batería 29 dejaba tres filas de Tmax de metformina fuera del factor de dos: el motor predecía **0,9 h** y la ficha
+FDA da **2,64–2,75 h** en ayunas (DailyMed, sección 12.3, tabla 4), en sanos jóvenes, en adultos mayores y con 500 mg.
+La causa estaba en cómo entraba la dosis: la ficha del motor usaba `ka` 0,6 sin retardo ni cadena de tránsito, así que
+la absorción empieza en su máximo en el minuto cero y el peak plasmático cae antes de la hora.
+[Tucker 1981](https://doi.org/10.1111/j.1365-2125.1981.tb01206.x) describe lo contrario por deconvolución: tras un
+retardo corto, la dosis disponible se absorbe a ritmo exponencial a lo largo de unas 6 h, con el peak cerca de las 2 h;
+y [Graham 2011](https://doi.org/10.2165/11534750-000000000-00000) recuerda que la absorción es intestinal y mediada
+por transportadores de cationes, no difusión pasiva. La ficha pasa a `ntr` 2, `tlag` 0,5 h y `ka` 1,0, con F, Vd y t½
+sin tocar. Tmax queda en **2,48 h**; la Cmax de 850 mg se mueve de 1,534 a 1,531 mg/L (observada 1,6) y el AUC no
+cambia, así que ningún cociente de interacción se mueve.
+
+### Morfina endovenosa: la t½ que se comparaba no era la del motor
+
+La otra predicción que quedaba fuera no era un error del motor. Las **15,1 h** de
+[Hasselström 1993](https://doi.org/10.2165/00003088-199324040-00007) son, según su propio resumen, «a slowly declining
+terminal phase» medida con muestreo de 72 h y atribuida al ciclo enterohepático, mientras el motor simula la fase β:
+la otra fila endovenosa, [Stanski 1978](https://doi.org/10.1002/cpt197824152) con t½β de 2,9 h, ya caía dentro. Las
+filas de `datos/pk_observada.json` pueden ahora declarar en `no_comparable` las métricas que miden algo distinto de lo
+que el motor produce, **cada una con su motivo**, y la batería 29 las deja fuera del contraste con ese motivo a la
+vista. Para que el campo no sirva para tapar una predicción mala, la batería 25 exige que nombre una métrica que la
+fila realmente trae y que traiga su explicación, y el control de la línea de base de la batería 29 cuenta las
+declaradas junto con las comparaciones: una comparación solo puede salir de la cuenta declarándola y diciendo por qué.
+
+Con las dos cosas, el contraste pasa de **62/67** a **65/66** dentro del factor de dos (Cmax 23/24, Tmax 20/20,
+t½ 22/22). Queda fuera la Cmax de meropenem 1 g en bolo de 5 minutos, 45,8 frente a 112 mg/L de la ficha FDA; el mismo
+gramo en infusión de 30 minutos sí cae dentro, así que es el compartimento central frente al bolo y no el aclaramiento.
+
 ## 1.0.0-rc.7 (candidata, 2026-12-18)
 
 **Huella del sello: `489ea5271a09`**. **El motor de simulación no cambia** (sigue en `4c6e5482f98b`): ningún resultado
