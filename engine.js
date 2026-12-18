@@ -679,7 +679,7 @@ const DRUGS = [
     ind: { CYP3A4: 16, CYP2B6: 4, CYP2C9: 2.2, CYP2C19: 2.5, CYP2D6: 1, hep: 2, UGT1A1: 2, UGT2B7: 1.8, UGT1A9: 3.0 }, indK: 0.12,
     tg: [['COLEST', 1, 6, 2]],
     note: 'Inductor potente y de amplio espectro (CYP3A4, 2C9, 2C19, UGT y glicoproteína P) a través del receptor PXR. El efecto se instala y revierte con el recambio de la enzima: alrededor de una a dos semanas en cada sentido, de modo que al suspenderla la inducción persiste. Interacciones mayores con anticonceptivos, anticoagulantes, antirretrovirales, corticoides y trasplante. Tiñe de naranja secreciones y lentes de contacto; puede producir colestasis.' },
-  { id: 'meropenem', mw: 383.5, n: 'Meropenem', g: 'ai', route: 'ivc', dur: 0.5, alt: { inf: { ru: 'mgh', u: 'mg/h', d: 250, r: [60, 800] } }, u: 'mg', d: 1000, r: [250, 6000], tau: 8, mode: 'repetida', F: 1, vd: 0.3, th: 1, path: { renal: 0.75, plasma: 0.25 }, cu: 'mg/L', cf: 1, tox: 25, toxL: 'neurotoxicidad desde 25 (Schulz 2020)', ref: [2, 40], refL: 'libre sobre la CIM el 40–100 % del intervalo', pb: 2,
+  { id: 'meropenem', mw: 383.5, n: 'Meropenem', g: 'ai', route: 'ivc', dur: 0.5, alt: { inf: { ru: 'mgh', u: 'mg/h', d: 250, r: [60, 800] } }, u: 'mg', d: 1000, r: [250, 6000], tau: 8, mode: 'repetida', F: 1, vd: 0.3, th: 1, path: { renal: 0.75, plasma: 0.25 }, lento: ['musculo'] /* v1.0.0-rc.7: el musculo equilibra con t1/2 de unos 8 min, mas lento que un bolo de 5 min, asi que fundirlo en el volumen central repartia el peak en los 21 L del Vss y daba 45,8 mg/L frente a los 112 de la ficha FDA tras 1 g en bolo. Como camara real el volumen central queda en 14,3 L en el sano y 17,5 L en sepsis, del orden de los 13,5-14,9 L que mide Parizkova 2021 (PMID 34274013) en criticos con y sin sobrecarga de fluidos; De Sutter 2023 (PMID 36639242) trata el musculo como camara propia en los betalactamicos. El Vd, la t1/2 y el AUC de la ficha no cambian */, cu: 'mg/L', cf: 1, tox: 25, toxL: 'neurotoxicidad desde 25 (Schulz 2020)', ref: [2, 40], refL: 'libre sobre la CIM el 40–100 % del intervalo', pb: 2,
     tg: [['PBP', -1, 0.08], ['GABAI', -1, 3.4, 3]],   // CE50 ≈ 137 mg/L: 2,1 × el valle con 50 % de riesgo de neurotoxicidad (64,2 mg/L, Imani 2017, doi 10.1093/jac/dkx209)
     pkpd: { idx: 'ft', tgt: 40, tgt2: 100, ext: 3, bp: [['P. aeruginosa', 2], ['Enterobacterales', 2], ['P. aeruginosa, límite R', 8]] },
     iiv: { cl: 0.35, v: 0.30, src: 'orden de magnitud de modelos en pacientes críticos (CL 30–40 %)' },
@@ -1193,7 +1193,11 @@ function pbpkOf(D, w, M, mode, bc, ev, ecmo) {
     const a = affinity(D); let den = 0; TIS.forEach(t => (den += t.V * w * a[t.id]));
     const sK = Math.max(0, (Vss - fixedRef) / den); TIS.forEach(t => (kp[t.id] = sK * a[t.id]));
   }
-  const tis = TIS.map(t => { const V = bc.vol[t.id], Q = bc.Q[t.id] * qcoT * qGas, Kp = Math.max(1e-4, kp[t.id]); return { id: t.id, V, Q, Kp, fast: Q / (V * Kp) > (D.kpb ? 40 : 4), A: 0 }; });
+  const tis = TIS.map(t => { const V = bc.vol[t.id], Q = bc.Q[t.id] * qcoT * qGas, Kp = Math.max(1e-4, kp[t.id]); return { id: t.id, V, Q, Kp, fast: Q / (V * Kp) > (D.kpb ? 40 : 4) && !(D.lento && D.lento.indexOf(t.id) >= 0), A: 0 }; });
+  // lento: tejidos que NO se funden en el volumen central aunque el criterio de arriba los daría por rápidos.
+  // El criterio compara la velocidad de equilibrio del tejido con un umbral fijo, no con la duración de la dosis,
+  // así que en un bolo de minutos puede fundir un tejido que tarda más que el propio bolo en equilibrarse y
+  // borrar la fase de distribución. Se declara por fármaco, con el volumen central publicado como apoyo.
   // v70. Sobre el intestino y la porta. En la red de distribución el intestino aparece con su propio flujo y, además,
   // su sangre va dentro del flujo hepático total, que ya incluye la porta. Parece un doble conteo, pero no lo es en
   // los 86 fármacos no gaseosos: para ellos el intestino y el hígado equilibran dentro de un paso de integración, el
@@ -2481,7 +2485,7 @@ function crefFingerprint() {
   let h = 2166136261;
   const campos = ['id', 'd', 'tau', 'mode', 'F', 'ka', 'tlag', 'vd', 'th', 'dur', 'pb', 'mw', 'cf'];
   const txt = DRUGS.map(D => campos.map(k => D[k]).join(',') + '|' + JSON.stringify(D.path || 0) + '|' + JSON.stringify(D.tg || 0) +
-    '|' + JSON.stringify(D.ki || 0) + '|' + JSON.stringify(D.met || 0) + '|' + JSON.stringify(D.alt || 0)).join(';');
+    '|' + JSON.stringify(D.ki || 0) + '|' + JSON.stringify(D.met || 0) + '|' + JSON.stringify(D.alt || 0) + '|' + JSON.stringify(D.lento || 0)).join(';');
   for (let i = 0; i < txt.length; i++) { h ^= txt.charCodeAt(i); h = Math.imul(h, 16777619); }
   // el paso de integración también cambia el resultado, así que entra en la huella
   return (h >>> 0).toString(36) + '.' + DRUGS.length + '.' + DT;
