@@ -1,5 +1,72 @@
 # Cambios
 
+## 1.0.0-rc.8 (candidata, sin publicar)
+
+**El motor de simulación cambia**: la absorción oral de la metformina y el volumen central de meropenem frente a un
+bolo. La huella del motor pasa a `41506c960d05` y la del sello a `19e53e7ded2a`. Por eso la versión sube a rc.8: la
+1.0.0-rc.7 está publicada y archivada en Zenodo con el motor `4c6e5482f98b`, y dos árboles con resultados numéricos
+distintos no pueden llevar el mismo número.
+
+### Metformina: el peak oral llegaba demasiado pronto
+
+La batería 29 dejaba tres filas de Tmax de metformina fuera del factor de dos: el motor predecía **0,9 h** y la ficha
+FDA da **2,64–2,75 h** en ayunas (DailyMed, sección 12.3, tabla 4), en sanos jóvenes, en adultos mayores y con 500 mg.
+La causa estaba en cómo entraba la dosis: la ficha del motor usaba `ka` 0,6 sin retardo ni cadena de tránsito, así que
+la absorción empieza en su máximo en el minuto cero y el peak plasmático cae antes de la hora.
+[Tucker 1981](https://doi.org/10.1111/j.1365-2125.1981.tb01206.x) describe lo contrario por deconvolución: tras un
+retardo corto, la dosis disponible se absorbe a ritmo exponencial a lo largo de unas 6 h, con el peak cerca de las 2 h;
+y [Graham 2011](https://doi.org/10.2165/11534750-000000000-00000) recuerda que la absorción es intestinal y mediada
+por transportadores de cationes, no difusión pasiva. La ficha pasa a `ntr` 2, `tlag` 0,5 h y `ka` 1,0, con F, Vd y t½
+sin tocar. Tmax queda en **2,48 h**; la Cmax de 850 mg se mueve de 1,534 a 1,531 mg/L (observada 1,6) y el AUC no
+cambia, así que ningún cociente de interacción se mueve.
+
+### Morfina endovenosa: la t½ que se comparaba no era la del motor
+
+La otra predicción que quedaba fuera no era un error del motor. Las **15,1 h** de
+[Hasselström 1993](https://doi.org/10.2165/00003088-199324040-00007) son, según su propio resumen, «a slowly declining
+terminal phase» medida con muestreo de 72 h y atribuida al ciclo enterohepático, mientras el motor simula la fase β:
+la otra fila endovenosa, [Stanski 1978](https://doi.org/10.1002/cpt197824152) con t½β de 2,9 h, ya caía dentro. Las
+filas de `datos/pk_observada.json` pueden ahora declarar en `no_comparable` las métricas que miden algo distinto de lo
+que el motor produce, **cada una con su motivo**, y la batería 29 las deja fuera del contraste con ese motivo a la
+vista. Para que el campo no sirva para tapar una predicción mala, la batería 25 exige que nombre una métrica que la
+fila realmente trae y que traiga su explicación, y el control de la línea de base de la batería 29 cuenta las
+declaradas junto con las comparaciones: una comparación solo puede salir de la cuenta declarándola y diciendo por qué.
+
+Con las dos cosas, el contraste pasa de **62/67** a **65/66** dentro del factor de dos.
+
+### Meropenem: el músculo se fundía en el volumen central y borraba la fase de distribución
+
+La Cmax de meropenem 1 g en bolo de 5 minutos era la última fuera del factor de dos: **45,8 frente a 112 mg/L** de la
+ficha FDA, mientras el mismo gramo en infusión de 30 minutos sí caía dentro. La causa no era el aclaramiento ni el Vd
+de la ficha, sino el criterio con que el solucionador funde tejidos en el volumen central, que compara la velocidad de
+equilibrio del tejido con un umbral fijo de 4 por hora y no con la duración de la dosis. Cuatro por hora es equilibrar
+con una semivida de unos 10 minutos, y con los Kp de meropenem el músculo queda en 5,14 por hora: 28 L que entraban en
+el volumen central y repartían de entrada el peak de un bolo de 5 minutos en los 21 L del Vss.
+
+Las fichas pueden ahora declarar en `lento` los tejidos que no se funden aunque el criterio los dé por rápidos, y
+meropenem declara `lento: ['musculo']`. El apoyo no es que la prueba pase: los 112 mg/L implican un volumen inicial de
+unos 8,9 L en el adulto sano, [Pařízková 2021](https://doi.org/10.1186/s13054-021-03680-9) (PubMed, PMID 34274013) mide
+un volumen central de 14,9 ± 3,5 L con sobrecarga de fluidos y 13,5 ± 4,1 L sin ella en críticos, y
+[De Sutter 2023](https://doi.org/10.1124/dmd.122.001129) (PubMed, PMID 36639242) trata el músculo como cámara propia en
+los betalactámicos. El volumen central del modelo pasa de 21,0 a **9,9 L** en el sano, y queda en 11,9 L en sepsis y
+14,7 L en shock séptico. La Cmax del bolo sube a **69,9 mg/L** (razón 1,60) y la de la infusión de 30 minutos a 44,8
+frente a 49 (razón 1,09). El AUC de 24 h se mueve de 205,78 a 205,66, un 0,06 %: cambia el reparto del peak, no la
+exposición.
+
+El volumen total en las condiciones del paciente ya concordaba y sigue igual: con sepsis el motor da un Vss de 26,3 L
+frente a los 23,7 L de [Jaruratanasirikul 2015](https://doi.org/10.1128/AAC.04166-14) (PubMed, PMID 25753628) en sepsis
+grave y shock séptico temprano, y con shock séptico 33,6 L frente a los 33,0 L a 73 kg de
+[Ulldemolins 2015](https://doi.org/10.1128/AAC.00712-15) (PubMed, PMID 26124172) en shock séptico con depuración
+extracorpórea continua.
+
+El criterio general sigue en 4 por hora. Subirlo para todos sería más coherente con el propio motor, que usa 40 en los
+gases porque es lo que equivale a equilibrar dentro de un paso de integración, pero mueve el perfil de 31 de los 92
+fármacos con umbral 8 y de 41 con umbral 40, así que queda como decisión de calibración aparte.
+
+Con el arreglo, el contraste llega a **66/66** dentro del factor de dos (Cmax 24/24, Tmax 20/20, t½ 22/22). La huella
+de regresión `val/huella.json` se regenera con los tres cambios previstos: la Cmax y el AUC de metformina y la Cmax de
+meropenem.
+
 ## 1.0.0-rc.7 (candidata, 2026-12-18)
 
 **Huella del sello: `489ea5271a09`**. **El motor de simulación no cambia** (sigue en `4c6e5482f98b`): ningún resultado

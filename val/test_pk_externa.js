@@ -13,6 +13,10 @@
      anotadas como no comparables, no como falla.
    · Se comparan Cmax, Tmax y semivida. El criterio es el habitual en farmacocinética predictiva: la predicción cae
      dentro de un factor de dos respecto de lo observado. Cuando la fuente da un rango, basta con caer dentro.
+   · Una métrica que la fila declara en «no_comparable» queda fuera con su motivo. Es para la que mide algo distinto
+     de lo que el motor produce (una fase terminal lenta con muestreo de 72 h frente a la fase β que simula el motor),
+     nunca para la que el motor predice mal: el motivo va en la tabla, a la vista, y se cuenta aparte para que el piso
+     de la línea de base no se pueda bajar quitando comparaciones.
 
    Esta batería NO dice que el motor esté validado: dice cuántas predicciones caen dentro del factor de dos hoy, y
    falla si ese número empeora respecto de val/pk_externa_base.json, que es la línea trazada el día que se escribió.
@@ -84,6 +88,9 @@ function dosisEn(r, unidadMotor) {
 }
 const filas = D.filas.filter(r => r.analito_tipo === 'original' && SANO.test(r.poblacion || '') && UNICA.test(r.regimen || '') && typeof r.dosis === 'number');
 const fuera = [], comp = [];
+// métricas que la fila declara no comparables: se cuentan aparte, no como comparación perdida
+const MET_Q = { cmax: 'Cmax', tmax: 'Tmax', t12: 't½' };
+let excluidas = 0;
 for (const r of filas) {
   const d = E.DB[r.id];
   if (!d) { fuera.push({ r, por: 'no está en la biblioteca' }); continue; }
@@ -99,17 +106,24 @@ for (const r of filas) {
   const p = predice(r, d, v, dosis);
   if (!p) { fuera.push({ r, por: 'la simulación no devolvió el compartimento del fármaco' }); continue; }
   const f = AmgL[((r.metricas.cmax || {}).unidad || '').toLowerCase()];
+  const nc = r.no_comparable || {};
   const items = [];
   if (r.metricas.cmax && f) items.push({ q: 'Cmax', obs: num(r.metricas.cmax.valor).map(y => y * f), pred: p.cmax, u: 'mg/L' });
   if (r.metricas.tmax && !v.sinTmax) items.push({ q: 'Tmax', obs: num(r.metricas.tmax.valor), pred: p.tmax, u: 'h' });
   if (r.metricas.t12 && p.t12) items.push({ q: 't½', obs: num(r.metricas.t12.valor), pred: p.t12, u: 'h' });
+  for (const k in nc) {
+    const i = items.findIndex(it => it.q === MET_Q[k]);
+    if (i < 0) continue;
+    items.splice(i, 1); excluidas++;
+    fuera.push({ r, q: MET_Q[k], por: `${MET_Q[k]} declarada no comparable: ${nc[k]}` });
+  }
   if (!items.length) { fuera.push({ r, por: 'sin métricas comparables (unidad desconocida o sin t½ estimable)' }); continue; }
   for (const it of items) comp.push(Object.assign({ id: r.id, dosis: r.dosis, via: r.via, fuente: (r.fuente || {}).cita || '', nivel: r.nivel }, it,
     { ok: dentro(it.pred, it.obs), razon: razon(it.pred, it.obs) }));
 }
 const porQ = q => comp.filter(c => c.q === q);
 const resumen = { comparaciones: comp.length, filas: new Set(comp.map(c => c.id + c.dosis + c.via)).size, farmacos: new Set(comp.map(c => c.id)).size,
-  dentro: comp.filter(c => c.ok).length, noComparables: fuera.length };
+  dentro: comp.filter(c => c.ok).length, noComparables: fuera.length, excluidas };
 resumen.porcentaje = comp.length ? +(100 * resumen.dentro / comp.length).toFixed(1) : 0;
 for (const q of ['Cmax', 'Tmax', 't½']) resumen[q] = { n: porQ(q).length, dentro: porQ(q).filter(c => c.ok).length };
 
@@ -121,6 +135,7 @@ if (INFORME) {
   }
   console.log('\n## No comparables');
   for (const f of fuera) console.log(`- ${f.r.id} ${f.r.dosis} ${f.r.unidad_dosis} ${f.r.via}: ${f.por}`);
+  if (excluidas) console.log(`\n(De esas líneas, ${excluidas === 1 ? 'una es una métrica declarada no comparable' : excluidas + ' son métricas declaradas no comparables'} en su fila, no una fila entera.)`);
 }
 
 let n = 0, bad = 0;
@@ -132,13 +147,15 @@ chk(comp.every(c => isFinite(c.pred) && c.pred > 0), 'ninguna predicción es cer
 if (!fs.existsSync(BASE)) {
   fs.writeFileSync(BASE, JSON.stringify({ trazada: new Date().toISOString().slice(0, 10),
     nota: 'Línea trazada el día que se escribió la batería 28. No es una meta ni una declaración de validez: es el punto desde el cual no se puede empeorar. Subirla es trabajo de calibración.',
-    comparaciones: resumen.comparaciones, dentro: resumen.dentro, porcentaje: resumen.porcentaje }, null, 1) + '\n');
+    comparaciones: resumen.comparaciones, excluidas: resumen.excluidas, dentro: resumen.dentro, porcentaje: resumen.porcentaje }, null, 1) + '\n');
   console.log(`INFO  línea de base recién trazada: ${resumen.dentro}/${resumen.comparaciones} dentro del factor de dos (${resumen.porcentaje} %)`);
 } else {
   const b = JSON.parse(fs.readFileSync(BASE, 'utf8'));
-  chk(resumen.comparaciones >= b.comparaciones, 'no se perdieron comparaciones respecto de la línea de base', `${resumen.comparaciones} frente a ${b.comparaciones}`, '>= ' + b.comparaciones);
+  // una comparación solo puede salir de la cuenta declarándola no comparable en su fila, con su motivo a la vista
+  const haber = resumen.comparaciones + resumen.excluidas, piso = b.comparaciones + (b.excluidas || 0);
+  chk(haber >= piso, 'no se perdieron comparaciones respecto de la línea de base', `${resumen.comparaciones} frente a ${b.comparaciones}` + (resumen.excluidas ? ` (y ${resumen.excluidas} ${resumen.excluidas === 1 ? 'declarada no comparable' : 'declaradas no comparables'})` : ''), '>= ' + piso + ' contando las declaradas no comparables');
   chk(resumen.dentro >= b.dentro, 'ninguna predicción que caía dentro del factor de dos salió de él', `${resumen.dentro} frente a ${b.dentro}`, '>= ' + b.dentro);
 }
-console.log(`INFO  ${resumen.dentro}/${resumen.comparaciones} dentro del factor de dos (${resumen.porcentaje} %) · Cmax ${resumen.Cmax.dentro}/${resumen.Cmax.n} · Tmax ${resumen.Tmax.dentro}/${resumen.Tmax.n} · t½ ${resumen['t½'].dentro}/${resumen['t½'].n} · ${fuera.length} filas no comparables`);
+console.log(`INFO  ${resumen.dentro}/${resumen.comparaciones} dentro del factor de dos (${resumen.porcentaje} %) · Cmax ${resumen.Cmax.dentro}/${resumen.Cmax.n} · Tmax ${resumen.Tmax.dentro}/${resumen.Tmax.n} · t½ ${resumen['t½'].dentro}/${resumen['t½'].n} · ${fuera.length} no comparables, ${resumen.excluidas} de ellas por declararlo su propia fila`);
 console.log(`\nRESULTADO: ${n - bad}/${n} controles aprobados`);
 process.exit(bad ? 1 : 0);

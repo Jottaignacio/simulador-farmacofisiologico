@@ -6,11 +6,11 @@ type: software
 authors:
   - family-names: "Farías Meza"
     given-names: "José Ignacio"
-version: "1.0.0-rc.7"
+version: "1.0.0-rc.8"
 # DOI que agrupa todas las versiones en Zenodo; apunta siempre a la más reciente. El de cada versión está en
 # «identifiers» (el de esta versión se agrega después de publicarla, porque Zenodo lo acuña al archivarla).
 doi: "10.5281/zenodo.25159444"
-date-released: "2026-12-18"
+date-released: "2026-12-19"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.25159444"
