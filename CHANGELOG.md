@@ -1,6 +1,6 @@
 # Cambios
 
-## 1.0.0-rc.7 (candidata, 2026-12-17)
+## 1.0.0-rc.7 (candidata, 2026-12-18)
 
 **Huella del sello: `489ea5271a09`**. **El motor de simulación no cambia** (sigue en `4c6e5482f98b`): ningún resultado
 numérico es distinto. Es la primera versión que sale con cuentas, con apps de celular y tablet y con el motor
