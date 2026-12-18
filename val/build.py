@@ -104,4 +104,7 @@ shutil.copy(os.path.join(root,'simulador.html'),os.path.join(d,'index.html'))
 for f in ['anat.js','atlas.js','atlas_corporal.js','atlas_corporal.css']: shutil.copy(os.path.join(root,f),d)
 for sub in ['fonts','laminas']: shutil.copytree(os.path.join(root,sub),os.path.join(d,sub))
 shutil.copy(os.path.join(root,'SELLO.json'),os.path.join(d,'SELLO.json'))
+# Política de privacidad: página pública aparte, fuera de la huella de la obra (cambiar su texto no cambia el simulador).
+# Es la dirección que piden las tiendas de apps; la ventana «Mi cuenta» enlaza a ella.
+shutil.copy(os.path.join(root,'privacidad.html'),os.path.join(d,'privacidad.html'))
 print('dist/web', sum(len(fs) for _,_,fs in os.walk(d)), 'archivos')

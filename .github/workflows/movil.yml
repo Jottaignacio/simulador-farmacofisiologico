@@ -27,6 +27,7 @@ on:
       - 'atlas_corporal.css'
       - 'val/template.html'
       - 'val/build.py'
+      - 'privacidad.html'
       - 'datos/**'
       - 'fonts/**'
       - 'laminas/**'
@@ -171,6 +172,12 @@ jobs:
             -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
             -derivedDataPath "$RUNNER_TEMP/dd" build
           cp -R "$RUNNER_TEMP/dd/Build/Products/Debug-iphonesimulator/App.app" "$GITHUB_WORKSPACE/App.app"
+      - name: Comprobar el manifiesto de privacidad
+        # Apple rechaza la app sin él (UserDefaults y fechas de archivos son API con motivo declarado).
+        run: |
+          plutil -lint App.app/PrivacyInfo.xcprivacy
+          plutil -extract NSPrivacyTracking raw App.app/PrivacyInfo.xcprivacy | grep -qx false
+          test -f App.app/public/privacidad.html
       - name: Abrir la app en el simulador de iPhone
         run: bash movil/scripts/probar_ios.sh App.app iphone captura-ios-telefono ${{ steps.web.outputs.huella }}
       - name: Abrir la app en el simulador de iPad
