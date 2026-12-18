@@ -170,10 +170,10 @@ Las respuestas, iguales en las dos consolas y en el manifiesto:
 - En App Store Connect, el correo e identificador van como «Información de contacto → Correo» e «Identificadores →
   ID de usuario»; las simulaciones como «Contenido del usuario → Otro contenido del usuario», con «Analítica» además
   de «Funcionalidad de la app».
-- **Correo del proyecto, antes de publicar en las tiendas.** `privacidad.html` lleva hoy como vía de contacto una
-  consulta en el repositorio, porque una política no puede prometer un correo que nadie lee. Cuando exista la
-  dirección propia de CHARLIE: reemplazar el párrafo marcado con `CORREO DEL PROYECTO` en `privacidad.html` por uno
-  que la nombre, y poner la misma dirección en la ficha de App Store Connect y de Google Play Console. Las dos
-  tiendas piden un contacto que responda, y la política promete un plazo de 30 días.
+- **Correo del proyecto:** `charlie.simuladorfarmacofisio@gmail.com`. Está en `privacidad.html` como vía de contacto
+  y para ejercer derechos, con un plazo declarado de 30 días. **Hay que ponerlo también** en la ficha de App Store
+  Connect (App Information → Privacy Policy URL y el contacto de soporte) y de Google Play Console (Store listing →
+  Contacto por correo, y Data safety → Privacy policy). Las dos tiendas rechazan la ficha si el contacto no responde,
+  así que conviene revisar esa bandeja.
 - Si algún día se activa el resumen de uso (`SFH_USO_ENDPOINT`), hay que sumarlo a la política, al manifiesto y a
   las dos consolas antes de publicar esa versión.
