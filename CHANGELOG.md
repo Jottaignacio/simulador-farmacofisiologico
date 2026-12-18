@@ -1,10 +1,12 @@
 # Cambios
 
-## Sin publicar
+## 1.0.0-rc.7 (candidata, 2026-12-17)
 
-**El motor de simulación no cambia** (sigue en `4c6e5482f98b`).
+**Huella del sello: `489ea5271a09`**. **El motor de simulación no cambia** (sigue en `4c6e5482f98b`): ningún resultado
+numérico es distinto. Es la primera versión que sale con cuentas, con apps de celular y tablet y con el motor
+contrastado contra farmacocinética publicada.
 
-### Privacidad para publicar las apps
+### Privacidad, para poder publicar las apps
 
 - Política de privacidad pública (`privacidad.html`), que la compilación copia a la web y que la ventana «Mi cuenta»
   enlaza. Dice qué se guarda con y sin cuenta, quién interviene (Supabase y GitHub), cuánto tiempo y cómo descargar o
@@ -13,12 +15,10 @@
   guardado; motivos de UserDefaults y de fechas de archivos. El flujo de iOS comprueba que va dentro de la app.
 - `docs/MOVIL.md`: las respuestas de privacidad para Google Play y App Store, y la corrección de «Datos no
   recopilados», que dejó de ser cierto con «Mi cuenta».
-
-## 1.0.0-rc.7 (candidata, 2026-12-17)
-
-**Huella del sello: `489ea5271a09`**. **El motor de simulación no cambia** (sigue en `4c6e5482f98b`): ningún resultado
-numérico es distinto. Es la primera versión que sale con cuentas, con apps de celular y tablet y con el motor
-contrastado contra farmacocinética publicada.
+- La política prometía, para borrar una cuenta cuando ya no se tiene la app, escribir «al correo de contacto de
+  abajo», y la página no traía ninguno: remitía al correo de la ficha en las tiendas, que todavía no existe. Ahora el
+  contacto es `charlie.simuladorfarmacofisio@gmail.com`, con el plazo de 30 días que la política ya declaraba, y
+  queda como alternativa una consulta en el repositorio para quien no quiera escribir un correo.
 
 ### Validación externa: el motor contra lo publicado
 
