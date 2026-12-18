@@ -77,8 +77,12 @@ jobs:
         working-directory: movil/android
         run: ./gradlew assembleDebug --no-daemon --stacktrace
       - name: Paquete firmado para Google Play
-        # Solo con una etiqueta y con los secretos de firma cargados; sin ellos se salta sin fallar.
-        if: startsWith(github.ref, 'refs/tags/v')
+        # Con una etiqueta, o a pedido desde Actions, y con los secretos de firma cargados; sin ellos se salta sin
+        # fallar. El pedido manual existe porque Google Play necesita un .aab por cada subida —la prueba cerrada de
+        # una cuenta personal nueva pide varias— y etiquetar una versión del simulador por cada una no tendría
+        # sentido: el contenido sería el mismo. Lo que sí hay que subir en cada subida es el versionCode, a mano, en
+        # movil/android/app/build.gradle, porque Play exige que crezca.
+        if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
         working-directory: movil/android
         env:
           KEYSTORE_B64: ${{ secrets.CHARLIE_KEYSTORE_B64 }}
