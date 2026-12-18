@@ -170,6 +170,10 @@ Las respuestas, iguales en las dos consolas y en el manifiesto:
 - En App Store Connect, el correo e identificador van como «Información de contacto → Correo» e «Identificadores →
   ID de usuario»; las simulaciones como «Contenido del usuario → Otro contenido del usuario», con «Analítica» además
   de «Funcionalidad de la app».
-- La política dice que el contacto es el correo de la ficha en la tienda: ponlo al llenar la ficha.
+- **Correo del proyecto:** `charlie.simuladorfarmacofisio@gmail.com`. Está en `privacidad.html` como vía de contacto
+  y para ejercer derechos, con un plazo declarado de 30 días. **Hay que ponerlo también** en la ficha de App Store
+  Connect (App Information → Privacy Policy URL y el contacto de soporte) y de Google Play Console (Store listing →
+  Contacto por correo, y Data safety → Privacy policy). Las dos tiendas rechazan la ficha si el contacto no responde,
+  así que conviene revisar esa bandeja.
 - Si algún día se activa el resumen de uso (`SFH_USO_ENDPOINT`), hay que sumarlo a la política, al manifiesto y a
   las dos consolas antes de publicar esa versión.
