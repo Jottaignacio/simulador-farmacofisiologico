@@ -1,10 +1,11 @@
 # Cambios
 
-## Sin publicar
+## 1.0.0-rc.8 (candidata, sin publicar)
 
 **El motor de simulación cambia**: la absorción oral de la metformina y el volumen central de meropenem frente a un
-bolo. La huella del sello pasa a `43204d25ed40` y la del motor a `41506c960d05`, de modo que `SELLO.json` ya no es
-la de rc.7, aunque todavía lleve ese número: subir la versión es decisión aparte.
+bolo. La huella del motor pasa a `41506c960d05` y la del sello a `19e53e7ded2a`. Por eso la versión sube a rc.8: la
+1.0.0-rc.7 está publicada y archivada en Zenodo con el motor `4c6e5482f98b`, y dos árboles con resultados numéricos
+distintos no pueden llevar el mismo número.
 
 ### Metformina: el peak oral llegaba demasiado pronto
 
