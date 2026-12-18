@@ -18,6 +18,13 @@ bash val/test_todo.sh            # todas las baterías (las lista el propio guio
 git add -A && git commit -m "Sello de la versión X.Y.Z"
 ```
 
+Los lugares donde vive el número de versión, para que ninguno se quede atrás: `APP_VER` en `ui.js`,
+`desktop/package.json` y su lock, `movil/package.json` y su lock, `CITATION.cff` (con su `date-released`) y el
+encabezado de la sección en `CHANGELOG.md`. La app de Android no lleva número propio: su `versionName` sale de
+`SELLO.json`. La de iOS tampoco puede llevarlo —`CFBundleShortVersionString` solo admite números separados por
+puntos, de modo que su `MARKETING_VERSION` queda en `1.0.0`—, y la versión completa se ve dentro de la app, en la
+portada y en la ventana del sello.
+
 Anota la huella corta que imprime el build (la misma que queda en `SELLO.json`): es el identificador de esta
 compilación y conviene pegarla en las notas de la versión de GitHub, para que cualquiera pueda comprobar que el
 archivo que descargó es el que se publicó.

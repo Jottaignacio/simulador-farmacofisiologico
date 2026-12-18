@@ -122,8 +122,8 @@ de iOS y la firma de Android desde secretos.
    Subir el `.aab`.
 5. Las cuentas personales nuevas tienen que pasar primero por una prueba cerrada con un grupo de testers durante un
    tiempo mínimo antes de poder publicar; la consola dice cuántos y cuánto tiempo.
-6. Cada subida necesita un `versionCode` mayor que el anterior: se cambia en `movil/android/app/build.gradle`, junto
-   con `versionName`.
+6. Cada subida necesita un `versionCode` mayor que el anterior: se cambia a mano en `movil/android/app/build.gradle`.
+   El `versionName` no se toca: sale de `SELLO.json`, así que la app dice la misma versión que la web.
 
 ### App Store
 

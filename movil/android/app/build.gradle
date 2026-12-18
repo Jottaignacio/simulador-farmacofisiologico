@@ -14,7 +14,9 @@ android {
         applicationId "cl.farias.simuladorfarmacofisiologico"
         minSdkVersion rootProject.ext.minSdkVersion
         versionCode 1
-        versionName "1.0.0-rc.6"
+        // La versión visible sale del sello de la web (SELLO.json, en la raíz), para que la app y la web digan siempre
+        // la misma. versionCode es otra cosa: Google Play exige subirlo a mano en cada envío (docs/MOVIL.md).
+        versionName new groovy.json.JsonSlurper().parse(rootProject.file('../../SELLO.json')).version
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
