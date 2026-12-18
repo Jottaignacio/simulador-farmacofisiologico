@@ -12,11 +12,16 @@ El orden importa: la huella del sello se calcula sobre el contenido publicado, a
 un árbol ya sellado. Antes de etiquetar:
 
 ```
+node val/gen_cref.js             # si se tocó alguna ficha: regenera la tabla CREF_PRE del motor
 python3 -I val/build.py          # recompila simulador.html y dist/web, y escribe SELLO.json
 python3 -I val/sello.py          # verifica las huellas y que el archivo publicado las lleve
 bash val/test_todo.sh            # todas las baterías (las lista el propio guion)
 git add -A && git commit -m "Sello de la versión X.Y.Z"
 ```
+
+El primer paso solo hace falta si cambió algún parámetro del vademécum. Si se olvida, nada sale mal en los resultados
+—el motor descarta la tabla y la recalcula en vivo—, pero la página vuelve a pagar varios segundos de arranque; la
+batería 30 avisa cuando eso pasa.
 
 Los lugares donde vive el número de versión, para que ninguno se quede atrás: `APP_VER` en `ui.js`,
 `desktop/package.json` y su lock, `movil/package.json` y su lock, `CITATION.cff` (con su `date-released`) y el

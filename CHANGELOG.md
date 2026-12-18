@@ -3,7 +3,7 @@
 ## 1.0.0-rc.8 (candidata, sin publicar)
 
 **El motor de simulación cambia**: la absorción oral de la metformina y el volumen central de meropenem frente a un
-bolo. La huella del motor pasa a `41506c960d05` y la del sello a `19e53e7ded2a`. Por eso la versión sube a rc.8: la
+bolo. La huella del motor pasa a `52e4e65e11f1` y la del sello a `2b568d725554`. Por eso la versión sube a rc.8: la
 1.0.0-rc.7 está publicada y archivada en Zenodo con el motor `4c6e5482f98b`, y dos árboles con resultados numéricos
 distintos no pueden llevar el mismo número.
 
@@ -66,6 +66,37 @@ fármacos con umbral 8 y de 41 con umbral 40, así que queda como decisión de c
 Con el arreglo, el contraste llega a **66/66** dentro del factor de dos (Cmax 24/24, Tmax 20/20, t½ 22/22). La huella
 de regresión `val/huella.json` se regenera con los tres cambios previstos: la Cmax y el AUC de metformina y la Cmax de
 meropenem.
+
+### La tabla de concentraciones de referencia estaba inerte y la página la recalculaba entera en cada arranque
+
+El motor guarda, en el bloque `CREF_PRE` de `engine.js`, la concentración máxima de un ciclo de 72 h de cada fármaco
+en el paciente estándar de 70 kg: es lo que `initCref()` usa para normalizar las curvas y los índices de la interfaz.
+La tabla viene con una huella `fp` que la invalida si cambia cualquier parámetro de cualquier ficha, y entonces
+`initCref()` la recalcula sola, con 77 simulaciones, antes de que la página muestre nada.
+
+Esa invalidación llevaba tiempo activa sin que se notara. La huella guardada era `5g39b0.89.0.025`, de cuando el
+vademécum tenía **89 fármacos**, y la viva es `1fjwh5l.92.0.025`: la tabla no se leía desde hacía tres fármacos, así
+que cada arranque pagaba el cálculo completo. Aquí no se leía mal, se descartaba, que es justo lo que la huella debe
+hacer; lo que faltaba era regenerarla. El comentario del propio bloque nombra un `val/gen_cref.js` que el repositorio
+no traía, de modo que nadie podía regenerarla.
+
+Ese generador se añade. No duplica el cálculo: vacía el bloque, corre el `initCref()` del propio motor y guarda lo que
+el motor calcularía en vivo, de manera que la tabla no puede desviarse de la implementación. Después vuelve a cargar
+el archivo escrito y comprueba las dos cosas de las que depende el camino rápido, que la huella guardada coincida con
+la viva y que los 92 fármacos tengan su entrada; si alguna falla, no da el archivo por bueno.
+
+Para que no vuelva a envejecer en silencio, ese mismo comprobador entra en la suite como **batería 30**
+(`node val/gen_cref.js --comprobar`, que no escribe nada): si alguien toca una ficha y no regenera la tabla, la
+batería falla y dice qué correr. Probada contra el `engine.js` anterior, nombra la huella vieja y los tres fármacos
+sin entrada, que es exactamente el estado que esta entrada arregla. La suite pasa de 31 a 32 corridas.
+
+Ningún resultado del simulador cambia, y se comprobó midiendo: cargar el motor con la tabla y cargarlo con la tabla
+vaciada dan los mismos `_cref`, `_cmax` y φ para los 92 fármacos, byte a byte. El control H de la batería 1 no mueve
+ninguna de sus 92 filas, así que `val/huella.json` queda igual. Lo que cambia es el tiempo de arranque: en esta
+máquina, **5,2 s de cálculo pasan a 2 ms de lectura**, y el bloque crece 160 bytes.
+
+Como `engine.js` cambia de bytes, la `huellaMotor` del sello se mueve aunque el motor no prediga nada distinto. La
+rc.8 todavía no está publicada, así que las huellas de esta misma entrada se actualizan en vez de abrir otra versión.
 
 ## 1.0.0-rc.7 (candidata, 2026-12-18)
 
