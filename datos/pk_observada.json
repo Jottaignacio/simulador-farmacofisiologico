@@ -1,5 +1,5 @@
 {
- "version": "2026-12-15",
+ "version": "2026-12-18",
  "descripcion": "Farmacocinética observada en personas, por fármaco, población y régimen, para contrastar el simulador con datos publicados (validación externa, línea 5). Cada fila es una fuente, una población y una dosis; las métricas van en las unidades de la fuente.",
  "metricas": {
   "cmax": "concentración máxima",
@@ -24,6 +24,7 @@
   "C": "fuente terciaria o secundaria"
  },
  "verificado": "true: el valor se leyó en la fuente citada (ficha o resumen). false: fuente citable que no se pudo leer; lleva nota «no verificado por humanos».",
+ "no_comparable": "métricas de la fila que no se pueden contrastar con el simulador aunque estén bien medidas, cada una con el motivo. La clave es el nombre de la métrica (cmax, tmax, t12…). Es para la métrica que mide algo distinto de lo que el motor produce, no para la que el motor predice mal: una fase terminal lenta con muestreo largo frente a la fase β que simula el motor, por ejemplo. La batería 29 la cuenta como no comparable y no como falla.",
  "sin_datos": "Fármacos cuya fuente leída no publica ninguna métrica. Van aparte de «filas» para que la tabla solo tenga valores contrastables, y quedan anotados para no repetir la búsqueda.",
  "filas": [
   {
@@ -463,7 +464,10 @@
    },
    "nivel": "B",
    "verificado": true,
-   "nota": "t½ de 15,1 h es la fase terminal lenta con muestreo de 72 h (ciclo enterohepático); no es la t½ efectiva de ≈ 2–3 h."
+   "nota": "t½ de 15,1 h es la fase terminal lenta con muestreo de 72 h (ciclo enterohepático); no es la t½ efectiva de ≈ 2–3 h.",
+   "no_comparable": {
+    "t12": "El propio resumen la llama «a slowly declining terminal phase», medida con muestreo de 72 h y atribuida a ciclo enterohepático. El motor simula la fase β, que la fila de Stanski 1978 contrasta con t½β de 2,9 h; comparar una con otra no mide el motor."
+   }
   },
   {
    "id": "morfina",

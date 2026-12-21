@@ -55,6 +55,12 @@ const mentira = F.filter(r => r.analito_tipo === 'original' && /metabolito|desme
 chk(!mentira.length, 'ninguna fila marcada «original» nombra un metabolito', lista(mentira), 'ninguna');
 const orig = F.filter(r => r.analito_tipo === 'original');
 chk(orig.length >= 200, 'quedan filas suficientes del fármaco original para contrastar el simulador', orig.length, '>= 200');
+// Una métrica declarada no comparable sale del contraste de la batería 29: tiene que nombrar una métrica que la fila
+// realmente trae y decir por qué, porque ese motivo es lo único que impide usar el campo para tapar una predicción mala.
+const malNC = F.map((r, i) => Object.keys(r.no_comparable || {}).filter(k =>
+  !MET.includes(k) || !r.metricas[k] || typeof r.no_comparable[k] !== 'string' || r.no_comparable[k].trim().length < 20).map(k => `${et(r, i)}.${k}`)).flat();
+chk(!malNC.length, 'cada métrica declarada no comparable existe en la fila y trae su motivo', lista(malNC), 'todas');
+
 const malVer = F.map((r, i) => typeof r.verificado !== 'boolean' ? et(r, i) : (!r.verificado && !/no verificado por humanos/i.test(r.nota || '') ? et(r, i) : null)).filter(Boolean);
 chk(!malVer.length, 'cada fila dice si se verificó, y las no verificadas lo advierten', lista(malVer), 'todas');
 const SD = D.farmacos_sin_datos || [];
