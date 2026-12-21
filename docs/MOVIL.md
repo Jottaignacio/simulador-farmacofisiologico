@@ -116,7 +116,10 @@ de iOS y la firma de Android desde secretos.
    ```
 3. Cargarla en el repositorio (Settings → Secrets and variables → Actions):
    `CHARLIE_KEYSTORE_B64` (el archivo en base64: `base64 -w0 charlie.jks`), `CHARLIE_KEYSTORE_CLAVE`, `CHARLIE_ALIAS`
-   y `CHARLIE_ALIAS_CLAVE`. Con eso, cada etiqueta `v*` deja además `CHARLIE-<versión>-android.aab` en los artefactos.
+   y `CHARLIE_ALIAS_CLAVE`. Con eso, cada etiqueta `v*` deja además `CHARLIE-<versión>-android.aab` en los
+   artefactos, y también se puede pedir uno sin etiquetar nada: Actions → «Apps de celular y tablet» → *Run workflow*
+   → rama `main`. El `.aab` queda en el artefacto `android` de esa ejecución, y sirve para las subidas de la prueba
+   cerrada, que son varias y con el mismo contenido.
 4. En la consola: ficha de la app, capturas (las del flujo sirven de base), clasificación de contenido, público
    objetivo, la sección de seguridad de los datos y la URL de la política de privacidad (ver «Privacidad» abajo).
    Subir el `.aab`.
