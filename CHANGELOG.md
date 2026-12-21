@@ -2,8 +2,9 @@
 
 ## 1.0.0-rc.8 (candidata, sin publicar)
 
-**El motor de simulación cambia**: la absorción oral de la metformina y el volumen central de meropenem frente a un
-bolo. La huella del motor pasa a `52e4e65e11f1` y la del sello a `2b568d725554`. Por eso la versión sube a rc.8: la
+**El motor de simulación cambia**: la absorción oral de la metformina, el volumen central de meropenem frente a un
+bolo y el criterio con que el solucionador funde tejidos en el volumen central. La huella del motor pasa a
+`1bd197d087e0` y la del sello a `63495e7daf5a`. Por eso la versión sube a rc.8: la
 1.0.0-rc.7 está publicada y archivada en Zenodo con el motor `4c6e5482f98b`, y dos árboles con resultados numéricos
 distintos no pueden llevar el mismo número.
 
@@ -59,13 +60,13 @@ grave y shock séptico temprano, y con shock séptico 33,6 L frente a los 33,0 L
 [Ulldemolins 2015](https://doi.org/10.1128/AAC.00712-15) (PubMed, PMID 26124172) en shock séptico con depuración
 extracorpórea continua.
 
-El criterio general sigue en 4 por hora. Subirlo para todos sería más coherente con el propio motor, que usa 40 en los
-gases porque es lo que equivale a equilibrar dentro de un paso de integración, pero mueve el perfil de 31 de los 92
-fármacos con umbral 8 y de 41 con umbral 40, así que queda como decisión de calibración aparte.
+El criterio general quedó en 4 por hora mientras se medía qué costaba subirlo. Más abajo, en esta misma versión, sube
+a 40 para todo el vademécum, y entonces el campo `lento` de meropenem sobra y se quita: el umbral general deja su Cmax
+en bolo igual.
 
-Con el arreglo, el contraste llega a **66/66** dentro del factor de dos (Cmax 24/24, Tmax 20/20, t½ 22/22). La huella
-de regresión `val/huella.json` se regenera con los tres cambios previstos: la Cmax y el AUC de metformina y la Cmax de
-meropenem.
+Con el arreglo, el contraste llegó a **66/66** dentro del factor de dos (Cmax 24/24, Tmax 20/20, t½ 22/22), que el
+cambio de umbral deja luego en 65/65 con la Cmax de dantroleno declarada no comparable. La huella de regresión
+`val/huella.json` se regeneró con los tres cambios previstos: la Cmax y el AUC de metformina y la Cmax de meropenem.
 
 ### La tabla de concentraciones de referencia estaba inerte y la página la recalculaba entera en cada arranque
 
@@ -97,6 +98,39 @@ máquina, **5,2 s de cálculo pasan a 2 ms de lectura**, y el bloque crece 160 b
 
 Como `engine.js` cambia de bytes, la `huellaMotor` del sello se mueve aunque el motor no prediga nada distinto. La
 rc.8 todavía no está publicada, así que las huellas de esta misma entrada se actualizan en vez de abrir otra versión.
+
+### El criterio de fundido de tejidos sube de 4 a 40 por hora para todo el vademécum
+
+El solucionador funde un tejido en el volumen central cuando se equilibra tan rápido que tenerlo aparte no aporta
+nada. El umbral eran 4 por hora para todo salvo los gases, que desde v61 usan 40. Los 40 no son un número suelto: con
+`DT` de 0,025 h, 40 por hora es justo equilibrarse dentro de un paso de integración, que es el único punto en que
+fundir deja de perder información. Por debajo de eso el tejido todavía tiene fase de distribución propia, y fundirlo
+la borra: es lo que le pasaba al bolo de meropenem, arreglado en esta misma versión con un campo `lento` por fármaco.
+El campo sigue ahí como salida de emergencia, pero ya no lo usa ninguna ficha, así que el parche de meropenem se
+quita: con el umbral general en 40 su Cmax en bolo queda igual, razón 0,77 frente a la ficha FDA.
+
+Lo que mejora se midió. En la batería 1, el control de estabilidad numérica rehace cada caso con el paso cuatro veces
+menor: el peor desvío de AUC baja de **0,65 % a 0,18 %** y el de Cmax de **3,01 % a 2,73 %**. Tiene sentido, porque el
+umbral viejo fundía cámaras que el paso de integración sí alcanzaba a resolver.
+
+Lo que cuesta también. El perfil se mueve en **39 de los 92 fármacos** por encima de la tolerancia del control de
+regresión, casi siempre al alza y en concentraciones máximas por vía endovenosa, que es donde la fase de distribución
+pesa: hidrocortisona +85,5 %, buprenorfina +68,9 %, glucagón +51,6 %, morfina +43,3 %, fentanilo +43,1 %. La huella
+`val/huella.json` se regenera entera. Y el control de coherencia interna gana dos hallazgos: la t½ terminal simulada
+de oxitocina (0,2 h) y la de succinilcolina (0,0 h) quedan 2,5 veces sobre la de su propia ficha, porque conservar más
+cámaras les añade una cola lenta. Son los dos fármacos de vida media más corta del vademécum; quedan documentados aquí
+y no se tapan.
+
+En la validación externa, la Cmax de dantroleno 2,4 mg/kg EV pasa de razón 1,97 a 2,95 y se saldría del factor de dos.
+No se corrige el motor por ella: la propia ficha dice que ese Cmax **es en sangre total**, y el motor informa
+concentración en plasma. En un fármaco unido a albúmina un 94,9 % y repartido al músculo no son la misma magnitud, así
+que la fila declara `cmax` en `no_comparable` con ese motivo, como hizo la t½ terminal de morfina. El Tmax y la t½ de
+esa misma fila se siguen contrastando. Con eso el contraste queda en **65/65 dentro del factor de dos** (Cmax 23/23,
+Tmax 20/20, t½ 22/22), con dos filas declaradas no comparables por su propio motivo.
+
+Una advertencia para quien toque esto: la huella `fp` de la tabla `CREF_PRE` cubre los parámetros de las fichas, el
+número de fármacos y `DT`, pero no las constantes del solucionador. Cambiar este umbral no la invalida, así que hay
+que correr `node val/gen_cref.js` a mano, como se hizo aquí.
 
 ## 1.0.0-rc.7 (candidata, 2026-12-18)
 

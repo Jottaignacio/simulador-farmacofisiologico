@@ -9189,7 +9189,10 @@
    },
    "nivel": "A",
    "verificado": true,
-   "nota": "El Cmax es en sangre total y con esa dosis se bloquea hasta el 75 % de la contracción del músculo esquelético, que es la meseta de la curva dosis-respuesta."
+   "nota": "El Cmax es en sangre total y con esa dosis se bloquea hasta el 75 % de la contracción del músculo esquelético, que es la meseta de la curva dosis-respuesta.",
+   "no_comparable": {
+    "cmax": "La propia ficha dice que ese Cmax es en sangre total, y el motor informa concentración en plasma. En un fármaco que se une a albúmina un 94,9 % y se reparte al músculo, sangre total y plasma no son la misma magnitud, así que la comparación no mide el motor. El Tmax y la t½ de esta misma fila sí se contrastan."
+   }
   },
   {
    "id": "dantroleno",

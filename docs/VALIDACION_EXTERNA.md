@@ -77,15 +77,16 @@ quitarlas: solo se puede dejar de comparar algo declarándolo y diciendo por qu�
 ## Farmacocinética del motor contra lo publicado (batería 29)
 
 `node val/test_pk_externa.js [--informe]` contrasta Cmax, Tmax y t½ del motor con las filas de adultos sanos y dosis
-única de esa tabla, con el criterio habitual del factor de dos. Hoy caen dentro **66 de 66 comparaciones** en 19
-fármacos (Cmax 24/24, Tmax 20/20, t½ 22/22).
+única de esa tabla, con el criterio habitual del factor de dos. Hoy caen dentro **65 de 65 comparaciones** en 19
+fármacos (Cmax 23/23, Tmax 20/20, t½ 22/22), con dos filas que declaran una métrica como no comparable y dicen por
+qué: la t½ terminal de morfina endovenosa y la Cmax de dantroleno, medida en sangre total.
 
 ### El volumen central frente a un bolo (meropenem)
 
 La Cmax de meropenem 1 g en bolo de 5 minutos era la última que quedaba fuera: 45,8 frente a los 112 mg/L de la ficha
 FDA, mientras el mismo gramo en infusión de 30 minutos sí caía dentro. No fallaba el aclaramiento ni el Vd de la ficha,
-sino el criterio con que el solucionador funde tejidos en el volumen central. Funde todo tejido cuyo cociente Q/(V·Kp)
-pase de 4 por hora, que es equilibrar con una semivida de unos 10 minutos. Con los Kp de meropenem el músculo queda en
+sino el criterio con que el solucionador funde tejidos en el volumen central. Fundía todo tejido cuyo cociente Q/(V·Kp)
+pasara de 4 por hora, que es equilibrar con una semivida de unos 10 minutos. Con los Kp de meropenem el músculo queda en
 5,14 por hora (28 L de volumen, semivida de equilibrio de unos 8 minutos) y entraba en el fundido, así que el peak de
 un bolo de 5 minutos se repartía de entrada en los 21 L del Vss en vez de hacerlo en el volumen central y distribuirse
 después.
@@ -94,12 +95,17 @@ Los 112 mg/L de la ficha implican un volumen inicial de unos 8,9 L (0,127 L/kg) 
 crítico, [Pařízková 2021](https://doi.org/10.1186/s13054-021-03680-9) (PubMed, PMID 34274013) mide un volumen central
 bicompartimental de 14,9 ± 3,5 L con sobrecarga de fluidos y 13,5 ± 4,1 L sin ella, y
 [De Sutter 2023](https://doi.org/10.1124/dmd.122.001129) (PubMed, PMID 36639242) trata el músculo como cámara propia al
-evaluar modelos PBPK de betalactámicos en grasa, hueso y músculo. La ficha de meropenem declara ahora
-`lento: ['musculo']`, el campo con el que un fármaco deja un tejido fuera del fundido. El volumen central del modelo
-pasa de 21,0 a 9,9 L en el sano y queda en 11,9 L en sepsis y 14,7 L en shock séptico, del orden de lo que miden esas
-fuentes. La Cmax del bolo sube a 69,9 mg/L (razón 1,60) y la de la infusión de 30 minutos a 44,8 frente a 49 (razón
-1,09). El Vd, la t½ y la exposición no cambian: en la huella de regresión el AUC de 24 h se mueve de 205,78 a 205,66
-(0,06 %) y lo único que cambia es el peak.
+evaluar modelos PBPK de betalactámicos en grasa, hueso y músculo. El arreglo pasó por dos etapas dentro de esta misma
+versión. Primero la ficha declaró `lento: ['musculo']`, el campo con el que un fármaco deja un tejido fuera del
+fundido: el volumen central pasó de 21,0 a 9,9 L en el sano, 11,9 L en sepsis y 14,7 L en shock séptico, del orden de
+lo que miden esas fuentes, y la Cmax del bolo subió a 69,9 mg/L (razón 1,60). Después el umbral general subió a 40 por
+hora para todo el vademécum, con lo que el campo sobra y se quitó. Con el umbral nuevo tampoco se funden grasa, piel,
+hueso y el resto, así que el volumen central baja a 5,0 L en el sano, 5,6 L en sepsis y 6,4 L en shock séptico, y la
+Cmax del bolo llega a 86,2 mg/L frente a los 112 de la ficha (razón 1,30). Conviene decirlo claro: el observable
+mejora, pero ese volumen central queda ahora por debajo de los 13,5–14,9 L que mide Pařízková. No son del todo la
+misma magnitud, porque un V1 ajustado con dos compartimentos absorbe los tejidos rápidos que aquí van por separado,
+así que la comparación con esas fuentes vale como orden de magnitud y no como ajuste. El Vd total, la t½ y la
+exposición no cambian en ninguna de las dos etapas: lo único que cambia es el peak.
 
 El volumen de distribución total en las condiciones que el motor ya modela concuerda aparte con lo publicado. Con
 sepsis el motor expande el agua hidrofílica un 25 % y da un Vss de 26,3 L, frente a los 23,7 L que mide
@@ -109,7 +115,7 @@ grave y shock séptico (razón 1,11). Con shock séptico expande un 60 % y da 33
 extracorpórea continua (razón 1,02). El arreglo del volumen central no toca esas condiciones: cambia cómo se reparte
 el peak dentro del mismo volumen total.
 
-El criterio general sigue en 4 por hora para los demás fármacos. Subirlo para todos sería más coherente con el propio
-motor, que ya usa 40 en los gases porque es lo que equivale a equilibrar dentro de un paso de integración (DT de
-0,025 h), pero mueve el perfil de 31 de los 92 fármacos con umbral 8 y de 41 con umbral 40. Es una decisión de
-calibración aparte y no se toma aquí.
+El criterio general subió de 4 a 40 por hora para todo el vademécum, que es lo que los gases ya usaban desde v61
+porque equivale a equilibrar dentro de un paso de integración (DT de 0,025 h). Mejora la estabilidad numérica, mueve
+el perfil de 39 de los 92 fármacos y saca la Cmax de dantroleno del factor de dos, que por eso queda declarada no
+comparable. El CHANGELOG de la 1.0.0-rc.8 lo detalla con las cifras.
