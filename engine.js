@@ -1152,6 +1152,12 @@ function affinity(D) {
   if (D.id === 'ceftriaxona') a.higado *= 1.5;
   return a;
 }
+// Criterio con el que un tejido se funde en el volumen central: equilibra con el plasma en menos de lo que el
+// solucionador distingue (4 por hora; 40 en los gases, cuya cinética es de minutos), salvo que la ficha lo declare
+// lento. Es uno solo para pbpkOf y para la corrección por albúmina de buildComps, que antes lo repetía a mano con el
+// umbral fijo de 4 y sin mirar lento: un fármaco muy unido que declarara lento o un gas habrían cambiado de
+// estructura al bajar la albúmina.
+function esRapido(D, t) { return t.Q / (t.V * t.Kp) > (D.kpb ? 40 : 4) && !(D.lento && D.lento.indexOf(t.id) >= 0); }
 function pbpkOf(D, w, M, mode, bc, ev, ecmo) {
   // bc: composición corporal del paciente (bodyComp); sin ella, cuerpo de referencia escalado al peso
   if (!bc) bc = bodyComp({ w, age: 'ped' });
@@ -1193,7 +1199,7 @@ function pbpkOf(D, w, M, mode, bc, ev, ecmo) {
     const a = affinity(D); let den = 0; TIS.forEach(t => (den += t.V * w * a[t.id]));
     const sK = Math.max(0, (Vss - fixedRef) / den); TIS.forEach(t => (kp[t.id] = sK * a[t.id]));
   }
-  const tis = TIS.map(t => { const V = bc.vol[t.id], Q = bc.Q[t.id] * qcoT * qGas, Kp = Math.max(1e-4, kp[t.id]); return { id: t.id, V, Q, Kp, fast: Q / (V * Kp) > (D.kpb ? 40 : 4) && !(D.lento && D.lento.indexOf(t.id) >= 0), A: 0 }; });
+  const tis = TIS.map(t => { const V = bc.vol[t.id], Q = bc.Q[t.id] * qcoT * qGas, Kp = Math.max(1e-4, kp[t.id]), o = { id: t.id, V, Q, Kp, A: 0 }; o.fast = esRapido(D, o); return o; });
   // lento: tejidos que NO se funden en el volumen central aunque el criterio de arriba los daría por rápidos.
   // El criterio compara la velocidad de equilibrio del tejido con un umbral fijo, no con la duración de la dosis,
   // así que en un bolo de minutos puede fundir un tejido que tarda más que el propio bolo en equilibrarse y
@@ -1211,7 +1217,7 @@ function pbpkOf(D, w, M, mode, bc, ev, ecmo) {
   // extracción hepática del agente, así que se deja como está y la recalibración queda anotada como pendiente.   // en un gas la cinética es de minutos: solo se funde con el central lo que equilibra en menos de un paso
   // ECMO: el circuito se agrega como un compartimento más (volumen de cebado, flujo de la bomba, partición por lipofilia),
   // de modo que secuestra fármaco al inicio y lo devuelve después, en vez de eliminarlo
-  if (ecmo) { const Kp = circKp(D); tis.push({ id: 'circuito', V: ECCK.circV, Q: ECCK.circQ, Kp, fast: ECCK.circQ / (ECCK.circV * Kp) > 4, A: 0, circ: true }); }
+  if (ecmo) { const Kp = circKp(D), o = { id: 'circuito', V: ECCK.circV, Q: ECCK.circQ, Kp, A: 0, circ: true }; o.fast = o.Q / (o.V * o.Kp) > 4; tis.push(o); }
   let Vc = fixed; tis.forEach(t => { if (t.fast) Vc += t.V * t.Kp; });
   let vssModel = fixed; tis.forEach(t => (vssModel += t.V * t.Kp));
   let vssW = fixedRef; TIS.forEach(t => (vssW += t.V * w * Math.max(1e-4, kp[t.id])));   // Vss si el cuerpo fuera proporcional al peso
@@ -1234,7 +1240,16 @@ function buildComps(reg, pt, M) {
         const eta = pt.eta && pt.eta[D.id] || null; c.eta = eta;   // desviación individual respecto del modelo poblacional
         const pb = pbpkOf(D, pt.w, M, pt.kpMode, bc, eta ? eta.v : null, pt.ecc && pt.ecc.ecmo);
         let clMul = 1;
-        if ((D.pb || 0) >= 80 && M.alb < 3.9) { const fu0 = 1 - D.pb / 100; const fu = fu0 / (fu0 + (1 - fu0) * M.alb / 4); c.fuR = fu / fu0; clMul = 1 + 0.8 * (c.fuR - 1); pb.tis.forEach(t => (t.Kp *= 1 + 0.5 * (c.fuR - 1))); pb.Vc = pb.fixed; pb.tis.forEach(t => { t.fast = t.Q / (t.V * t.Kp) > 4; if (t.fast) pb.Vc += t.V * t.Kp; }); }
+        if ((D.pb || 0) >= 80 && M.alb < 3.9) {
+          const fu0 = 1 - D.pb / 100; const fu = fu0 / (fu0 + (1 - fu0) * M.alb / 4); c.fuR = fu / fu0; clMul = 1 + 0.8 * (c.fuR - 1);
+          pb.tis.forEach(t => (t.Kp *= 1 + 0.5 * (c.fuR - 1)));
+          pb.Vc = pb.fixed; pb.tis.forEach(t => { t.fast = t.circ ? t.Q / (t.V * t.Kp) > 4 : esRapido(D, t); if (t.fast) pb.Vc += t.V * t.Kp; });
+          // El Vss que se informa (tabla de distribución, t½ del modelo, «verdad» del paciente oculto del panel de TDM)
+          // tiene que ser el de los Kp ya corregidos: antes quedaba el de la albúmina normal, aunque la curva sí usaba
+          // los nuevos. El de referencia por peso (vssW) se escala igual, para que la alerta de composición corporal
+          // siga midiendo solo la composición y no sume la hipoalbuminemia.
+          const vss0 = pb.Vss; pb.Vss = pb.fixed; pb.tis.forEach(t => (pb.Vss += t.V * t.Kp)); pb.vssW *= pb.Vss / vss0;
+        }
         c.pb = pb; c.bc = bc; c.V = pb.Vc;
         c.path = normPath(D.path);
         // D.cl: clearance publicado (L/h/kg) cuando existe; si no, se deriva de t½ y Vd
@@ -1366,7 +1381,7 @@ function fbSeries(sim, pt, H) {
   // si hay uno en el régimen.
   const gas = sim.comps.some(c => c.kind === 'p' && c.D.kpb), va0 = (v0.metab || 100) / Math.max(10, v0.paco2 || 40);
   for (let j = 0; j < n; j++) {
-    const v = pdAt(sim, Math.min(N - 1, Math.round(j * dt / DT))).v;
+    const v = pdAt(sim, Math.min(N - 1, Math.round(j * dt / DT)), true).v;
     // la pérdida de nefronas por nefrotoxicidad no entra aquí: se integra dentro del propio bucle (ver simulate1),
     // paso a paso y sin iterar, porque es un lazo que se refuerza a sí mismo y el punto fijo lo resuelve mal
     const loss = sim.og && sim.og.loss ? sim.og.loss[Math.min(N - 1, Math.round(j * dt / DT))] : 0;
@@ -1393,6 +1408,36 @@ function simulate(reg, pt, H, interact) {
   let qmin = 9, qmax = 0, rmin = 9, rmax = 0, amin = 9, amax = 0; for (let j = 0; j < fb.q.length; j++) { qmin = Math.min(qmin, fb.q[j]); qmax = Math.max(qmax, fb.q[j]); rmin = Math.min(rmin, fb.r[j]); rmax = Math.max(rmax, fb.r[j]); amin = Math.min(amin, fb.a[j]); amax = Math.max(amax, fb.a[j]); }
   sim.fb = { dt: fb.dt, q: fb.q, r: fb.r, a: fb.a, amin, amax, pasadas, resid, hist, qmin, qmax, rmin, rmax };
   return sim;
+}
+// Inducción en estado estacionario de un inductor en uso crónico. Antes el uso crónico partía de la inducción MÁXIMA
+// de la ficha (ind[p]), pero el estado al que tiende la ecuación de recambio es Ess(C) = 1 + (ind − 1)·x/(1 + x), que
+// depende de la concentración: con la rifampicina 600 mg/24 h queda bajo el máximo. Como la fase previa dura unas
+// pocas vidas medias del FÁRMACO y la enzima tarda días, el exceso inicial se iba corrigiendo dentro de la ventana
+// observada: en un régimen que debía estar en estado estacionario, el AUC diario del midazolam subía un 6 % en 10 días.
+// Con el recambio lento (72 h) frente al intervalo, el estado estacionario de E es el promedio de Ess(C) sobre un
+// intervalo con el inductor ya en estado estacionario. Se obtiene simulando solo las líneas crónicas del inductor,
+// sin interacciones, durante el intervalo más largo de ellas. Lo que se omite es lo que otros fármacos del régimen
+// le hagan a la cinética del propio inductor; eso se ajusta después dentro de la simulación, con la constante de 72 h.
+function indEstable(c, pt) {
+  const lines = c.grp.filter(m => m.it.mode === 'cronica').map(m => m.it);
+  const tau = Math.max(...lines.map(it => tauDe(it) || 24));
+  const sub = simulate1(lines, pt, tau, false, null);
+  const lead = sub.comps.find(x => x.kind === 'p' && x.lead), C = lead && (lead.Ct || lead.C);
+  if (!C || C.length < 2) return null;
+  const K = c.D.indK != null ? c.D.indK * c.cref : c.cref, n = C.length - 1, out = {};
+  for (const p in c.def.ind) {
+    let s = 0; for (let k = 0; k < n; k++) { const x = Math.max(0, C[k]) / K; s += 1 + (c.def.ind[p] - 1) * x / (1 + x); }
+    out[p] = clamp(s / n, 1, c.def.ind[p]);
+  }
+  return out;
+}
+// Fracción de la vía p que conserva el compartimento c tras la inhibición y la inducción de los OTROS fármacos del
+// régimen en este paso (la propia inhibición o inducción de un fármaco no se aplica a sí mismo desde otra línea).
+function keepDe(c, p, pInh, indNow, idOfDi) {
+  let k = 1;
+  if (pInh && pInh[p]) for (const dj in pInh[p]) if (idOfDi[dj] !== c.D.id) k *= 1 - pInh[p][dj];
+  if (indNow) { const q = indNow[p] || (NONHEP[p] ? null : indNow.hep); if (q) for (const dj in q) if (idOfDi[dj] !== c.D.id) k *= q[dj]; }
+  return k;
 }
 function simulate1(reg, pt, H, interact, fb) {
   const M = patientModel(pt);
@@ -1450,7 +1495,7 @@ function simulate1(reg, pt, H, interact, fb) {
       });
     }
   });
-  comps.forEach(c => c.bol.sort((a, b) => a.t - b.t));
+  comps.forEach(c => { c.bol.sort((a, b) => a.t - b.t); c.rates.sort((a, b) => a.a - b.a); c.rp = 0; });
   const inhibitors = [];
   if (interact) comps.forEach((c, ci) => {
     if (!c.lead) return;   // un inhibidor por fármaco, con la concentración de todas sus líneas
@@ -1471,7 +1516,7 @@ function simulate1(reg, pt, H, interact, fb) {
   // así que al suspender el inductor el efecto persiste. En uso crónico se parte del estado estacionario.
   const inducers = interact ? comps.filter(c => c.kind === 'p' && c.def.ind && c.lead) : [];
   const IND_TH = 72;   // h: recambio de la enzima (CYP3A4 hepático)
-  inducers.forEach(c => { c._E = {}; const cron = c.grp.some(m => m.it.mode === 'cronica'); for (const p in c.def.ind) c._E[p] = cron ? c.def.ind[p] : 1; });
+  inducers.forEach(c => { c._E = {}; const cron = c.grp.some(m => m.it.mode === 'cronica'); const ss = cron ? indEstable(c, pt) : null; c._cron = !!ss; for (const p in c.def.ind) c._E[p] = ss ? ss[p] : 1; });
   const indBy = {}; let indNow = null;
   const conc = new Float64Array(comps.length);
   const pv = comps.map(() => ({})), fp = comps.map(() => ({}));
@@ -1499,6 +1544,11 @@ function simulate1(reg, pt, H, interact, fb) {
   comps.forEach(c => { if (c.kind !== 'p' || !c.D.koff || !c.lead) return;
     for (const T in c.D.koff) (bind[T] || (bind[T] = [])).push({ di: c.di, koff: c.D.koff[T], f: 0, rec: new Float32Array(N) }); });
   const hasBind = Object.keys(bind).length > 0;
+  // Constantes del bucle, calculadas una vez: la clave de saturación y el Km individual de cada compartimento
+  // (en la fenitoína la variabilidad de Km, ≈ 50 %, supera a la de Vmax: Grasela 1983, Chan 1990) y la fracción
+  // de cortocircuito portosistémico, que es del paciente y no cambia en el tiempo.
+  comps.forEach(c => { if (!c.def.km) return; c._satKey = c.D.id + '|' + (c.kind === 'p' ? 'p' : c.def.n || 'm'); c._kmI = c.def.km * (c.kind === 'p' && c.eta && c.eta.km ? c.eta.km : 1); });
+  const hayKm = comps.some(c => c.def.km), fShunt = clamp(M.shunt || 0, 0, 0.9);
   for (let s = 0; s <= total; s++) {
     const t = t0 + s * DT;
     // factores de retroalimentación del paso (1 si no hay): gasto cardíaco y filtración relativos al basal
@@ -1538,7 +1588,10 @@ function simulate1(reg, pt, H, interact, fb) {
         const x = Math.max(0, concG(c.ix)) / (c.D.indK != null ? c.D.indK * c.cref : c.cref);
         for (const p in c.def.ind) {
           const ess = 1 + (c.def.ind[p] - 1) * x / (1 + x);   // inducción máxima cuando la concentración satura la respuesta
-          c._E[p] += DT * (LN2 / IND_TH) * (ess - c._E[p]);
+          // En la fase previa de un inductor crónico la enzima queda fija en su estado estacionario (indEstable): esa
+          // fase arranca con el cuerpo vacío y solo sirve para llevar la farmacocinética al estado estacionario, de
+          // modo que dejar que la enzima siguiera a esas concentraciones bajas la hacía caer antes de la hora 0.
+          if (!(c._cron && rec < 0)) c._E[p] += DT * (LN2 / IND_TH) * (ess - c._E[p]);
           const f = clamp(c._E[p], 1, c.def.ind[p]);
           (indNow[p] || (indNow[p] = {}))[c.di] = f;
           if (rec >= 0) { const o = indBy[p] || (indBy[p] = {}); o[c.di] = Math.max(o[c.di] || 1, f); }
@@ -1548,20 +1601,17 @@ function simulate1(reg, pt, H, interact, fb) {
     // La saturación de Michaelis–Menten es del fármaco, no de cada línea del régimen: dos entradas del mismo fármaco
     // (subir la dosis desde cierta hora, o sumar una infusión a los bolos) compiten por la misma enzima y tienen que
     // saturarla juntas. Calculándola por separado, la fenitoína repartida en dos líneas parecía lineal.
-    const satKey = c => c.D.id + '|' + (c.kind === 'p' ? 'p' : c.def.n || 'm');
-    const satC = {};
-    for (let i = 0; i < comps.length; i++) { const c = comps[i]; if (!c.def.km) continue; const k = satKey(c); satC[k] = (satC[k] || 0) + conc[i]; }
-    // Km individual: en la fenitoína la variabilidad de Km (≈ 50 %) supera a la de Vmax (Grasela 1983, Chan 1990)
-    const kmOf = c => c.def.km * (c.kind === 'p' && c.eta && c.eta.km ? c.eta.km : 1);
+    // (La clave de cada compartimento y su Km se calculan una vez, antes del bucle: satKey y kmOf.)
+    let satC = null;
+    if (hayKm) { satC = {}; for (let i = 0; i < comps.length; i++) { const c = comps[i]; if (!c.def.km) continue; const k = c._satKey; satC[k] = (satC[k] || 0) + conc[i]; } }
     // aclaramiento por vía (L/h) en este paso
     for (let i = 0; i < comps.length; i++) {
       const c = comps[i]; const o = pv[i]; let tot = 0;
-      const keep = p => { let k = 1; if (pInh && pInh[p]) for (const dj in pInh[p]) if (idOfDi[dj] !== c.D.id) k *= 1 - pInh[p][dj]; if (indNow) { const q = indNow[p] || (NONHEP[p] ? null : indNow.hep); if (q) for (const dj in q) if (idOfDi[dj] !== c.D.id) k *= q[dj]; } return k; };
-      const sat = c.def.km ? 1 / (1 + (satC[satKey(c)] != null ? satC[satKey(c)] : conc[i]) / kmOf(c)) : 1;
-      if (c.fg) c._k3a = keep('CYP3A4');
+      const sat = c.def.km ? 1 / (1 + (satC[c._satKey] != null ? satC[c._satKey] : conc[i]) / c._kmI) : 1;
+      if (c.fg) c._k3a = keepDe(c, 'CYP3A4', pInh, indNow, idOfDi);
       if (c.pb) {
-        let cint = 0; const ci = {};
-        for (const p in c.path) { if (NONHEP[p]) continue; ci[p] = c.CLint0 * (c.path[p] / c.fh) * sc[i][p] * keep(p) * sat; cint += ci[p]; }
+        let cint = 0; const ci = c._ciObj || (c._ciObj = {});   // mismo objeto en cada paso: las claves no cambian
+        for (const p in c.path) { if (NONHEP[p]) continue; ci[p] = c.CLint0 * (c.path[p] / c.fh) * sc[i][p] * keepDe(c, p, pInh, indNow, idOfDi) * sat; cint += ci[p]; }
         // v71. Cortocircuito portosistémico. En la cirrosis la hipertensión portal abre colaterales y parte de la
         // sangre mesentérica deja de pasar por hepatocitos funcionantes: el flujo hepático total Q es la suma del
         // flujo que perfunde (Qp) y el que se cortocircuita (Qs). Eso baja la razón de extracción y, sobre todo,
@@ -1572,19 +1622,19 @@ function simulate1(reg, pt, H, interact, fb) {
         // Sin esto el modelo hacía lo contrario de lo observado: la cirrosis bajaba el flujo hepático, la extracción
         // de primer paso subía y la biodisponibilidad caía. Con la sertralina el AUC total bajaba 2,5 veces en
         // Child C cuando lo publicado es que sube.
-        const Qh = c.pb.Qh * fq, fs = clamp(M.shunt || 0, 0, 0.9);
+        const Qh = c.pb.Qh * fq, fs = fShunt;
         const E = cint > 0 ? cint / (Qh + cint) : 0;
         const CLh = Qh * E * (1 - fs);
         c._Fh = 1 - E * (1 - fs); c._ci = ci; c._cint = cint;
-        for (const p in c.path) { const v = NONHEP[p] ? c.CL0 * c.path[p] * sc[i][p] * keep(p) * (p === 'renal' || p === 'OCT2' ? frn : p === 'pulmon' ? fva : 1) : (cint > 0 ? CLh * ci[p] / cint : 0); o[p] = v; tot += v; }
-      } else for (const p in c.path) { const v = c.CL0 * c.path[p] * sc[i][p] * keep(p) * (p === 'renal' || p === 'OCT2' ? frn : p === 'pulmon' ? fva : 1); o[p] = v; tot += v; }
+        for (const p in c.path) { const v = NONHEP[p] ? c.CL0 * c.path[p] * sc[i][p] * keepDe(c, p, pInh, indNow, idOfDi) * (p === 'renal' || p === 'OCT2' ? frn : p === 'pulmon' ? fva : 1) : (cint > 0 ? CLh * ci[p] / cint : 0); o[p] = v; tot += v; }
+      } else for (const p in c.path) { const v = c.CL0 * c.path[p] * sc[i][p] * keepDe(c, p, pInh, indNow, idOfDi) * (p === 'renal' || p === 'OCT2' ? frn : p === 'pulmon' ? fva : 1); o[p] = v; tot += v; }
       // depuración extracorpórea: se suma al aclaramiento total del paso (en hemodiálisis, solo durante la sesión)
       c._CLnoEcc = tot;
       if (ecc) { const ce = eccCL(c, ecc, t); if (ce > 0) { o.ecc = ce; tot += ce; } else o.ecc = 0; }
       c._CL = tot;
       // Fármaco saturable: Vmax (mg/h) = clearance no saturado × Km, y Km individual del paciente.
       // Son los dos parámetros que el panel de TDM estima en la fenitoína, en vez de clearance y volumen.
-      if (c.def.km) { c._KM = kmOf(c); c._VMAX = c.CL0 * c._KM; } else { c._KM = null; c._VMAX = null; }
+      if (c.def.km) { c._KM = c._kmI; c._VMAX = c.CL0 * c._KM; } else { c._KM = null; c._VMAX = null; }
       if (!c.def.keo) c.Ce = conc[i];
       if (rec >= 0) { c.C[rec] = conc[i]; c.CE[rec] = c.Ce; c.Gr[rec] = c.G; c.auc += conc[i] * DT;
         if (c.pb) c.pb.tis.forEach(tt => { c.TC[tt.id][rec] = tt.fast ? tt.Kp * conc[i] : tt.A / tt.V; }); }
@@ -1629,7 +1679,12 @@ function simulate1(reg, pt, H, interact, fb) {
       // completo por el hecho de que el paso empiece dentro entregaba de más cuando la administración duraba menos
       // que un paso (un bolo rápido entregaba hasta un 50 % extra) y alteraba la dosis total siempre que la duración
       // no fuera múltiplo del paso. Así la masa administrada es exacta para cualquier duración y alineación.
-      for (const r of c.rates) {
+      // Las ventanas ya terminadas no vuelven a aportar (el tiempo solo avanza): se saltan con un índice de inicio, y
+      // como están ordenadas por inicio, el recorrido se corta en la primera que todavía no empieza. En un régimen
+      // crónico con la fase previa larga eran cientos de ventanas revisadas en cada paso.
+      const rs = c.rates; while (c.rp < rs.length && rs[c.rp].b <= t) c.rp++;
+      for (let ri = c.rp; ri < rs.length; ri++) {
+        const r = rs[ri]; if (r.a >= t + DT) break;
         const lo = Math.max(t, r.a), hi = Math.min(t + DT, r.b);
         if (hi > lo) Rin += r.r * (hi - lo) / DT * (r.va ? fva : 1);   // el gas inspirado entra con la ventilación alveolar
       }
@@ -1647,9 +1702,15 @@ function simulate1(reg, pt, H, interact, fb) {
         else Rin += ab;
       }
       if (c.kind === 'm') {
-        const pi = comps.indexOf(c.parent); const cp = conc[pi];
+        const pi = c.parent.ix;   // índice del original (groupComps lo fija)
         // la vía de formación puede ser una o varias (la nortriptilina se forma por CYP2C19 y CYP3A4)
-        let form = 0; for (const vv of viasOf(c.def)) form += (pv[pi][vv] || 0) * cp + (fp[pi][vv] || 0);
+        // Formación = lo que el original eliminó DE VERDAD en este paso por esas vías. El original ya avanzó (va antes
+        // en la lista), así que su masa eliminada en el paso (P._el) es exacta para el esquema del motor, y se reparte
+        // por la fracción del aclaramiento total que corresponde a cada vía. Antes se usaba CL·C al inicio del paso,
+        // una regla explícita que no conserva la masa entre el original y el metabolito y deja un error que depende
+        // del paso: con el paso /4 la Cmax de la M6G cambiaba 0,66 %, y ahora 0,001 % (batería 31).
+        const P = comps[pi], elR = P._CL > 0 ? P._el / DT / P._CL : 0;
+        let form = 0; for (const vv of viasOf(c.def)) form += (pv[pi][vv] || 0) * elR + (fp[pi][vv] || 0);
         form *= c.def.y;
         // umbral de saturación proporcional a la reserva de glutatión; lo satura el fármaco entero (todas sus líneas)
         if (c.def.nl) form *= Math.pow(concG(pi) / (c.def.nl * (c.gshF || 1)), 2);
@@ -1670,19 +1731,30 @@ function simulate1(reg, pt, H, interact, fb) {
       const k = c._CL / c.V;
       if (c.pb) {
         const n = c.nsub, h = DT / n, e = Math.exp(-k * h);
+        // El factor de relajación de cada tejido depende del flujo del paso (fq) y no del subpaso: se calcula una vez
+        // por paso en lugar de una vez por subpaso, con la misma expresión, así que el resultado no cambia.
+        const ts = c.pb.tis, nt = ts.length;
+        for (let u = 0; u < nt; u++) {
+          const tt = ts[u]; if (tt.fast) continue;
+          const VK = tt.V * tt.Kp, lam = tt.Q * fq * (1 / c.V + 1 / VK);
+          tt._VK = VK; tt._den = c.V + VK; tt._rel = Math.exp(-lam * h);
+        }
+        let el = 0;
         for (let q = 0; q < n; q++) {
+          const A0 = c.A;
           c.A = k > 1e-9 ? c.A * e + Rin * (1 - e) / k : c.A + Rin * h;
+          el += A0 + Rin * h - c.A;   // masa eliminada en el subpaso (el intercambio con los tejidos la conserva)
           // orden de los tejidos alternado en cada subpaso (ida y vuelta): cancela el error de primer orden de
           // resolverlos en secuencia
-          const ts = c.pb.tis, nt = ts.length;
           for (let u = 0; u < nt; u++) {
             const tt = ts[q & 1 ? nt - 1 - u : u];
             if (tt.fast) continue;
-            const VK = tt.V * tt.Kp, T = c.A + tt.A, eq = T * VK / (c.V + VK), lam = tt.Q * fq * (1 / c.V + 1 / VK);
-            tt.A = eq + (tt.A - eq) * Math.exp(-lam * h); c.A = T - tt.A;
+            const T = c.A + tt.A, eq = T * tt._VK / tt._den;
+            tt.A = eq + (tt.A - eq) * tt._rel; c.A = T - tt.A;
           }
         }
-      } else if (k > 1e-9) { const e = Math.exp(-k * DT); c.A = c.A * e + Rin * (1 - e) / k; } else c.A += Rin * DT;
+        c._el = el;
+      } else if (k > 1e-9) { const e = Math.exp(-k * DT), A0 = c.A; c.A = c.A * e + Rin * (1 - e) / k; c._el = A0 + Rin * DT - c.A; } else { c.A += Rin * DT; c._el = 0; }
       const Cn = c.A / c.V;
       if (c.def.keo) { const kk = conc[i] > c.Ce ? c.def.keo[0] : c.def.keo[1]; c.Ce += (conc[i] - c.Ce) * (1 - Math.exp(-kk * DT)); }
     }
@@ -2479,13 +2551,16 @@ function healthyPt(w, kpMode) { return { w, h: 172, sex: 'M', build: 'prom', yrs
 /* CREF_PRE */
 // Tabla precalculada por val/gen_cref.js: evita 77 simulaciones en cada arranque.
 // No editar a mano. La huella fp la invalida si cambia cualquier parámetro de un fármaco.
-const CREF_PRE = {"fp":"1fjwh5l.92.0.025","d":{"paracetamol":[[10.891817092895508,1.7443840503692627],[10.891817092895508,1.7894818782806396]],"ibuprofeno":[[20.53087615966797],[20.53087615966797]],"aas":[[2.603227138519287,4.38290548324585],[2.7796671390533447,4.38290548324585]],"tramadol":[[0.5564616322517395,0.14131754636764526],[0.5564616322517395,0.14131754636764526]],"morfina":[[0.008748038671910763,0.004770721774548292],[0.1194714605808258,0.00891486182808876]],"buprenorfina":[[0.0007283572922460735],[0.006303345784544945]],"metadona":[[0.31609004735946655],[0.37060797214508057]],"fentanilo":[[0.7725586891174316],[2.2672040462493896]],"atorvastatina":[[0.0067962720058858395],[0.02182004414498806]],"enalapril":[[0.05203371122479439],[0.05203371122479439]],"losartan":[[0.19078212976455688,0.44488614797592163],[0.19078212976455688,0.44488614797592163]],"amlodipino":[[0.0058248876594007015],[0.0058248876594007015]],"furosemida":[[3.121645450592041],[4.215182781219482]],"bisoprolol":[[0.023207856342196465],[0.023207856342196465]],"metoprolol":[[0.05532572790980339],[0.05532572790980339]],"noradrenalina":[[2.308312177658081],[2.308312177658081]],"adrenalina":[[1.2412846088409424],[1.2412846088409424]],"enoxaparina":[[430.35028076171875],[430.35028076171875]],"heparina":[[649.2127685546875],[649.2127685546875]],"dabigatran":[[0.17427007853984833],[0.17427007853984833]],"apixaban":[[0.2047537863254547],[0.2047537863254547]],"rivaroxaban":[[0.2985076308250427],[0.2985076308250427]],"acenocumarol":[[0.09447354078292847],[0.17488184571266174]],"metformina":[[2.004394769668579],[2.004394769668579]],"insulina":[[0.016742855310440063],[0.018154926598072052]],"levotiroxina":[[64.23316192626953],[66.98985290527344]],"prednisona":[[0.16130046546459198],[0.40032583475112915]],"hidrocortisona":[[1.0146619081497192],[3.810744047164917]],"kcl":[[0.26216381788253784],[0.26216381788253784]],"mgso4":[[15.420280456542969],[15.420280456542969]],"cagluc":[[6.374791622161865],[6.374791622161865]],"amoxicilina":[[2.843973159790039],[5.550724506378174]],"amoxiclav":[[3.7994394302368164],[9.535890579223633]],"ceftriaxona":[[109.12825775146484],[219.3218231201172]],"azitromicina":[[0.8163178563117981],[0.8163178563117981]],"tld":[[2.6325554847717285],[2.6325554847717285]],"salbutamol":[[0.7573641538619995,200],[0.7573641538619995,200]],"budesonida":[[0.825497031211853,296.5104675292969],[0.825497031211853,533.331298828125]],"omeprazol":[[0.17176713049411774],[0.24413548409938812]],"ondansetron":[[0.1533719301223755],[0.1533719301223755]],"midazolam":[[0.056464046239852905],[0.15383514761924744]],"diazepam":[[0.12706102430820465],[0.13033412396907806]],"propofol":[[1.2365695238113403],[1.2365697622299194]],"sevoflurano":[[1.9969274997711182],[1.9969524145126343]],"desflurano":[[5.993091583251953],[5.993115425109863]],"isoflurano":[[1.1846405267715454],[1.1846777200698853]],"dexmedetomidina":[[0.9016844034194946],[0.9016844034194946]],"ketamina":[[0.3606679141521454,0.5746927261352539],[0.36066797375679016,0.5746927261352539]],"sertralina":[[0.024565884843468666],[0.024565884843468666]],"escitalopram":[[0.020946118980646133],[0.020946118980646133]],"fluoxetina":[[0.14295661449432373,0.13419406116008759],[0.14295661449432373,0.13419406116008759]],"amitriptilina":[[0.02321077510714531,0.01145340595394373],[0.02321077510714531,0.01145340595394373]],"desipramina":[[0.03971235081553459],[0.03971235081553459]],"quetiapina":[[0.12315594404935837],[0.12315594404935837]],"haloperidol":[[0.012114210054278374],[0.012114210054278374]],"psilocibina":[[0.016955064609646797],[0.018337823450565338]],"oxitocina":[[0.0011541560525074601],[0.0011541560525074601]],"vancomicina":[[40.98931884765625],[40.98931884765625]],"fenitoina":[[33.15380096435547],[33.15380096435547]],"lamotrigina":[[5.08754301071167],[5.08754301071167]],"valproato":[[79.68689727783203],[79.68689727783203]],"gentamicina":[[18.367521286010742],[18.367521286010742]],"amikacina":[[55.102561950683594],[55.102561950683594]],"claritromicina":[[0.9941548705101013],[0.9941548705101013]],"rifampicina":[[7.323803424835205],[7.323803424835205]],"meropenem":[[44.965049743652344],[44.965049743652344]],"piptazo":[[61.141422271728516],[196.23443603515625]],"cefepime":[[45.597862243652344],[111.92707824707031]],"digoxina":[[0.0008354168385267258],[0.0014494473580271006]],"naloxona":[[0.003698639338836074],[0.013363964855670929]],"flumazenil":[[0.003017836483195424],[0.008166327141225338]],"atropina":[[0.017022572457790375],[0.03760191425681114]],"pralidoxima":[[10.400845527648926],[22.12376594543457]],"fisostigmina":[[0.02076835185289383],[0.06109923869371414]],"nac":[[703.3629760742188],[803.3814697265625]],"bicarbonato":[[2.7881054878234863],[5.248489856719971]],"azulmet":[[0.4777619242668152],[1.2011909484863281]],"glibenclamida":[[0.2242603302001953,0.05763029679656029],[0.24401073157787323,0.05763029679656029]],"glimepirida":[[0.16982370615005493,0.02650223858654499],[0.1878725290298462,0.02650223858654499]],"pioglitazona":[[0.7452290058135986],[0.7452290058135986]],"amilorida":[[0.0052456241101026535],[0.005938644986599684]],"trimetoprim":[[2.3310205936431885],[2.3310205936431885]],"octreotida":[[1.6484588384628296],[2.3964831829071045]],"succinilcolina":[[2.5404181480407715],[2.7952215671539307]],"dantroleno":[[4.02319860458374],[8.630966186523438]],"glucagon":[[0.13388021290302277],[0.24146033823490143]],"vitk":[[0.24262557923793793],[0.6461817026138306]],"protamina":[[3.0889506340026855],[4.235462665557861]],"idaruci":[[545.540283203125],[558.6616821289062]],"carbon":[[0.0011586295440793037],[0.0011586295440793037]],"hidroxocob":[[187.6355438232422],[235.9336700439453]],"carnitina":[[1064.10888671875],[1140.6798095703125]]},"phi":{"tramadol":{"MOR":2.816814134405161},"morfina":{"MOR":13.287124983624246},"buprenorfina":{"MOR":0.10903552279132846},"metadona":{"MOR":16.406057821425602},"fentanilo":{"MOR":0.14965640777576142},"midazolam":{"GABAA":1.808440907674048},"diazepam":{"GABAA":0.4760511389606081},"naloxona":{"MOR":1.4121255875214087},"flumazenil":{"GABAA":1.492500733528894},"atropina":{"M":14.46977479134911}}};
+const CREF_PRE = {"fp":"6q1okg.92.0.025","d":{"paracetamol":[[10.891817092895508,1.7447222471237183],[10.891817092895508,1.790380835533142]],"ibuprofeno":[[20.53087615966797],[20.53087615966797]],"aas":[[2.603227138519287,4.382693290710449],[2.7796671390533447,4.382693290710449]],"tramadol":[[0.5564616322517395,0.14137788116931915],[0.5564616322517395,0.14137788116931915]],"morfina":[[0.008748038671910763,0.004780614282935858],[0.1194714605808258,0.008993794210255146]],"buprenorfina":[[0.0007283572922460735],[0.006303345784544945]],"metadona":[[0.31609004735946655],[0.37060797214508057]],"fentanilo":[[0.7725586891174316],[2.2672040462493896]],"atorvastatina":[[0.0067962720058858395],[0.02182004414498806]],"enalapril":[[0.05203371122479439],[0.05203371122479439]],"losartan":[[0.19078212976455688,0.4452016353607178],[0.19078212976455688,0.4452016353607178]],"amlodipino":[[0.0058248876594007015],[0.0058248876594007015]],"furosemida":[[3.121645450592041],[4.215182781219482]],"bisoprolol":[[0.023207856342196465],[0.023207856342196465]],"metoprolol":[[0.05532572790980339],[0.05532572790980339]],"noradrenalina":[[2.308312177658081],[2.308312177658081]],"adrenalina":[[1.2412846088409424],[1.2412846088409424]],"enoxaparina":[[430.35028076171875],[430.35028076171875]],"heparina":[[649.2127685546875],[649.2127685546875]],"dabigatran":[[0.17427007853984833],[0.17427007853984833]],"apixaban":[[0.2047537863254547],[0.2047537863254547]],"rivaroxaban":[[0.2985076308250427],[0.2985076308250427]],"acenocumarol":[[0.09447354078292847],[0.17488184571266174]],"metformina":[[2.004394769668579],[2.004394769668579]],"insulina":[[0.016742855310440063],[0.018154926598072052]],"levotiroxina":[[64.23316192626953],[66.98985290527344]],"prednisona":[[0.16130046546459198],[0.40032583475112915]],"hidrocortisona":[[1.0146619081497192],[3.810744047164917]],"kcl":[[0.26216381788253784],[0.26216381788253784]],"mgso4":[[15.420280456542969],[15.420280456542969]],"cagluc":[[6.374791622161865],[6.374791622161865]],"amoxicilina":[[2.843973159790039],[5.550724506378174]],"amoxiclav":[[3.7994394302368164],[9.535890579223633]],"ceftriaxona":[[109.12825775146484],[219.3218231201172]],"azitromicina":[[0.8163178563117981],[0.8163178563117981]],"tld":[[2.6325554847717285],[2.6325554847717285]],"salbutamol":[[0.7573641538619995,200],[0.7573641538619995,200]],"budesonida":[[0.825497031211853,296.5104675292969],[0.825497031211853,533.331298828125]],"omeprazol":[[0.17176713049411774],[0.24413548409938812]],"ondansetron":[[0.1533719301223755],[0.1533719301223755]],"midazolam":[[0.056464046239852905],[0.15383514761924744]],"diazepam":[[0.12706102430820465],[0.13033412396907806]],"propofol":[[1.2365695238113403],[1.2365697622299194]],"sevoflurano":[[1.9969274997711182],[1.9969524145126343]],"desflurano":[[5.993091583251953],[5.993115425109863]],"isoflurano":[[1.1846405267715454],[1.1846777200698853]],"dexmedetomidina":[[0.9016844034194946],[0.9016844034194946]],"ketamina":[[0.3606679141521454,0.5746945738792419],[0.36066797375679016,0.5746945738792419]],"sertralina":[[0.024565884843468666],[0.024565884843468666]],"escitalopram":[[0.020946118980646133],[0.020946118980646133]],"fluoxetina":[[0.14295661449432373,0.13420452177524567],[0.14295661449432373,0.13420452177524567]],"amitriptilina":[[0.02321077510714531,0.011458226479589939],[0.02321077510714531,0.011458226479589939]],"desipramina":[[0.03971235081553459],[0.03971235081553459]],"quetiapina":[[0.12315594404935837],[0.12315594404935837]],"haloperidol":[[0.012114210054278374],[0.012114210054278374]],"psilocibina":[[0.016955064609646797],[0.018337823450565338]],"oxitocina":[[0.0011541560525074601],[0.0011541560525074601]],"vancomicina":[[40.98931884765625],[40.98931884765625]],"fenitoina":[[33.15380096435547],[33.15380096435547]],"lamotrigina":[[5.08754301071167],[5.08754301071167]],"valproato":[[79.68689727783203],[79.68689727783203]],"gentamicina":[[18.367521286010742],[18.367521286010742]],"amikacina":[[55.102561950683594],[55.102561950683594]],"claritromicina":[[0.9941548705101013],[0.9941548705101013]],"rifampicina":[[7.323803424835205],[7.323803424835205]],"meropenem":[[44.965049743652344],[44.965049743652344]],"piptazo":[[61.141422271728516],[196.23443603515625]],"cefepime":[[45.597862243652344],[111.92707824707031]],"digoxina":[[0.0008354168385267258],[0.0014494473580271006]],"naloxona":[[0.003698639338836074],[0.013363964855670929]],"flumazenil":[[0.003017836483195424],[0.008166327141225338]],"atropina":[[0.017022572457790375],[0.03760191425681114]],"pralidoxima":[[10.400845527648926],[22.12376594543457]],"fisostigmina":[[0.02076835185289383],[0.06109923869371414]],"nac":[[703.3629760742188],[803.3814697265625]],"bicarbonato":[[2.7881054878234863],[5.248489856719971]],"azulmet":[[0.4777619242668152],[1.2011909484863281]],"glibenclamida":[[0.2242603302001953,0.05763141065835953],[0.24401073157787323,0.05763141065835953]],"glimepirida":[[0.16982370615005493,0.026502816006541252],[0.1878725290298462,0.026502816006541252]],"pioglitazona":[[0.7452290058135986],[0.7452290058135986]],"amilorida":[[0.0052456241101026535],[0.005938644986599684]],"trimetoprim":[[2.3310205936431885],[2.3310205936431885]],"octreotida":[[1.6484588384628296],[2.3964831829071045]],"succinilcolina":[[2.5404181480407715],[2.7952215671539307]],"dantroleno":[[4.02319860458374],[8.630966186523438]],"glucagon":[[0.13388021290302277],[0.24146033823490143]],"vitk":[[0.24262557923793793],[0.6461817026138306]],"protamina":[[3.0889506340026855],[4.235462665557861]],"idaruci":[[545.540283203125],[558.6616821289062]],"carbon":[[0.0011586295440793037],[0.0011586295440793037]],"hidroxocob":[[187.6355438232422],[235.9336700439453]],"carnitina":[[1064.10888671875],[1140.6798095703125]]},"phi":{"tramadol":{"MOR":2.816814134405161},"morfina":{"MOR":13.287124983624246},"buprenorfina":{"MOR":0.10903552279132846},"metadona":{"MOR":16.406057821425602},"fentanilo":{"MOR":0.14965640777576142},"midazolam":{"GABAA":1.808440907674048},"diazepam":{"GABAA":0.4760511389606081},"naloxona":{"MOR":1.4121255875214087},"flumazenil":{"GABAA":1.492500733528894},"atropina":{"M":14.46977479134911}}};
 /* /CREF_PRE */
 function crefFingerprint() {
   let h = 2166136261;
-  const campos = ['id', 'd', 'tau', 'mode', 'F', 'ka', 'tlag', 'vd', 'th', 'dur', 'pb', 'mw', 'cf'];
-  const txt = DRUGS.map(D => campos.map(k => D[k]).join(',') + '|' + JSON.stringify(D.path || 0) + '|' + JSON.stringify(D.tg || 0) +
-    '|' + JSON.stringify(D.ki || 0) + '|' + JSON.stringify(D.met || 0) + '|' + JSON.stringify(D.alt || 0) + '|' + JSON.stringify(D.lento || 0)).join(';');
+  // La ficha completa, no una lista de campos. Con la lista (id, d, tau, F, ka, tlag, vd, th, …) quedaban fuera
+  // parámetros que sí mueven la Cmax de referencia, como cl, vss, ntr, km, fg, kpb, keo, iiv o vdCritK: cambiar uno de
+  // ellos dejaba la tabla con la huella al día y valores viejos, y la página la usaba sin recalcular. Se excluyen solo
+  // los campos que el propio motor escribe al arrancar (los que empiezan con _, como _cref y _cmax).
+  const sinDerivados = (k, v) => (k && k[0] === '_' ? undefined : v);
+  const txt = DRUGS.map(D => JSON.stringify(D, sinDerivados)).join(';');
   for (let i = 0; i < txt.length; i++) { h ^= txt.charCodeAt(i); h = Math.imul(h, 16777619); }
   // el paso de integración también cambia el resultado, así que entra en la huella
   return (h >>> 0).toString(36) + '.' + DRUGS.length + '.' + DT;
@@ -3864,18 +3939,26 @@ function organInit(M) {
     mus: o.mus || 1, rt1: o.rt1 || 0, loss: o.loss || 0, cr0: M.cr0 || 0.9, cr: (M.cr0 || 0.9) / clamp((1 - (o.loss || 0)) * clamp(M.clcr / 100, 0.05, 2) + (M.eccSol || 0) / 100, 0.03, 3), dz: (M.d.myo || 0) / 100, on: false };
 }
 // activación instantánea de una diana a partir de las concentraciones en biofase del paso actual
-function instAct(comps, T) {
-  let sx = 0, net = 0; const li = [];
+// (se llama varias veces en cada paso de integración: los términos van a dos arreglos de trabajo reutilizados en
+// vez de crear un arreglo por término, con la misma aritmética y en el mismo orden)
+const ACT_E = [], ACT_X = [];
+function actTerms(comps, T) {
+  let n0 = 0, sx = 0;
   for (const c of comps) {
     const tg = c.def.tg; if (!tg || c.lead === false) continue;   // un término por fármaco, con todas sus líneas
     for (let q = 0; q < tg.length; q++) {
       if (tg[q][0] !== T) continue;
       const e = tg[q][1], k = tg[q][2], n = tg[q][3];
       const x = Math.pow(Math.max(0, ceSum(c)) * (c.fuR || 1) / (k * c.cref), n || 1);
-      li.push([e, x]); sx += x;
+      ACT_E[n0] = e; ACT_X[n0] = x; n0++; sx += x;
     }
   }
-  for (const [e, x] of li) net += e * x / (1 + sx);
+  ACT_E.length = n0; ACT_X.length = n0;
+  return sx;
+}
+function instAct(comps, T) {
+  const sx = actTerms(comps, T); let net = 0;
+  for (let i = 0; i < ACT_E.length; i++) net += ACT_E[i] * ACT_X[i] / (1 + sx);
   return clamp(net, -1, 1);
 }
 // v65. el estado de exposición en un instante, con los campos de v64 y v65
@@ -3888,17 +3971,8 @@ function exAt(sim, idx) {
 }
 // activación de una diana separada por sentido: la parte agonista y la parte bloqueante comparten el denominador
 function instActSplit(comps, T) {
-  let sx = 0, up = 0, dn = 0; const li = [];
-  for (const c of comps) {
-    const tg = c.def.tg; if (!tg || c.lead === false) continue;
-    for (let q = 0; q < tg.length; q++) {
-      if (tg[q][0] !== T) continue;
-      const e = tg[q][1], k = tg[q][2], n = tg[q][3];
-      const x = Math.pow(Math.max(0, ceSum(c)) * (c.fuR || 1) / (k * c.cref), n || 1);
-      li.push([e, x]); sx += x;
-    }
-  }
-  for (const [e, x] of li) { if (e > 0) up += e * x / (1 + sx); else dn += -e * x / (1 + sx); }
+  const sx = actTerms(comps, T); let up = 0, dn = 0;
+  for (let i = 0; i < ACT_E.length; i++) { const e = ACT_E[i], x = ACT_X[i]; if (e > 0) up += e * x / (1 + sx); else dn += -e * x / (1 + sx); }
   return { up: clamp(up, 0, 1), dn: clamp(dn, 0, 1) };
 }
 function organStep(og, myoAct, nephAct, dt) {
@@ -5414,7 +5488,12 @@ function fundirAlertas(list) {
 /* ===== Integración: estado del paciente y EEG =====
    pdAt reúne concentraciones, activaciones, fisiología y alertas en el estado del paciente de un
    instante; eegAt arma el EEG frontal simulado. Al final, lo que el motor exporta. */
-function pdAt(sim, idx) {
+// soloFisio: lo que pide el lazo de retroalimentación (fbSeries), que solo lee gasto cardíaco, filtración,
+// metabolismo y PaCO₂. Se calcula todo lo que llega a physio(), incluidas las reglas PRE, que modifican las fuerzas
+// motrices (interacciones farmacodinámicas), y los efectos de la velocidad de infusión, que también las mueven; se omite
+// lo que viene después y no vuelve sobre la fisiología: las alertas POST, de vía y fármaco–enfermedad y la mortalidad. El estado que devuelve
+// es idéntico, bit a bit, al de la llamada completa; lo comprueba la huella de regresión (batería 1, control H).
+function pdAt(sim, idx, soloFisio) {
   const M = sim.M;
   const act = activations(sim, idx);
   sim._asaIbu = act.asaIbu;
@@ -5495,8 +5574,9 @@ function pdAt(sim, idx) {
   const ctx = ruleCtx(sim, idx, act, d);
   const alerts = [];
   PRE.forEach(r => { const o = r(ctx); if (o) (Array.isArray(o) ? o : [o]).forEach(z => alerts.push(z)); });
-  const ive = ivEffects(sim, idx, d);
+  const ive = ivEffects(sim, idx, d);   // también mueve las fuerzas motrices (velocidad de infusión): va antes de physio
   const v = physio(d, act.a, sim.pt, M, dd);
+  if (soloFisio) return { a: act.a, ct: act.ct, v };
   v.sitepain = ive.sitepain; v.phleb = ive.phleb; v.extrav = ive.extrav; v.osmVVP = ive.osmVVP; v.phVVP = ive.phVVP;
   POST.forEach(r => { const o = r(ctx, v); if (o) (Array.isArray(o) ? o : [o]).forEach(z => alerts.push(z)); });
   ivAlerts(sim, idx, ive).forEach(o => alerts.push(o));

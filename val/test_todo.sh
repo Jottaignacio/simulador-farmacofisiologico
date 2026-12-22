@@ -29,7 +29,8 @@ run "23. Tabla de compatibilidad EV: fuentes, regla conservadora y consulta" nod
 run "24. Tabla de interacciones PK/PD: fuentes, separación horaria y consulta" node val/test_interacciones.js
 run "25. Tabla de PK observada para la validación externa: formato y fuentes" node val/test_pk_observada.js
 run "29. Validación externa: el motor contra la farmacocinética publicada" node val/test_pk_externa.js
-run "30. Tabla precalculada de concentraciones de referencia: al día con las fichas" node val/gen_cref.js --comprobar
+run "30. Tabla precalculada de concentraciones de referencia: al día con las fichas y con el solucionador" node val/gen_cref.js --comprobar
+run "31. Solucionador: metabolitos, Vss con hipoalbuminemia, inducción crónica y estado del lazo" node val/test_motor.js
 if [ -z "$SIN_ESCRITORIO" ]; then run "13. Interfaz en navegador" node val/test_interfaz.js; fi
 if [ -z "$SIN_ESCRITORIO" ]; then run "13b. Portada: cada botón deja el simulador en el estado que anuncia" node val/test_portada.js; fi
 if [ -z "$SIN_ESCRITORIO" ]; then run "26. Tema claro/oscuro: sigue al sistema, se recuerda, no destella y contrasta" node val/test_tema.js; fi

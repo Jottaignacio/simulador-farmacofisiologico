@@ -2,8 +2,9 @@
 
 ## 1.0.0-rc.8 (candidata, sin publicar)
 
-**El motor de simulación cambia**: la absorción oral de la metformina y el volumen central de meropenem frente a un
-bolo. La huella del motor pasa a `52e4e65e11f1` y la del sello a `2b568d725554`. Por eso la versión sube a rc.8: la
+**El motor de simulación cambia**: la absorción oral de la metformina, el volumen central de meropenem frente a un
+bolo, la formación de metabolitos, el Vss informado con hipoalbuminemia y el punto de partida de los inductores en uso
+crónico. La huella del motor pasa a `c2bbec344c32` y la del sello a `2fdfdcf2fc26`. Por eso la versión sube a rc.8: la
 1.0.0-rc.7 está publicada y archivada en Zenodo con el motor `4c6e5482f98b`, y dos árboles con resultados numéricos
 distintos no pueden llevar el mismo número.
 
@@ -97,6 +98,85 @@ máquina, **5,2 s de cálculo pasan a 2 ms de lectura**, y el bloque crece 160 b
 
 Como `engine.js` cambia de bytes, la `huellaMotor` del sello se mueve aunque el motor no prediga nada distinto. La
 rc.8 todavía no está publicada, así que las huellas de esta misma entrada se actualizan en vez de abrir otra versión.
+
+### Auditoría del solucionador (2026-12-21)
+
+Revisión del bucle de integración de `simulate1`, de la retroalimentación de `simulate` y de la tabla de referencia.
+Salieron tres errores del motor, un hueco en la batería 30 y tres puntos donde el cálculo se repetía sin necesidad.
+
+**Formación de metabolitos: se formaba según la concentración del inicio del paso.** La velocidad de formación era
+CL·C con la concentración del original al comenzar el paso, mientras el original se integra de forma exacta dentro del
+paso (exponencial, con subpasos de distribución). Las dos cosas no coincidían: cuando el original cae rápido desde el
+volumen central, se formaba más metabolito del que el original perdía, y no se conservaba la masa. Ahora el original
+registra la masa que eliminó de verdad en el paso y esa masa se reparte por la fracción del aclaramiento de cada vía;
+el original va antes en la lista, así que el dato ya está cuando se avanza el metabolito. El error dependía del paso de
+integración, que es como se ve: con el paso dividido por cuatro, la Cmax de la morfina-6-glucurónido cambiaba
+**0,66 %** con la regla anterior y cambia **0,001 %** con la nueva; el peor de los diez metabolitos queda en 0,026 %
+(fluoxetina). En las curvas, la Cmax de los metabolitos se mueve hasta un 0,9 % (morfina-6-glucurónido) y su AUC hasta
+un 0,15 % (norketamina en cirrosis). El original no
+cambia, y tampoco la huella de regresión de la batería 1 (control H), que mide originales.
+
+**Hipoalbuminemia: el Vss informado era el de la albúmina normal.** Con unión de 80 % o más y albúmina bajo 3,9 g/dL,
+`buildComps` agranda los Kp por el aumento de fracción libre y vuelve a decidir qué tejidos se funden en el volumen
+central. La curva usaba los Kp nuevos, pero `pb.Vss` quedaba con los viejos, y de ahí salían el Vss de la tabla de
+distribución, la t½ del modelo y la «verdad» del paciente oculto del panel de TDM. Con albúmina bajo 2,5 g/dL quedaban
+**alrededor de un 28 % bajos** en los 37 fármacos afectados (sertralina: 980 L informados frente a 1364 L simulados). Se
+recalcula después de la corrección, y el Vss de referencia por peso se escala igual, para que la alerta de composición
+corporal siga midiendo solo la composición. Ninguna curva cambia. De paso, el criterio para fundir un tejido en el
+volumen central pasa a ser una sola función, `esRapido`, para `pbpkOf` y para esta corrección: la corrección lo
+repetía a mano, con el umbral fijo de 4 por hora y sin mirar `lento`, así que un fármaco muy unido que declarara
+`lento` (o un gas) habría cambiado de estructura al bajar la albúmina. Hoy no hay ninguno, así que eso no cambia
+números.
+
+**Inductores en uso crónico: partían de la inducción máxima.** En modo crónico la enzima arrancaba en el máximo de la
+ficha (`ind`), y no en el estado al que tiende la ecuación de recambio, que depende de la concentración. Además, la
+fase previa empieza con el cuerpo vacío, así que durante ella la enzima seguía a concentraciones bajas y caía antes de
+la hora 0. Las dos cosas se corregían dentro de la ventana observada, con la constante de 72 h: en un régimen que debía
+estar en estado estacionario, el AUC diario del midazolam con rifampicina 600 mg/24 h subía **6,3 % en 10 días**. Ahora
+el estado inicial se calcula con `indEstable()`: se simulan solo las líneas crónicas del inductor durante su intervalo,
+ya en estado estacionario, y se promedia la ecuación de recambio, que con 72 h frente al intervalo es lo que alcanza la
+enzima. Durante la fase previa la enzima queda fija en ese valor. La deriva baja a **0,5 %**, y lo que queda viene de
+que la propia rifampicina no termina de estabilizarse en la fase previa (su AUC sube 1,3 % en 9 días). La Cmax del
+midazolam en ese régimen sube 0,2 % y el AUC de 10 días un 3,4 %. Con fenitoína el cambio no llega al 0,2 %, porque su
+inducción queda casi saturada. Lo que no entra en el cálculo inicial es lo que otros fármacos del régimen le hagan a la
+cinética del inductor; eso se sigue ajustando dentro de la simulación, como antes. Los regímenes no crónicos no cambian.
+
+**La batería 30 no veía los cambios del solucionador ni de muchos parámetros.** La huella de `CREF_PRE` se armaba con
+una lista de campos de la ficha (`id`, `d`, `tau`, `F`, `ka`, `tlag`, `vd`, `th`, …) y dejaba fuera otros que sí mueven
+la Cmax de referencia, como `cl`, `vss`, `ntr`, `km`, `fg`, `kpb`, `keo` o `vdCritK`. Cambiar uno de ellos dejaba la
+huella al día y los valores viejos, y la página los usaba sin recalcular. Lo mismo pasa con cualquier cambio del
+solucionador, que no está en la huella. La huella pasa a cubrir la ficha completa, salvo los campos que el motor
+escribe al arrancar (los que empiezan con `_`), y `node val/gen_cref.js --comprobar` además recalcula la tabla en vivo
+y la compara valor por valor con la guardada. Probada contra el motor con solo el cambio de metabolitos y la tabla sin
+regenerar, la comprobación anterior aprobaba y la nueva nombra los diez fármacos con metabolito. La tabla se regenera:
+huella `6q1okg.92.0.025`.
+
+**Batería 31 nueva** (`val/test_motor.js`, unos 45 s): fija las tres correcciones (convergencia de los metabolitos con
+el paso /4, Vss coherente con los Kp corregidos en los 37 fármacos muy unidos, deriva del AUC diario bajo 1 % con tres
+pares inductor–sustrato crónicos) y además la optimización de más abajo. Contra el motor anterior falla en la morfina,
+en la rifampicina y en los 37 Vss. La suite pasa de 32 a 33 corridas.
+
+**Optimización, sin cambiar números.** Tres puntos en los que se repetía trabajo:
+
+- La retroalimentación (`fbSeries`) lee el estado del paciente unas 480 veces por pasada, y solo necesita gasto
+  cardíaco, filtración, metabolismo y PaCO₂. Llamaba a `pdAt` completo, con todas las alertas y la mortalidad.
+  `pdAt(sim, idx, true)` corta después de `physio()`. Las reglas PRE y los efectos de la velocidad de infusión se
+  siguen calculando, porque también modifican las fuerzas motrices y por tanto el gasto. La batería 31 compara el
+  estado abreviado con el completo en 936 valores, con sepsis y con infusiones rápidas.
+- En el bucle de integración, el factor de relajación de cada tejido se calculaba en cada subpaso aunque solo depende
+  del paso. Las ventanas de infusión ya terminadas se revisaban en todos los pasos: en un régimen crónico con fase
+  previa larga eran cientos. Las funciones de saturación y de inhibición se volvían a crear en cada paso y en cada
+  compartimento. `instAct` armaba un arreglo nuevo por término.
+- El resultado es el mismo bit a bit: 3542 valores de 325 simulaciones (los 92 fármacos sanos, con hipoalbuminemia,
+  cirrosis Child C y shock séptico, más siete pares de interacción) idénticos antes y después, y la tabla de referencia
+  idéntica. Con cinco regímenes de prueba, la simulación tarda un **22 % menos** (1047 → 814 ms, el mejor de seis).
+
+Lo que se revisó y se dejó como está: el reparto de subpasos (`nsub`) se dimensiona con el flujo basal y no con el
+máximo de la retroalimentación (hasta ×2,5), pero el intercambio con cada tejido es exacto y estable, así que solo
+afecta la precisión de la secuencia, no la estabilidad; el aclaramiento extracorpóreo de los metabolitos usa el peso
+molecular y la unión del original, una aproximación que no está declarada en las fichas; y la cadena de tránsito
+acepta `ntr` mayor que 2 pero integra siempre dos pasos, lo que hoy no importa porque las dos fichas que la usan
+declaran 2.
 
 ## 1.0.0-rc.7 (candidata, 2026-12-18)
 

@@ -45,6 +45,13 @@ function comprobar(file) {
   return ctx.__Y;
 }
 
+// La tabla tal como quedó escrita en el archivo.
+function comprobarValores(file) {
+  const ctx = cajon();
+  vm.runInContext(fs.readFileSync(file, 'utf8') + ';globalThis.__Z=JSON.parse(JSON.stringify(CREF_PRE));', ctx);
+  return ctx.__Z;
+}
+
 const args = process.argv.slice(2);
 const soloComprobar = args.includes('--comprobar');
 const file = path.resolve(args.find(a => a !== '--comprobar') || path.join(__dirname, '..', 'engine.js'));
@@ -58,6 +65,20 @@ if (soloComprobar) {
   const mal = [];
   if (c.fp !== c.viva) mal.push('la huella guardada (' + c.fp + ') no es la viva (' + c.viva + '): hay que correr node val/gen_cref.js');
   if (c.sinTabla.length) mal.push('sin entrada en la tabla: ' + c.sinTabla.join(', '));
+  // La huella cubre las fichas y el paso de integración, pero no el solucionador: un cambio en cómo integra el motor
+  // deja la huella igual y la tabla con valores que el motor ya no produce. Por eso, además, se recalcula la tabla en
+  // vivo (unos segundos) y se compara valor por valor con la guardada.
+  if (!mal.length) {
+    const viva = calcular(src).tabla, guardada = comprobarValores(file);
+    const dif = [];
+    for (const id in viva.d) {
+      const a = JSON.stringify(viva.d[id]), b = JSON.stringify(guardada.d[id]);
+      if (a !== b) dif.push(id);
+    }
+    if (JSON.stringify(viva.phi) !== JSON.stringify(guardada.phi)) dif.push('φ (KIPHI)');
+    if (dif.length) mal.push('la tabla no es la que el motor calcula hoy (' + dif.length + ': ' + dif.slice(0, 8).join(', ') +
+      (dif.length > 8 ? '…' : '') + '); cambió el solucionador sin regenerarla: hay que correr node val/gen_cref.js');
+  }
   mal.forEach(m => console.log('FALLA  ' + m));
   console.log('RESULTADO: ' + mal.length + ' hallazgos · ' + c.n + ' fármacos, huella ' + c.fp);
   process.exit(mal.length ? 1 : 0);
